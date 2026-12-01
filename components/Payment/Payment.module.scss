@@ -3,3 +3,19 @@
   padding-top: 32px;
   margin-top: 32px;
 }
+
+.tabs {
+  display: flex;
+  width: 128px;
+  margin-bottom: 8px;
+
+  > * {
+    flex: 1;
+  }
+}
+
+.caption {
+  font-size: 0.8rem;
+  margin-top: 4px;
+  max-width: 200px;
+}
