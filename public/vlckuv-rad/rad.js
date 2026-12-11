@@ -19,10 +19,12 @@ const ROZ_VUDCU = 2.4;                  // m mezi vůdci vedle sebe
 // Citáty z edice K. J. Erbena (opraveny jen zjevné chyby čtení textu: „baufě“, „člyři“, „taklo“, „at“ místo „ať“).
 // rady = řady od špice („N na špici, M za nimi“), pak = šířka dalších řad („po K ať jedú v šiku“).
 // První jmenované stracence jdou vlevo.
-const L = (pocet, rady, pak, x = {}) => ({ jm: "levé stracence", pocet, rady, pak, vudcu: 1, ...x });
-const P = (pocet, rady, pak, x = {}) => ({ jm: "pravé stracence", pocet, rady, pak, vudcu: 1, ...x });
-const V = (pocet, rady, pak, x = {}) => ({ jm: "voj", pocet, rady, pak, vudcu: 1, ...x });
-const VUDCI_NEUVADI = "Kolik vůdců, Vlček neuvádí – doplněno";
+// vudcu = kolik jezdců oddíl vede („každý haufec ať jeden vede“, „hauf ať dva vedú“) – jen kde to Vlček píše;
+// vůdci jsou v jeho čísle (jedou v čele oddílu, řady jsou o ně kratší)
+const L = (pocet, rady, pak, x = {}) => ({ jm: "levé stracence", pocet, rady, pak, vudcu: 0, ...x });
+const P = (pocet, rady, pak, x = {}) => ({ jm: "pravé stracence", pocet, rady, pak, vudcu: 0, ...x });
+const V = (pocet, rady, pak, x = {}) => ({ jm: "voj", pocet, rady, pak, vudcu: 0, ...x });
+const jeden = { vudcu: 1 };
 
 export const SIKY = [
   {
@@ -39,91 +41,91 @@ export const SIKY = [
     pocet: 200,
     citat: "Dvě stě koní takto máš šikovati: aby v posilcích bylo tomuto prvnímu haufci sto koní, dvoje stracence, v jedněch 25 koní, v druhých 35, a v haufě 140 koní. První stracence dva na špici, tři za nimi a po čtyřech ať jedú; a v druhých stracencích ať jedú tři na špici, čtyři za nimi a po pěti ať jedú v šiku.",
     oddily: [L(25, [2, 3], 4), P(35, [3, 4], 5), V(140, [5, 6], 7, { doplneno: "tvar voje Vlček neuvádí – doplněno podle 300 jezdců (5 · 6 · po 7)" })],
-    poznamky: ["Úvodní „v posilcích … tomuto prvnímu haufci sto koní“ není jasné – postaveno 25 + 35 + 140.", `${VUDCI_NEUVADI} po jednom jako u 300 a 400.`],
+    poznamky: ["Úvodní „v posilcích … tomuto prvnímu haufci sto koní“ není jasné – postaveno 25 + 35 + 140."],
   },
   {
     pocet: 300,
     citat: "Tři sta koní takto máš šikovati: 32 koní v stracencích, a druhé stracence 42, v haufě 226 koní. V jedněch stracencích tři na špici, čtyři za nimi, a po pěti ať jedú v šiku. Každý haufec ať jeden vede, a v haufě pět na špici, šest za nimi, po sedmi (ať jedú v šiku).",
-    oddily: [L(32, [3, 4], 5), P(42, [3, 4], 5, { doplneno: "tvar druhých stracenců Vlček neuvádí – doplněno podle prvních (3 · 4 · po 5)" }), V(226, [5, 6], 7)],
+    oddily: [L(32, [3, 4], 5, jeden), P(42, [3, 4], 5, { ...jeden, doplneno: "tvar druhých stracenců Vlček neuvádí – doplněno podle prvních (3 · 4 · po 5)" }), V(226, [5, 6], 7, jeden)],
     poznamky: [],
   },
   {
     pocet: 400,
     citat: "Čtyři sta koní takto máš šikovati: 50 koní v jedněch stracencích, 3 na špici, 4 za nimi, po čtyřech ať jedú v šiku. V druhém haufci sto koní, pět na špici, šest za nimi, po šesti ať jedú v šiku za nimi; a v haufě ať je 250 koní, 5 na špici, 6 za nimi, po 7 ať jedú za nimi a po 8 ať jedú v šiku za nimi; a každý haufec ať jeden vede.",
-    oddily: [L(50, [3, 4], 4), P(100, [5, 6], 6), V(250, [5, 6, 7], 8)],
+    oddily: [L(50, [3, 4], 4, jeden), P(100, [5, 6], 6, jeden), V(250, [5, 6, 7], 8, jeden)],
     poznamky: ["Překlad na webu řadu „po 7“ vynechává; podle originálu 5, 6, 7, pak po 8."],
   },
   {
     pocet: 500,
     citat: "Pět set koní takto máš šikovati: 80 koní v jedněch stracencích, a v druhých tolikéž koní, na špici 4, a po 5 za nimi, a po 6 ať jedú v šiku; v haufě 350 koní, 5 na špici, 6 za nimi, po 8 ať jedú v šiku.",
     oddily: [L(80, [4, 5], 6), P(80, [4, 5], 6), V(350, [5, 6], 8)],
-    poznamky: ["Součet podle textu je 510 (80 + 80 + 350).", `${VUDCI_NEUVADI} po jednom.`],
+    poznamky: ["Součet podle textu je 510 (80 + 80 + 350)."],
   },
   {
     pocet: 600,
     citat: "Šest set koní takto máš šikovati: 100 v jedněch stracencích a v druhých také 100; po 5 na špici, po 6 za nimi, po 7 ať jedú v šiku; 400 v haufě, 7 na špici, 9 za nimi a po 11 ať jedú v šiku za nimi.",
     oddily: [L(100, [5, 6], 7), P(100, [5, 6], 7), V(400, [7, 9], 11)],
-    poznamky: [`${VUDCI_NEUVADI} po jednom.`],
+    poznamky: [],
   },
   {
     pocet: 700,
     citat: "Sedm set koní takto máš šikovati: po 125 koní ve dvoje stracence, po 5 na špici, po 6 za nimi, po 7 ať jedú v šiku, 450 koní v haufě, 7 na špici, 9 za nimi, po 11 ať jedú v šiku za nimi.",
     oddily: [L(125, [5, 6], 7), P(125, [5, 6], 7), V(450, [7, 9], 11)],
-    poznamky: [`${VUDCI_NEUVADI} po jednom.`],
+    poznamky: [],
   },
   {
     pocet: 800,
     citat: "Osm set koní takto máš šikovati: dvoje stracence po 150 koní, 5 na špici, 6 za nimi, po 7 ať v šicích jedú za nimi; 500 v haufě, 9 na špici, 10 za nimi, po 11 ať v šicích jedú za nimi.",
     oddily: [L(150, [5, 6], 7), P(150, [5, 6], 7), V(500, [9, 10], 11)],
-    poznamky: [`${VUDCI_NEUVADI} po jednom.`],
+    poznamky: [],
   },
   {
     pocet: 900,
     citat: "Devět set koní takto máš šikovati: dvoje stracence po 150 koní, po 5 na špicích, 6 za nimi, po 7 v šicích ať jedú za nimi. V haufě 600, 9 na špici, 11 za nimi a 14 v šicích ať jedú za nimi. Haufy ať dva vedú, každé stracence ať jeden vede.",
-    oddily: [L(150, [5, 6], 7), P(150, [5, 6], 7), V(600, [9, 11], 14, { vudcu: 2 })],
+    oddily: [L(150, [5, 6], 7, jeden), P(150, [5, 6], 7, jeden), V(600, [9, 11], 14, { vudcu: 2 })],
     poznamky: [],
   },
   {
     pocet: 1000,
     korouhev: "korouhev některého hejtmana, „ať jest hned za harcovníky“",
     citat: "Tisíc koní takto máš šikovati: 150 v jedněch stracencích a 200 v druhých stracencích a v haufě 650. Jedny stracence 5 na špici, 6 za nimi, po 7 ať v šicích jedú za nimi. V druhých stracencích, ve dvú set koní, 7 na špici a po 9 ať jedú za nimi. 650 v haufě, 10 na špici, 11 za nimi, po 14 ať jedú v šicích za nimi. Hauf ať vedú dva, každé stracence ať jeden vede.",
-    oddily: [L(150, [5, 6], 7), P(200, [7], 9), V(650, [10, 11], 14, { vudcu: 2 })],
+    oddily: [L(150, [5, 6], 7, jeden), P(200, [7], 9, jeden), V(650, [10, 11], 14, { vudcu: 2 })],
     poznamky: ["Druhé stracence nemají řadu „za nimi“: 7 na špici, pak po 9."],
   },
   {
     pocet: 1500,
     korouhev: "korouhev pána, „který má počátek bitvy mieti činiti“",
     citat: "Tisíc pět set koní takto máš šikovati: dvoje stracence, každých 250 koní, 7 na špici, po 9 za nimi v šicích. V haufě tisíc koní, 11 na špici, 13 za nimi, po 15 ať jedú v šicích za nimi. Hauf ať vedú dva, a každé stracence ať jeden vede.",
-    oddily: [L(250, [7], 9), P(250, [7], 9), V(1000, [11, 13], 15, { vudcu: 2 })],
+    oddily: [L(250, [7], 9, jeden), P(250, [7], 9, jeden), V(1000, [11, 13], 15, { vudcu: 2 })],
     poznamky: ["Stracence nemají řadu „za nimi“: 7 na špici, pak po 9."],
   },
   {
     pocet: 2000,
     korouhev: "korouhev některého knížectví",
     citat: "Dva tisíce koní takto máš šikovati: dvoje stracence po 400 koní s každé strany, 7 na špicích, po 8 za nimi, po 9 ať jedú za nimi. V haufě 12 set koní, na špici 14, za nimi po 16 ať jedú v šiku za nimi. Hauf ať dva vedú a každé stracence ať vede jeden.",
-    oddily: [L(400, [7, 8], 9), P(400, [7, 8], 9), V(1200, [14], 16, { vudcu: 2 })],
+    oddily: [L(400, [7, 8], 9, jeden), P(400, [7, 8], 9, jeden), V(1200, [14], 16, { vudcu: 2 })],
     poznamky: ["Voj nemá řadu „za nimi“: 14 na špici, pak po 16."],
   },
   {
     pocet: 3000,
     korouhev: "korouhev bosenského krále",
     citat: "Tři tisíce koní takto máš šikovati: dvoje stracence po 500 na každú stranu, po 9 na špici, po 10 za nimi, po 12 ať jedú v šicích. V haufě 2000 koní, 18 na špici, 20 za nimi, po 22 ať jedú v šicích.",
-    oddily: [L(500, [9, 10], 12), P(500, [9, 10], 12), V(2000, [18, 20], 22, { vudcu: 2 })],
-    poznamky: [`${VUDCI_NEUVADI} jako u 900–2000 (voj dva, stracence po jednom).`],
+    oddily: [L(500, [9, 10], 12), P(500, [9, 10], 12), V(2000, [18, 20], 22)],
+    poznamky: [],
   },
   {
     pocet: 4000,
     korouhev: "hončí korouhev",
     citat: "Čtyry tisíce koní takto máš šikovati: po 700 ve dvojích stracencích s každé strany haufu, po 9 na špicích, po 10 za nimi, po 12 v šicích ať jedú za nimi; v haufě 2600, 20 na špicích, 23 za nimi, po 25 ať jedú v šicích za nimi.",
-    oddily: [L(700, [9, 10], 12), P(700, [9, 10], 12), V(2600, [20, 23], 25, { vudcu: 2 })],
-    poznamky: [`${VUDCI_NEUVADI} jako u 900–2000 (voj dva, stracence po jednom).`],
+    oddily: [L(700, [9, 10], 12), P(700, [9, 10], 12), V(2600, [20, 23], 25)],
+    poznamky: [],
   },
   {
     pocet: 5000,
     korouhev: "slezská korouhev",
     citat: "Pět tisíc koní takto máš šikovati: po tisíci ve dvoje stracence podlé haufuov – s každé strany; po 9 na špicích, po 11 za nimi a po 15 ať jedú v šicích za nimi. V haufě 3000 koní, po 25 na špici, 27 za nimi, 28 ať jedú v šicích za nimi.",
-    oddily: [L(1000, [9, 11], 15), P(1000, [9, 11], 15), V(3000, [25, 27], 28, { vudcu: 2 })],
-    poznamky: [`${VUDCI_NEUVADI} jako u 900–2000 (voj dva, stracence po jednom).`],
+    oddily: [L(1000, [9, 11], 15), P(1000, [9, 11], 15), V(3000, [25, 27], 28)],
+    poznamky: [],
   },
   {
     pocet: 6000,
@@ -214,7 +216,7 @@ export function postavSik(sik, jezdci, seed = 1490) {
   // oddíl se špicí v xSpice a středem v zStred; roz = rozestup v řadě, rozRad = mezi řadami
   const oddily = [];
   const oddil = (o, xSpice, zStred, { roz = ROZ_ZAST, rozRad = ROZ_RAD } = {}) => {
-    const rady = radyOddilu(o.pocet - (o.strelcu || 0), o.rady, o.pak);
+    const rady = radyOddilu(o.pocet - (o.strelcu || 0) - o.vudcu, o.rady, o.pak);
     const sirka = Math.max(...rady);
     rady.forEach((n, ri) => {
       for (let c = 0; c < n; c++) {

@@ -45,7 +45,9 @@ LOD) a modely jezdců a koní z `/heerzug`. Jiná knihovna nebo vlastní rendere
   - řady jsou na střed;
   - stracence jdou po stranách voje s mezerou 4 m a špice mají zarovnané se špicí voje („vedle špice“);
   - první jmenované stracence jsou vlevo.
-- Vůdci (jezdci J z Heerzugu) jedou 4 m před špicí. Korouhev je uprostřed druhé řady voje.
+- Vůdci (jezdci J z Heerzugu) jsou jen tam, kde je Vlček jmenuje („ať jeden vede“, „hauf ať dva vedú“), jedou
+  4 m před špicí a počítají se do jeho čísla (řady jsou o ně kratší). Opraveno 2026-12-11 po Martinově
+  připomínce: první verze je dávala před každý oddíl a navíc. Korouhev je uprostřed druhé řady voje.
 - Typy jezdců:
   - na špici a v řadě za ní jsou kopiníci (ZA, ZB);
   - krajní jezdci dvou řad za špicí jsou střelci (kuše na zádech, píšťala u boku);
