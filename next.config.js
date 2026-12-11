@@ -40,6 +40,10 @@ module.exports = {
         source: '/heerzug',
         destination: '/heerzug/index.html',
       },
+      {
+        source: '/vlckuv-heerzug',
+        destination: '/vlckuv-heerzug/index.html',
+      },
     ]
   },
 
