@@ -10,6 +10,7 @@ import { BEZ_VOZU } from "./bezvozu.js";
 import { PESI_100, PESI_500 } from "./pesi.js";
 import { PESI_U_JIZDY, PESI_MEZI_JIZDOU } from "./pesijizda.js";
 import { TAZENI } from "./tazeni.js";
+import { KRAL_HAUF } from "./kral.js";
 
 export const SITUACE = [
   {
@@ -35,6 +36,7 @@ export const SITUACE = [
   PESI_U_JIZDY,
   PESI_MEZI_JIZDOU,
   TAZENI,
+  KRAL_HAUF,
 ];
 
 export const situacePro = (pocet) => SITUACE.find((s) => s.pocet === pocet) || null;

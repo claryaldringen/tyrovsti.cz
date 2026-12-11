@@ -18,7 +18,7 @@ Pravidla:
 | 3 | `pesi100`, `pesi500` | Pěší 100 / 500 | „Co se pak tkne pěších šikování bez vuzuov …“ | hotovo (stojí) |
 | 4 | `pesijizda`, `pesimezi` | Pěší u jízdy / Pěší mezi jízdou | „A když máš pěších při jízdných …“ | hotovo (po stranách stojí, uprostřed scénář potkání) |
 | 5 | `tazeni` | Táhne-li velké vojsko | „Když vojsko veliké táhne, pust dvě stě koní napřed …“ | hotovo |
-| 6 | `kral` | Valný hauf s králem | „U valním haufě, v kterém král JMť bude …“ | |
+| 6 | `kral` | Valný hauf s králem | „U valním haufě, v kterém král JMť bude …“ | hotovo |
 | 7 | `hradba` | Vozová hradba k boji | „Jiné šikování vuzuov“ | |
 | 8 | `lest` | Lest – třetí kus | „Opět zištný kus tuto třetí …“ | |
 | 9 | `picovnici` | Na picovníky – druhý kus | „To druhý kus …“ | |
@@ -28,3 +28,12 @@ Pravidla:
 | – | – | šturm města, noční lest s ohni | „Když VMť potáhnete … k šturmu“, „rozkažiž ať každý u svého vozu oheň …“ | nechávám na ráno (potřebuje město) |
 
 Pořadí: nejdřív formace (2–7), potom pohyblivé situace s nepřítelem (8–12).
+
+## Kouř výstřelů (Martin, 11. 12. v noci)
+
+„Pokud někde ve scéně budou pěšáci střílet, ať se jim objeví obláček kouře u hlavně.“
+- `usti.js` – ústí hlavně pěších s píšťalou změřené v Blenderu (8 fází kroku).
+- `scenar.js` – krok s `strelba: { skupiny, salvy }`, který naplánuje výstřely.
+- `kour.js` – obláčky jako jedna instancovaná dávka.
+
+Zatím střílí pěší v „Pěší mezi jízdou“. Jezdci s píšťalou u boku kouř nemají (ústí se v jejich modelech nenašlo).

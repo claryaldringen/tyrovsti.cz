@@ -239,7 +239,8 @@ export const NauceniKuKraliVladislavovi = () => (
           konečně aby se postavili, a vedlé valního haufu aby tak učinili, jako
           na dobré lidi sluší; a to má povědieno býti každému haufu. A u každého
           valního haufu má býti nazad v stracencích dva šiky kopinníkuov a tři
-          šiky střeleuov dobrých. Tak budú buohdá haufové opatřeni dobře.
+          šiky střeleuov dobrých. Tak budú buohdá haufové opatřeni dobře.{' '}
+          <Animace pocet="kral" />
         </p>
         <p>
           Králi milý! Teď VMti posielám spis k šikování. Daj Buoh, aby VMti i
@@ -552,7 +553,8 @@ export const NauceniKuKraliVladislavovi = () => (
           něj se znovu postavili (nepříteli), jak se na dobré lidi sluší. A to
           má být řečeno každému houfu. A u každého hlavního houfu mají být vzadu
           ve dvou krajních oddílech dvě řady kopiníků a tři řady zkušených
-          střelců. Tak bůh dá budou houfy dobře zajištěny.
+          střelců. Tak bůh dá budou houfy dobře zajištěny.{' '}
+          <Animace pocet="kral" />
         </p>
         <p>
           Králi milý! Teď Vám posílám spis o šikování. Dej Bůh aby Vám i vší
