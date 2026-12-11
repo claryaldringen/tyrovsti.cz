@@ -3,6 +3,10 @@
 // skupiny vůči jejímu výchozímu postavení; během kroku se skupina posouvá rovnoměrně z dosavadního posunu do cíle.
 // Skupina, která v kroku není, stojí. Kdo se hýbe, hledí po směru pohybu (rot = atan2(−dz, dx)) a kroky nohou běží podle
 // ujeté dráhy; kdo stojí, hledí, kam naposledy šel. Na konci scénář chvíli stojí a začne znovu.
+// Krok může mít strelba: { skupiny: [jména], salvy: n } – každý pěší s píšťalou (USTI) z těch skupin vystřelí n-krát
+// v náhodné chvíli své salvy; výstřely se sbírají v this.vystrely (kusy), stránka k nim přidá kouř u ústí.
+
+import { USTI } from "./usti.js";
 
 export class Scenar {
   constructor(stavba, kroky, { pauza = 4 } = {}) {
@@ -27,10 +31,29 @@ export class Scenar {
       for (const [jm, cil] of Object.entries(krok.cile || {})) stav.set(jm, cil);
     }
     this.konec = stav;
+    // plán výstřelů: { t, kus } podle času
+    let a = 2024 >>> 0;
+    const nahoda = () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    this.planVystrelu = [];
+    let t0 = 0;
+    for (const krok of kroky) {
+      const sb = krok.strelba;
+      if (sb) {
+        const n = sb.salvy || 1, dt = krok.trvani / n;
+        for (const jm of sb.skupiny) for (const k of this.skupiny.get(jm)?.kusy || []) {
+          if (!USTI[k.typ]) continue;
+          for (let i = 0; i < n; i++) this.planVystrelu.push({ t: t0 + (i + 0.1 + 0.6 * nahoda()) * dt, kus: k });
+        }
+      }
+      t0 += krok.trvani;
+    }
+    this.planVystrelu.sort((p, q) => p.t - q.t);
     this.restart();
   }
   restart() {
     this.t = 0;
+    this.dalsiVystrel = 0;
+    this.vystrely = [];
     for (const s of this.skupiny.values()) s.smer = null;
     for (const k of this.kusy) { k.ujeto = 0; k.px = k.x; k.pz = k.z; k.prot = k.rot; }
     this.popis = this.kroky[0]?.popis || "";
@@ -68,6 +91,10 @@ export class Scenar {
       }
     }
     this.t = t1;
+    while (this.dalsiVystrel < this.planVystrelu.length && this.planVystrelu[this.dalsiVystrel].t <= this.t) {
+      this.vystrely.push(this.planVystrelu[this.dalsiVystrel++].kus);
+    }
+    if (this.vystrely.length > 5000) this.vystrely.splice(0, this.vystrely.length - 5000);   // stránka je nečte (test)
     this.popis = this.krokV(Math.min(this.t, this.delka - 1e-6)).popis;
   }
 }

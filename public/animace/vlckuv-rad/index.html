@@ -122,6 +122,8 @@ import { Krajina, PROSTREDI_0AD as P0 } from "./krajina.js?v=1";
 import { Dav, MODELY } from "../vlckuv-heerzug/dav.js?v=2";
 import { SIKY, VYCHOZI, VSE, KOROUHEV_KRATCE, sikPro, postavSik, postavVse, tvar, vudcu, Pochod, NEPREBARVOVAT, RYCHLOST } from "./rad.js?v=7";
 import { SITUACE, situacePro } from "./situace.js?v=1";
+import { Kour } from "./kour.js?v=1";
+import { ustiKusu } from "./usti.js?v=1";
 
 const KROK_KONE = 1.09;          // m za cyklus chůze koně (jako /heerzug)
 const CYKLUS_KONE = 40 / 24;
@@ -212,6 +214,7 @@ krajina.nastavSlunce(SMER_SLUNCE);
 const JEZDCI = ["J1", "J2", "J3", "J4", "J5", "J6a", "J6b", "Z4", "Z6", "Z7", "ZA", "ZB", "ZA_korouhev", "ZA_kuse_na_zadech",
   "ZA_pistala_u_boku", "ZB_pistala_u_boku"].map((j) => "jezdec_" + j);
 const dav = new Dav(scene);
+const kour = new Kour(scene);                        // dým výstřelů pěších
 if (MOBIL) { dav.lodNasobek = 0.6; dav.stiny = false; }
 let jezdci = null, sik = null, stavba = null, pochod = null;
 window.LADENI = { camera, controls, renderer, dav, get sik() { return sik; }, get stavba() { return stavba; }, get pochod() { return pochod; } };
@@ -460,6 +463,7 @@ async function zvolSik(pocet) {
   stavba.souhrn = souhrn(stavba);
   for (const j of stavba.jednotky) j.popisOtezi = otezeJednotky(j);
   dav.postav(stavba);
+  kour.vycisti();
   if (sik.pohyb) pochod = sik.pohyb(stavba);       // vlastní pohyb situace (pochod.vlastni = true)
   else {
     pochod = new Pochod(stavba, RYCHLOST);
@@ -570,6 +574,13 @@ function snimek() {
       const u0 = pochod.ujeto;
       pochod.update(dt);
       const dx = pochod.ujeto - u0;
+      if (pochod.vystrely?.length) {                 // výstřely pěších: obláček u ústí hlavně
+        for (const k of pochod.vystrely.splice(0)) {
+          const p = ustiKusu(k, dav.typy.get(k.typ)?.krok);
+          if (p) kour.vystrel(p, k.prot);
+        }
+      }
+      kour.update(dt);
       camera.position.x += dx;                     // kamera jede se šikem
       controls.target.x += dx;
     }
