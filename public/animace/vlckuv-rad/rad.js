@@ -163,9 +163,10 @@ export const VSECHNY = {
   poznamky: [
     "Pořadí haufů 1500–6000 Vlček výslovně neuvádí – postaveny podle pořadí výčtu. Výslovně stojí jen 7000 „před valným haufem“ a 1000 „hned za harcovníky“.",
     "Mezery mezi haufy Vlček neuvádí – postaveno 30 m.",
-    "Kolik je harcovníků, Vlček neuvádí (jinde „Rácové a Vlaši, ta zběř“) – postaven jen jejich velitel s korouhví, 30 m před haufem 1000.",
+    "Kolik je harcovníků, Vlček neuvádí (jinde jen „což byste Rácuov měli a Vlachuov, té zběři … ty pusťte všecky na harc“) – postaven jen jejich velitel s korouhví, 30 m před haufem 1000.",
     "Jak korouhve vypadají, Vlček neuvádí – všechny mají stejný model, bez erbů.",
-    "Vlček píše „summa 40 000 koní“, haufy 1000–8000 mají 37 500 (hauf 7000 s vojem 4000).",
+    "Vlček píše „summa 40.000 koní“, haufy 1000–8000 mají 37 500.",
+    "Hauf 7000: Vlček píše „3000 v haufě“, součet by pak byl 6000. Podle poznámky překladatele (chyba přepisu) postaveno 4000.",
   ],
 };
 

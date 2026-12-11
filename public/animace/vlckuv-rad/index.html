@@ -113,7 +113,7 @@ import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { Krajina, PROSTREDI_0AD as P0 } from "./krajina.js?v=1";
 import { Dav, MODELY } from "../vlckuv-heerzug/dav.js?v=2";
-import { SIKY, VYCHOZI, VSE, sikPro, postavSik, postavVse, tvar, vudcu, Pochod, NEPREBARVOVAT, RYCHLOST } from "./rad.js?v=4";
+import { SIKY, VYCHOZI, VSE, sikPro, postavSik, postavVse, tvar, vudcu, Pochod, NEPREBARVOVAT, RYCHLOST } from "./rad.js?v=5";
 
 const KROK_KONE = 1.09;          // m za cyklus chůze koně (jako /heerzug)
 const CYKLUS_KONE = 40 / 24;
@@ -275,7 +275,7 @@ function vypisSik() {
   if (sik.vse) {
     const radky = [li(`<b>harcovníci</b> – počet Vlček neuvádí; jejich velitel: ${sik.korouhevHarcovniku}`),
       ...stavba.haufy.map((h) => li(`<b>${fmt(h.pocet)}</b> – ${h.korouhev}`)),
-      li(`<b>Celkem ${fmt(stavba.pocty.vHaufech)} jezdců v haufech</b> + velitel harcovníků · Vlček: „summa ${fmt(sik.summa)}“`)];
+      li(`<b>Celkem ${fmt(stavba.pocty.vHaufech)} jezdců v haufech</b> + velitel harcovníků · Vlček: „summa 40.000 koní“`)];
     document.getElementById("postaveno").innerHTML = radky.join("");
     document.getElementById("poznamky").innerHTML = sik.poznamky.map((p) => li(p)).join("");
     return;
