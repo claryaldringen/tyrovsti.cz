@@ -5,7 +5,7 @@ import { Qt } from '../../../Quote/Qt'
 import { PUBLICATIONS } from '../../../../shared/constants'
 
 // odkaz na 3D animaci šiku jízdy podle odstavce, na jehož konci stojí
-const Animace = ({ pocet }: { pocet: number | 'vse' | 'vozy' }) => (
+const Animace = ({ pocet }: { pocet: number | string }) => (
   <Link href={`/animace/vlckuv-rad?jezdcu=${pocet}`} target="_blank">
     ukázka
   </Link>
@@ -336,7 +336,7 @@ export const NauceniKuKraliVladislavovi = () => (
         <p>
           Kdyžby bez vozuov k bitvě táhl, máš-li pěších dosti, opeř ten hauf
           jimi, kteří před valním haufem, a valní hauf též, a jiných nie, než ať
-          táhnú vedlé zřízení před se.
+          táhnú vedlé zřízení před se. <Animace pocet="bezvozu" />
         </p>
         <p>
           Když vojsko veliké táhne, pust dvě stě koní napřed; a ti ať koněberky
@@ -649,7 +649,7 @@ export const NauceniKuKraliVladislavovi = () => (
         <p>
           Pokud bys měl dost pěších a táhl do bitvy bez vozů, opatři jimi hlavní
           houf a houf před hlavním vojem a jiné (houfy) ne, ale ať táhnou podle
-          nařízení před sebou.
+          nařízení před sebou. <Animace pocet="bezvozu" />
         </p>
         <p>
           Když velké vojsko táhne, pusť dvě stě jezdců napřed a ti ať dělají

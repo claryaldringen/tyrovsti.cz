@@ -22,6 +22,27 @@ const OPERENI = [["pechota_halapartnik_N_paveza"], ["pechota_halapartnik_M_sudli
 export const TYPY_OPERENI = [...new Set(OPERENI.flat())];
 const HAUFY = [[7000, "vpředu v okřídlí"], [8000, "uprostřed na placu"], [6000, "vzadu v okřídlí"]];   // zepředu dozadu
 
+// „opeřil pěšími“: jedna řada pěších po obvodu obdélníku haufu q ({ pocet, x0, x1, z0, z1 }) rozšířeného o ODSTUP,
+// od levého předního rohu po směru hodin (shora). kus(typ, x, z, rot, s, faze0, barvy) kus vytvoří, pestre(typ) dá barvy,
+// r = náhoda. Kusy dostanou opereni = q.pocet. Vrací počet pěších.
+export function operit(q, kus, pestre, r) {
+  const vyber = (pole) => pole[Math.floor(r() * pole.length)];
+  const X0 = q.x0 + ODSTUP_OPERENI, X1 = q.x1 - ODSTUP_OPERENI, Z0 = q.z0 - ODSTUP_OPERENI, Z1 = q.z1 + ODSTUP_OPERENI;
+  const d = X0 - X1, w = Z1 - Z0, obvod = 2 * (d + w);
+  const n = Math.floor(obvod / ROZ_OPERENI);
+  for (let m = 0; m < n; m++) {
+    let t = (m * obvod) / n, x, z;
+    if (t < w) { x = X0; z = Z0 + t; }                      // čelo zleva doprava
+    else if ((t -= w) < d) { x = X0 - t; z = Z1; }          // pravý bok dozadu
+    else if ((t -= d) < w) { x = X1; z = Z1 - t; }          // týl zprava doleva
+    else { t -= w; x = X1 + t; z = Z0; }                    // levý bok dopředu
+    const typ = vyber(OPERENI[m % OPERENI.length]);
+    const k = kus(typ, x + (r() - 0.5) * 0.3, z + (r() - 0.5) * 0.3, (r() - 0.5) * 0.1, 0.96 + 0.08 * r(), r(), pestre(typ));
+    k.opereni = q.pocet;
+  }
+  return n;
+}
+
 // obdélník šiku z oddílů (x0 = čelo i s vůdci)
 const obdelnik = (oddily) => ({
   x0: Math.max(...oddily.map((o) => o.x0)), x1: Math.min(...oddily.map((o) => o.x1)),
@@ -103,20 +124,7 @@ export function postavNapraveni({ rozvrh, sablonyVozu, jezdci }, seed = 1490) {
     const q = { pocet: p, kde, korouhev, x0: o.x0 + dx, x1: o.x1 + dx, z0: o.z0 + dz, z1: o.z1 + dz };
     haufy.push(q);
 
-    // opeření: jedna řada po obvodu obdélníku rozšířeného o ODSTUP, od levého předního rohu po směru hodin (shora)
-    const X0 = q.x0 + ODSTUP_OPERENI, X1 = q.x1 - ODSTUP_OPERENI, Z0 = q.z0 - ODSTUP_OPERENI, Z1 = q.z1 + ODSTUP_OPERENI;
-    const d = X0 - X1, w = Z1 - Z0, obvod = 2 * (d + w);
-    const n = Math.floor(obvod / ROZ_OPERENI);
-    for (let m = 0; m < n; m++) {
-      let t = (m * obvod) / n, x, z;
-      if (t < w) { x = X0; z = Z0 + t; }                      // čelo zleva doprava
-      else if ((t -= w) < d) { x = X0 - t; z = Z1; }          // pravý bok dozadu
-      else if ((t -= d) < w) { x = X1; z = Z1 - t; }          // týl zprava doleva
-      else { t -= w; x = X1 + t; z = Z0; }                    // levý bok dopředu
-      const typ = vyber(OPERENI[m % OPERENI.length]);
-      const k = kus(typ, x + (r() - 0.5) * 0.3, z + (r() - 0.5) * 0.3, (r() - 0.5) * 0.1, 0.96 + 0.08 * r(), r(), pestre(typ));
-      k.opereni = p;
-    }
+    operit(q, kus, pestre, r);
   });
 
   const pesichUVozu = kusy.filter((k) => k.uVozu).length, pesichOkolo = kusy.filter((k) => k.opereni).length;

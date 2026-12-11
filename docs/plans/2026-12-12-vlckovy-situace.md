@@ -14,7 +14,7 @@ Pravidla:
 |---|---|---|---|---|
 | 0 | – | registr situací na stránce | – | hotovo |
 | 1 | `vozy` | Haufy u vozů | „Ty dva haufy poslední … A tak má napraveno vojsko býti.“ | hotovo 11. 12. |
-| 2 | `bezvozu` | Bez vozů k bitvě | „Kdyžby bez vozuov k bitvě táhl, máš-li pěších dosti, opeř ten hauf …“ | |
+| 2 | `bezvozu` | Bez vozů k bitvě | „Kdyžby bez vozuov k bitvě táhl, máš-li pěších dosti, opeř ten hauf …“ | hotovo |
 | 3 | `pesi100`, `pesi500` | Pěší 100 / 500 | „Co se pak tkne pěších šikování bez vuzuov …“ | |
 | 4 | `pesijizda` | Pěší u jízdy | „A když máš pěších při jízdných …“ | |
 | 5 | `tazeni` | Táhne-li velké vojsko | „Když vojsko veliké táhne, pust dvě stě koní napřed …“ | |

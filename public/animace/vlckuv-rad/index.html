@@ -598,7 +598,7 @@ function snimek() {
 }
 renderer.setAnimationLoop(snimek);
 const zAdresy = params.get("jezdcu") || location.hash.slice(1) || VYCHOZI;
-sik = sikPro(zAdresy);
+sik = situacePro(zAdresy) || sikPro(zAdresy);
 Promise.all([pripravit(), krajina.postavit()]).then(() => {
   krajina.nastavStyl(false, scene);                 // obloha z 0 A.D. místo šedého pozadí
   nacitani.hidden = true;

@@ -6,6 +6,7 @@
 
 import { NAPRAVENI, KOROUHEV_KRATCE } from "./rad.js";
 import { postavNapraveni } from "./napraveni.js";
+import { BEZ_VOZU } from "./bezvozu.js";
 
 export const SITUACE = [
   {
@@ -25,6 +26,7 @@ export const SITUACE = [
       ...st.rady.map((r) => ({ html: `<b>${r.jm}</b> řada · ${fmt(r.vozu)} vozů`, x: r.x0 + 12, z: r.z })),
     ],
   },
+  BEZ_VOZU,
 ];
 
 export const situacePro = (pocet) => SITUACE.find((s) => s.pocet === pocet) || null;
