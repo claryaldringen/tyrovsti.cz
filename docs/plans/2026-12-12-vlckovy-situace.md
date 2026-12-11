@@ -22,7 +22,7 @@ Pravidla:
 | 7 | `hradba` | Vozy k boji | „Jiné šikování vuzuov“ | hotovo – sestava před zavřením; zavírání (stavění hradby) na ráno |
 | 8 | `lest` | Lest s haufkem | „Opět zištný kus tuto třetí …“ | hotovo (scénář) |
 | 9 | `picovnici` | Na picovníky | „To druhý kus …“ | hotovo (scénář) |
-| 10 | `harc` | Harc | „A což byste Rácuov měli a Vlachuov …“ | |
+| 10 | `harc` | Harc | „A což byste Rácuov měli a Vlachuov …“ | hotovo (scénář) |
 | 11 | `svycari` | Švýcaři v šicích | „A zavrú-liť se Švajcari nebo Němci …“ | |
 | 12 | `vrch` | Položení u vrchu | „Jest-li že kde budete proti sobě lidí míti …“ | |
 | – | – | šturm města, noční lest s ohni | „Když VMť potáhnete … k šturmu“, „rozkažiž ať každý u svého vozu oheň …“ | nechávám na ráno (potřebuje město) |

@@ -20,7 +20,14 @@ export function jizda(jezdci, r) {
     const pul = ((Math.max(...rr) - 1) / 2) * roz;
     return { x0: x, x1: x - (rr.length - 1) * rozRad, z0: z - pul, z1: z + pul, pocet };
   };
-  return { kusy: v.kusy, jednotky: v.jednotky, oddil };
+  // jeden jezdec volně (harcovníci, hloučky)
+  const jeden = (role, skupina, x, z) => {
+    v.jezdec(role, skupina, -1, x, z);
+    const j = v.jednotky[v.jednotky.length - 1];
+    j.kusy.jezdec.skupina = skupina; j.kusy.kun.skupina = skupina;
+    return j;
+  };
+  return { kusy: v.kusy, jednotky: v.jednotky, oddil, jeden };
 }
 
 // nepřítel: jednotné tmavé kabáty (ať je na první pohled poznat) a čelem proti nám (k −x)

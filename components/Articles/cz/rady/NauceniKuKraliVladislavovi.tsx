@@ -204,10 +204,10 @@ export const NauceniKuKraliVladislavovi = () => (
           pilně poslúchali, kdyby zatrúbili, aby chutně tiskli, a kdyžby
           bubnovali, aby chutně stáli a dále nehonili. A s vozy vždy za nimi
           potiskati i s jinými haufy, a bohdá je polomíte, byť jich bylo
-          najviec. Pakli byste se jměli biti bez vozuov, tak na ně trhněte s
-          milým Buohem, šikujíce tak jakož tuto psáno stojí. A k bitvě mievajle
-          heslo: &bdquo;Pán Buoh s námi a svatý Michal!&ldquo; uzřite buohdá,
-          žeť před vámi nic neostojí.
+          najviec. <Animace pocet="harc" /> Pakli byste se jměli biti bez
+          vozuov, tak na ně trhněte s milým Buohem, šikujíce tak jakož tuto
+          psáno stojí. A k bitvě mievajle heslo: &bdquo;Pán Buoh s námi a svatý
+          Michal!&ldquo; uzřite buohdá, žeť před vámi nic neostojí.
         </p>
         <p>
           Do valního haufu dajte korúhev Uherskú, kdež osm tisíc koní; před
@@ -519,7 +519,8 @@ export const NauceniKuKraliVladislavovi = () => (
           rozkažte jim, aby pečlivě poslouchali a jestliže uslyší troubení, aby
           rázně útočili a jestliže uslyší bubnování aby se ihned zastavili a
           dále nepřítele nepronásledovali. A vždy za nimi postupujte s vozy i
-          jinými oddíly a bůh dá, že je přemůžete i kdyby jich bylo sebevíc.
+          jinými oddíly a bůh dá, že je přemůžete i kdyby jich bylo sebevíc.{' '}
+          <Animace pocet="harc" />
           Pokud byste se měli bít bez vozů, tak na ně vtrhněte s milým Bohem,
           šikujíce tak, jak tady stojí psáno. A do bitvy mějte heslo: &bdquo;Pán
           Bůh s námi a svatý Michal!&ldquo; bůh dá uvidíte, že proti vám nic
