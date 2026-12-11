@@ -139,8 +139,8 @@ export const SIKY = [
     pocet: 7000,
     korouhev: "česká korouhev, „před valným haufem“",
     citat: "Sedm tisíc koní takto máš šikovati: po 1500 v stracencích s každé strany haufu, po 11 na špicích, po 15 za nimi, po 18 v šicích ať jedú, 3000 v haufě, 35 na špici, 37 za nimi, 39 ať jedú v šicích; tři ať vedú hauf, a ty dvoje stracence každý ať dva vedeta.",
-    oddily: [L(1500, [11, 15], 18, { vudcu: 2 }), P(1500, [11, 15], 18, { vudcu: 2 }), V(3000, [35, 37], 39, { vudcu: 3 })],
-    poznamky: ["Součet podle textu je 6000 (2 × 1500 + 3000); překladatel předpokládá chybu přepisu a voj 4000."],
+    oddily: [L(1500, [11, 15], 18, { vudcu: 2 }), P(1500, [11, 15], 18, { vudcu: 2 }), V(4000, [35, 37], 39, { vudcu: 3 })],
+    poznamky: ["Vlček píše „3000 v haufě“, součet by pak byl 6000. Podle poznámky překladatele (chyba přepisu) postaveno 4000."],
   },
   {
     pocet: 8000,
@@ -151,8 +151,26 @@ export const SIKY = [
   },
 ];
 
+// --- všechny haufy s korouhvemi (pasáž za šiky) --------------------------------------------------------
+export const VSE = "vse";
+export const MEZERA_HAUFU = 30;         // m mezi haufy – Vlček neuvádí
+export const PRED_HAUFEM = 30;          // m – velitel harcovníků před haufem 1000 – Vlček neuvádí
+export const PORADI_HAUFU = [1000, 1500, 2000, 3000, 4000, 5000, 6000, 7000, 8000];   // zepředu dozadu
+export const VSECHNY = {
+  pocet: VSE, vse: true, summa: 40000,
+  citat: "Do valního haufu dajte korúhev Uherskú, kdež osm tisíc koní; před valným haufem do toho haufu, kdež sedm tisíc koní, dajte Českú korúhev; do toho haufa, kdež šest tisíc, dajte Moravskú korúhev; do toho, kde pět tisíc, Slezskú korúhev; do toho haufu, kde čtyři tisíce, dajte hončí korúhev; do toho, kde tři tisíce, dajte Bozenského krále korúhev; do toho haufu, kde dva tisíce, dajte některého knížetstvie korúhev; do toho haufu, kdež 15 set koní, dajte některého pána korúhev, který má počátek bitvy mieti činiti; do toho haufu, který má tisíc koní v honcích, dajte některého hajtmana korúhev, ať jest hned za harcovníky; poručeni komu budú, dajte jemu nějakú korúhev, ať se harcovníci znají.",
+  korouhevHarcovniku: "korouhev toho, komu budú harcovníci poručeni, „ať se harcovníci znají“",
+  poznamky: [
+    "Pořadí haufů 1500–6000 Vlček výslovně neuvádí – postaveny podle pořadí výčtu. Výslovně stojí jen 7000 „před valným haufem“ a 1000 „hned za harcovníky“.",
+    "Mezery mezi haufy Vlček neuvádí – postaveno 30 m.",
+    "Kolik je harcovníků, Vlček neuvádí (jinde „Rácové a Vlaši, ta zběř“) – postaven jen jejich velitel s korouhví, 30 m před haufem 1000.",
+    "Jak korouhve vypadají, Vlček neuvádí – všechny mají stejný model, bez erbů.",
+    "Vlček píše „summa 40 000 koní“, haufy 1000–8000 mají 37 500 (hauf 7000 s vojem 4000).",
+  ],
+};
+
 export const VYCHOZI = 200;
-export const sikPro = (pocet) => SIKY.find((s) => s.pocet === Number(pocet)) || SIKY.find((s) => s.pocet === VYCHOZI);
+export const sikPro = (pocet) => (pocet === VSE ? VSECHNY : null) || SIKY.find((s) => s.pocet === Number(pocet)) || SIKY.find((s) => s.pocet === VYCHOZI);
 
 // řady oddílu: špice z textu, pak po „pak“ (poslední řada může být neúplná)
 export function radyOddilu(pocet, rady, pak) {
@@ -177,8 +195,7 @@ const MIX = [["jezdec_ZA", 35], ["jezdec_ZB", 30], ["jezdec_ZA_pistala_u_boku", 
 // jezdci: obsah jezdec_*.json z /heerzug podle typu ({ kun, srst, pevna_srst, oteze }).
 // Vrací { kusy, jednotky, pocty, oddily }; jednotka jezdce nese oddil, rada (index řady od špice) a roli
 // (kopinik, strelec, korouhev, vudce, jezdec). oddily = obdélníky pro popisky.
-export function postavSik(sik, jezdci, seed = 1490) {
-  const r = rng(seed + sik.pocet);
+function vyrobce(jezdci, r) {
   const vyber = (pole) => pole[Math.floor(r() * pole.length)];
   const jen = (pole) => pole.filter((t) => jezdci[t]);
   const kopinici = jen(KOPINICI), strelci = jen(STRELCI), mix = MIX.filter(([t]) => jezdci[t]);
@@ -213,6 +230,12 @@ export function postavSik(sik, jezdci, seed = 1490) {
     const k = kus(mj.kun, x, z, rot, s, faze, srst);
     jednotky.push({ druh: "jezdec", kusy: { jezdec: j, kun: k }, oteze: mj.oteze || [], oddil, rada, role });
   };
+  return { kusy, jednotky, jezdec };
+}
+
+export function postavSik(sik, jezdci, seed = 1490) {
+  const r = rng(seed + sik.pocet);
+  const { kusy, jednotky, jezdec } = vyrobce(jezdci, r);
 
   // oddíl se špicí v xSpice a středem v zStred; roz = rozestup v řadě, rozRad = mezi řadami
   const oddily = [];
@@ -262,4 +285,37 @@ export function postavSik(sik, jezdci, seed = 1490) {
     vOddilech: sik.oddily.reduce((a, o) => a + o.pocet, 0),
   };
   return { kusy, jednotky, pocty, oddily };
+}
+
+// Všechny haufy za sebou (k +x): 1000 vpředu (x0 = 0), 8000 vzadu, mezi nimi MEZERA_HAUFU; před haufem 1000
+// velitel harcovníků s korouhví. Jednotky haufů nesou hauf = počet, oddíly taky.
+export function postavVse(jezdci, seed = 1490) {
+  const kusy = [], jednotky = [], oddily = [], haufy = [];
+  let predX1 = null;
+  for (const p of PORADI_HAUFU) {
+    const sik = sikPro(p), st = postavSik(sik, jezdci, seed);
+    const x0 = Math.max(...st.oddily.map((o) => o.x0)), x1 = Math.min(...st.oddily.map((o) => o.x1));
+    const dx = predX1 === null ? -x0 : predX1 - MEZERA_HAUFU - x0;
+    for (const k of st.kusy) { k.x += dx; k.px += dx; }
+    for (const j of st.jednotky) j.hauf = p;
+    for (const o of st.oddily) { o.x0 += dx; o.x1 += dx; o.hauf = p; }
+    kusy.push(...st.kusy);
+    jednotky.push(...st.jednotky);
+    oddily.push(...st.oddily);
+    haufy.push({ pocet: p, korouhev: sik.korouhev, x0: x0 + dx, x1: x1 + dx,
+      z0: Math.min(...st.oddily.map((o) => o.z0)), z1: Math.max(...st.oddily.map((o) => o.z1)) });
+    predX1 = x1 + dx;
+  }
+  const harcovnici = { x: haufy[0].x0 + PRED_HAUFEM, z: 0 };
+  const v = vyrobce(jezdci, rng(seed + 1));
+  v.jezdec("korouhev", "harcovníci", -3, harcovnici.x, harcovnici.z);
+  kusy.push(...v.kusy);
+  jednotky.push(...v.jednotky);
+  const pocty = {
+    jezdcu: jednotky.length,
+    vudcu: jednotky.filter((j) => j.role === "vudce").length,
+    vOddilech: oddily.reduce((a, o) => a + o.pocet, 0),
+    vHaufech: jednotky.filter((j) => j.hauf).length,
+  };
+  return { kusy, jednotky, pocty, oddily, haufy, harcovnici };
 }
