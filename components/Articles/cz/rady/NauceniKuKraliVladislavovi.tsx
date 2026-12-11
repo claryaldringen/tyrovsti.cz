@@ -347,16 +347,17 @@ export const NauceniKuKraliVladislavovi = () => (
         </p>
         <p>
           Bude-li vojsko větší, více daj ve všecky ty haufy; a bude-li menší,
-          tehdy méně. A zavrú-liť se Švajcari nebo Němci kteří kolivěk pěšky v
-          své šiky, nechť tak stojí, takéť žádného neztepú, stojíc v jednom
-          mistě. A vy třete jedno vždy před se na jízdné, když jste již nad nimi
-          silní, a uzříte, že je od pěších odtržete a bohdá ztepete i polámete;
-          a potom s pěšími naložíte, jakž sami chcete, svezúce děla na ně. A
-          jest-li žeť vás dočekají v zákopách, nestřelte na ně; uhlédajíc sobě
-          zištné místo, položte se podle nich nevelmi blízko, ať vám z děl
-          neuškodí. A když na picování potáhnú, aneb když se z toho místa hýbati
-          budú, buďte jich pilni, a budete na nich na hýbání; a shledáte buohdá
-          že bude dobře, a vyhráte a je polomite. Amen, tak buohdá se stane.
+          tehdy méně. <Animace pocet="tazeni" /> A zavrú-liť se Švajcari nebo
+          Němci kteří kolivěk pěšky v své šiky, nechť tak stojí, takéť žádného
+          neztepú, stojíc v jednom mistě. A vy třete jedno vždy před se na
+          jízdné, když jste již nad nimi silní, a uzříte, že je od pěších
+          odtržete a bohdá ztepete i polámete; a potom s pěšími naložíte, jakž
+          sami chcete, svezúce děla na ně. A jest-li žeť vás dočekají v
+          zákopách, nestřelte na ně; uhlédajíc sobě zištné místo, položte se
+          podle nich nevelmi blízko, ať vám z děl neuškodí. A když na picování
+          potáhnú, aneb když se z toho místa hýbati budú, buďte jich pilni, a
+          budete na nich na hýbání; a shledáte buohdá že bude dobře, a vyhráte a
+          je polomite. Amen, tak buohdá se stane.
         </p>
         <p>
           A když již k bitvě puojdete, poklekněte a proste milého pána Boha, at
@@ -656,7 +657,7 @@ export const NauceniKuKraliVladislavovi = () => (
           koněberky, drží stráže a hlídají. Dále pusť za nimi 250 jezdců jako
           honce a dále pusť za nimi 500 jezdců jako posilu, za těmi tisíc a za
           těmi dva tisíce a tak dále vyšli jeden po druhém, jak stojí psáno
-          výše.
+          výše. <Animace pocet="tazeni" />
         </p>
         <p>
           Bude-li vojsko větší, vytvoř houfy větší a pokud bude vojsko menší,

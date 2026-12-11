@@ -17,7 +17,7 @@ Pravidla:
 | 2 | `bezvozu` | Bez vozů k bitvě | „Kdyžby bez vozuov k bitvě táhl, máš-li pěších dosti, opeř ten hauf …“ | hotovo |
 | 3 | `pesi100`, `pesi500` | Pěší 100 / 500 | „Co se pak tkne pěších šikování bez vuzuov …“ | hotovo (stojí) |
 | 4 | `pesijizda`, `pesimezi` | Pěší u jízdy / Pěší mezi jízdou | „A když máš pěších při jízdných …“ | hotovo (po stranách stojí, uprostřed scénář potkání) |
-| 5 | `tazeni` | Táhne-li velké vojsko | „Když vojsko veliké táhne, pust dvě stě koní napřed …“ | |
+| 5 | `tazeni` | Táhne-li velké vojsko | „Když vojsko veliké táhne, pust dvě stě koní napřed …“ | hotovo |
 | 6 | `kral` | Valný hauf s králem | „U valním haufě, v kterém král JMť bude …“ | |
 | 7 | `hradba` | Vozová hradba k boji | „Jiné šikování vuzuov“ | |
 | 8 | `lest` | Lest – třetí kus | „Opět zištný kus tuto třetí …“ | |
