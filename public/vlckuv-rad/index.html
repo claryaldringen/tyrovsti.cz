@@ -38,6 +38,8 @@
   #panel .hlava { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
   #panel #b_sbalit { font-size: 13px; padding: 0 8px; }
   #panel.sbaleny > :not(.hlava):not(#stav) { display: none; }
+  #panel > * { flex-shrink: 0; }                                  /* při omezené výšce panel roluje, řádky se nesmrskávají */
+  @media (max-width: 759px) { #panel { max-height: 55vh; } }   /* na mobilu zůstane spodek obrazu na šik */
   #panel .podtitul, #autori, #stav { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   #panel .podtitul { font-size: 12px; font-style: italic; color: var(--sepie); }
   #panel .stitek { font-size: 12px; color: var(--sepie); margin-top: 2px; }
@@ -111,7 +113,7 @@ import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { Krajina, PROSTREDI_0AD as P0 } from "./krajina.js?v=1";
 import { Dav, MODELY } from "../vlckuv-heerzug/dav.js?v=2";
-import { SIKY, VYCHOZI, sikPro, postavSik, tvar, Pochod, NEPREBARVOVAT, RYCHLOST } from "./rad.js?v=1";
+import { SIKY, VYCHOZI, sikPro, postavSik, tvar, vudcu, Pochod, NEPREBARVOVAT, RYCHLOST } from "./rad.js?v=1";
 
 const KROK_KONE = 1.09;          // m za cyklus chůze koně (jako /heerzug)
 const CYKLUS_KONE = 40 / 24;
@@ -263,9 +265,9 @@ function vypisSik() {
     const str = o.strelcu ? ` + ${o.strelcu} střelci po stranách špice` : "";
     return li(`<b>${o.jm} ${fmt(o.pocet)}</b>: ${t}${str} · ${vede(o.vudcu)}`);
   });
-  if (sik.korouhev) radky.push(li(`<b>Korouhev:</b> ${sik.korouhev}`));
+  radky.push(li(`<b>Korouhev:</b> ${sik.korouhev || `ve ${sik.sto ? "haufci" : "voji"} – čí, Vlček u tohoto počtu neuvádí`}`));
   const vOddilech = sik.oddily.reduce((a, o) => a + o.pocet, 0);
-  radky.push(li(`<b>Celkem ${fmt(vOddilech)} jezdců</b>${vOddilech !== sik.pocet ? ` (v nadpisu ${fmt(sik.pocet)})` : ""} a ${stavba.pocty.vudcu} vůdců`));
+  radky.push(li(`<b>Celkem ${fmt(vOddilech)} jezdců</b>${vOddilech !== sik.pocet ? ` (v nadpisu ${fmt(sik.pocet)})` : ""} a ${vudcu(stavba.pocty.vudcu)}`));
   document.getElementById("postaveno").innerHTML = radky.join("");
   const pozn = [...sik.oddily.filter((o) => o.doplneno).map((o) => `${o.jm}: ${o.doplneno}`), ...sik.poznamky];
   document.getElementById("poznamky").innerHTML = pozn.map((p) => li(p)).join("");
@@ -335,6 +337,12 @@ function kryto() {
   return innerWidth >= 760 ? { vlevo: r.right + 8, nahore: 0 } : { vlevo: 0, nahore: Math.min(r.bottom + 8, innerHeight * 0.6) };
 }
 const pulVfov = () => THREE.MathUtils.degToRad(camera.fov) / 2;
+// střed promítání do středu volné části (kamera i cíl zůstávají na šiku, otáčí se kolem něj)
+function nastavOdsazeni() {
+  const { vlevo, nahore } = kryto();
+  if (vlevo || nahore) camera.setViewOffset(innerWidth, innerHeight, -vlevo / 2, -nahore / 2, innerWidth, innerHeight);
+  else camera.clearViewOffset();
+}
 // poloviční zorné úhly volné části obrazu (pro rámování)
 const pulVfovVolno = () => Math.atan(Math.tan(pulVfov()) * (1 - kryto().nahore / innerHeight));
 const pulHfov = () => Math.atan(Math.tan(pulVfov()) * camera.aspect * (1 - kryto().vlevo / innerWidth));
@@ -369,23 +377,12 @@ function nastavPohled(jm) {
   if (!POHLEDY[jm]) jm = "celek";
   aktualniPohled = jm;
   document.querySelectorAll("[data-pohled]").forEach((b) => b.classList.toggle("aktivni", b.dataset.pohled === jm));
+  nastavOdsazeni();
   if (!stavba) return;
   const p = POHLEDY[jm](), u = pochod ? pochod.ujeto : 0;   // pohledy rámují podle volné části obrazu
   camera.position.copy(p.kde).add(new THREE.Vector3(u, 0, 0));
   controls.target.copy(p.cil).add(new THREE.Vector3(u, 0, 0));
   controls.update();
-  // posun do volného místa: obsah o polovinu panelu doprava, nebo dolů (kamera i cíl po osách obrazu)
-  const { vlevo, nahore } = kryto();
-  if (vlevo || nahore) {
-    camera.updateMatrixWorld();
-    const metruNaPixel = (2 * camera.position.distanceTo(controls.target) * Math.tan(pulVfov())) / innerHeight;
-    _posun.setFromMatrixColumn(camera.matrixWorld, 0).multiplyScalar((-vlevo / 2) * metruNaPixel);
-    _vpred.setFromMatrixColumn(camera.matrixWorld, 1).multiplyScalar((nahore / 2) * metruNaPixel);
-    _posun.add(_vpred);
-    camera.position.add(_posun);
-    controls.target.add(_posun);
-    controls.update();
-  }
 }
 document.querySelectorAll("[data-pohled]").forEach((b) => b.addEventListener("click", () => nastavPohled(b.dataset.pohled)));
 let pauza = false;
@@ -404,6 +401,7 @@ document.getElementById("b_sbalit").addEventListener("click", (e) => {
   const sbaleny = p.classList.toggle("sbaleny");
   e.target.textContent = sbaleny ? "Ovládání" : "Skrýt ovládání";
   e.target.setAttribute("aria-expanded", String(!sbaleny));
+  nastavPohled(aktualniPohled);                    // volné místo se změnilo – šik znovu zarámovat
 });
 
 // --- smyčka -----------------------------------------------------------------------------------------
@@ -458,6 +456,7 @@ Promise.all([pripravit(), krajina.postavit()]).then(() => {
 addEventListener("resize", () => {
   camera.aspect = innerWidth / innerHeight;
   camera.updateProjectionMatrix();
+  nastavOdsazeni();
   renderer.setSize(innerWidth, innerHeight);
 });
 </script>

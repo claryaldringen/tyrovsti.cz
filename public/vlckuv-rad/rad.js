@@ -38,13 +38,13 @@ export const SIKY = [
   {
     pocet: 200,
     citat: "Dvě stě koní takto máš šikovati: aby v posilcích bylo tomuto prvnímu haufci sto koní, dvoje stracence, v jedněch 25 koní, v druhých 35, a v haufě 140 koní. První stracence dva na špici, tři za nimi a po čtyřech ať jedú; a v druhých stracencích ať jedú tři na špici, čtyři za nimi a po pěti ať jedú v šiku.",
-    oddily: [L(25, [2, 3], 4), P(35, [3, 4], 5), V(140, [5, 6], 7, { doplneno: "špici voje Vlček neuvádí – doplněno podle 300 jezdců" })],
+    oddily: [L(25, [2, 3], 4), P(35, [3, 4], 5), V(140, [5, 6], 7, { doplneno: "tvar voje Vlček neuvádí – doplněno podle 300 jezdců (5 · 6 · po 7)" })],
     poznamky: ["Úvodní „v posilcích … tomuto prvnímu haufci sto koní“ není jasné – postaveno 25 + 35 + 140.", `${VUDCI_NEUVADI} po jednom jako u 300 a 400.`],
   },
   {
     pocet: 300,
     citat: "Tři sta koní takto máš šikovati: 32 koní v stracencích, a druhé stracence 42, v haufě 226 koní. V jedněch stracencích tři na špici, čtyři za nimi, a po pěti ať jedú v šiku. Každý haufec ať jeden vede, a v haufě pět na špici, šest za nimi, po sedmi (ať jedú v šiku).",
-    oddily: [L(32, [3, 4], 5), P(42, [3, 4], 5, { doplneno: "špici druhých stracenců Vlček neuvádí – doplněno podle prvních" }), V(226, [5, 6], 7)],
+    oddily: [L(32, [3, 4], 5), P(42, [3, 4], 5, { doplneno: "tvar druhých stracenců Vlček neuvádí – doplněno podle prvních (3 · 4 · po 5)" }), V(226, [5, 6], 7)],
     poznamky: [],
   },
   {
@@ -159,6 +159,8 @@ export function radyOddilu(pocet, rady, pak) {
   while (zbyva > 0) { r.push(Math.min(pak, zbyva)); zbyva -= pak; }
   return r;
 }
+// čeština: 1 vůdce, 2–4 vůdci, 5 a víc vůdců
+export const vudcu = (n) => `${n} ${n === 1 ? "vůdce" : n >= 2 && n <= 4 ? "vůdci" : "vůdců"}`;
 // popis tvaru oddílu: „5 · 6 · po 7“
 export const tvar = (o) => [...o.rady, `po ${o.pak}`].join(" · ");
 

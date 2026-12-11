@@ -20,7 +20,7 @@ Vlček popisuje 18 šiků: 100, 200 … 1000 po stovkách, pak 1500, 2000, 3000 
 - Korouhve od 1000 výš: hejtmanova (1000), pána, který začíná bitvu (1500), knížectví (2000),
   bosenského krále (3000), hončí (4000), slezská (5000), moravská (6000), česká (7000), uherská (8000).
 - Mezery a chyby v textu:
-  - u 200 chybí špice voje, u 300 špice druhých stracenců;
+  - u 200 chybí tvar voje (celé „na špici, za nimi, po“), u 300 tvar druhých stracenců;
   - u 1000 a 1500 chybí řada „za nimi“;
   - u 2000 má voj jen „na špici 14, za nimi po 16“;
   - 500 dává 510 (80 + 80 + 350);
@@ -66,3 +66,20 @@ LOD) a modely jezdců a koní z `/heerzug`. Jiná knihovna nebo vlastní rendere
 
 Heraldika korouhví, král a jeho šik s „nahými mečmi a palcáty“ u valního haufu, kopiníci a střelci „nazad
 v stracencích“ u valních haufů, pěší okolo posledních haufů a sestava všech haufů za sebou (40 000).
+
+## Výsledek první verze (2026-12-11)
+
+- Šiků je 18, ne 17: 100–1000 po stovkách (10) a 1500, 2000, 3000 … 8000 (8).
+- Ověření v Node (`postavSik` pro všech 18): počty v oddílech, řady podle textu, vůdci, korouhev ve voji, mezera
+  stracenců ≥ 4 m, zarovnané špice, u 100 pořadí honci → posilci → haufec a 4 střelci.
+- Prohlížeč (M1 Pro, 1440×900):
+  - 46–98 fps, 8000 jezdců ≈ 50 fps;
+  - přestavba šiku 8000 trvá ~12 ms;
+  - opakované přepínání nemění počet instancí ani geometrií.
+- Změny proti návrhu:
+  - Krajina má vlastní kopii s rovinou do ±130 m a bez vyšlapaného pásu. Šik 8000 je široký ±110 m a stál
+    by na vlnách terénu Heerzugu.
+  - Pohledy rámují šik do části obrazu, kterou nekryje panel: vpravo od něj, na mobilu pod ním.
+  - Popisky, které by se překryly, se skryjí.
+  - Půdorys má stejnou orientaci jako Vlčkův Heerzug: divák stojí vlevo od šiku, takže na šířku jede šik
+    zprava doleva.
