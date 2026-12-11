@@ -1,22 +1,14 @@
 import { Col, Row } from 'reactstrap'
 import React from 'react'
+import Link from 'next/link'
 import { Qt } from '../../../Quote/Qt'
 import { PUBLICATIONS } from '../../../../shared/constants'
 
-// odkaz na 3D animaci šiku jízdy podle tohoto odstavce (statická stránka mimo Next, proto <a>);
-// podtržený, protože web má odkazy jinak bez podtržení a krátký řádek by vypadal jako popisek
+// odkaz na 3D animaci šiku jízdy podle odstavce, na jehož konci stojí
 const Animace = ({ pocet }: { pocet: number }) => (
-  <p className="small">
-    <a
-      className="text-decoration-underline"
-      href={`/animace/vlckuv-rad?jezdcu=${pocet}`}
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      Animace šiku – {String(pocet).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0')}{' '}
-      jezdců
-    </a>
-  </p>
+  <Link href={`/animace/vlckuv-rad?jezdcu=${pocet}`} target="_blank">
+    ukázka
+  </Link>
 )
 
 export const NauceniKuKraliVladislavovi = () => (
@@ -72,127 +64,119 @@ export const NauceniKuKraliVladislavovi = () => (
           Sto koní takto máš šikovati: 20 koní v honcích a 30 v posilcích a 50 v
           haufci za nimi. Každý haufec má jmíti jedoho staršieho, aby je vedl; a
           v těch padesáti koní v haufě s každé strany dva střelce v stracencích,
-          dva kopinníky na špici, tři za nimi, po čtyřech ať jedú za nimi.
+          dva kopinníky na špici, tři za nimi, po čtyřech ať jedú za nimi.{' '}
+          <Animace pocet={100} />
         </p>
-        <Animace pocet={100} />
         <p>
           Dvě stě koní takto máš šikovati: aby v posilcích bylo tomuto prvnímu
           haufci sto koní, dvoje stracence, v jedněch 25 koní, v druhých 35, a v
           baufě 140 koní. První stracence dva na špici, tři za nimi a po čtyřech
           ať jedú; a v druhých stracencích ať jedú tři na špici, čtyři za nimi a
-          po pěti ať jedú v šiku.
+          po pěti ať jedú v šiku. <Animace pocet={200} />
         </p>
-        <Animace pocet={200} />
         <p>
           Tři sta koní takto máš šikovati: 32 koní v stracencích, a druhé
           stracence 42, v haufě 226 koní. V jedněch stracencích tři na špici,
           člyři za nimi, a po pěti ať jedú v šiku. Každý haufec ať jeden vede, a
-          v haufě pět na špici, šest za nimi, po sedmi (ať jedú v šiku.)
+          v haufě pět na špici, šest za nimi, po sedmi (ať jedú v šiku.){' '}
+          <Animace pocet={300} />
         </p>
-        <Animace pocet={300} />
         <p>
           Čtyři sta koní takto máš šikovati: 50 koní v jedněch stracencích, 3 na
           špici, 4 za nimi, po čtyřech ať jedú v šiku. V druhém haufci sto koní,
           pět na špici, šest za nimi, po šesti ať jedú v šiku za nimi; a v haufě
           ať je 250 koní, 5 na špici, 6 za nimi, po 7 ať jedú za nimi a po 8 ať
-          jedú v šiku za nimi; a každý haufec ať jeden vede.
+          jedú v šiku za nimi; a každý haufec ať jeden vede.{' '}
+          <Animace pocet={400} />
         </p>
-        <Animace pocet={400} />
         <p>
           Pět set koní takto máš šikovati : 80 koní v jedněch stracencích, a v
           druhých tolikéž koní, na špici 4, a po 5 za nimi, a po 6 ať jedú v
-          šiku; v haufě 350 koní, 5 na špici, 6 za nimi, po 8 ať jedú v šiku.
+          šiku; v haufě 350 koní, 5 na špici, 6 za nimi, po 8 ať jedú v šiku.{' '}
+          <Animace pocet={500} />
         </p>
-        <Animace pocet={500} />
         <p>
           Šest set koní taklo máš šikovati: 100 V jedněch stracencích a v
           druhých také 100; po 5 na špici, po 6 za nimi, po 7 ať jedú v šiku;
-          400 v haufě, 7 na špici, 9 za nimi a po 11 ať jedú v šiku za nimi.
+          400 v haufě, 7 na špici, 9 za nimi a po 11 ať jedú v šiku za nimi.{' '}
+          <Animace pocet={600} />
         </p>
-        <Animace pocet={600} />
         <p>
           Sedm set koní takto máš šikovati: po 125 koní ve dvoje stracence, po 5
           na špici, po 6 za nimi, po 7 ať jedú v šiku, 450 koní v haufē, 7 na
-          špici, 9 za nimi, po 11 ať jedú v šiku za nimi.
+          špici, 9 za nimi, po 11 ať jedú v šiku za nimi.{' '}
+          <Animace pocet={700} />
         </p>
-        <Animace pocet={700} />
         <p>
           Osm set koní takto máš šikovati: dvoje stracence po 150 koní, 5 na
           špici, 6 za nimi, po 7 ať v šicích jedú za nimi; 500 v haufě, 9 na
-          špici, 10 za nimi, po 11 ať v šicích jedú za nimi.
+          špici, 10 za nimi, po 11 ať v šicích jedú za nimi.{' '}
+          <Animace pocet={800} />
         </p>
-        <Animace pocet={800} />
         <p>
           Devět set koní takto máš šikovati: dvoje stracence po 150 koní, po 5
           na špicích, 6 za nimi, po 7 v šicích ať jedú za nimi. V haufě 600, 9
           na špici, 11 za nimi a 14 v šicích ať jedú za nimi. Haufy ať dva vedú,
-          každé stracence ať jeden vede.
+          každé stracence ať jeden vede. <Animace pocet={900} />
         </p>
-        <Animace pocet={900} />
         <p>
           Tisíc koní takto máš šikovati: 150 v jedněch stracencích a 200 v
           druhých stracencích a v haufě 650. Jedny stracence 5 na špici, 6 za
           nimi, po 7 ať v šicích jedú za nimi. V druhých stracencích, ve dvú set
           koní, 7 na špici a po 9 ať jedú za nimi. 650 v haufě, 10 na špici, 11
           za nimi, po 14 ať jedú v šicích za nimi. Hauf ať vedú dva, každé
-          stracence ať jeden vede.
+          stracence ať jeden vede. <Animace pocet={1000} />
         </p>
-        <Animace pocet={1000} />
         <p>
           Tisíc pět set koní takto máš šikovati: dvoje stracence, každých 250
           koní, 7 na špici, po 9 za nimi v šicích. V haufě tisíc koní, 11 na
           špici, 13 za nimi, po 15 ať jedú v šicích za nimi. hauf ať vedú dva, a
-          každé stracence ať jeden vede.
+          každé stracence ať jeden vede. <Animace pocet={1500} />
         </p>
-        <Animace pocet={1500} />
         <p>
           Dva tisíce koní takto máš šikovati : dvoje stracence po 400 koní s
           každé strany, 7 na špicích, po 8 za nimi, po 9 ať jedú za nimi. V
           haufe 12 set koní, na špici 14, za nimi po 16 ať jedú v šiku za nimi.
-          Hauf ať dva vedú a každé stracence ať vede jeden.
+          Hauf ať dva vedú a každé stracence ať vede jeden.{' '}
+          <Animace pocet={2000} />
         </p>
-        <Animace pocet={2000} />
         <p>
           Tři tisíce koní takto máš šikovati: dvoje stracence po 500 na každú
           stranu, po 9 na špici, po 10 za nimi, po 12 ať jedú v šicích. V haufě
-          2000 koní, 18 na špici, 20 za nimi, po 22 ať jedú v šicích.
+          2000 koní, 18 na špici, 20 za nimi, po 22 ať jedú v šicích.{' '}
+          <Animace pocet={3000} />
         </p>
-        <Animace pocet={3000} />
         <p>
           Čtyry tisíce koní takto máš šikovati: po 700 ve dvojích stracencích s
           každé strany haufu, po 9 na špicích, po 10 za nimi, po 12 v šicích ať
           jedú za nimi; v haufě 2600, 20 na špicích, 23 za nimi, po 25 ať jedú v
-          šicích za nimi.
+          šicích za nimi. <Animace pocet={4000} />
         </p>
-        <Animace pocet={4000} />
         <p>
           Pět tisíc koní takto máš šikovati: po tisíci ve dvoje stracence podlé
           haufuov - s každé strany; po 9 na špicích, po 11 za nimi a po 15 ať
           jedú v šicích za nimi. V haufě 3000 koní, po 25 na špici, 27 za nimi,
-          28 ať jedú v šicích za nimi.
+          28 ať jedú v šicích za nimi. <Animace pocet={5000} />
         </p>
-        <Animace pocet={5000} />
         <p>
           Šest tisíc koní takto máš šikovati: po 12 stech v stracencích s každé
           strany, 12 na špici, 14 za nimi, po 16 at jedú v šicích. V haufě 3600
           koní, 28 na špici, 31 za nimi, 33 ať jedú v šicích; tři ať vedú hauf,
-          a ty každé stracence ať dva vedú.
+          a ty každé stracence ať dva vedú. <Animace pocet={6000} />
         </p>
-        <Animace pocet={6000} />
         <p>
           Sedm tisíc koní takto máš šikovati: po 1500 v stracencích s každé
           strany haufu, po 11 na špicích, po 15 za nimi, po 18 v šicích at jedú,
           3000 v haufě, 35 na špici, 37 za nimi, 39 ať jedú v šicích; tři ať
-          vedú hauf, a ty dvoje stracence každý ať dva vedeta.
+          vedú hauf, a ty dvoje stracence každý ať dva vedeta.{' '}
+          <Animace pocet={7000} />
         </p>
-        <Animace pocet={7000} />
         <p>
           Osm tisíc koní takto máš šikovati: po 1500 ve dvoje stracence s každé
           strany, 35 na špici, 37 za nimi, po 40 v šicích. Pět tisíc v haufě, 38
           na špici, 41 za nimi, po 44 at jedú v šicích. Ten ať tři vedú, a každý
-          hauf v stracencích ať dva vedeta.
+          hauf v stracencích ať dva vedeta. <Animace pocet={8000} />
         </p>
-        <Animace pocet={8000} />
         <p>V těch všech haufích učiní summa 40.000 koní.</p>
         <p>
           Ty dva haufy poslední nebo i tři aby opeřil pěšími oděnými a pavézníky
@@ -390,133 +374,121 @@ export const NauceniKuKraliVladislavovi = () => (
           druhém předvoji a 50 ve voji za nimi. Každý oddíl má mít jednoho
           staršího, aby jej vedl a v tom 50 členném šiku mají být z každé strany
           dva (jízdní) střelci, na špici dva (jízdní) kopiníci, tři za nimi a
-          dále po čtyřech.
+          dále po čtyřech. <Animace pocet={100} />
         </p>
-        <Animace pocet={100} />
         <p>
           Dvě stě jezdců takto máš šikovati: Aby 100 jezdců bylo určeno jako
           posila tomu prvnímu houfu, dva krajní šiky, v jednom 25 jezdců a ve
           druhém 35 jezdců a ve voji 140 jezdců. V prvním krajním oddílu ať jsou
           dva na špici, tři za nimi a pak ať jedou po čtyřech. A v druhém
           krajním oddíle ať jedou tři na špici, čtyři za nimi a pak ať jedou v
-          šiku po pěti.
+          šiku po pěti. <Animace pocet={200} />
         </p>
-        <Animace pocet={200} />
         <p>
           Tři sta jezdců takto máš šikovati: Na jedné straně oddíl 32 jezdců, na
           druhé straně oddíl 42 jezdců a ve voji 226 jezdců. Na jedné straně tři
           na špici, čtyři za nimi a pak ať jedou v šiku po pěti. Každý oddíl ať
           jeden vede a ve voji pět na špici, šest za nimi a pak ať jedou v šiku
-          po sedmi.
+          po sedmi. <Animace pocet={300} />
         </p>
-        <Animace pocet={300} />
         <p>
           Čtyři sta jezdců takto máš šikovati: oddíl 50 jezdců na jedné straně -
           3 na špici, 4 za nimi a dále po ať jedou v šiku po čtyřech. V druhém
           oddíle sto jezdců - 5 na špici, 6 za nimi a dále ať jedou v šiku po
           šesti. Ve voji ať je 250 koní - 5 na špici, 6 za nimi a dále ať jedou
-          v šiku po osmi.
+          v šiku po osmi. <Animace pocet={400} />
         </p>
-        <Animace pocet={400} />
         <p>
           Pět set jezdců takto máš šikovati: Po obou stranách oddíl 80 jezdců -
           4 na špici, 5 za nimi a dále ať jedou v šiku po šesti. Ve voji 350
-          jezdců, 5 na špici, 6 za nimi a dále ať jedou v šiku po 8.
+          jezdců, 5 na špici, 6 za nimi a dále ať jedou v šiku po 8.{' '}
+          <Animace pocet={500} />
         </p>
-        <Animace pocet={500} />
         <p>
           Šest set jezdců takto máš šikovati: Po 100 jezdcích v oddílech na
           každé straně - po 5 na špici, po 6 za nimi a dále ať jedou v šiku po
           7. 400 jezdců ve voji, 7 na špici, 9 za nimi a dále ať jedou v šiku po
-          11.
+          11. <Animace pocet={600} />
         </p>
-        <Animace pocet={600} />
         <p>
           Sedm set jezdců takto máš šikovati: Po 125 jezdcích ve dvou krajních
           oddílech, po 5 na špici, po 6 za nimi a dále ať jedou v šiku po 7. 450
-          jezdců ve voji, 7 na špici, 9 za nimi a dále ať jedou v šiku po 11.
+          jezdců ve voji, 7 na špici, 9 za nimi a dále ať jedou v šiku po 11.{' '}
+          <Animace pocet={700} />
         </p>
-        <Animace pocet={700} />
         <p>
           Osm set jezdců takto máš šikovati: Dva krajní oddíly 150 jezdcích, 5
           na špicí, 6 za nimi a dále ať jedou v šiku po 7. 500 jezdců ve voji, 9
-          na špici, 10 za nimi a dále ať jedou v šicích po 11.
+          na špici, 10 za nimi a dále ať jedou v šicích po 11.{' '}
+          <Animace pocet={800} />
         </p>
-        <Animace pocet={800} />
         <p>
           Devět set jezdců takto máš šikovati: Dva krajní oddíly po 150
           jezdcích, po 5 na špicích, 6 za nimi, a dále ať jedou v šicích po 7.
           Ve voji 600, 9 na špici, 11 za nimi a dále ať jedou v šicích po 14.
-          Voje ať dva vedou, každý boční oddíl ať jeden vede.
+          Voje ať dva vedou, každý boční oddíl ať jeden vede.{' '}
+          <Animace pocet={900} />
         </p>
-        <Animace pocet={900} />
         <p>
           Tisíc jezdců takto máš šikovati: 150 v jednom krajním oddíle a 200 v
           druhém krajním oddíle a ve voji 650. V jednom krajním oddílu 5 na
           špici, 6 za nimi a dále ať jedou v šicích po 7. V druhém krajním
           oddílu 7 na špici a dále ať jedou po 9. 650 ve voji, 10 na špici, 11
           za nimi a dále ať jedou v šicích po 14. Voj ať vedou dva, každý krajní
-          oddíl ať jeden vede.
+          oddíl ať jeden vede. <Animace pocet={1000} />
         </p>
-        <Animace pocet={1000} />
         <p>
           Tisíc pět set jezdců takto máš šikovati: Dva krajní oddíly, v každém
           250 jezdců - 7 na špici, po v šicích 9 za nimi. Ve voji tisíc jezdců,
           11 na špici, 13 za nimi a dále ať jedou v šicích po 15. Voj ať vedou
-          dva a každý krajní oddíl ať jeden vede.
+          dva a každý krajní oddíl ať jeden vede. <Animace pocet={1500} />
         </p>
-        <Animace pocet={1500} />
         <p>
           Dva tisíce jezdců takto máš šikovati: Dva krajní oddíly po 400
           jezdcích, 7 na špicích, po 8 za nimi a dále ať jedou po 9. Ve voji 12
           set jezdců, na špici 14 a dále ať jedou v šiku po 16. Voj ať vedou dva
-          a každý krajní oddíl ať vede jeden.
+          a každý krajní oddíl ať vede jeden. <Animace pocet={2000} />
         </p>
-        <Animace pocet={2000} />
         <p>
           Tři tisíce jezdců takto máš šikovati: Dva krajní oddíly po 500
           jezdcích, po 9 na špici, po 10 za nimi a dále ať jedou v šicích po 12.
           Ve voji 2000 jezdů, 18 na špici, 20 za nimi a dále ať jedou v šicích
-          po 22.
+          po 22. <Animace pocet={3000} />
         </p>
-        <Animace pocet={3000} />
         <p>
           Čtyři tisíce jezdců takto máš šikovati: Po 700 ve dvou krajních
           oddílech z každé strany voje, po 9 na špicích, po 10 za nimi a dále ať
           jedou v šicích po 12. Ve voji 2600 (jezdů), 20 na špicích, 23 za nimi
-          a dále ať jedou v šicích po 25.
+          a dále ať jedou v šicích po 25. <Animace pocet={4000} />
         </p>
-        <Animace pocet={4000} />
         <p>
           Pět tisíc jezdců takto máš šikovati: Po tisíci ve dvou krajních
           oddílech vedle vojů - z každé strany. Po 9 na špicích, po 11 za nimi a
           dále ať jedou v šicích po 15. Ve voji 3000 jezdců, po 25 na špici, 27
-          za nimi a dále ať jedou v šicích po 28.
+          za nimi a dále ať jedou v šicích po 28. <Animace pocet={5000} />
         </p>
-        <Animace pocet={5000} />
         <p>
           Šest tisíc jezdců takto máš šikovati: Po 12 stech v krajních oddílech
           z každé strany, 12 na špici, 14 za nimi a dále ať jedou v šicích po
           16. Ve voji 3600 jezdců, 28 na špici, 31 za nimi a dále ať jedou v
-          šicích po 33. Tři ať vedou voj a každý krajní oddíl ať vedou dva.
+          šicích po 33. Tři ať vedou voj a každý krajní oddíl ať vedou dva.{' '}
+          <Animace pocet={6000} />
         </p>
-        <Animace pocet={6000} />
         <p>
           Sedm tisíc jezdců takto máš šikovati: po 1500 v krajních oddílech z
           každé strany voje, po 11 na špicích, po 15 za nimi a dále ať jedou v
           šicích po 18. 3000 ve voji (pozn. zde je nejspíš chyba v přepisu,
           správné číslo má být pravděpodobně 4000) 35 na špici, 37 za nimi a
           dále ať jedou v šicích po 39. Tři ať vedou voj a každý z těch dvou
-          krajních oddílů ať vedou dva.
+          krajních oddílů ať vedou dva. <Animace pocet={7000} />
         </p>
-        <Animace pocet={7000} />
         <p>
           Osm tisíc jezdců takto máš šikovati: po 1500 v krajních oddílech z
           každé strany (voje), 35 na špici, 37 za nimi, po 40 v šicích. Pět
           tisíc ve voji, 38 na špici, 41 za nimi a dále ať jedou v šicích po 44.
-          Ten ať vedou tři a každý krajní oddíl ať vedou dva.
+          Ten ať vedou tři a každý krajní oddíl ať vedou dva.{' '}
+          <Animace pocet={8000} />
         </p>
-        <Animace pocet={8000} />
         <p>V těch všech houfech učiní suma 40 000 jezdců.</p>
         <p>
           Ty dva nebo i tři poslední houfy obklop pěšími v plné zbroji a
