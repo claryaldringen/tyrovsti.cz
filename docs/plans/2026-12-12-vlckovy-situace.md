@@ -37,3 +37,30 @@ Pořadí: nejdřív formace (2–7), potom pohyblivé situace s nepřítelem (8�
 - `kour.js` – obláčky jako jedna instancovaná dávka.
 
 Zatím střílí pěší v „Pěší mezi jízdou“. Jezdci s píšťalou u boku kouř nemají (ústí se v jejich modelech nenašlo).
+
+## Stav ráno (12. 12.)
+
+Všech 12 situací je na stránce (`?jezdcu=<klíč>`) a v článku má každá odkaz „ukázka“ v originálu i v překladu. Každá má test dat v Node a všechny prošly v prohlížeči bez chyb v konzoli. Na desktopu běží 36–120 fps.
+
+Poznámky na stránce vyjmenují všechny odhady (počty, rozestupy, tvar nepřítele, rychlosti). Nepřítel má jednotné tmavé kabáty jen proto, aby byl poznat. Formace stojí nebo táhnou, situace s nepřítelem běží jako scénář s popisem dění a tlačítkem Znovu.
+
+K ladění a rozhodnutí:
+- **Vozy k boji:** chybí samotné zavírání předku a zadku (stavění hradby). Je postavená jen sestava, ze které se zavírá.
+- **Chybějící modely:**
+  - děla (haufnice, harcovnice);
+  - pěší oděnci, cepníci;
+  - palcáty a vlastní jezdci s meči (teď J3 se šavlí);
+  - král (teď J1);
+  - trubači;
+  - korouhve na vozech (bílé a černé);
+  - pavézky stracenců;
+  - „dříví praporečné“.
+- **Neukázané větve textu:**
+  - lest, když nepřítel haufek pronásleduje;
+  - Švýcaři čekající v zákopech;
+  - ústup předních haufů k valnému haufu;
+  - šturm města a noční lest s ohni.
+- **Pěší stojí v kroku**, stojící pózu má zatím jen pavézník.
+- **Pavézníci na pochodu** mají pavézu vždy vlevo, takže na pravém boku haufu míří dovnitř.
+- **Kouř** mají jen pěší s píšťalou. U jezdců s píšťalou u boku se ústí v modelu nenašlo.
+- **Položení u vrchu:** kopec (asi 22 m) je v krajině přidaný jen pro tuto situaci. Vozy se na svahu nenaklánějí.
