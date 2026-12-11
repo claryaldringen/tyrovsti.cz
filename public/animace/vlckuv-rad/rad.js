@@ -216,7 +216,7 @@ const MIX = [["jezdec_ZA", 35], ["jezdec_ZB", 30], ["jezdec_ZA_pistala_u_boku", 
 // jezdci: obsah jezdec_*.json z /heerzug podle typu ({ kun, srst, pevna_srst, oteze }).
 // Vrací { kusy, jednotky, pocty, oddily }; jednotka jezdce nese oddil, rada (index řady od špice) a roli
 // (kopinik, strelec, korouhev, vudce, jezdec). oddily = obdélníky pro popisky.
-function vyrobce(jezdci, r) {
+export function vyrobce(jezdci, r) {
   const vyber = (pole) => pole[Math.floor(r() * pole.length)];
   const jen = (pole) => pole.filter((t) => jezdci[t]);
   const kopinici = jen(KOPINICI), strelci = jen(STRELCI), mix = MIX.filter(([t]) => jezdci[t]);

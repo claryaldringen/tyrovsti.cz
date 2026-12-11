@@ -704,15 +704,16 @@ export const NauceniKuKraliVladislavovi = () => (
         </p>
         <p>
           A když máš pěších při jízdných, tehdy je šikuj s každé strany jízdného
-          haufu týmž během; pakli chceš, muožeš je prostřed jízdných jmíti, aby
-          jim s každé strany jízdný houf byl a oni u prostředku. A před nimi dva
-          šiky střelcuov na koních, ty kteříš mají býti v stracencích u
-          jízdných, aby jimi pěší zakryl. A když bude ku potkání, aby ti jízdní
-          před pěšími před se tiskli a na nepřátely vystřelili; a pěší tak budú
-          odkryti; a tak at se zatnů jízdní i pěší, kdyžby bylo ku potkání, ať
-          pěší prvé vystúpí před jízdné, a na nepřátely ať trú a střélejí; a ti
-          jízdní s obú stran at také táhnú předse na nepřátely; neb jim pěší
-          šiky zruší, a jízdní na ně tu chvíli doskočte s obú stran.
+          haufu týmž během; <Animace pocet="pesijizda" /> pakli chceš, muožeš je
+          prostřed jízdných jmíti, aby jim s každé strany jízdný houf byl a oni
+          u prostředku. A před nimi dva šiky střelcuov na koních, ty kteříš mají
+          býti v stracencích u jízdných, aby jimi pěší zakryl. A když bude ku
+          potkání, aby ti jízdní před pěšími před se tiskli a na nepřátely
+          vystřelili; a pěší tak budú odkryti; a tak at se zatnů jízdní i pěší,
+          kdyžby bylo ku potkání, ať pěší prvé vystúpí před jízdné, a na
+          nepřátely ať trú a střélejí; a ti jízdní s obú stran at také táhnú
+          předse na nepřátely; neb jim pěší šiky zruší, a jízdní na ně tu chvíli
+          doskočte s obú stran. <Animace pocet="pesimezi" />
         </p>
         <p>
           A tak když pak nebudete jmíti na ně hajtmanuov rozumných, šikujte
@@ -782,16 +783,16 @@ export const NauceniKuKraliVladislavovi = () => (
         </p>
         <p>
           Pokud máš pěší s jízdními, tak je šikuj z každé strany jízdního voje
-          stejným postupem. Pokud chceš, můžeš je mít uprostřed jízdních aby
-          měli z každé strany jízdní voj a sami byli uprostřed. A před nimi dva
-          šiky střelců na koních, ty, které mají být na bocích u jízdních aby
-          jimi byli pěší zakryti. A když se bude blížit střet, ať se ti jízdní
-          shromáždí před pěšími, a na nepřátele vystřelí. Pěší tak budou
-          odkryti. A tak se zastaví jízdní i pěší a když to bude vypadat, že
-          dojde ke střetu, ať pěší vystoupí před jízdní a na nepřátele dotírají
-          a střílejí. A ti jízdní střelci z obou stran ať také táhnou na
-          nepřítele neboť jim naruší pěší šiky a v tu chvíli ať na ně vpadne
-          těžká jízda z obou stran.
+          stejným postupem. <Animace pocet="pesijizda" /> Pokud chceš, můžeš je
+          mít uprostřed jízdních aby měli z každé strany jízdní voj a sami byli
+          uprostřed. A před nimi dva šiky střelců na koních, ty, které mají být
+          na bocích u jízdních aby jimi byli pěší zakryti. A když se bude blížit
+          střet, ať se ti jízdní shromáždí před pěšími, a na nepřátele vystřelí.
+          Pěší tak budou odkryti. A tak se zastaví jízdní i pěší a když to bude
+          vypadat, že dojde ke střetu, ať pěší vystoupí před jízdní a na
+          nepřátele dotírají a střílejí. A ti jízdní střelci z obou stran ať
+          také táhnou na nepřítele neboť jim naruší pěší šiky a v tu chvíli ať
+          na ně vpadne těžká jízda z obou stran. <Animace pocet="pesimezi" />
         </p>
         <p>
           A když pro své vojáky nebudete mít rozumné hejtmany, šikujte je sami

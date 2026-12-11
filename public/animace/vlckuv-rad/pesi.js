@@ -18,7 +18,8 @@ const SESTAVY = {
 };
 
 // pěší kus jako ve vojsko.js; stojí → px = x
-function vyrobce(r) {
+// posun = { dx, dz } celého šiku; skupina = jméno skupiny pro scénář (podrobné jméno pak nese k.cast)
+function vyrobce(r, { dx = 0, dz = 0, skupina: posunSkupina = null } = {}) {
   const kusy = [];
   const vyber = (pole) => pole[Math.floor(r() * pole.length)];
   const pestre = (typ) => (NEPREBARVOVAT.test(typ) ? null : {
@@ -26,24 +27,27 @@ function vyrobce(r) {
     nohavice: r() < 0.35 ? null : vyber(PALETA_NOHAVICE),
   });
   const pesak = (typ, x, z, skupina) => {
-    x += (r() - 0.5) * 0.15; z += (r() - 0.5) * 0.15;
+    x += dx + (r() - 0.5) * 0.15; z += dz + (r() - 0.5) * 0.15;
     const rot = (r() - 0.5) * 0.08, s = 0.96 + 0.08 * r(), faze0 = r();
-    const k = { typ, x, y: 0, z, rot, s, faze0, barvy: pestre(typ), px: x, py: 0, pz: z, prot: rot, ujeto: 0, skupina };
+    const k = { typ, x, y: 0, z, rot, s, faze0, barvy: pestre(typ), px: x, py: 0, pz: z, prot: rot, ujeto: 0, skupina, cast: skupina };
+    if (posunSkupina) k.skupina = posunSkupina;
     kusy.push(k);
     return k;
   };
   return { kusy, pesak, vyber };
 }
 
-export function postavPesi(klic, { rozvrh }, seed = 1490) {
+// moznosti: { dx, dz, skupina, paveznik (typ pavézníka – na pochodu chodící), r (náhoda) }
+export function postavPesi(klic, { rozvrh }, seed = 1490, moznosti = {}) {
   const o = SESTAVY[klic];
-  const r = rng(seed + o.n);
-  const { kusy, pesak, vyber } = vyrobce(r);
+  const r = moznosti.r || rng(seed + o.n);
+  const { kusy, pesak, vyber } = vyrobce(r, moznosti);
+  const PAV = moznosti.paveznik || PAVEZNIK;
   const rada = (n, x, typ, skupina) => { for (let c = 0; c < n; c++) pesak(typeof typ === "function" ? typ() : typ, x, (c - (n - 1) / 2) * ROZ, skupina); };
   const x1 = -RAD, x2 = x1 - JIZBA, x3 = x2 - RAD;
-  rada(o.p1, 0, PAVEZNIK, "pavéznici1");
+  rada(o.p1, 0, PAV, "pavéznici1");
   rada(o.s1, x1, SUDLICNIK, "sudličníci1");
-  rada(o.p2, x2, PAVEZNIK, "pavéznici2");
+  rada(o.p2, x2, PAV, "pavéznici2");
   rada(o.s2, x3, SUDLICNIK, "sudličníci2");
 
   // valný hauf: zbytek v sevřeném šiku širokém jako druhá řada; u 500 „ostatek pavézníkuov ať se zastrú s boku“
@@ -56,7 +60,7 @@ export function postavPesi(klic, { rozvrh }, seed = 1490) {
     const n = Math.min(w, vHaufu);
     rada(n, xh - ri * RAD, () => vyber(typyHaufu), "hauf");
     vHaufu -= n;
-    if (ri < radBoku) for (const strana of [-1, 1]) pesak(PAVEZNIK, xh - ri * RAD, strana * ((w - 1) / 2 * ROZ + ROZ), "boky");
+    if (ri < radBoku) for (const strana of [-1, 1]) pesak(PAV, xh - ri * RAD, strana * ((w - 1) / 2 * ROZ + ROZ), "boky");
   }
 
   // stracence s ručnicemi napřed po stranách, po dvou vedle sebe
