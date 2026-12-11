@@ -20,7 +20,7 @@ Pravidla:
 | 5 | `tazeni` | Táhne-li velké vojsko | „Když vojsko veliké táhne, pust dvě stě koní napřed …“ | hotovo |
 | 6 | `kral` | Valný hauf s králem | „U valním haufě, v kterém král JMť bude …“ | hotovo |
 | 7 | `hradba` | Vozy k boji | „Jiné šikování vuzuov“ | hotovo – sestava před zavřením; zavírání (stavění hradby) na ráno |
-| 8 | `lest` | Lest – třetí kus | „Opět zištný kus tuto třetí …“ | |
+| 8 | `lest` | Lest s haufkem | „Opět zištný kus tuto třetí …“ | hotovo (scénář) |
 | 9 | `picovnici` | Na picovníky – druhý kus | „To druhý kus …“ | |
 | 10 | `harc` | Harc | „A což byste Rácuov měli a Vlachuov …“ | |
 | 11 | `svycari` | Švýcaři v šicích | „A zavrú-liť se Švajcari nebo Němci …“ | |

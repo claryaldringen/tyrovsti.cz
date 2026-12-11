@@ -280,7 +280,8 @@ export const NauceniKuKraliVladislavovi = () => (
           svými haufy tomu svému haufci na pomoc, nepřátelé budú chtíti utíkati
           před vámi, i obrátí se chtíc domuov táhnúti. A ten haufek váš vskočí
           jim hned ve hřbet, budú je biti, zbádati, a vy zatím a svými
-          přibudete, a tak je buohdá zčesáte a porazíte.
+          přibudete, a tak je buohdá zčesáte a porazíte.{' '}
+          <Animace pocet="lest" />
         </p>
         <p>
           A také každému haufu menšímu račte dáti jednoho, ať vede hauf, a
@@ -595,7 +596,8 @@ export const NauceniKuKraliVladislavovi = () => (
           nepřátelé uzří, že rychle táhnete se svými houfy na pomoc tomu svému
           oddílu, budou chtít před vámi utéct a obrátí se aby táhli domů. V tu
           chvíli jim ten váš oddíl vpadne do týla a vy zatím přijedete se svými
-          posilami. A tak bůh dá, je rozčísnete a porazíte.
+          posilami. A tak bůh dá, je rozčísnete a porazíte.{' '}
+          <Animace pocet="lest" />
         </p>
         <p>
           A také ke každému menšímu houfu dejte jednoho, ať ten houf vede a ke

@@ -23,6 +23,17 @@ export function jizda(jezdci, r) {
   return { kusy: v.kusy, jednotky: v.jednotky, oddil };
 }
 
+// nepřítel: jednotné tmavé kabáty (ať je na první pohled poznat) a čelem proti nám (k −x)
+export const KABAT_NEPRITELE = [[0.42, 0.09, 0.07], [0.33, 0.07, 0.06], [0.5, 0.12, 0.08]];
+export function nepratelsky(jednotky, r) {
+  for (const j of jednotky) {
+    j.nepritel = true;
+    const jz = j.kusy.jezdec;
+    if (jz.barvy !== null || !/J\d|Z1|Z4|Z6|Z7/.test(jz.typ)) jz.barvy = { kabat: KABAT_NEPRITELE[Math.floor(r() * 3)], nohavice: [0.22, 0.17, 0.13] };
+    for (const k of Object.values(j.kusy)) { k.rot += Math.PI; k.prot = k.rot; k.zakladRot = Math.PI; k.nep = true; }
+  }
+}
+
 // obrys stavby z poloh kusů s okrajem
 export function obrysKusu(kusy, okraj = 6) {
   let x0 = -Infinity, x1 = Infinity, z0 = Infinity, z1 = -Infinity;
