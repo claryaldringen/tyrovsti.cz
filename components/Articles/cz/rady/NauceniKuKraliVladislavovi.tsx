@@ -258,7 +258,8 @@ export const NauceniKuKraliVladislavovi = () => (
           rovně též. Pakli by byli vám silní, a chtěli okolo k vám, tehdy muožte
           hned odtáhnúti okolo toho vrchu a též se opet položiti jako prvé okolo
           vrchu a krajné vozy na vrch; a vy k nim budete opět moci bíti, ale oni
-          k vám nic. Tak vždy, kolikkrát by vám potřebí bylo.
+          k vám nic. Tak vždy, kolikkrát by vám potřebí bylo.{' '}
+          <Animace pocet="vrch" />
         </p>
         <p>
           Králi milý! To druhý kus: jest-li že byšte viděli, žel jsau silně na
@@ -576,7 +577,7 @@ export const NauceniKuKraliVladislavovi = () => (
           odtáhnout s vojskem kolem toho vrchu a položit se s vojskem jako prve,
           akorát na druhé straně, krajní vozy zase na vrchu. Opět na ně budete
           moci udeřit, ale oni na vás ne. Tak to proveďte tolikrát, kolikrát
-          bude zapotřebí.
+          bude zapotřebí. <Animace pocet="vrch" />
         </p>
         <p>
           Králi milý! Toto je druhý kus: jestliže byste viděl, že velká část

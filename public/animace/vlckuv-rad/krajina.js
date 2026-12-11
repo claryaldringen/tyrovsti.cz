@@ -69,13 +69,20 @@ const krok01 = (a, b, x) => hladce(Math.min(1, Math.max(0, (x - a) / (b - a))));
 // rovný pás pochodu do ZVLNENI (vozy, koně a houfy do ±19 m), pak hned mírné vlny (Martin: zvlnění má být vidět už
 // v pohledu Celek); daleká strana (+z): kopce stoupají hned za loukou; strana diváka (−z): kopce až za kamerou
 export const ZVLNENI = 130;
+// volitelný kopec pro situaci (Vlčkův řád – položení u vrchu): { x, z, h, sigma }; periodicky v x jako celý díl
+let kopec = null;
+function vyskaKopce(x, z) {
+  if (!kopec) return 0;
+  const dx = x - kopec.x - L * Math.round((x - kopec.x) / L), dz = z - kopec.z;
+  return kopec.h * Math.exp(-(dx * dx + dz * dz) / (2 * kopec.sigma * kopec.sigma));
+}
 export function vyska(x, z) {
   const daleko = krok01(200, 2400, z), blizko = krok01(320, 1700, -z);
   const vlny = (fbm(x, z, 150, L, 11, 3) - 0.45) * 2;              // vlny kolem ±6 m, rozteč ~130 m
   let h = krok01(ZVLNENI, ZVLNENI + 70, Math.abs(z)) * 10 * vlny;  // naplno ~100 m od osy
   h += daleko * (Math.pow(daleko, 0.6) * 300 * (0.55 + 0.6 * fbm(x, z, 800, L, 3)) + 90 * (fbm(x, z, 320, L, 7) - 0.4));
   h += blizko * 110 * (0.3 + fbm(x, z, 500, L, 5));
-  return h;
+  return h + vyskaKopce(x, z);
 }
 
 // --- textury -----------------------------------------------------------------------------------------
@@ -462,6 +469,20 @@ export class Krajina {
       const posun = cil.x * HORY_PARALAXA;
       this.hory.position.x = cil.x - posun + Math.round(posun / HORY_P) * HORY_P;
     }
+  }
+
+  // kopec { x, z, h, sigma } nebo null: přestaví terén a posadí keře, kameny a trávu na nový terén
+  nastavKopec(k) {
+    if (JSON.stringify(k) === JSON.stringify(kopec)) return;
+    kopec = k ? { ...k } : null;
+    if (!this.dily.length) return;
+    const sit = sitTerenu(), stara = new Set();
+    for (const dil of this.dily) {
+      for (const o of dil.children) if (o.isMesh && !o.isBatchedMesh && o.userData.krajina) { stara.add(o.geometry); o.geometry = sit; }
+      prepocitatVysky(dil, 0);
+    }
+    for (const g of stara) g.dispose();
+    for (const z of this.travy) prepocitatVysky(z, z.userData.posun || 0);
   }
 
   nastavSlunce(smerSlunce) {                         // směr ke slunci (světové souřadnice) – natočení oblohy

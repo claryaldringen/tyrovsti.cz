@@ -118,7 +118,7 @@ import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
-import { Krajina, PROSTREDI_0AD as P0 } from "./krajina.js?v=1";
+import { Krajina, PROSTREDI_0AD as P0, vyska } from "./krajina.js?v=1";
 import { Dav, MODELY } from "../vlckuv-heerzug/dav.js?v=2";
 import { SIKY, VYCHOZI, VSE, KOROUHEV_KRATCE, sikPro, postavSik, postavVse, tvar, vudcu, Pochod, NEPREBARVOVAT, RYCHLOST } from "./rad.js?v=7";
 import { SITUACE, situacePro } from "./situace.js?v=1";
@@ -416,7 +416,7 @@ function kresliPopisky() {
   const u = pochod ? pochod.ujeto : 0, obsazeno = [], { vlevo, nahore } = kryto();
   const prekryva = (r) => obsazeno.some((o) => o[0] < r[2] && r[0] < o[2] && o[1] < r[3] && r[1] < o[3]);
   for (const p of popisky) {                          // pořadí = přednost (voj, resp. haufec první)
-    if (p.kus) _p.set(p.kus.px, p.bod.y, p.kus.pz).project(camera);
+    if (p.kus) _p.set(p.kus.px, (p.kus.py || 0) + p.bod.y, p.kus.pz).project(camera);   // štítek jede s kusem (i po kopci)
     else _p.copy(p.bod).setX(p.bod.x + u).project(camera);
     const w = p.el.offsetWidth || 120, h = p.el.offsetHeight || 18;
     const x = THREE.MathUtils.clamp(((_p.x + 1) / 2) * innerWidth, vlevo + w / 2 + 4, innerWidth - w / 2 - 4);   // celý ve volné části
@@ -444,9 +444,10 @@ async function zvolSik(pocet) {
   let nova = null;
   if (novy.postav) {                                 // situace: stavba až s připravenými modely (smyčka čte sik i stavbu)
     try {
+      krajina.nastavKopec(novy.kopec || null);      // situace u vrchu má vlastní kopec, ostatní ne
       const z = await nactiZaklad();
       if (moje !== volba) return;
-      nova = novy.postav({ ...z, jezdci });
+      nova = novy.postav({ ...z, jezdci, vyska });   // vyska: terén (situace na kopci)
       await pripravitTypy(nova);
     } catch (e) {
       console.error(e);
@@ -458,6 +459,7 @@ async function zvolSik(pocet) {
     if (moje !== volba) return;                      // mezitím zvolen jiný šik
   }
   sik = novy;
+  if (!sik.postav) krajina.nastavKopec(null);
   const ujeto = pochod && !pochod.vlastni ? pochod.ujeto : 0;
   stavba = nova || (sik.vse ? postavVse(jezdci) : postavSik(sik, jezdci));
   stavba.souhrn = souhrn(stavba);

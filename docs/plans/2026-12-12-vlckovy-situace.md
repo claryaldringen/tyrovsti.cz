@@ -24,7 +24,7 @@ Pravidla:
 | 9 | `picovnici` | Na picovníky | „To druhý kus …“ | hotovo (scénář) |
 | 10 | `harc` | Harc | „A což byste Rácuov měli a Vlachuov …“ | hotovo (scénář) |
 | 11 | `svycari` | Švýcaři v šicích | „A zavrú-liť se Švajcari nebo Němci …“ | hotovo (scénář; zákopy ne) |
-| 12 | `vrch` | Položení u vrchu | „Jest-li že kde budete proti sobě lidí míti …“ | |
+| 12 | `vrch` | Položení u vrchu | „Jest-li že kde budete proti sobě lidí míti …“ | hotovo (scénář, kopec přidaný do krajiny jen pro tuto situaci) |
 | – | – | šturm města, noční lest s ohni | „Když VMť potáhnete … k šturmu“, „rozkažiž ať každý u svého vozu oheň …“ | nechávám na ráno (potřebuje město) |
 
 Pořadí: nejdřív formace (2–7), potom pohyblivé situace s nepřítelem (8–12).

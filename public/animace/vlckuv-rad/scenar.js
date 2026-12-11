@@ -16,6 +16,7 @@ export class Scenar {
     this.pauza = pauza;
     this.delka = kroky.reduce((a, k) => a + k.trvani, 0);
     this.kusy = stavba.kusy;
+    this.vyska = stavba.vyska || null;                // výška terénu (x, z) – kusy pak jedou po zemi
     this.skupiny = new Map();                         // jméno → { kusy, posun [x, z], smer }
     for (const k of this.kusy) {
       const jm = k.skupina || "";
@@ -55,7 +56,7 @@ export class Scenar {
     this.dalsiVystrel = 0;
     this.vystrely = [];
     for (const s of this.skupiny.values()) s.smer = null;
-    for (const k of this.kusy) { k.ujeto = 0; k.px = k.x; k.pz = k.z; k.prot = k.rot; }
+    for (const k of this.kusy) { k.ujeto = 0; k.px = k.x; k.pz = k.z; k.prot = k.rot; if (this.vyska) k.py = this.vyska(k.px, k.pz); }
     this.popis = this.kroky[0]?.popis || "";
   }
   // posun skupiny v čase t → [dx, dz]
@@ -88,6 +89,7 @@ export class Scenar {
         k.pz = k.z + z1;
         k.prot = s.smer === null ? k.rot : s.smer + k.rot - (k.zakladRot || 0);   // zakladRot: kam kus hledí na začátku (nepřítel π)
         k.ujeto += draha;
+        if (this.vyska && draha > 1e-6) k.py = this.vyska(k.px, k.pz);
       }
     }
     this.t = t1;
