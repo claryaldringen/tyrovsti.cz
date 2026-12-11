@@ -5,7 +5,7 @@ import { Qt } from '../../../Quote/Qt'
 import { PUBLICATIONS } from '../../../../shared/constants'
 
 // odkaz na 3D animaci šiku jízdy podle odstavce, na jehož konci stojí
-const Animace = ({ pocet }: { pocet: number | 'vse' }) => (
+const Animace = ({ pocet }: { pocet: number | 'vse' | 'vozy' }) => (
   <Link href={`/animace/vlckuv-rad?jezdcu=${pocet}`} target="_blank">
     ukázka
   </Link>
@@ -189,7 +189,7 @@ export const NauceniKuKraliVladislavovi = () => (
           jest najméň 10 haufnic, a 10 harcovnic, a nazad vojska rovně též ; a
           na bociech vojska vně po několiko haufnicích, aby je zvláště vozili,
           kdeby potřebí bylo, a zvláště proti Turkóm. A tak má napraveno vojsko
-          býti.
+          býti. <Animace pocet="vozy" />
         </p>
         <p>
           Králi milý! Tato šikování jsú proti Turkóm; proto veliké stracence
@@ -501,7 +501,8 @@ export const NauceniKuKraliVladislavovi = () => (
           hákovnice. A v čele před okřídlím ať je nejméně 10 houfnic a 10
           harcovnic a nazad vojska rovně též. A na bocích po několika
           houfnicích, zejména aby je vozili tam, kde by jich bylo zrovna za
-          potřebí a zvlášť proti Turkům. A tak má být vojsko zorganizováno.
+          potřebí a zvlášť proti Turkům. A tak má být vojsko zorganizováno.{' '}
+          <Animace pocet="vozy" />
         </p>
         <p>
           Milý králi! Tato šikování jsou proti Turkům - proto mají být krajní

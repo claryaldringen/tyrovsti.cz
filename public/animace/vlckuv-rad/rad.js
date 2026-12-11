@@ -178,7 +178,7 @@ export const NAPRAVENI = {
   poznamky: [
     "Zatím bez modelu, a proto ve scéně chybí: pěší oděnci a cepníci kolem haufů, hákovnice (dvě na každém krajním voze), haufnice a harcovnice (nejméně 10 a 10 před okřídlím, stejně vzadu, několik haufnic vně na bocích).",
     "Haufy jsou poslední tři z výčtu: 6000, 7000 a 8000. Hauf 7000 je vpředu, protože českou korouhev má „před valným haufem“, 6000 je proto vzadu. Kde přesně v okřídlí a na placu stojí, Vlček neuvádí – postaveny uprostřed.",
-    "Kolik pěších haufy „opeřil“, Vlček neuvádí – postavena jedna řada po celém obvodu, 2,5 m od haufu, po 1,2 m. Pořadí pavézník, sudličník, pavézník, sudličník, ručničář je odhad.",
+    "Kolika pěšími haufy „opeřil“, Vlček neuvádí – postavena jedna řada po celém obvodu, 2,5 m od haufu, po 1,2 m. Pořadí pavézník, sudličník, pavézník, sudličník, ručničář je odhad.",
     "Pěší jsou jen u krajních vozů („ostatek pěších v krajních vozích“), u každého 16–20 mužů jako ve Vlčkově Heerzugu.",
     "Rozestup řad Vlček neuvádí („aby nevedli úzce ani široce“) – prostřední řady jsou od sebe tak, aby se mezi ně vešel valný hauf s pěšími a 10 m volna z každé strany, krajní řady jsou 12 m vně jako ve Vlčkově Heerzugu.",
     "Vojsko táhne, „jak se k bitvě šikují“ – tak má podle Vlčka táhnout, když jsou nepřátelé blízko.",
