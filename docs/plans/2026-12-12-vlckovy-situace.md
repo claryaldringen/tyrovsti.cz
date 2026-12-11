@@ -1,0 +1,30 @@
+# Vlčkův řád – všechny taktické situace (noční práce 11.–12. 12. 2026)
+
+Martin (11. 12. večer): „Zkus přes noc vyrobit všechny taktické situace, co Vlček popisuje. Ráno to budeme ladit.“
+Cíl je ukázat divákovi formace a taktické situace z Vlčkova Naučení. Nejde o každou zbraň z textu. Všechno je na stránce `/animace/vlckuv-rad`, každá situace má jedno tlačítko v řádku „Další situace“, svou adresu `?jezdcu=<klíč>` a odkaz „ukázka“ v článku (originál i překlad).
+
+Pravidla:
+- Jen co pramen říká, žádné postavy navíc. Doplnění, bez kterého se nedá stavět (počty, rozestupy, nepřítel), je v poznámkách na stránce jako odhad.
+- Chybějící modely se neřeší dalšími modely přes noc. Uvedou se v poznámkách.
+- Každá situace má test dat v Node (`scratchpad/rad/overit_<klíč>.mjs`), kontrolu v prohlížeči a hned commit s pushem do main.
+
+## Situace a stav
+
+| # | Klíč | Tlačítko | Pasáž (Erben) | Stav |
+|---|---|---|---|---|
+| 0 | – | registr situací na stránce | – | hotovo |
+| 1 | `vozy` | Haufy u vozů | „Ty dva haufy poslední … A tak má napraveno vojsko býti.“ | hotovo 11. 12. |
+| 2 | `bezvozu` | Bez vozů k bitvě | „Kdyžby bez vozuov k bitvě táhl, máš-li pěších dosti, opeř ten hauf …“ | |
+| 3 | `pesi100`, `pesi500` | Pěší 100 / 500 | „Co se pak tkne pěších šikování bez vuzuov …“ | |
+| 4 | `pesijizda` | Pěší u jízdy | „A když máš pěších při jízdných …“ | |
+| 5 | `tazeni` | Táhne-li velké vojsko | „Když vojsko veliké táhne, pust dvě stě koní napřed …“ | |
+| 6 | `kral` | Valný hauf s králem | „U valním haufě, v kterém král JMť bude …“ | |
+| 7 | `hradba` | Vozová hradba k boji | „Jiné šikování vuzuov“ | |
+| 8 | `lest` | Lest – třetí kus | „Opět zištný kus tuto třetí …“ | |
+| 9 | `picovnici` | Na picovníky – druhý kus | „To druhý kus …“ | |
+| 10 | `harc` | Harc | „A což byste Rácuov měli a Vlachuov …“ | |
+| 11 | `svycari` | Švýcaři v šicích | „A zavrú-liť se Švajcari nebo Němci …“ | |
+| 12 | `vrch` | Položení u vrchu | „Jest-li že kde budete proti sobě lidí míti …“ | |
+| – | – | šturm města, noční lest s ohni | „Když VMť potáhnete … k šturmu“, „rozkažiž ať každý u svého vozu oheň …“ | nechávám na ráno (potřebuje město) |
+
+Pořadí: nejdřív formace (2–7), potom pohyblivé situace s nepřítelem (8–12).

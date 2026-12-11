@@ -186,6 +186,10 @@ export const NAPRAVENI = {
   ],
 };
 
+// krátké názvy korouhví pro popisky haufů
+export const KOROUHEV_KRATCE = { 1000: "hejtman", 1500: "pán, začíná bitvu", 2000: "knížectví", 3000: "bosenský král", 4000: "hončí",
+  5000: "slezská", 6000: "moravská", 7000: "česká", 8000: "uherská – valný hauf" };
+
 export const VYCHOZI = 200;
 export const sikPro = (pocet) => (pocet === VSE ? VSECHNY : pocet === VOZY ? NAPRAVENI : null) || SIKY.find((s) => s.pocet === Number(pocet)) || SIKY.find((s) => s.pocet === VYCHOZI);
 

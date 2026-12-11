@@ -1,0 +1,30 @@
+// Registr dalších situací z Vlčkova Naučení na stránce Vlčkova řádu. Každá situace = tlačítko v řádku „Další situace“
+// a adresa ?jezdcu=<pocet>. Položka: { pocet (klíč), nazev, titulek, citat, poznamky, postav(data) → stavba,
+// vypis(stavba, fmt) → řádky panelu (HTML), popisky(stavba, fmt) → [{ html, x, z, kus? }], pohyb?(stavba) → řízení }.
+// data = { rozvrh, sablonyVozu, tymMeta, vuzMeta, jezdci }. Stavba = { kusy, jednotky, obrys?: { x0, x1, z0, z1 }, … }.
+// Řízení pohybu (pohyb) má update(dt), ujeto (posun kamery), vlastni = true a popis (co se právě děje).
+
+import { NAPRAVENI, KOROUHEV_KRATCE } from "./rad.js";
+import { postavNapraveni } from "./napraveni.js";
+
+export const SITUACE = [
+  {
+    ...NAPRAVENI,
+    nazev: "Haufy u vozů",
+    titulek: "„A tak má napraveno vojsko býti“ – tři haufy s pěšími mezi vozy",
+    postav: postavNapraveni,
+    vypis: (st, fmt) => {
+      const p = st.pocty;
+      return [...st.haufy.map((h) => `<b>${fmt(h.pocet)}</b> ${h.kde} – ${h.korouhev}`),
+        `<b>Pěší kolem haufů:</b> ${fmt(p.pesichOkolo)} – pavézníci, sudličníci a ručničáři`,
+        `<b>Vozy:</b> ${fmt(p.vozu)} ve čtyřech řadách (${st.rady.map((r) => r.vozu).join(" · ")}), u krajních ${fmt(p.pesichUVozu)} pěších`,
+        `<b>Celkem ${fmt(p.jezdcu)} jezdců, ${fmt(p.pesichOkolo + p.pesichUVozu)} pěších a ${fmt(p.vozu)} vozů</b>`];
+    },
+    popisky: (st, fmt) => [
+      ...st.haufy.map((q) => ({ html: `<b>${fmt(q.pocet)}</b> · ${KOROUHEV_KRATCE[q.pocet]}`, x: q.x0 + 1, z: (q.z0 + q.z1) / 2 })),
+      ...st.rady.map((r) => ({ html: `<b>${r.jm}</b> řada · ${fmt(r.vozu)} vozů`, x: r.x0 + 12, z: r.z })),
+    ],
+  },
+];
+
+export const situacePro = (pocet) => SITUACE.find((s) => s.pocet === pocet) || null;
