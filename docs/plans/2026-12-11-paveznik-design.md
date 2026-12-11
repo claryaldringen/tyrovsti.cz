@@ -48,3 +48,16 @@ napřed…“; „ostatek pavézníkuov ať se zastrú s boku“). Pavézu tedy 
 - Náhled: jeden popsaný přehled (datum a čas v nadpisu) s modelem z boku a 3/4 a zezadu na držadlo, vedle výřezu
   postavy N a fotek pavézy.
 - `CHYBI.md`: řádek „Pavézníci“ ve Vlčkově části.
+
+## Výsledek (2026-12-11)
+
+- Pavéza má rozměry podle Met: 1,0795 m podél desky a 0,5207 m na šířku. Deska má 850 vrcholů a s držadlem to je pod 1 500.
+- **Póza je přikrčená, ne vzpřímená.** Rameno postavy N je ve výšce 1,33 m a pěst dosáhne 0,62 m. Držadlo podle fotky Met je ve výšce kolem 0,73 m, takže vzpřímeně by na něj nedosáhl. Proto má pánev o 0,1 m níž, předklon 18/14/−20° a chodidla srovnaná na zem. Pavéza stojí 0,31 m před špičkami, ne 0,35 m. Rukojeť je 7 cm za rubem, na fotce jsou nožky kratší: s 3 cm by levý rukáv procházel deskou.
+- **Web:** `pechota_halapartnik_N_paveza.glb` má 192 kB a je statický. Dav ho načte jako jeden snímek a přebarvování houfů pavézu neobarví.
+- Test `~/Projects/blender/pochod/testy/test_paveza.py` hlídá:
+  - míry podle Met a náklon;
+  - polohu rukou;
+  - že tělo neprochází deskou;
+  - boty nad zemí;
+  - regresi chůze.
+- Náhled: `renders/PAVEZNIK_prehled.jpg`.
