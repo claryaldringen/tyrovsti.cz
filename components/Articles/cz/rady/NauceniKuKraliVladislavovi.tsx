@@ -265,7 +265,7 @@ export const NauceniKuKraliVladislavovi = () => (
           picování z vojska vytáhli, trhněte svým vojskem mezi ně v prostřed;
           jedni druhých nebudú moci retovati, některé vždy ztepete, nebo ty z
           vojska, ježto budú chtíti picovníky retovati, aneb ježto by picovníci
-          chtěli zase do vojska přibyti.
+          chtěli zase do vojska přibyti. <Animace pocet="picovnici" />
         </p>
         <p>
           Králi milý! Opět zištný kus tuto třetí: kdež proti vám vytáhnú na pole
@@ -582,7 +582,8 @@ export const NauceniKuKraliVladislavovi = () => (
           vojska vytáhla na spížování, vtrhněte se svým vojskem doprostřed mezi
           spížující a hlavní voj. Takto jedni nebudou moci druhým pomoci,
           některé vždy pobijete, buď ty, kteří budou chtít spížujícím pomoci
-          nebo spížující, kteří se budou chtít k vojsku vrátit.
+          nebo spížující, kteří se budou chtít k vojsku vrátit.{' '}
+          <Animace pocet="picovnici" />
         </p>
         <p>
           Králi milý! Další výhodný kus, již třetí: Když proti vám vytáhnou do
