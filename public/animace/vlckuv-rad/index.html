@@ -113,7 +113,7 @@ import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { Krajina, PROSTREDI_0AD as P0 } from "./krajina.js?v=1";
 import { Dav, MODELY } from "../vlckuv-heerzug/dav.js?v=2";
-import { SIKY, VYCHOZI, sikPro, postavSik, tvar, vudcu, Pochod, NEPREBARVOVAT, RYCHLOST } from "./rad.js?v=3";
+import { SIKY, VYCHOZI, VSE, sikPro, postavSik, postavVse, tvar, vudcu, Pochod, NEPREBARVOVAT, RYCHLOST } from "./rad.js?v=4";
 
 const KROK_KONE = 1.09;          // m za cyklus chůze koně (jako /heerzug)
 const CYKLUS_KONE = 40 / 24;
@@ -139,7 +139,7 @@ const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true;
 controls.maxPolarAngle = Math.PI * 0.497;
 controls.minDistance = 4;
-controls.maxDistance = 4000;
+controls.maxDistance = 12000;                 // všechny haufy: proud ~2,9 km
 
 // touchpad jako mapa (jako Vlčkův Heerzug): tah dvěma prsty posouvá po zemi, sevření prstů přibližuje
 let touchpad = false, gesto = false;
@@ -256,10 +256,30 @@ for (const s of SIKY) {
   b.addEventListener("click", () => zvolSik(s.pocet));
   elPocty.appendChild(b);
 }
+{
+  const b = document.createElement("button");
+  b.textContent = "Všechny haufy";
+  b.dataset.pocet = VSE;
+  b.title = "Haufy 1000–8000 za sebou s korouhvemi";
+  b.addEventListener("click", () => zvolSik(VSE));
+  elPocty.appendChild(b);
+}
+// krátké názvy korouhví pro popisky haufů
+const KOROUHEV_KRATCE = { 1000: "hejtman", 1500: "pán, začíná bitvu", 2000: "knížectví", 3000: "bosenský král", 4000: "hončí",
+  5000: "slezská", 6000: "moravská", 7000: "česká", 8000: "uherská – valný hauf" };
 const vede = (n) => (n === 0 ? "vůdce Vlček neuvádí" : n === 1 ? "vede 1 z nich" : `vedou ${n} z nich`);
 function vypisSik() {
   document.getElementById("citat").textContent = sik.citat;
   const li = (html) => `<li>${html}</li>`;
+  document.querySelectorAll("#pocty button").forEach((b) => b.classList.toggle("aktivni", b.dataset.pocet === String(sik.pocet)));
+  if (sik.vse) {
+    const radky = [li(`<b>harcovníci</b> – počet Vlček neuvádí; jejich velitel: ${sik.korouhevHarcovniku}`),
+      ...stavba.haufy.map((h) => li(`<b>${fmt(h.pocet)}</b> – ${h.korouhev}`)),
+      li(`<b>Celkem ${fmt(stavba.pocty.vHaufech)} jezdců v haufech</b> + velitel harcovníků · Vlček: „summa ${fmt(sik.summa)}“`)];
+    document.getElementById("postaveno").innerHTML = radky.join("");
+    document.getElementById("poznamky").innerHTML = sik.poznamky.map((p) => li(p)).join("");
+    return;
+  }
   const radky = sik.oddily.map((o) => {
     const t = o.volne ? `dvě volné řady po ${o.pak}` : o.rady.length ? tvar(o) : `po ${o.pak}`;
     const str = o.strelcu ? ` + ${o.strelcu} střelci po stranách špice` : "";
@@ -271,7 +291,6 @@ function vypisSik() {
   document.getElementById("postaveno").innerHTML = radky.join("");
   const pozn = [...sik.oddily.filter((o) => o.doplneno).map((o) => `${o.jm}: ${o.doplneno}`), ...sik.poznamky];
   document.getElementById("poznamky").innerHTML = pozn.map((p) => li(p)).join("");
-  document.querySelectorAll("#pocty button").forEach((b) => b.classList.toggle("aktivni", Number(b.dataset.pocet) === sik.pocet));
 }
 
 // popisky oddílů: štítek nad špicí oddílu
@@ -279,26 +298,41 @@ const elPopisky = document.getElementById("popisky");
 let popisky = [];
 function postavPopisky() {
   elPopisky.textContent = "";
-  popisky = stavba.oddily.map((o) => {
+  const popisek = (html, x, z) => {
     const el = document.createElement("div");
     el.className = "popisek";
-    el.innerHTML = `<b>${o.jm}</b> ${fmt(o.pocet)} · ${o.tvar}`;
+    el.innerHTML = html;
     elPopisky.appendChild(el);
-    return { el, bod: new THREE.Vector3(o.x0 + 1, 6, (o.z0 + o.z1) / 2) };
-  });
+    return { el, bod: new THREE.Vector3(x, 6, z), patra: !!sik.vse };
+  };
+  if (sik.vse) {                                     // jeden štítek na hauf (nad špicí voje) a na harcovníky
+    const h = stavba.harcovnici;
+    popisky = [popisek("<b>harcovníci</b> · počet Vlček neuvádí", h.x + 1, h.z),
+      ...stavba.haufy.map((q) => {
+        const v = stavba.oddily.find((o) => o.hauf === q.pocet && o.jm === "voj");
+        return popisek(`<b>${fmt(q.pocet)}</b> · ${KOROUHEV_KRATCE[q.pocet]}`, v.x0 + 1, (v.z0 + v.z1) / 2);
+      })];
+    return;
+  }
+  popisky = stavba.oddily.map((o) => popisek(`<b>${o.jm}</b> ${fmt(o.pocet)} · ${o.tvar}`, o.x0 + 1, (o.z0 + o.z1) / 2));
 }
 const _p = new THREE.Vector3();
 function kresliPopisky() {
   if (elPopisky.classList.contains("skryte")) return;
-  const u = pochod ? pochod.ujeto : 0, obsazeno = [];
+  const u = pochod ? pochod.ujeto : 0, obsazeno = [], { vlevo, nahore } = kryto();
+  const prekryva = (r) => obsazeno.some((o) => o[0] < r[2] && r[0] < o[2] && o[1] < r[3] && r[1] < o[3]);
   for (const p of popisky) {                          // pořadí = přednost (voj, resp. haufec první)
     _p.copy(p.bod).setX(p.bod.x + u).project(camera);
     const w = p.el.offsetWidth || 120, h = p.el.offsetHeight || 18;
-    const x = THREE.MathUtils.clamp(((_p.x + 1) / 2) * innerWidth, w / 2 + 4, innerWidth - w / 2 - 4);   // celý v obraze
-    const y = ((1 - _p.y) / 2) * innerHeight;
-    const obdelnik = [x - w / 2, y - h, x + w / 2, y];
-    const prekryva = obsazeno.some((o) => o[0] < obdelnik[2] && obdelnik[0] < o[2] && o[1] < obdelnik[3] && obdelnik[1] < o[3]);
-    const vidim = _p.z < 1 && Math.abs(_p.x) < 1.2 && Math.abs(_p.y) < 1.2 && !prekryva;
+    const x = THREE.MathUtils.clamp(((_p.x + 1) / 2) * innerWidth, vlevo + w / 2 + 4, innerWidth - w / 2 - 4);   // celý ve volné části
+    let y = ((1 - _p.y) / 2) * innerHeight, obdelnik = [x - w / 2, y - h, x + w / 2, y];
+    // všechny haufy: překrytý štítek zkusí patro nad a pod (kolem 3 km proudu jsou haufy na obrazovce blízko sebe)
+    for (const patro of p.patra ? [-1, 1, -2, 2] : []) {
+      if (!prekryva(obdelnik)) break;
+      const y2 = y + patro * (h + 4), r = [x - w / 2, y2 - h, x + w / 2, y2];
+      if (!prekryva(r)) { y = y2; obdelnik = r; }
+    }
+    const vidim = _p.z < 1 && Math.abs(_p.x) < 1.2 && Math.abs(_p.y) < 1.2 && !prekryva(obdelnik) && y - h > nahore;
     p.el.style.visibility = vidim ? "visible" : "hidden";
     if (!vidim) continue;
     obsazeno.push(obdelnik);
@@ -310,7 +344,7 @@ function zvolSik(pocet) {
   sik = sikPro(pocet);
   if (!jezdci) return;
   const ujeto = pochod ? pochod.ujeto : 0;
-  stavba = postavSik(sik, jezdci);
+  stavba = sik.vse ? postavVse(jezdci) : postavSik(sik, jezdci);
   for (const j of stavba.jednotky) j.popisOtezi = j.oteze;
   dav.postav(stavba);
   pochod = new Pochod(stavba, RYCHLOST);
@@ -325,7 +359,7 @@ function zvolSik(pocet) {
 // --- pohledy: podle rozměrů šiku ------------------------------------------------------------------------
 function obrys() {
   const o = stavba.oddily;
-  const x0 = Math.max(...o.map((q) => q.x0)), x1 = Math.min(...o.map((q) => q.x1));
+  const x0 = Math.max(...o.map((q) => q.x0), stavba.harcovnici ? stavba.harcovnici.x + 2 : -Infinity), x1 = Math.min(...o.map((q) => q.x1));
   const z0 = Math.min(...o.map((q) => q.z0)), z1 = Math.max(...o.map((q) => q.z1));
   return { x0, x1, z0, z1, hloubka: x0 - x1, sirka: z1 - z0, cx: (x0 + x1) / 2, cz: (z0 + z1) / 2 };
 }
@@ -357,7 +391,7 @@ const POHLEDY = {
   },
   plan: () => {
     // divák stojí vlevo od šiku (−z, dole na obrazovce) jako v šikmých pohledech: na šířku jede šik zprava doleva, na výšku (mobil) zdola nahoru
-    const b = obrys(), naVysku = camera.aspect < 1, okraj = 14;
+    const b = obrys(), naVysku = camera.aspect < 1, okraj = Math.max(14, 0.04 * b.hloubka);
     const [vodorovne, svisle] = naVysku ? [b.sirka, b.hloubka] : [b.hloubka, b.sirka];
     const h = Math.max(40, (vodorovne / 2 + okraj) / Math.tan(pulHfov()), (svisle / 2 + okraj) / Math.tan(pulVfovVolno()));
     const cil = new THREE.Vector3(b.cx, 0, b.cz);
@@ -367,8 +401,8 @@ const POHLEDY = {
     // zepředu zleva na čelo voje (u 100 jezdců haufce): šířka čela určí vzdálenost
     const v = stavba.oddily.find((o) => o.jm === "voj" || o.jm === "haufec");
     const sirka = v.z1 - v.z0 + 12;
-    const d = Math.max(32, (sirka / 2 / Math.tan(pulHfov())) * 1.15);
-    const cil = new THREE.Vector3(-0.12 * d, 1, (v.z0 + v.z1) / 2);
+    const d = Math.max(sik.vse ? 90 : 32, (sirka / 2 / Math.tan(pulHfov())) * 1.15);
+    const cil = new THREE.Vector3(sik.vse ? 0.4 * stavba.harcovnici.x : -0.12 * d, 1, (v.z0 + v.z1) / 2);
     return { cil, kde: cil.clone().addScaledVector(new THREE.Vector3(1, 0.42, -0.45).normalize(), d) };
   },
 };
