@@ -7,9 +7,9 @@
 // Srst koní a barvy oděvů jsou atributy instance (jako konskyMaterial a prebarvenyMaterial v /heerzug).
 import * as THREE from "three";
 import { MeshoptSimplifier } from "https://cdn.jsdelivr.net/npm/meshoptimizer@0.22.0/meshopt_simplifier.module.js";
-import { SRSTI } from "/heerzug/heerzug.js?v=2";
+import { SRSTI } from "/animace/heerzug/heerzug.js?v=2";
 
-export const MODELY = "/heerzug/modely/";
+export const MODELY = "/animace/heerzug/modely/";
 const FPS = 30;                                      // snímků zapečené smyčky za sekundu
 // úrovně detailu: hranice vzdálenosti (m) a podíl trojúhelníků; postava je ~1,8 m vysoká, při fov 30° a 1000 px
 // výšky obrazu má ve 140 m ~24 px a v 500 m ~7 px. Úroveň 1 zjednoduší meshoptimizer (drží švy barev a UV, na

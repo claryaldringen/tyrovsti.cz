@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="cs">
 <head>
-<base href="/vlckuv-heerzug/">
+<base href="/animace/vlckuv-heerzug/">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vlčkův Heerzug – 600 vozů na pochodu</title>
@@ -84,7 +84,7 @@
   </div>
   <p id="popis"></p>
   <div id="napoveda">Posun: dva prsty nebo pravé tlačítko · přiblížení: sevření prstů nebo kolečko · otáčení: tah</div>
-  <div id="autori">Text: <a href="/ceske-vojenske-rady-a-spisy#vaclava-vlcka-z-cenova-nauceni-ku-krali-vladislavi-kterak-se-maji-sikovati-jizdni-pesi-i-vozy" target="_blank" rel="noopener">Naučení ku králi Vladislavovi</a> · vozy a postavy z <a href="/heerzug" target="_blank" rel="noopener">Heerzugu</a> · krajina z <a href="https://play0ad.com/" target="_blank" rel="noopener">0 A.D.</a> © Wildfire Games, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a></div>
+  <div id="autori">Text: <a href="/ceske-vojenske-rady-a-spisy#vaclava-vlcka-z-cenova-nauceni-ku-krali-vladislavi-kterak-se-maji-sikovati-jizdni-pesi-i-vozy" target="_blank" rel="noopener">Naučení ku králi Vladislavovi</a> · vozy a postavy z <a href="/animace/heerzug" target="_blank" rel="noopener">Heerzugu</a> · krajina z <a href="https://play0ad.com/" target="_blank" rel="noopener">0 A.D.</a> © Wildfire Games, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a></div>
   <div id="stav"></div>
 </div>
 <div id="nacitani" role="status"><div class="text">Načítám vojsko…</div><div class="lista"><div></div></div></div>
@@ -205,7 +205,7 @@ const dalsiSnimek = () => new Promise((ok) => requestAnimationFrame(() => ok()))
 async function postavit() {
   // 1. popisy: rozvrh Heerzugu (tvar houfců), šablony vozů, jezdci, zápřahy
   const [rozvrh, sablonyVozu, jezdciMeta, tymy, vozyMeta] = await Promise.all([
-    json("/heerzug/rozvrh.json"),
+    json("/animace/heerzug/rozvrh.json"),
     Promise.all([1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => meta(`vuz_${i}`))),
     Promise.all(JEZDCI.map((j) => meta(j))),
     Promise.all(["tym_delovy", "tym_proutenny", "tym_delovy_pesi"].map(async (t) => [t, await meta(t)])),

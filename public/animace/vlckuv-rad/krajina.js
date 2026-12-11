@@ -81,7 +81,7 @@ export function vyska(x, z) {
 // --- textury -----------------------------------------------------------------------------------------
 const tl = new THREE.TextureLoader();
 function tx(soubor, srgb = true) {
-  const t = tl.load(`/heerzug/modely/krajina/teren/${soubor}`);
+  const t = tl.load(`/animace/heerzug/modely/krajina/teren/${soubor}`);
   t.wrapS = t.wrapT = THREE.RepeatWrapping;
   t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace;
   t.anisotropy = 8;
@@ -263,7 +263,7 @@ function sitHor() {
 // aby stěna „left“ (nejjasnější část oblohy) mířila ke slunci
 const NEBE = { mlha: new THREE.Color(...PROSTREDI_0AD.mlha) };
 function oblohaZ0AD(smerSlunce) {
-  const t = new THREE.CubeTextureLoader().setPath(`/heerzug/modely/krajina/nebe/${PROSTREDI_0AD.obloha}/`)
+  const t = new THREE.CubeTextureLoader().setPath(`/animace/heerzug/modely/krajina/nebe/${PROSTREDI_0AD.obloha}/`)
     .load(["px.jpg", "nx.jpg", "py.jpg", "ny.jpg", "pz.jpg", "nz.jpg"]);
   t.colorSpace = THREE.SRGBColorSpace;
   // −Z krychle (left) natočit do vodorovného směru ke slunci

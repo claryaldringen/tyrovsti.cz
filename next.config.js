@@ -36,23 +36,35 @@ module.exports = {
         source: '/prezentace/cesti-zoldneri-v-risi/:lang(cs|en|de|it)',
         destination: '/prezentace/cesti-zoldneri-v-risi/:lang/index.html',
       },
+      // modelové scény (three.js) jsou statické stránky v public/animace
       {
-        source: '/heerzug',
-        destination: '/heerzug/index.html',
+        source: '/animace/heerzug',
+        destination: '/animace/heerzug/index.html',
       },
       {
-        source: '/vlckuv-heerzug',
-        destination: '/vlckuv-heerzug/index.html',
+        source: '/animace/vlckuv-heerzug',
+        destination: '/animace/vlckuv-heerzug/index.html',
       },
       {
-        source: '/vlckuv-rad',
-        destination: '/vlckuv-rad/index.html',
+        source: '/animace/vlckuv-rad',
+        destination: '/animace/vlckuv-rad/index.html',
       },
     ]
   },
 
   async redirects() {
     return [
+      // scény Heerzugu se přesunuly do /animace (2026-12-11)
+      {
+        source: '/heerzug',
+        destination: '/animace/heerzug',
+        permanent: true,
+      },
+      {
+        source: '/vlckuv-heerzug',
+        destination: '/animace/vlckuv-heerzug',
+        permanent: true,
+      },
       {
         source: '/vaclav-vlcek-o-sikovani-vojska',
         destination:

@@ -4,7 +4,7 @@ Schváleno Martinem 2026-12-11 („Ano, postav to a pak to budeme ladit“).
 
 ## Záměr
 
-Samostatná stránka `/vlckuv-rad` na hraní s Vlčkovým šikováním jízdy z Naučení ku králi Vladislavovi
+Samostatná stránka `/animace/vlckuv-rad` (původně `/vlckuv-rad`, 2026-12-11 přesunuto do `/animace` kvůli možné kolizi se starší adresou) na hraní s Vlčkovým šikováním jízdy z Naučení ku králi Vladislavovi
 („Takto máš šikovati jízdné, pěší i vozy“). V ovládání jsou tlačítka s počty jezdců. Po kliknutí se ve scéně
 objeví jezdci sešikovaní tak, jak to Vlček pro daný počet popisuje. Potom se bude ladit podle textu.
 
