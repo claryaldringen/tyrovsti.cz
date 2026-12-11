@@ -52,25 +52,24 @@ napřed…“; „ostatek pavézníkuov ať se zastrú s boku“). Pavézu tedy 
 ## Výsledek (2026-12-11)
 
 - Pavéza má rozměry podle Met: 1,0795 m podél desky a 0,5207 m na šířku. Deska má 850 vrcholů a s držadlem to je pod 1 500. Na webu se nedecimuje: po decimaci na 400 vrcholů se barva tmavé spodní hrany slila do líce.
-- **Póza je přikrčená, ne vzpřímená.** Rameno postavy N je ve výšce 1,33 m a pěst dosáhne 0,62 m. Držadlo podle fotky Met je ve výšce kolem 0,73 m, takže vzpřímeně by na něj nedosáhl. Proto má pánev o 0,12 m níž, předklon 18/14/−20° a chodidla srovnaná na zem.
-  - Při 0,1 m byla levá paže natažená na doraz: pěst byla 3 cm od středu držadla a při pavéze o 2 cm dál už mimo.
-  - Pavéza stojí 0,31 m před špičkami, ne 0,35 m.
+- **Póza: pavéza je štít, drží se v ruce** (Martin). Postava stojí rovně a levou pěstí drží pavézu za držadlo, zvednutou před sebou. Loket je u boku, předloktí míří vpřed a spodní hrana je asi 0,3 m nad zemí. Pravá ruka visí volně, bez zbraně, protože Vlček pavézníkům jinou zbraň nedává.
+  - Tím se ruší původní návrh: pavéza na zemi, ruka na horní hraně a přikrčená postava. Ten byl domyšlený bez pramene.
   - Rukojeť je 7 cm za rubem, na fotce jsou nožky kratší: s 3 cm by levý rukáv procházel deskou.
-- **Ruce.** Levá pěst svírá držadlo, jeho povrch je do 1,1 cm od středu pěsti. Pravá dlaň leží na horní hraně. Pěsti se na cíl dorovnávají tlumeně a každá ruka si drží nejlepší polohu, takže výsledek nezávisí na náhodě iterací. Platí to i pro pavézu o 2 cm blíž nebo dál.
-- **Kůže pod nohavicemi** je u stojící postavy skrytá maskou, stejně jako pod botami a svrchníkem. V podřepu by ji kolena protlačila ven, na webu bez Subsurf a po decimaci hodně.
-- **Web:** `pechota_halapartnik_N_paveza.glb` má 189 kB.
+- **Kůže pod nohavicemi** je u stojící postavy skrytá maskou, stejně jako pod botami a svrchníkem. Na webu bez Subsurf a po decimaci by prostupovala.
+- **Web:** `pechota_halapartnik_N_paveza.glb` má 188 kB.
   - JSON má krok 0 a periodu 0,083 s, tedy smyčku ze dvou stejných snímků. Póza je jen v animaci, uzly kostí mají klidovou.
-  - S periodou 0 by Dav ukázal postavu v A-póze, 15 cm v zemi a za volně stojící pavézou. Na to upozornila závěrečná kontrola.
+  - S periodou 0 by Dav ukázal klidovou pózu. Na to upozornila závěrečná kontrola.
   - Přebarvování houfů pavézu neobarví.
 - Testy:
   - `~/Projects/blender/pochod/testy/test_paveza.py` hlídá:
     - míry podle Met a náklon;
-    - ruce, i při pavéze o ±2 cm;
+    - pavézu v levé ruce nad zemí, i když je o ±3 cm blíž nebo dál;
+    - volnou pravou ruku;
+    - vzpřímený postoj;
     - že tělo neprochází deskou;
     - kůži pod nohavicemi;
-    - boty nad zemí;
     - otisk chůze šesti chodících typů proti stavu před pavézníkem.
   - `testy/test_paveza_web.mjs` načte GLB jako Dav a hlídá:
-    - pěsti u pavézy;
+    - pózu;
     - že se pavéza nepřebarví ani nedecimuje.
 - Náhled: `renders/PAVEZNIK_prehled.jpg`.
