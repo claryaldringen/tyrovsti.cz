@@ -31,8 +31,9 @@ export const SIKY = [
     pocet: 100, sto: true,
     citat: "Sto koní takto máš šikovati: 20 koní v honcích a 30 v posilcích a 50 v haufci za nimi. Každý haufec má jmíti jednoho staršieho, aby je vedl; a v těch padesáti koní v haufě s každé strany dva střelce v stracencích, dva kopinníky na špici, tři za nimi, po čtyřech ať jedú za nimi.",
     oddily: [
-      { jm: "honci", pocet: 20, rady: [], pak: 10, vudcu: 1, volne: true },
-      { jm: "posilci", pocet: 30, rady: [], pak: 5, vudcu: 1 },
+      { jm: "honci", pocet: 20, rady: [], pak: 10, vudcu: 0, volne: true },
+      { jm: "posilci", pocet: 30, rady: [], pak: 5, vudcu: 0 },
+      // „každý haufec má jmíti jednoho staršieho“ – vede jen haufec, ne honce a posilce (Martin 2026-12-11)
       { jm: "haufec", pocet: 50, rady: [2, 3], pak: 4, vudcu: 1, strelcu: 4 },
     ],
     poznamky: ["Jak mají jet honci a posilci, Vlček neříká – honci ve dvou volných řadách po 10, posilci po 5."],

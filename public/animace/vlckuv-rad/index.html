@@ -113,7 +113,7 @@ import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { Krajina, PROSTREDI_0AD as P0 } from "./krajina.js?v=1";
 import { Dav, MODELY } from "../vlckuv-heerzug/dav.js?v=2";
-import { SIKY, VYCHOZI, sikPro, postavSik, tvar, vudcu, Pochod, NEPREBARVOVAT, RYCHLOST } from "./rad.js?v=2";
+import { SIKY, VYCHOZI, sikPro, postavSik, tvar, vudcu, Pochod, NEPREBARVOVAT, RYCHLOST } from "./rad.js?v=3";
 
 const KROK_KONE = 1.09;          // m za cyklus chůze koně (jako /heerzug)
 const CYKLUS_KONE = 40 / 24;
@@ -265,7 +265,7 @@ function vypisSik() {
     const str = o.strelcu ? ` + ${o.strelcu} střelci po stranách špice` : "";
     return li(`<b>${o.jm} ${fmt(o.pocet)}</b>: ${t}${str} · ${vede(o.vudcu)}`);
   });
-  radky.push(li(`<b>Korouhev:</b> ${sik.korouhev || `ve ${sik.sto ? "haufci" : "voji"} – čí, Vlček u tohoto počtu neuvádí`}`));
+  radky.push(li(`<b>Korouhev:</b> ${sik.korouhev || `${sik.sto ? "v haufci" : "ve voji"} – čí, Vlček u tohoto počtu neuvádí`}`));
   const vOddilech = sik.oddily.reduce((a, o) => a + o.pocet, 0);
   radky.push(li(`<b>Celkem ${fmt(vOddilech)} jezdců</b>${vOddilech !== sik.pocet ? ` (v nadpisu ${fmt(sik.pocet)})` : ""}${stavba.pocty.vudcu ? `, z toho ${vudcu(stavba.pocty.vudcu)}` : ""}`));
   document.getElementById("postaveno").innerHTML = radky.join("");
