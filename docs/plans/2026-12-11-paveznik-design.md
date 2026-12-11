@@ -52,18 +52,24 @@ napřed…“; „ostatek pavézníkuov ať se zastrú s boku“). Pavézu tedy 
 ## Výsledek (2026-12-11)
 
 - Pavéza má rozměry podle Met: 1,0795 m podél desky a 0,5207 m na šířku. Deska má 850 vrcholů a s držadlem to je pod 1 500. Na webu se nedecimuje: po decimaci na 400 vrcholů se barva tmavé spodní hrany slila do líce.
-- **Póza: pavéza je štít, drží se v ruce** (Martin). Postava stojí rovně a levou pěstí drží pavézu za držadlo, zvednutou před sebou. Loket je u boku, předloktí míří vpřed a spodní hrana je asi 0,3 m nad zemí. Pravá ruka visí volně, bez zbraně, protože Vlček pavézníkům jinou zbraň nedává.
+- **Na pochodu** (Martin): pavézu nese v levé ruce u levého boku, lícem ven, takže mu kryje levý bok.
+  - Rovina desky vede podél směru pochodu.
+  - Pavéza visí z držadla za rubem, horní hranou o 4° ven. S náklonem 8° k tělu zajela do ramene.
+  - Loket je vzadu u těla, protože venku by předloktí prošlo deskou.
+  - Pravá ruka kmitá volně, bez zbraně: Vlček pavézníkům jinou zbraň nedává.
+- **Ve stoji: pavéza je štít, drží se v ruce** (Martin). Postava stojí rovně a levou pěstí drží pavézu za držadlo, zvednutou před sebou. Loket je u boku, předloktí míří vpřed a spodní hrana je asi 0,3 m nad zemí. Pravá ruka visí volně.
   - Tím se ruší původní návrh: pavéza na zemi, ruka na horní hraně a přikrčená postava. Ten byl domyšlený bez pramene.
   - Rukojeť je 7 cm za rubem, na fotce jsou nožky kratší: s 3 cm by levý rukáv procházel deskou.
+- Pavéza je v obou případech na kosti levého zápěstí, takže na webu jde s rukou i ve smyčce kroku. Ve webovém modelu jsou to vrcholy s vahou jen na `wrist.L`, stejně jako u kuše.
 - **Kůže pod nohavicemi** je u stojící postavy skrytá maskou, stejně jako pod botami a svrchníkem. Na webu bez Subsurf a po decimaci by prostupovala.
-- **Web:** `pechota_halapartnik_N_paveza.glb` má 188 kB.
-  - JSON má krok 0 a periodu 0,083 s, tedy smyčku ze dvou stejných snímků. Póza je jen v animaci, uzly kostí mají klidovou.
+- **Web:** `pechota_halapartnik_N_paveza.glb` je pochod (smyčka kroku, 194 kB) a `pechota_halapartnik_N_paveza_stoji.glb` stání (188 kB).
+  - JSON stání má krok 0 a periodu 0,083 s, tedy smyčku ze dvou stejných snímků. Póza je jen v animaci, uzly kostí mají klidovou.
   - S periodou 0 by Dav ukázal klidovou pózu. Na to upozornila závěrečná kontrola.
   - Přebarvování houfů pavézu neobarví.
 - Testy:
   - `~/Projects/blender/pochod/testy/test_paveza.py` hlídá:
     - míry podle Met a náklon;
-    - pavézu v levé ruce nad zemí, i když je o ±3 cm blíž nebo dál;
+    - pavézu v levé ruce nad zemí: ve stoji i o ±3 cm blíž nebo dál, na pochodu u levého boku lícem ven ve dvou fázích kroku;
     - volnou pravou ruku;
     - vzpřímený postoj;
     - že tělo neprochází deskou;
