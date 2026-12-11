@@ -19,7 +19,7 @@ Pravidla:
 | 4 | `pesijizda`, `pesimezi` | Pěší u jízdy / Pěší mezi jízdou | „A když máš pěších při jízdných …“ | hotovo (po stranách stojí, uprostřed scénář potkání) |
 | 5 | `tazeni` | Táhne-li velké vojsko | „Když vojsko veliké táhne, pust dvě stě koní napřed …“ | hotovo |
 | 6 | `kral` | Valný hauf s králem | „U valním haufě, v kterém král JMť bude …“ | hotovo |
-| 7 | `hradba` | Vozová hradba k boji | „Jiné šikování vuzuov“ | |
+| 7 | `hradba` | Vozy k boji | „Jiné šikování vuzuov“ | hotovo – sestava před zavřením; zavírání (stavění hradby) na ráno |
 | 8 | `lest` | Lest – třetí kus | „Opět zištný kus tuto třetí …“ | |
 | 9 | `picovnici` | Na picovníky – druhý kus | „To druhý kus …“ | |
 | 10 | `harc` | Harc | „A což byste Rácuov měli a Vlachuov …“ | |

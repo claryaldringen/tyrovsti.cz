@@ -928,7 +928,7 @@ export const NauceniKuKraliVladislavovi = () => (
           svého hajtmana a jeden praporec anebo jednu korúhev a více nic. A ti
           haufové mají býti uvedeni na ten plac, kdež koně stojí: jest-li žeby
           bylo těžko předku, aby jeden hauf posílil; pakli by v zadek vskočili,
-          aby druhý hauf zadku posílil,
+          aby druhý hauf zadku posílil, <Animace pocet="hradba" />
         </p>
         <p>
           Kdyžby k boji táhl, tohoto fortele aby hleděl, by se pak neměl den,
@@ -1041,7 +1041,7 @@ export const NauceniKuKraliVladislavovi = () => (
           praporec nebo jednu korouhev. Tyto dva oddíly mají být přivedeny na
           ten plac, kde stojí koně. Pokud by byla situace špatná na předku, má
           jej jeden oddíly posílit a stejně tak kdyby nepřítel zaútočil na
-          zadek, má jej druhý oddíl posílit.
+          zadek, má jej druhý oddíl posílit. <Animace pocet="hradba" />
         </p>
         <p>
           Pokud byste táhl do boje, do kterého by však zbýval den, dva nebo tři,
