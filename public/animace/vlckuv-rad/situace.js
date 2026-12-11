@@ -15,6 +15,7 @@ import { HRADBA } from "./hradba.js";
 import { LEST } from "./lest.js";
 import { PICOVNICI } from "./picovnici.js";
 import { HARC } from "./harc.js";
+import { SVYCARI } from "./svycari.js";
 
 export const SITUACE = [
   {
@@ -45,6 +46,7 @@ export const SITUACE = [
   LEST,
   PICOVNICI,
   HARC,
+  SVYCARI,
 ];
 
 export const situacePro = (pocet) => SITUACE.find((s) => s.pocet === pocet) || null;

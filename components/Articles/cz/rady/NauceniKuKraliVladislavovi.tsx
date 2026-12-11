@@ -354,12 +354,12 @@ export const NauceniKuKraliVladislavovi = () => (
           neztepú, stojíc v jednom mistě. A vy třete jedno vždy před se na
           jízdné, když jste již nad nimi silní, a uzříte, že je od pěších
           odtržete a bohdá ztepete i polámete; a potom s pěšími naložíte, jakž
-          sami chcete, svezúce děla na ně. A jest-li žeť vás dočekají v
-          zákopách, nestřelte na ně; uhlédajíc sobě zištné místo, položte se
-          podle nich nevelmi blízko, ať vám z děl neuškodí. A když na picování
-          potáhnú, aneb když se z toho místa hýbati budú, buďte jich pilni, a
-          budete na nich na hýbání; a shledáte buohdá že bude dobře, a vyhráte a
-          je polomite. Amen, tak buohdá se stane.
+          sami chcete, svezúce děla na ně. <Animace pocet="svycari" /> A jest-li
+          žeť vás dočekají v zákopách, nestřelte na ně; uhlédajíc sobě zištné
+          místo, položte se podle nich nevelmi blízko, ať vám z děl neuškodí. A
+          když na picování potáhnú, aneb když se z toho místa hýbati budú, buďte
+          jich pilni, a budete na nich na hýbání; a shledáte buohdá že bude
+          dobře, a vyhráte a je polomite. Amen, tak buohdá se stane.
         </p>
         <p>
           A když již k bitvě puojdete, poklekněte a proste milého pána Boha, at
@@ -671,11 +671,11 @@ export const NauceniKuKraliVladislavovi = () => (
           pěších šiků, nech je tak stát, nikomu neublíží, když stojí na jednom
           místě. Vždy napřed napadněte jízdní, pokud jste silnější, a uvidíte,
           že je od pěších odeženete a dá-li bůh tak i pobijete. A potom na pěší
-          svezte děla a naložte s nimi, jak chcete. A jestliže na vás čekají v
-          zákopech, položte se vedle nich, nepříliš blízko, ať vám z děl
-          neuškodí. A když potáhnou na spížování nebo jinak se z toho místa
-          pohnou, napadněte je a dá-li bůh uvidíte že bude dobře a vyhrajete a
-          rozeženete je. Amen, tak dá-li bůh se stane.
+          svezte děla a naložte s nimi, jak chcete. <Animace pocet="svycari" />{' '}
+          A jestliže na vás čekají v zákopech, položte se vedle nich, nepříliš
+          blízko, ať vám z děl neuškodí. A když potáhnou na spížování nebo jinak
+          se z toho místa pohnou, napadněte je a dá-li bůh uvidíte že bude dobře
+          a vyhrajete a rozeženete je. Amen, tak dá-li bůh se stane.
         </p>
         <p>
           A když již do bitvy půjdete, poklekněte a proste milého pána Boha, ať
