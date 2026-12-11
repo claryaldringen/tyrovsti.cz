@@ -5,7 +5,7 @@ import { Qt } from '../../../Quote/Qt'
 import { PUBLICATIONS } from '../../../../shared/constants'
 
 // odkaz na 3D animaci šiku jízdy podle odstavce, na jehož konci stojí
-const Animace = ({ pocet }: { pocet: number }) => (
+const Animace = ({ pocet }: { pocet: number | 'vse' }) => (
   <Link href={`/animace/vlckuv-rad?jezdcu=${pocet}`} target="_blank">
     ukázka
   </Link>
@@ -220,7 +220,7 @@ export const NauceniKuKraliVladislavovi = () => (
           korúhev, který má počátek bitvy mieti činiti; do toho haufu, který má
           tisíc koní v honcích, dajte některého hajtmana korúhev, at jest hned
           za harcovníky; poručeni komu budú, dajte jemu nějakú korúhev, ať se
-          harcovníci znají.
+          harcovníci znají. <Animace pocet="vse" />
         </p>
         <p>
           U valním haufě, v kterém král JMť bude, ráčí-li býti v tom šiku před
@@ -532,7 +532,7 @@ export const NauceniKuKraliVladislavovi = () => (
           patnáct set jezdců, dejte korouhev toho pána, který má bitvu zahájit.
           Do toho houfu, který má tisíc koní, dejte korouhev některého hejtmana,
           ať je hned za harcovníky. Tomu, komu budou svěřeni do velení, dejte
-          nějakou korouhev, kterou harcovníci poznají.
+          nějakou korouhev, kterou harcovníci poznají. <Animace pocet="vse" />
         </p>
         <p>
           Pokud by si král přál být v hlavním houfu, ať je v něm před korouhvemi

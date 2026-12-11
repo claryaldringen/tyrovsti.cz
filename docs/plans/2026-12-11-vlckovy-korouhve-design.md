@@ -51,3 +51,12 @@ Platí [jen co pramen říká]: nic nepřidávat. Co se doplnit musí, je v pane
 - 37 500 jezdců je zhruba 4,7× víc než šik 8000 (~50 fps). Rychlost se musí změřit. Kdyby nestačila, je potřeba
   ubrat na vzdálených LOD, ne na počtu jezdců.
 - Proud je dlouhý zhruba 2,9 km. Pohled „Celek“ potřebuje větší `maxDistance` kamery.
+
+## Výsledek (2026-12-11)
+
+- `?jezdcu=vse`: 37 500 jezdců v 9 haufech a velitel harcovníků s korouhví. Proud je dlouhý 2 909 m (od velitele harcovníků po konec haufu 8000), nejširší hauf má 214 m.
+- Desktop 1440×900: Celek a Plán 41 fps (14,9 mil. trojúhelníků), Špice 75 fps. Dav nemusel ubírat LOD.
+- Štítky: jeden na hauf a jeden u harcovníků. Když se překrývají, štítek uhne o patro nahoru nebo dolů.
+- Hauf 7000 má voj 4000, i jako samostatný šik. Vlčkových „3000 v haufě“ uvádí panel v obou režimech.
+- Za pasáží o korouhvích (originál i překlad) vede v článku odkaz „ukázka“ na `?jezdcu=vse`.
+- Mobil se neladí (Martin).
