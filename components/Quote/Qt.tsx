@@ -86,12 +86,7 @@ export const Qt = ({ publication, href, note }: QtProps) => {
       {open && (
         <span className={styles.box} ref={ref}>
           {_href ? (
-            <Link
-              href={_href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={styles.boxLink}
-            >
+            <Link href={_href} target="_blank" rel="noopener noreferrer">
               {publication.author ? `${publication.author}: ` : null}
               <i>{publication.name}</i>
               {(getCity(publication.city, lang) || publication.year) && ', '}

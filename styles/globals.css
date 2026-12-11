@@ -12,9 +12,10 @@ body {
   background-color: #000000 !important;
 }
 
+/* odkazy v obsahu červené a podtržené; menu si barvu a „bez podtržení“ nastavuje samo (Menu.module.scss) */
 a {
-  color: inherit;
-  text-decoration: none;
+  color: #cc0000;
+  text-decoration: underline;
 }
 
 * {
