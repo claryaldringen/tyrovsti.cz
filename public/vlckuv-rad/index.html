@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<base href="/vlckuv-rad/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vlčkův řád – šikování jízdy</title>
+<meta name="description" content="Šikování jízdy podle Václava Vlčka z Čenova: voj a stracence pro 100 až 8000 jezdců, jak je popisuje Naučení ku králi Vladislavovi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=UnifrakturMaguntia&display=swap">
+<style>
+  /* Stejný vzhled jako /heerzug a Vlčkův Heerzug: celoobrazovková scéna, nahoře vlevo list pergamenu s ovládáním. */
+  :root {
+    --papir: #ece4d0;
+    --pergamen: rgba(247, 241, 227, 0.9);
+    --inkoust: #33291b;
+    --sepie: #6f5a3a;
+    --okraj: #c4b18a;
+    --tlacitko: #fbf7ec;
+    --tlacitko-aktivni: #e3d3a9;
+    --zvyrazneni: #7d2e1f;
+    --pismo-nadpis: "UnifrakturMaguntia", "Old English Text MT", Georgia, serif;
+    --pismo: "EB Garamond", Garamond, Georgia, "Times New Roman", serif;
+    --pismo-data: ui-monospace, Menlo, Consolas, monospace;
+    color-scheme: light;
+  }
+  html, body { margin: 0; height: 100%; background: var(--papir); overflow: hidden; font-family: var(--pismo); color: var(--inkoust); }
+  canvas { display: block; }
+  #panel, #nacitani { z-index: 2; }
+  #panel { position: fixed; left: calc(16px + env(safe-area-inset-left, 0px)); top: calc(14px + env(safe-area-inset-top, 0px));
+           background: var(--pergamen); border: 1px solid var(--okraj); border-radius: 6px;
+           padding: 10px 14px 12px; max-width: min(460px, calc(100vw - 32px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)));
+           max-height: calc(100vh - 28px); overflow-y: auto;
+           display: flex; flex-direction: column; gap: 6px; box-sizing: border-box; }
+  #panel h1 { font-family: var(--pismo-nadpis); font-weight: normal; font-size: 26px; line-height: 1.05; margin: 0; text-wrap: balance; }
+  #panel h1 b { color: var(--zvyrazneni); font-weight: normal; }
+  #panel .hlava { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  #panel #b_sbalit { font-size: 13px; padding: 0 8px; }
+  #panel.sbaleny > :not(.hlava):not(#stav) { display: none; }
+  #panel .podtitul, #autori, #stav { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #panel .podtitul { font-size: 12px; font-style: italic; color: var(--sepie); }
+  #panel .stitek { font-size: 12px; color: var(--sepie); margin-top: 2px; }
+  #panel .radek { display: flex; flex-wrap: wrap; gap: 4px; }
+  #panel .radek button { font-size: 14px; padding: 1px 8px; }
+  #panel .pocty button { min-width: 50px; font-variant-numeric: tabular-nums; }
+  #panel button { font: inherit; font-size: 15px; background: var(--tlacitko); border: 1px solid var(--okraj); border-radius: 4px;
+                  padding: 2px 10px; cursor: pointer; color: var(--inkoust); }
+  #panel button:hover { border-color: var(--sepie); }
+  #panel button:focus-visible { outline: 2px solid var(--zvyrazneni); outline-offset: 1px; }
+  #panel button.aktivni { background: var(--tlacitko-aktivni); }
+  #citat { font-size: 13.5px; line-height: 1.3; margin: 2px 0 0; font-style: italic; }
+  #citat::before { content: "„"; } #citat::after { content: "“"; }
+  #postaveno { font-size: 13px; line-height: 1.3; margin: 0; padding: 0; list-style: none; }
+  #postaveno li b { font-weight: 500; }
+  #poznamky { font-size: 12.5px; line-height: 1.25; margin: 0; padding-left: 16px; color: var(--zvyrazneni); }
+  #poznamky:empty { display: none; }
+  #autori, #napoveda { font-size: 10.5px; color: var(--sepie); }
+  #napoveda { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-style: italic; }
+  @media (pointer: coarse) { #napoveda { display: none; } }
+  #autori a { color: inherit; }
+  #stav { font-size: 10.5px; color: var(--sepie); font-family: var(--pismo-data); font-variant-numeric: tabular-nums; }
+  #nacitani { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); background: var(--pergamen);
+              border: 1px solid var(--okraj); border-radius: 6px; padding: 12px 20px 14px; min-width: 240px;
+              box-shadow: 0 2px 14px rgba(51, 41, 27, 0.18); pointer-events: none; text-align: center; }
+  #nacitani .text { font-size: 18px; font-style: italic; color: var(--sepie); white-space: nowrap; }
+  #nacitani .lista { margin-top: 8px; height: 4px; background: var(--okraj); border-radius: 2px; overflow: hidden; }
+  #nacitani .lista div { height: 100%; width: 0; background: var(--zvyrazneni); transition: width 0.2s; }
+  #nacitani.chyba .text { color: var(--zvyrazneni); white-space: normal; }
+  /* popisky oddílů ve scéně */
+  #popisky { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
+  #popisky.skryte { display: none; }
+  .popisek { position: absolute; left: 0; top: 0; transform: translate(-50%, -100%); white-space: nowrap;
+             background: var(--pergamen); border: 1px solid var(--okraj); border-radius: 4px; padding: 0 6px;
+             font-size: 13px; line-height: 1.35; color: var(--inkoust); }
+  .popisek b { font-weight: 500; color: var(--zvyrazneni); }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="panel">
+  <div class="hlava"><h1><b>V</b>lčkův řád</h1><button id="b_sbalit" aria-expanded="true">Skrýt ovládání</button></div>
+  <div class="podtitul">Šikování jízdy podle Václava Vlčka z Čenova (po 1490)</div>
+  <div class="stitek">Počet jezdců</div>
+  <div class="radek pocty" id="pocty"></div>
+  <div class="radek">
+    <button data-pohled="celek" class="aktivni">Celek</button>
+    <button data-pohled="plan">Plán</button>
+    <button data-pohled="spice">Špice</button>
+    <button id="b_pauza">Pauza</button>
+    <button id="b_popisky" class="aktivni" aria-pressed="true">Popisky</button>
+  </div>
+  <p id="citat"></p>
+  <ul id="postaveno"></ul>
+  <ul id="poznamky"></ul>
+  <div id="napoveda">Posun: dva prsty nebo pravé tlačítko · přiblížení: sevření prstů nebo kolečko · otáčení: tah</div>
+  <div id="autori">Text: <a href="/ceske-vojenske-rady-a-spisy#vaclava-vlcka-z-cenova-nauceni-ku-krali-vladislavi-kterak-se-maji-sikovati-jizdni-pesi-i-vozy" target="_blank" rel="noopener">Naučení ku králi Vladislavovi</a> (ed. K. J. Erben) · jezdci z <a href="/heerzug" target="_blank" rel="noopener">Heerzugu</a> · krajina z <a href="https://play0ad.com/" target="_blank" rel="noopener">0 A.D.</a> © Wildfire Games, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a></div>
+  <div id="stav"></div>
+</div>
+<div id="popisky"></div>
+<div id="nacitani" role="status"><div class="text">Načítám jízdu…</div><div class="lista"><div></div></div></div>
+<script type="module">
+import * as THREE from "three";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { Krajina, PROSTREDI_0AD as P0 } from "./krajina.js?v=1";
+import { Dav, MODELY } from "../vlckuv-heerzug/dav.js?v=2";
+import { SIKY, VYCHOZI, sikPro, postavSik, tvar, Pochod, NEPREBARVOVAT, RYCHLOST } from "./rad.js?v=1";
+
+const KROK_KONE = 1.09;          // m za cyklus chůze koně (jako /heerzug)
+const CYKLUS_KONE = 40 / 24;
+const params = new URLSearchParams(location.search);
+const stav = document.getElementById("stav");
+const MOBIL = matchMedia("(pointer: coarse)").matches || Math.min(innerWidth, innerHeight) < 600;
+const fmt = (n) => n.toLocaleString("cs-CZ");
+
+// --- renderer, scéna, světlo (jako Vlčkův Heerzug) ------------------------------------------------------
+const renderer = new THREE.WebGLRenderer({ antialias: !MOBIL, powerPreference: "high-performance" });
+renderer.setPixelRatio(Math.min(devicePixelRatio, MOBIL ? 1.5 : 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.shadowMap.enabled = !MOBIL && !params.has("bezstinu");
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.domElement.style.filter = `contrast(${P0.postproc.kontrast}) saturate(${P0.postproc.sytost})`;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(...P0.mlha);
+scene.fog = new THREE.FogExp2(new THREE.Color(...P0.mlha), 0.0001);
+const camera = new THREE.PerspectiveCamera(30, innerWidth / innerHeight, 1, 20000);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.maxPolarAngle = Math.PI * 0.497;
+controls.minDistance = 4;
+controls.maxDistance = 4000;
+
+// touchpad jako mapa (jako Vlčkův Heerzug): tah dvěma prsty posouvá po zemi, sevření prstů přibližuje
+let touchpad = false, gesto = false;
+const _vpravo = new THREE.Vector3(), _vpred = new THREE.Vector3(), _posun = new THREE.Vector3();
+function posunout(dx, dy) {
+  const metruNaPixel = (2 * camera.position.distanceTo(controls.target) * Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2)) / innerHeight;
+  _vpravo.setFromMatrixColumn(camera.matrixWorld, 0).setY(0).normalize();
+  _vpred.crossVectors(camera.up, _vpravo).normalize();
+  const sklon = Math.max(0.25, (camera.position.y - controls.target.y) / camera.position.distanceTo(controls.target));
+  _posun.copy(_vpravo).multiplyScalar(dx * metruNaPixel).addScaledVector(_vpred, (-dy * metruNaPixel) / sklon);
+  camera.position.add(_posun);
+  controls.target.add(_posun);
+}
+function priblizit(f) {
+  const d = camera.position.distanceTo(controls.target);
+  const nova = THREE.MathUtils.clamp(d * f, controls.minDistance, controls.maxDistance);
+  camera.position.sub(controls.target).multiplyScalar(nova / d).add(controls.target);
+}
+addEventListener("wheel", (e) => {
+  if (e.target !== renderer.domElement) return;
+  if (gesto) { e.preventDefault(); e.stopImmediatePropagation(); return; }
+  if (e.ctrlKey) return;
+  if (!touchpad) {
+    touchpad = e.deltaX !== 0 || (e.wheelDeltaY !== undefined ? e.wheelDeltaY % 120 !== 0 : e.deltaMode === 0 && !Number.isInteger(e.deltaY));
+  }
+  if (!touchpad) return;
+  e.preventDefault();
+  e.stopImmediatePropagation();
+  const k = e.deltaMode === 1 ? 16 : 1;
+  posunout(e.deltaX * k, e.deltaY * k);
+}, { capture: true, passive: false });
+let gesto0 = 1;
+renderer.domElement.addEventListener("gesturestart", (e) => { e.preventDefault(); gesto = true; gesto0 = e.scale; });
+renderer.domElement.addEventListener("gesturechange", (e) => { e.preventDefault(); priblizit(gesto0 / e.scale); gesto0 = e.scale; });
+renderer.domElement.addEventListener("gestureend", (e) => { e.preventDefault(); gesto = false; });
+
+scene.add(new THREE.AmbientLight(new THREE.Color(...P0.okoli), Math.PI));
+const slunce = new THREE.DirectionalLight(new THREE.Color(...P0.slunce), Math.PI);
+const SMER_SLUNCE = new THREE.Vector3(-0.555 * Math.cos(P0.vyskaSlunce), Math.sin(P0.vyskaSlunce),
+  -0.832 * Math.cos(P0.vyskaSlunce)).normalize();
+slunce.castShadow = true;
+slunce.shadow.mapSize.set(4096, 4096);
+Object.assign(slunce.shadow.camera, { left: -60, right: 60, top: 60, bottom: -60, near: 1, far: 260 });
+slunce.shadow.bias = -0.0004;
+scene.add(slunce, slunce.target);
+
+const loader = new GLTFLoader();
+loader.setMeshoptDecoder(MeshoptDecoder);
+const cache = new Map();
+function nacti(soubor) {
+  if (!cache.has(soubor)) {
+    cache.set(soubor, new Promise((ok) => loader.load(`${MODELY}${soubor}.glb`, ok, undefined, () => ok(null))));
+  }
+  return cache.get(soubor);
+}
+const json = async (cesta) => { try { return await (await fetch(cesta)).json(); } catch { return null; } };
+const meta = (soubor) => json(`${MODELY}${soubor}.json`);
+const krajina = new Krajina(scene, nacti);
+krajina.nastavSlunce(SMER_SLUNCE);
+
+// --- jezdci: modely se připraví jednou, šik se pak jen přestaví ------------------------------------------
+const JEZDCI = ["J1", "J2", "J3", "J4", "J5", "J6a", "J6b", "Z4", "Z6", "Z7", "ZA", "ZB", "ZA_korouhev", "ZA_kuse_na_zadech",
+  "ZA_pistala_u_boku", "ZB_pistala_u_boku"].map((j) => "jezdec_" + j);
+const dav = new Dav(scene);
+if (MOBIL) { dav.lodNasobek = 0.6; dav.stiny = false; }
+let jezdci = null, sik = null, stavba = null, pochod = null;
+window.LADENI = { camera, controls, renderer, dav, get sik() { return sik; }, get stavba() { return stavba; }, get pochod() { return pochod; } };
+
+const nacitani = document.getElementById("nacitani");
+const postup = (text, podil) => {
+  nacitani.querySelector(".text").textContent = text;
+  nacitani.querySelector(".lista div").style.width = `${Math.round(100 * podil)}%`;
+};
+const dalsiSnimek = () => new Promise((ok) => requestAnimationFrame(() => ok()));
+
+async function pripravit() {
+  const metaJ = await Promise.all(JEZDCI.map((j) => meta(j)));
+  jezdci = Object.fromEntries(JEZDCI.map((j, i) => [j, metaJ[i]]).filter(([, m]) => m));
+  if (!Object.keys(jezdci).length) throw new Error("Nepodařilo se načíst popisy jezdců.");
+  // kotvy otěží po typech (zapečou se s animací): a = kůň, b = jezdec
+  const kotvy = new Map();
+  const pridejKotvu = (typ, jm) => { if (!kotvy.has(typ)) kotvy.set(typ, new Set()); kotvy.get(typ).add(jm); };
+  for (const [typ, m] of Object.entries(jezdci)) {
+    for (const o of m.oteze || []) { pridejKotvu(o.a_soubor === "kun" ? m.kun : typ, o.a); pridejKotvu(o.b_soubor === "kun" ? m.kun : typ, o.b); }
+  }
+  const typy = [...new Set([...Object.keys(jezdci), ...Object.values(jezdci).map((m) => m.kun)])];
+  let hotovo = 0;
+  const celkem = typy.length * 2;
+  const gltfy = await Promise.all(typy.map(async (t) => {
+    const g = await nacti(t);
+    postup(`Načítám modely… ${++hotovo} / ${typy.length}`, hotovo / celkem);
+    return g;
+  }));
+  for (let i = 0; i < typy.length; i++) {
+    const t = typy[i], g = gltfy[i];
+    if (!g) { console.warn("chybí model", t); continue; }
+    const cfg = t.startsWith("kun_")
+      ? { perioda: CYKLUS_KONE, krok: KROK_KONE, srst: "kun" }
+      : { perioda: CYKLUS_KONE, krok: KROK_KONE, prebarvit: !NEPREBARVOVAT.test(t) };
+    cfg.kotvy = [...(kotvy.get(t) || [])];
+    await dav.pripravTyp(t, g, cfg);
+    postup(`Připravuji ${t.replace(/_/g, " ")}… ${i + 1} / ${typy.length}`, (typy.length + i + 1) / celkem);
+    await dalsiSnimek();
+  }
+}
+
+// --- panel ---------------------------------------------------------------------------------------------
+const elPocty = document.getElementById("pocty");
+for (const s of SIKY) {
+  const b = document.createElement("button");
+  b.textContent = fmt(s.pocet);
+  b.dataset.pocet = s.pocet;
+  b.title = `${fmt(s.pocet)} jezdců`;
+  b.addEventListener("click", () => zvolSik(s.pocet));
+  elPocty.appendChild(b);
+}
+const vede = (n) => (n === 1 ? "vede 1" : `vedou ${n}`);
+function vypisSik() {
+  document.getElementById("citat").textContent = sik.citat;
+  const li = (html) => `<li>${html}</li>`;
+  const radky = sik.oddily.map((o) => {
+    const t = o.volne ? `dvě volné řady po ${o.pak}` : o.rady.length ? tvar(o) : `po ${o.pak}`;
+    const str = o.strelcu ? ` + ${o.strelcu} střelci po stranách špice` : "";
+    return li(`<b>${o.jm} ${fmt(o.pocet)}</b>: ${t}${str} · ${vede(o.vudcu)}`);
+  });
+  if (sik.korouhev) radky.push(li(`<b>Korouhev:</b> ${sik.korouhev}`));
+  const vOddilech = sik.oddily.reduce((a, o) => a + o.pocet, 0);
+  radky.push(li(`<b>Celkem ${fmt(vOddilech)} jezdců</b>${vOddilech !== sik.pocet ? ` (v nadpisu ${fmt(sik.pocet)})` : ""} a ${stavba.pocty.vudcu} vůdců`));
+  document.getElementById("postaveno").innerHTML = radky.join("");
+  const pozn = [...sik.oddily.filter((o) => o.doplneno).map((o) => `${o.jm}: ${o.doplneno}`), ...sik.poznamky];
+  document.getElementById("poznamky").innerHTML = pozn.map((p) => li(p)).join("");
+  document.querySelectorAll("#pocty button").forEach((b) => b.classList.toggle("aktivni", Number(b.dataset.pocet) === sik.pocet));
+}
+
+// popisky oddílů: štítek nad špicí oddílu
+const elPopisky = document.getElementById("popisky");
+let popisky = [];
+function postavPopisky() {
+  elPopisky.textContent = "";
+  popisky = stavba.oddily.map((o) => {
+    const el = document.createElement("div");
+    el.className = "popisek";
+    el.innerHTML = `<b>${o.jm}</b> ${fmt(o.pocet)} · ${o.tvar}`;
+    elPopisky.appendChild(el);
+    return { el, bod: new THREE.Vector3(o.x0 + 1, 6, (o.z0 + o.z1) / 2) };
+  });
+}
+const _p = new THREE.Vector3();
+function kresliPopisky() {
+  if (elPopisky.classList.contains("skryte")) return;
+  const u = pochod ? pochod.ujeto : 0, obsazeno = [];
+  for (const p of popisky) {                          // pořadí = přednost (voj, resp. haufec první)
+    _p.copy(p.bod).setX(p.bod.x + u).project(camera);
+    const w = p.el.offsetWidth || 120, h = p.el.offsetHeight || 18;
+    const x = THREE.MathUtils.clamp(((_p.x + 1) / 2) * innerWidth, w / 2 + 4, innerWidth - w / 2 - 4);   // celý v obraze
+    const y = ((1 - _p.y) / 2) * innerHeight;
+    const obdelnik = [x - w / 2, y - h, x + w / 2, y];
+    const prekryva = obsazeno.some((o) => o[0] < obdelnik[2] && obdelnik[0] < o[2] && o[1] < obdelnik[3] && obdelnik[1] < o[3]);
+    const vidim = _p.z < 1 && Math.abs(_p.x) < 1.2 && Math.abs(_p.y) < 1.2 && !prekryva;
+    p.el.style.visibility = vidim ? "visible" : "hidden";
+    if (!vidim) continue;
+    obsazeno.push(obdelnik);
+    p.el.style.transform = `translate(${x}px, ${y}px) translate(-50%, -100%)`;
+  }
+}
+
+function zvolSik(pocet) {
+  sik = sikPro(pocet);
+  if (!jezdci) return;
+  const ujeto = pochod ? pochod.ujeto : 0;
+  stavba = postavSik(sik, jezdci);
+  for (const j of stavba.jednotky) j.popisOtezi = j.oteze;
+  dav.postav(stavba);
+  pochod = new Pochod(stavba, RYCHLOST);
+  pochod.ujeto = ujeto;                               // krajina jede dál, šik se jen přestaví
+  pochod.update(0);
+  postavPopisky();
+  vypisSik();
+  nastavPohled(aktualniPohled);
+  history.replaceState(null, "", `${location.pathname}?jezdcu=${sik.pocet}`);
+}
+
+// --- pohledy: podle rozměrů šiku ------------------------------------------------------------------------
+function obrys() {
+  const o = stavba.oddily;
+  const x0 = Math.max(...o.map((q) => q.x0)), x1 = Math.min(...o.map((q) => q.x1));
+  const z0 = Math.min(...o.map((q) => q.z0)), z1 = Math.max(...o.map((q) => q.z1));
+  return { x0, x1, z0, z1, hloubka: x0 - x1, sirka: z1 - z0, cx: (x0 + x1) / 2, cz: (z0 + z1) / 2 };
+}
+// panel kryje část obrazu: na širokém displeji levou (šik se rámuje vpravo od něj), na úzkém horní (šik pod ním)
+const elPanel = document.getElementById("panel");
+function kryto() {
+  if (elPanel.classList.contains("sbaleny")) return { vlevo: 0, nahore: 0 };
+  const r = elPanel.getBoundingClientRect();
+  return innerWidth >= 760 ? { vlevo: r.right + 8, nahore: 0 } : { vlevo: 0, nahore: Math.min(r.bottom + 8, innerHeight * 0.6) };
+}
+const pulVfov = () => THREE.MathUtils.degToRad(camera.fov) / 2;
+// poloviční zorné úhly volné části obrazu (pro rámování)
+const pulVfovVolno = () => Math.atan(Math.tan(pulVfov()) * (1 - kryto().nahore / innerHeight));
+const pulHfov = () => Math.atan(Math.tan(pulVfov()) * camera.aspect * (1 - kryto().vlevo / innerWidth));
+const POHLEDY = {
+  celek: () => {
+    const b = obrys();
+    const r = 0.5 * Math.hypot(b.hloubka, b.sirka) + 8;
+    const d = Math.max(30, (r / Math.sin(Math.min(pulVfovVolno(), pulHfov()))) * 0.8);
+    const smer = new THREE.Vector3(0.62, 0.5, -0.6).normalize();
+    const cil = new THREE.Vector3(b.cx, 0, b.cz);
+    return { cil, kde: cil.clone().addScaledVector(smer, d) };
+  },
+  plan: () => {
+    // divák stojí vlevo od šiku (−z, dole na obrazovce) jako v šikmých pohledech: na šířku jede šik zprava doleva, na výšku (mobil) zdola nahoru
+    const b = obrys(), naVysku = camera.aspect < 1, okraj = 14;
+    const [vodorovne, svisle] = naVysku ? [b.sirka, b.hloubka] : [b.hloubka, b.sirka];
+    const h = Math.max(40, (vodorovne / 2 + okraj) / Math.tan(pulHfov()), (svisle / 2 + okraj) / Math.tan(pulVfovVolno()));
+    const cil = new THREE.Vector3(b.cx, 0, b.cz);
+    return { cil, kde: new THREE.Vector3(b.cx - (naVysku ? h * 0.004 : 0), h, b.cz - (naVysku ? 0 : h * 0.004)) };
+  },
+  spice: () => {
+    // zepředu zleva na čelo voje (u 100 jezdců haufce): šířka čela určí vzdálenost
+    const v = stavba.oddily.find((o) => o.jm === "voj" || o.jm === "haufec");
+    const sirka = v.z1 - v.z0 + 12;
+    const d = Math.max(32, (sirka / 2 / Math.tan(pulHfov())) * 1.15);
+    const cil = new THREE.Vector3(-0.12 * d, 1, (v.z0 + v.z1) / 2);
+    return { cil, kde: cil.clone().addScaledVector(new THREE.Vector3(1, 0.42, -0.45).normalize(), d) };
+  },
+};
+let aktualniPohled = "celek";
+function nastavPohled(jm) {
+  if (!POHLEDY[jm]) jm = "celek";
+  aktualniPohled = jm;
+  document.querySelectorAll("[data-pohled]").forEach((b) => b.classList.toggle("aktivni", b.dataset.pohled === jm));
+  if (!stavba) return;
+  const p = POHLEDY[jm](), u = pochod ? pochod.ujeto : 0;   // pohledy rámují podle volné části obrazu
+  camera.position.copy(p.kde).add(new THREE.Vector3(u, 0, 0));
+  controls.target.copy(p.cil).add(new THREE.Vector3(u, 0, 0));
+  controls.update();
+  // posun do volného místa: obsah o polovinu panelu doprava, nebo dolů (kamera i cíl po osách obrazu)
+  const { vlevo, nahore } = kryto();
+  if (vlevo || nahore) {
+    camera.updateMatrixWorld();
+    const metruNaPixel = (2 * camera.position.distanceTo(controls.target) * Math.tan(pulVfov())) / innerHeight;
+    _posun.setFromMatrixColumn(camera.matrixWorld, 0).multiplyScalar((-vlevo / 2) * metruNaPixel);
+    _vpred.setFromMatrixColumn(camera.matrixWorld, 1).multiplyScalar((nahore / 2) * metruNaPixel);
+    _posun.add(_vpred);
+    camera.position.add(_posun);
+    controls.target.add(_posun);
+    controls.update();
+  }
+}
+document.querySelectorAll("[data-pohled]").forEach((b) => b.addEventListener("click", () => nastavPohled(b.dataset.pohled)));
+let pauza = false;
+document.getElementById("b_pauza").addEventListener("click", (e) => {
+  pauza = !pauza;
+  e.target.textContent = pauza ? "Pokračovat" : "Pauza";
+  e.target.classList.toggle("aktivni", pauza);
+});
+document.getElementById("b_popisky").addEventListener("click", (e) => {
+  const skryte = elPopisky.classList.toggle("skryte");
+  e.target.classList.toggle("aktivni", !skryte);
+  e.target.setAttribute("aria-pressed", String(!skryte));
+});
+document.getElementById("b_sbalit").addEventListener("click", (e) => {
+  const p = document.getElementById("panel");
+  const sbaleny = p.classList.toggle("sbaleny");
+  e.target.textContent = sbaleny ? "Ovládání" : "Skrýt ovládání";
+  e.target.setAttribute("aria-expanded", String(!sbaleny));
+});
+
+// --- smyčka -----------------------------------------------------------------------------------------
+const clock = new THREE.Clock();
+let fpsCas = 0, fpsSnimku = 0, casDavu = 0;
+function snimek() {
+  const dt = Math.min(clock.getDelta(), 0.1);
+  if (pochod) {
+    if (!pauza) {
+      const dx = RYCHLOST * dt;
+      pochod.update(dt);
+      camera.position.x += dx;                     // kamera jede se šikem
+      controls.target.x += dx;
+    }
+    const t0 = performance.now();
+    dav.update(camera);
+    casDavu = 0.95 * casDavu + 0.05 * (performance.now() - t0);
+  }
+  krajina.update(controls.target);
+  slunce.position.copy(controls.target).addScaledVector(SMER_SLUNCE, 150);
+  slunce.target.position.set(controls.target.x, 0, controls.target.z);
+  controls.update();
+  renderer.render(scene, camera);
+  kresliPopisky();
+  fpsSnimku++;
+  fpsCas += dt;
+  if (fpsCas > 1) {
+    const fps = fpsSnimku / fpsCas;
+    fpsCas = 0; fpsSnimku = 0;
+    window.FPS = fps;
+    if (stavba) {
+      stav.textContent = `${fmt(stavba.pocty.jezdcu)} jezdců na koních · ${(dav.trojuhelniku / 1e6).toFixed(1)} mil. troj. · ${fps.toFixed(0)} fps`;
+      window.STAV = { fps, casDavu, troj: dav.trojuhelniku, kreslenych: dav.kreslenych, otezi: dav.otezi, volani: renderer.info.render.calls };
+    }
+  }
+}
+renderer.setAnimationLoop(snimek);
+const zAdresy = params.get("jezdcu") || location.hash.slice(1) || VYCHOZI;
+sik = sikPro(zAdresy);
+Promise.all([pripravit(), krajina.postavit()]).then(() => {
+  krajina.nastavStyl(false, scene);                 // obloha z 0 A.D. místo šedého pozadí
+  nacitani.remove();
+  nastavPohled(params.get("pohled") || "celek");
+  zvolSik(sik.pocet);
+  window.HOTOVO = true;
+  window.CAS_NACTENI = performance.now();
+}).catch((e) => {
+  console.error(e);
+  nacitani.classList.add("chyba");
+  postup(`Jízdu se nepodařilo načíst: ${e.message}`, 1);
+});
+addEventListener("resize", () => {
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+});
+</script>
+</body>
+</html>

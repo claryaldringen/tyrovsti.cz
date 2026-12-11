@@ -35,13 +35,13 @@ export const SESTAVA = {
 };
 
 // pestré barvy oděvů jako v /heerzug (pechota_houf.PALETA_*): asi třetina kopií si nechá barvy vzoru
-const PALETA_KABAT = [[0.18, 0.32, 0.62], [0.5, 0.64, 0.82], [0.3, 0.45, 0.3], [0.2, 0.36, 0.24], [0.7, 0.45, 0.45], [0.5, 0.18, 0.15], [0.55, 0.52, 0.46]];
-const PALETA_NOHAVICE = [[0.6, 0.58, 0.52], [0.62, 0.6, 0.55], [0.55, 0.52, 0.46], [0.4, 0.48, 0.6], [0.3, 0.42, 0.28], [0.62, 0.42, 0.4], [0.4, 0.08, 0.07]];
+export const PALETA_KABAT = [[0.18, 0.32, 0.62], [0.5, 0.64, 0.82], [0.3, 0.45, 0.3], [0.2, 0.36, 0.24], [0.7, 0.45, 0.45], [0.5, 0.18, 0.15], [0.55, 0.52, 0.46]];
+export const PALETA_NOHAVICE = [[0.6, 0.58, 0.52], [0.62, 0.6, 0.55], [0.55, 0.52, 0.46], [0.4, 0.48, 0.6], [0.3, 0.42, 0.28], [0.62, 0.42, 0.4], [0.4, 0.08, 0.07]];
 export const NEPREBARVOVAT = /jezdec_(Z1|Z4|J\d|Z1b|Z6|Z7)|sekernik|pistec|bubenik|muz_O5|zena_O5/;
 
 // srst koní podle běžnosti (jako heerzug.js SRSTI_VAHY)
 const SRSTI_VAHY = { "hnědák": 34, "tmavý hnědák": 20, "ryzák": 14, "vraník": 10, "bělouš": 8, "sivák": 8, "plavák": 6 };
-function nahodnaSrst(r) {
+export function nahodnaSrst(r) {
   const celkem = Object.values(SRSTI_VAHY).reduce((a, b) => a + b, 0);
   let x = r * celkem;
   for (const [k, v] of Object.entries(SRSTI_VAHY)) if ((x -= v) < 0) return k;

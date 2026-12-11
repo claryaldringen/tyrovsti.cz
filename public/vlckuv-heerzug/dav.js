@@ -422,6 +422,14 @@ export class Dav {
   // rozdělí kusy podle typu a vytvoří dávky s kapacitou podle počtu kusů. Díly typu na jedné úrovni detailu sdílejí
   // atributy instancí (matice kusu, fáze, barvy) – nahrávají se na GPU jednou za snímek; vlastní matici mají jen kola.
   postav(vojsko) {
+    // jde volat opakovaně (Vlčkův řád přestavuje šik): instance minulé stavby pryč. Geometrie úrovní sdílejí
+    // atributy modelu – dispose je z GPU uvolní a při dalším kreslení se nahrají znovu.
+    for (const t of this.typy.values()) {
+      for (const c of t.casti) {
+        for (const im of c.lods || []) { this.koren.remove(im); im.geometry.dispose(); im.dispose(); }
+        c.lods = null;
+      }
+    }
     for (const t of this.typy.values()) t.kusy = [];
     for (const k of vojsko.kusy) {
       const t = this.typy.get(k.typ);

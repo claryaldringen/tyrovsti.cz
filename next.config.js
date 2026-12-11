@@ -44,6 +44,10 @@ module.exports = {
         source: '/vlckuv-heerzug',
         destination: '/vlckuv-heerzug/index.html',
       },
+      {
+        source: '/vlckuv-rad',
+        destination: '/vlckuv-rad/index.html',
+      },
     ]
   },
 
