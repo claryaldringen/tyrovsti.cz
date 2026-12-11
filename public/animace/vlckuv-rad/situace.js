@@ -7,6 +7,7 @@
 import { NAPRAVENI, KOROUHEV_KRATCE } from "./rad.js";
 import { postavNapraveni } from "./napraveni.js";
 import { BEZ_VOZU } from "./bezvozu.js";
+import { PESI_100, PESI_500 } from "./pesi.js";
 
 export const SITUACE = [
   {
@@ -27,6 +28,8 @@ export const SITUACE = [
     ],
   },
   BEZ_VOZU,
+  PESI_100,
+  PESI_500,
 ];
 
 export const situacePro = (pocet) => SITUACE.find((s) => s.pocet === pocet) || null;

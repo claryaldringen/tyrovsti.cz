@@ -1,0 +1,135 @@
+// „Co se pak tkne pěších šikování bez vuzuov“: šik 100 a 500 pěších. Čistý JS.
+// Souřadnice jako jinde: čelo k +x, divák na straně −z. Šik stojí („ať se zatnú … pevně státi“).
+
+import { rng, vzoryHoufcu, PALETA_KABAT, PALETA_NOHAVICE, NEPREBARVOVAT } from "../vlckuv-heerzug/vojsko.js";
+
+export const ROZ = 1.2;                 // m mezi muži v řadě – odhad
+export const RAD = 1.4;                 // m mezi řadami – odhad
+export const JIZBA = 6;                 // m – „podál jako přes jizbu“ – odhad
+const PAVEZNIK = "pechota_halapartnik_N_paveza_stoji";   // stojí se štítem před sebou
+const SUDLICNIK = "pechota_halapartnik_M_sudlice";
+const RUCNICE = ["pechota_strelec_B_pistala_rameno_vzhuru", "pechota_strelec_C_pistala_rameno_vzhuru",
+  "pechota_strelec_L_pistala_rameno_vzhuru", "pechota_kusinik_pistala_rameno_vzhuru"];
+
+// sestava podle textu: stracence, první řada pavézníků a sudličníků, přes jizbu druhá, zbytek valný hauf
+const SESTAVY = {
+  pesi100: { n: 100, strac: 6, p1: 3, s1: 3, p2: 7, s2: 7, boky: false },
+  pesi500: { n: 500, strac: 20, p1: 10, s1: 10, p2: 15, s2: 15, boky: true },
+};
+
+// pěší kus jako ve vojsko.js; stojí → px = x
+function vyrobce(r) {
+  const kusy = [];
+  const vyber = (pole) => pole[Math.floor(r() * pole.length)];
+  const pestre = (typ) => (NEPREBARVOVAT.test(typ) ? null : {
+    kabat: r() < 0.35 ? null : vyber(PALETA_KABAT),
+    nohavice: r() < 0.35 ? null : vyber(PALETA_NOHAVICE),
+  });
+  const pesak = (typ, x, z, skupina) => {
+    x += (r() - 0.5) * 0.15; z += (r() - 0.5) * 0.15;
+    const rot = (r() - 0.5) * 0.08, s = 0.96 + 0.08 * r(), faze0 = r();
+    const k = { typ, x, y: 0, z, rot, s, faze0, barvy: pestre(typ), px: x, py: 0, pz: z, prot: rot, ujeto: 0, skupina };
+    kusy.push(k);
+    return k;
+  };
+  return { kusy, pesak, vyber };
+}
+
+export function postavPesi(klic, { rozvrh }, seed = 1490) {
+  const o = SESTAVY[klic];
+  const r = rng(seed + o.n);
+  const { kusy, pesak, vyber } = vyrobce(r);
+  const rada = (n, x, typ, skupina) => { for (let c = 0; c < n; c++) pesak(typeof typ === "function" ? typ() : typ, x, (c - (n - 1) / 2) * ROZ, skupina); };
+  const x1 = -RAD, x2 = x1 - JIZBA, x3 = x2 - RAD;
+  rada(o.p1, 0, PAVEZNIK, "pavéznici1");
+  rada(o.s1, x1, SUDLICNIK, "sudličníci1");
+  rada(o.p2, x2, PAVEZNIK, "pavéznici2");
+  rada(o.s2, x3, SUDLICNIK, "sudličníci2");
+
+  // valný hauf: zbytek v sevřeném šiku širokém jako druhá řada; u 500 „ostatek pavézníkuov ať se zastrú s boku“
+  const typyHaufu = vzoryHoufcu(rozvrh).flat().map((p) => p.typ);
+  const zbytek = o.n - o.strac - o.p1 - o.s1 - o.p2 - o.s2;
+  const w = o.p2, radBoku = o.boky ? Math.floor(zbytek / (w + 2)) : 0;
+  let vHaufu = zbytek - 2 * radBoku;
+  const xh = x3 - 2 * RAD;
+  for (let ri = 0; vHaufu > 0; ri++) {
+    const n = Math.min(w, vHaufu);
+    rada(n, xh - ri * RAD, () => vyber(typyHaufu), "hauf");
+    vHaufu -= n;
+    if (ri < radBoku) for (const strana of [-1, 1]) pesak(PAVEZNIK, xh - ri * RAD, strana * ((w - 1) / 2 * ROZ + ROZ), "boky");
+  }
+
+  // stracence s ručnicemi napřed po stranách, po dvou vedle sebe
+  const kraj = Math.max(((w - 1) / 2) * ROZ + (o.boky ? ROZ : 0), ((o.p1 - 1) / 2) * ROZ) + 2.5;
+  for (const strana of [-1, 1]) {
+    for (let i = 0; i < o.strac / 2; i++) pesak(vyber(RUCNICE), 0.5 - Math.floor(i / 2) * RAD, strana * (kraj + (i % 2) * ROZ), "stracence");
+  }
+
+  const xs = kusy.map((k) => k.x), zs = kusy.map((k) => k.z);
+  const obrys = { x0: Math.max(...xs) + 3, x1: Math.min(...xs) - 3, z0: Math.min(...zs) - 3, z1: Math.max(...zs) + 3 };
+  return { kusy, jednotky: [], obrys, sestava: o, zbytek, radBoku };
+}
+
+// šik stojí: kusy se nehýbou, kamera stojí
+export const stani = (popis) => () => ({ vlastni: true, staticke: true, ujeto: 0, popis, update() {} });
+
+const skupina = (st, jm) => st.kusy.filter((k) => k.skupina === jm);
+const stred = (ks) => ({ x: Math.max(...ks.map((k) => k.x)) + 0.5, z: ks.reduce((a, k) => a + k.z, 0) / ks.length });
+const popisky = (st, fmt) => {
+  const o = st.sestava, vlevo = skupina(st, "stracence").filter((k) => k.z < 0);
+  const L = (jm, html) => ({ html, ...stred(skupina(st, jm)) });
+  return [
+    L("pavéznici1", `<b>${o.p1} pavézníci</b> napřed`),
+    L("sudličníci1", `<b>${o.s1} sudličníci</b>`),
+    L("pavéznici2", `<b>${o.p2} pavézníků</b> přes jizbu`),
+    L("sudličníci2", `<b>${o.s2} sudličníků</b>`),
+    L("hauf", `<b>valný hauf</b> ${fmt(skupina(st, "hauf").length)}`),
+    { html: `<b>stracence</b> ${o.strac / 2} + ${o.strac / 2} s ručnicemi`, ...stred(vlevo) },
+  ];
+};
+const vypis = (st, fmt) => {
+  const o = st.sestava;
+  return [
+    `<b>Stracence:</b> ${o.strac / 2} + ${o.strac / 2} s ručnicemi napřed po stranách`,
+    `<b>Napřed:</b> ${o.p1} pavézníků, za nimi ${o.s1} sudličníků`,
+    `<b>Přes jizbu:</b> ${o.p2} pavézníků, za nimi ${o.s2} sudličníků`,
+    `<b>Valný hauf:</b> ${fmt(skupina(st, "hauf").length)} pěších${o.boky ? `, z boku ${skupina(st, "boky").length} pavézníků` : ""}`,
+    `<b>Celkem ${fmt(st.kusy.length)} pěších</b>`,
+  ];
+};
+const SPOLECNE = [
+  "Pavézky stracenců a „dříví praporečné“ (žerdě korouhví sklopené přes pavézníky) zatím bez modelu.",
+  "Vzdálenost „jako přes jizbu“ postavena 6 m, rozestup v řadě 1,2 m a mezi řadami 1,4 m – odhad. Stracence stojí po dvou vedle sebe napřed po stranách – tvar Vlček neuvádí.",
+  "Pavézníci stojí se štítem před sebou; ostatní postavy umí zatím jen chůzi, a tak stojí v kroku.",
+];
+
+export const PESI_100 = {
+  pocet: "pesi100",
+  nazev: "Pěší 100",
+  titulek: "„Když máš sto pěších zpraviti“ – pavézníci, sudličníci a stracence s ručnicemi",
+  citat: "Když máš sto pěších zpraviti, dej šest s pavézkami napřed v stracencích s ručnicemi, kdyžby ručnic neměli, ale s kušemi. Dej po nich tři pavezníky napřed a tři sudličníky za nimi; pak sedm pavézníkuov za nimi podál jako přes jizbu. Opět za nimi sudličníky; a za nimi dříví praporečné má býti pochýleno přes pavézníky, aby na ně jízdní nemohli dojíti bez škody. It. týmž obyčejem tři sta nebo čtyři sta.",
+  poznamky: [
+    ...SPOLECNE,
+    "Kolik sudličníků stojí za sedmi pavézníky, Vlček neuvádí („Opět za nimi sudličníky“) – postaveno 7, jako u 500 („tolikéž“).",
+    "Zbylých 74 pěších stojí vzadu jako valný hauf (u 500 „před valním haufem“) – jeho tvar a složení Vlček neuvádí: sevřený šik široký jako druhá řada, pěší jako v houfcích Heerzugu (odhad).",
+  ],
+  postav: (data) => postavPesi("pesi100", data),
+  pohyb: stani("Pěší stojí zaťatí, aby se jízdní o pavézy „ustrčili“."),
+  vypis, popisky,
+};
+
+export const PESI_500 = {
+  pocet: "pesi500",
+  nazev: "Pěší 500",
+  titulek: "„It. pět set týmž během“ – pavézníci, sudličníci, stracence a valný hauf",
+  citat: "It. pět set týmž během: vezmi 20 pěších v stracence s ručnicemi, nemají-li ručnic, ale s kušemi; deset pavézníkuov před valním haufem, a za nimi deset sudličníkuov; a za těmi podále přes jizbu 15 pavézníkuov, a za nimi opět tolikéž sudličníkuov, anebo s oštípy, a dřěví praporcčué holé bez praporcuov ať též přes pavézniky pochýleno jest a tuze v temi drží, pro jízdné, kdyby na pěší třeli, aby jim tím dřívím odepřeli. Než ať se nepotýkají jdúce s jízdnými, než ať se zatnú, aby se oni ustrčili a mohli pevně státi. A kdyžby již nemohli rozraziti, teprve předse na ně šikem, ažby pak jízdní prchli. A ostatek pavézníkuov ať se zastrú s boku jakž mohú. A kdyžby jízdní nemohli na ně doraziti a prchli, teprv za nimi aby hnuli. A ti střelci, kteříž budú za pavézníky, aby jim stříleli koně před potkáním i po potkání. A tak více-li bude pěších, více dávaj v stracence, tiem během jakož napřed psáno stojí.",
+  poznamky: [
+    ...SPOLECNE,
+    "Zbylých 430 pěších stojí vzadu jako valný hauf – jeho tvar a složení Vlček neuvádí: sevřený šik široký jako druhá řada, pěší jako v houfcích Heerzugu (odhad).",
+    "„A ostatek pavézníkuov ať se zastrú s boku“ – po jednom pavézníku z každé strany každé řady valného haufu; kolik jich je, Vlček neuvádí (odhad).",
+    "Kde přesně stojí „střelci, kteříž budú za pavézníky“, Vlček neuvádí – jsou ve valném haufu.",
+  ],
+  postav: (data) => postavPesi("pesi500", data),
+  pohyb: stani("Pěší stojí zaťatí, aby se jízdní o pavézy „ustrčili“."),
+  vypis, popisky,
+};

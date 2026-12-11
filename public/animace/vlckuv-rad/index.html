@@ -466,7 +466,7 @@ async function zvolSik(pocet) {
     pochod.ujeto = ujeto;                             // krajina jede dál, šik se jen přestaví
   }
   pochod.update(0);
-  document.getElementById("b_znovu").hidden = !sik.pohyb;
+  document.getElementById("b_znovu").hidden = !sik.pohyb || !!pochod.staticke;   // stojící šik nemá co opakovat
   elDeni.textContent = pochod.popis || "";
   postavPopisky();
   vypisSik();

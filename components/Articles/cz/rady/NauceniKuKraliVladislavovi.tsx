@@ -686,20 +686,21 @@ export const NauceniKuKraliVladislavovi = () => (
           pavézníkuov za nimi podál jako přes jizbu. Opět za nimi sudličníky; a
           za nimi dříví praporečné má býti pochýleno přes pavézníky, aby na ně
           jízdní nemohli dojíti bez škody. It. týmž obyčejem tři sta nebo čtyři
-          sta. It. pět set týmž během: vezmi 20 pěších v stracence s ručnicemi,
-          nemají-li ručnic, ale s kušemi; deset pavézníkuov před valním haufem,
-          a za nimi deset sudličníkuov ; a za těmi podále přes jizbu 15
-          pavézníkuov, a za nimi opět tolikéž sudličníkuov, anebo s oštípy, a
-          dřěví praporcčué holé bez praporcuov ať též přes pavézniky pochýleno
-          jest a tuze v temi drží, pro jízdné, kdyby na pěší třeli, aby jim tím
-          dřívím odepřeli. Než ať se nepotýkají jdúce s jízdnými, než ať se
-          zatnú, aby se oni ustrčili a mohli pevně státi. A kdyžby již nemohli
-          rozraziti, teprve předse na ně šikem, ažby pak jízdní prchli. A
-          ostatek pavézníkuov ať se zastrú s boku jakž mohú. A kdyžby jízdní
-          nemohli na ně doraziti a prchli, teprv za nimi aby hnuli. A ti
-          střelci, kteříž budú za pavézníky, aby jim stříleli koně před potkáním
-          i po potkání. A tak více-li bude pěších, více dávaj v stracence, tiem
-          během jakož napřed psáno stojí.
+          sta. <Animace pocet="pesi100" /> It. pět set týmž během: vezmi 20
+          pěších v stracence s ručnicemi, nemají-li ručnic, ale s kušemi; deset
+          pavézníkuov před valním haufem, a za nimi deset sudličníkuov ; a za
+          těmi podále přes jizbu 15 pavézníkuov, a za nimi opět tolikéž
+          sudličníkuov, anebo s oštípy, a dřěví praporcčué holé bez praporcuov
+          ať též přes pavézniky pochýleno jest a tuze v temi drží, pro jízdné,
+          kdyby na pěší třeli, aby jim tím dřívím odepřeli. Než ať se nepotýkají
+          jdúce s jízdnými, než ať se zatnú, aby se oni ustrčili a mohli pevně
+          státi. A kdyžby již nemohli rozraziti, teprve předse na ně šikem, ažby
+          pak jízdní prchli. A ostatek pavézníkuov ať se zastrú s boku jakž
+          mohú. A kdyžby jízdní nemohli na ně doraziti a prchli, teprv za nimi
+          aby hnuli. A ti střelci, kteříž budú za pavézníky, aby jim stříleli
+          koně před potkáním i po potkání. A tak více-li bude pěších, více dávaj
+          v stracence, tiem během jakož napřed psáno stojí.{' '}
+          <Animace pocet="pesi500" />
         </p>
         <p>
           A když máš pěších při jízdných, tehdy je šikuj s každé strany jízdného
@@ -763,20 +764,21 @@ export const NauceniKuKraliVladislavovi = () => (
           vzdálenosti jako přes místnost. Za ně opět sudličníky a za nimi dlouhá
           kopí, na kterých obvykle bývají nošeny korouhve, mají být nachýlena
           přes pavézníky, aby se k nim jízdní nedostali bez újmy. Podle stejného
-          vzorce šikuj i tři sta nebo čtyři sta pěších. Pět set pěších stejným
-          postupem: Postav 20 pěších s ručnicemi, popřípadě s kušemi, na boky,
-          10 pavezníků před hlavní voj a za ně 10 sudličníků a za ty ve
-          vzdálenosti přes místnost 15 pavezníků a za ně opět stejné množství
-          sudličníků nebo kopiníků a korouhevní kopí bez korouhví ať jsou
-          nachýlena přes pavézníky a pevně zaražena do země, aby jimi bylo možno
-          odrážet výpady jízdy. Ale ať nevyráží bojovat s jízdou, nýbrž ať stojí
-          na místě aby se o ně jízda rozbila. A když už vás jízda nebude moci
-          rozrazit, teprve potom proti ní v šiku vyražte aby se jezdci dali na
-          útěk. A zbylí pavézníci ať se zakryjí z boku jak mohou. A když už
-          budou jezdci na útěku a nebudou je moci ohrozit, teprve potom ať se za
-          nimi vydají. A ti střelci, kteří budou za pavézníky ať střílí těm
-          jezdcům na koně před střetem i po střetu. A když bude více pěších, víc
-          jich umísti na boky stejným postupem jako bylo popsáno výše.
+          vzorce šikuj i tři sta nebo čtyři sta pěších.{' '}
+          <Animace pocet="pesi100" /> Pět set pěších stejným postupem: Postav 20
+          pěších s ručnicemi, popřípadě s kušemi, na boky, 10 pavezníků před
+          hlavní voj a za ně 10 sudličníků a za ty ve vzdálenosti přes místnost
+          15 pavezníků a za ně opět stejné množství sudličníků nebo kopiníků a
+          korouhevní kopí bez korouhví ať jsou nachýlena přes pavézníky a pevně
+          zaražena do země, aby jimi bylo možno odrážet výpady jízdy. Ale ať
+          nevyráží bojovat s jízdou, nýbrž ať stojí na místě aby se o ně jízda
+          rozbila. A když už vás jízda nebude moci rozrazit, teprve potom proti
+          ní v šiku vyražte aby se jezdci dali na útěk. A zbylí pavézníci ať se
+          zakryjí z boku jak mohou. A když už budou jezdci na útěku a nebudou je
+          moci ohrozit, teprve potom ať se za nimi vydají. A ti střelci, kteří
+          budou za pavézníky ať střílí těm jezdcům na koně před střetem i po
+          střetu. A když bude více pěších, víc jich umísti na boky stejným
+          postupem jako bylo popsáno výše. <Animace pocet="pesi500" />
         </p>
         <p>
           Pokud máš pěší s jízdními, tak je šikuj z každé strany jízdního voje
