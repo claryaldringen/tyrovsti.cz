@@ -36,7 +36,7 @@
   #panel h1 b { color: var(--zvyrazneni); font-weight: normal; }
   #panel .hlava { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
   #panel #b_sbalit { font-size: 13px; padding: 0 8px; }
-  #panel.sbaleny .podtitul, #panel.sbaleny .radek, #panel.sbaleny #autori, #panel.sbaleny #popis { display: none; }
+  #panel.sbaleny .podtitul, #panel.sbaleny .radek, #panel.sbaleny #autori, #panel.sbaleny #popis, #panel.sbaleny #napoveda { display: none; }
   #panel .podtitul, #autori, #stav { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   #panel .podtitul { font-size: 12px; font-style: italic; color: var(--sepie); }
   #panel .radek { display: flex; flex-wrap: wrap; gap: 4px; }
@@ -47,7 +47,9 @@
   #panel button:focus-visible { outline: 2px solid var(--zvyrazneni); outline-offset: 1px; }
   #panel button.aktivni { background: var(--tlacitko-aktivni); }
   #popis { font-size: 13.5px; line-height: 1.3; margin: 0; }
-  #autori { font-size: 10.5px; color: var(--sepie); }
+  #autori, #napoveda { font-size: 10.5px; color: var(--sepie); }
+  #napoveda { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-style: italic; }
+  @media (pointer: coarse) { #napoveda { display: none; } }
   #autori a, #popis a { color: inherit; }
   #stav { font-size: 10.5px; color: var(--sepie); font-family: var(--pismo-data); font-variant-numeric: tabular-nums; }
   #nacitani { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); background: var(--pergamen);
@@ -81,6 +83,7 @@
     <button id="b_pauza">Pauza</button>
   </div>
   <p id="popis"></p>
+  <div id="napoveda">Posun: dva prsty nebo pravé tlačítko · přiblížení: sevření prstů nebo kolečko · otáčení: tah</div>
   <div id="autori">Text: <a href="/ceske-vojenske-rady-a-spisy#vaclava-vlcka-z-cenova-nauceni-ku-krali-vladislavi-kterak-se-maji-sikovati-jizdni-pesi-i-vozy" target="_blank" rel="noopener">Naučení ku králi Vladislavovi</a> · vozy a postavy z <a href="/heerzug" target="_blank" rel="noopener">Heerzugu</a> · krajina z <a href="https://play0ad.com/" target="_blank" rel="noopener">0 A.D.</a> © Wildfire Games, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a></div>
   <div id="stav"></div>
 </div>
@@ -120,6 +123,44 @@ controls.enableDamping = true;
 controls.maxPolarAngle = Math.PI * 0.497;
 controls.minDistance = 4;
 controls.maxDistance = 6000;
+
+// touchpad jako mapa (Martin, Mac): tah dvěma prsty posouvá po zemi, sevření prstů přibližuje. OrbitControls by tah
+// dvěma prsty bral jako kolečko (přiblížení). Myš zůstává: kolečko přibližuje, pravé tlačítko posouvá. Touchpad se
+// pozná podle vodorovného posunu nebo jemného kroku (kolečko myši jde po násobcích 120) a pak už platí do konce.
+let touchpad = false, gesto = false;
+const _vpravo = new THREE.Vector3(), _vpred = new THREE.Vector3(), _posun = new THREE.Vector3();
+function posunout(dx, dy) {                        // dx, dy v pixelech obrazovky; obsah jde s prsty
+  const metruNaPixel = (2 * camera.position.distanceTo(controls.target) * Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2)) / innerHeight;
+  _vpravo.setFromMatrixColumn(camera.matrixWorld, 0).setY(0).normalize();
+  _vpred.crossVectors(camera.up, _vpravo).normalize();   // vodorovně „do obrazu“, funguje i při pohledu shora
+  // šikmý pohled zkracuje zem ve směru do obrazu – dopředu se jde víc, aby zem jela s prsty
+  const sklon = Math.max(0.25, (camera.position.y - controls.target.y) / camera.position.distanceTo(controls.target));
+  _posun.copy(_vpravo).multiplyScalar(dx * metruNaPixel).addScaledVector(_vpred, (-dy * metruNaPixel) / sklon);
+  camera.position.add(_posun);
+  controls.target.add(_posun);
+}
+function priblizit(f) {                            // f < 1 blíž, f > 1 dál
+  const d = camera.position.distanceTo(controls.target);
+  const nova = THREE.MathUtils.clamp(d * f, controls.minDistance, controls.maxDistance);
+  camera.position.sub(controls.target).multiplyScalar(nova / d).add(controls.target);
+}
+addEventListener("wheel", (e) => {
+  if (e.target !== renderer.domElement) return;
+  if (gesto) { e.preventDefault(); e.stopImmediatePropagation(); return; }   // Safari: sevření řeší gesturechange
+  if (e.ctrlKey) return;                           // sevření prstů v Chrome a Firefoxu → přiblížení v OrbitControls
+  if (!touchpad) {
+    touchpad = e.deltaX !== 0 || (e.wheelDeltaY !== undefined ? e.wheelDeltaY % 120 !== 0 : e.deltaMode === 0 && !Number.isInteger(e.deltaY));
+  }
+  if (!touchpad) return;
+  e.preventDefault();
+  e.stopImmediatePropagation();
+  const k = e.deltaMode === 1 ? 16 : 1;            // řádky → pixely
+  posunout(e.deltaX * k, e.deltaY * k);
+}, { capture: true, passive: false });
+let gesto0 = 1;                                    // Safari posílá sevření prstů jako gesture*, ne jako kolečko
+renderer.domElement.addEventListener("gesturestart", (e) => { e.preventDefault(); gesto = true; gesto0 = e.scale; });
+renderer.domElement.addEventListener("gesturechange", (e) => { e.preventDefault(); priblizit(gesto0 / e.scale); gesto0 = e.scale; });
+renderer.domElement.addEventListener("gestureend", (e) => { e.preventDefault(); gesto = false; });
 
 scene.add(new THREE.AmbientLight(new THREE.Color(...P0.okoli), Math.PI));
 const slunce = new THREE.DirectionalLight(new THREE.Color(...P0.slunce), Math.PI);
