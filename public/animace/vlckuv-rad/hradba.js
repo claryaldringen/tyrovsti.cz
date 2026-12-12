@@ -35,11 +35,11 @@ export const RADY = [
   { jm: "krajní pravá", z: W2, vozu: 300, druh: "delovy", posun: 0 },
 ];
 const OBLOUK = 8;                                         // m – poloměr zatáčky v rohu
-const XR = OBLOUK + 8, XRP = XR - 25;                     // roh předku hradby (krajní čela v x = 0) a placu
+const XR = OBLOUK + 8;                                    // roh předku hradby (krajní čela v x = 0)
 const S_POTAHEM = 10.5;                                   // m – kam vůz dojede se zápřahem (koně až k zádi vozu před ním)
 // Martin 2026-12-12: v kroku jako pochod v „Haufech u vozů“, zapřažené vozy v pochodových rozestupech (R) a k vozu
 // před sebou dojedou, až ten stojí; celé zavření trvá skoro hodinu, zrychlit jde tlačítkem
-const V_JIZDA = RYCHLOST, V_KONE = RYCHLOST, V_TLAK = 0.7; // m/s
+const V_JIZDA = RYCHLOST, V_KONE = RYCHLOST, V_TLAK = RYCHLOST; // m/s
 const T_VYPREZ = 3, T_LIDE = 3;                           // s – vypřažení, přeskupení lidí
 const T_STOJI = 6, T_HAUFCI = 20, T_HOTOVO = 10, T_KOPACI = 30;
 const TELO = 5.3;                                         // m – střed spřežení před počátkem modelu (koně x 3,3–7,3)
@@ -90,18 +90,52 @@ function kruh(Z, korba, predni, zadni, xr) {
   while (vSobe(xz)) xz -= 0.01;
   return { s, xr, xz, R: Rv, predni, zadni };
 }
-const KRUH = { krajni: kruh(W2, KORBA.delovy, 250, 50, XR), prostredni: kruh(ZM, KORBA.proutenny, 180, 20, XRP) };
-const XZ = KRUH.krajni.xz, XZP = KRUH.prostredni.xz;      // roh zadku hradby a placu
+const KRUH_K = kruh(W2, KORBA.delovy, 250, 50, XR), XZ = KRUH_K.xz;   // roh zadku hradby
+// Martin 2026-12-12: plac leží uprostřed hradby – prostřední řady zastaví včas
+const XRP = (XR + XZ - kruh(ZM, KORBA.proutenny, 180, 20, 0).xz) / 2;
+const KRUH = { krajni: KRUH_K, prostredni: kruh(ZM, KORBA.proutenny, 180, 20, XRP) };
+const XZP = KRUH.prostredni.xz;                           // roh předku a zadku placu
 // cesty koní na plac (|z|, vlevo se zrcadlí): stání v uličce mezi krajní a prostřední řadou, dvě stezky uličkou
 // dozadu, kolem posledního vozu boku placu (před čekajícím zadkem placu) a otevřeným zadkem dovnitř
-const P = [ZM + 26, ZM + 21];                             // stezky uličkou (0 vnější, 1 vnitřní)
-const XC = [XZP - 14.5, XZP - 9];                         // kde stezky zahnou dovnitř
-const WK = [ZM - 15.3, ZM - 11.8];                        // stezky placem dopředu (po zahnutí se pořadí prohodí)
-const FS = [ZM + 36, ZM + 42];                            // stání koní od předku hradby (vzadu v uličce)
+// Martin 2026-12-12: koně od předku projdou středem čela placu, dokud je otevřené (prostřední řady čekají před
+// rohem placu); koně od boků projdou mezerou mezi odpovídajícími placními vozy a teprve pak se placní vozy přitlačí;
+// koně od zadku a z boku za placem jdou otevřeným zadkem placu (kolem posledního vozu boku placu)
+const XA = XR - 13, CWA = 17.5;                           // chodba mezi předky a stezka placem od čela
+const DRZET_CELA = -12;                                   // m – kde čeká čelo prostředních řad (před obloukem rohu)
+const P1 = ZM + 21, XC1 = XZP - 9;                        // stezka uličkou zezadu a kde zahne do zadní chodby
+const WK = [ZM - 15.3, ZM - 11.8];                        // stezky zadní chodbou (0 od zadku a brány, 1 z uličky)
+const LAT = [XZP + 6, XZP + 9];                          // kde stezky zadní chodbou zahnou na plac
 const SW = (W2 + ZM) / 2;                                 // stání koní od boku (±4 m)
 const XRW = XZ + 20, XRL = XZ + 25;                       // stání a stezka koní od zadku hradby
-const SLOUPCU = 12;                                       // na placu: řady po 20 m, sloupce po 3,5 m od |z| = 21,5
-const naPlac = (j) => [XRP - 22 - 20 * Math.floor(j / SLOUPCU), 21.5 + 3.5 * (j % SLOUPCU)];
+// Martin 2026-12-12: koně na placu ve stádu, ne v řadách. Místa na placu: náhodně, aspoň 4,8 m od sebe (spřežení
+// se může otočit, jak chce); koně od předku u čela placu, od boků podél boků, od zadku vzadu, koně jízdních uprostřed
+const STADO_J = { x: XRP - 72, a: 50, b: 14 };            // koně jízdních s pacholaty (elipsa)
+const HAUF_PRED = XRP - 134, HAUF_ZAD = XZP + 88;         // čela haufců na placu (hloubka asi 48 m)
+const EA = [XRP + 4, CWA];                                // kudy koně od předku vejdou čelem placu (|z|)
+const MC = [XZP + 12, 40];                                // kudy koně od zadku vejdou na plac (|z|)
+const STRED_A = [XRP - 60, 30], STRED_C = [XZP + 125, 30];
+function mistaNaPlacu(sg) {
+  const r = rng(sg > 0 ? 1597 : 1493), MIN = 4.8, body = [], mriz = new Map();
+  const x0 = XZP + 20, x1 = XRP - 6, z0 = 2, z1 = ZM - 5;
+  const zakazane = (x, z) => ((x - STADO_J.x) / (STADO_J.a + 3)) ** 2 + (z / (STADO_J.b + 3)) ** 2 < 1
+    || (z < 16.3 && ((x < HAUF_PRED + 9 && x > HAUF_PRED - 51) || (x < HAUF_ZAD + 9 && x > HAUF_ZAD - 51)));
+  for (let n = 0; n < 150000; n++) {
+    const x = x0 + r() * (x1 - x0), z = z0 + r() * (z1 - z0), i = Math.floor(x / MIN), k = Math.floor(z / MIN);
+    if (zakazane(x, z)) continue;
+    let ok = true;
+    for (let a = -1; a <= 1 && ok; a++) for (let b = -1; b <= 1 && ok; b++) for (const p of mriz.get(`${i + a},${k + b}`) || []) if ((p.x - x) ** 2 + (p.az - z) ** 2 < MIN * MIN) { ok = false; break; }
+    if (!ok) continue;
+    const p = { x, z: sg * z, az: z, volne: true }, kl = `${i},${k}`;
+    body.push(p);
+    if (!mriz.has(kl)) mriz.set(kl, []);
+    mriz.get(kl).push(p);
+  }
+  const druh = (p) => (p.x > XRP - 18 ? "D" : p.az > ZM - 8 ? null : p.az >= ZM - 31 ? (p.x >= XZP + 60 ? "B" : null) : p.az > ZM - 33.5 ? null : p.x > XRP - 170 ? "A" : p.x >= XZP + 75 ? "C" : null);
+  const o = { A: [], B: [], C: [], D: [] };
+  for (const p of body) { const d = druh(p); if (d) o[d].push(p); }
+  return o;
+}
+const nahoda = (n) => (((n * 9301 + 49297) % 233280) / 233280);   // stálá „náhoda“ podle čísla
 
 // trasa spřežení: časované body (střed koní), natočení podle směru, otáčí se plynule
 class Trasa {
@@ -162,15 +196,16 @@ class Zavirani {
       if (!w.krajni && w.i >= P0 + NA_PLACU) { w.brana = true; w.pre = DRZET - R * (w.i - P0 - NA_PLACU); }
     });
     const V = this.vozy.filter(Boolean);
-    // vůz jede v kroku za předchozím v pochodovém rozestupu; když předchozího vypřahají a tlačí, dojede až k němu
+    // vůz jede v kroku za předchozím v pochodovém rozestupu; když předchozího začnou tlačit, dojede až k němu
     const volne = (w, t) => (w.tRel !== undefined && t >= w.tRel ? w.sRel + V_JIZDA * (t - w.tRel) : w.s0 + V_JIZDA * (t - t2));
     const plan = (w) => {
       const p = w.pred;
       let tU = w.tRel !== undefined ? w.tRel + (w.pre - w.sRel) / V_JIZDA : t2 + (w.pre - w.s0) / V_JIZDA;
       if (p && p.roh === w.roh) {
-        w.sDoj = Math.min(volne(w, p.tU), w.pre, p.pre - R);
-        const tTlak = w.pre + S_POTAHEM <= p.pre ? p.tU : p.tTlak + (w.pre + S_POTAHEM - p.pre) / V_TLAK;
-        tU = Math.max(tU, p.tU + (w.pre - w.sDoj) / V_JIZDA, tTlak);
+        w.tDoj = p.tTlak - T_VYPREZ;
+        w.sDoj = Math.min(volne(w, w.tDoj), w.pre, p.pre - R, w.drzet ?? Infinity);
+        const tTlak = w.pre + S_POTAHEM <= p.pre ? w.tDoj : p.tTlak + (w.pre + S_POTAHEM - p.pre) / V_TLAK;
+        tU = Math.max(tU, w.tDoj + (w.pre - w.sDoj) / V_JIZDA, tTlak);
       }
       w.tU = tU;
       w.tTlak = w.tU + T_VYPREZ;                          // odkdy ho tlačí lidé
@@ -182,10 +217,7 @@ class Zavirani {
       w.tRel = tRel;
       w.sRel = Math.min(w.s0 + V_JIZDA * (tRel - t2), w.pre, xp - (w.roh - OBLOUK) - R);
     };
-    for (const rada of this.rady) for (const w of rada) {
-      if (!w.predni && w.pred.predni) zaBokem(w, w.pred.tFin);
-      plan(w);
-    }
+    for (const rada of this.rady) for (const w of rada) if (w.krajni && w.predni) plan(w);   // krajní řady: předek a bok
 
     // --- koně ---------------------------------------------------------------------------------------------------
     // spřežení se vypřáhne, jakmile vůz dojede se zápřahem; trasa jde od středu koní před vozem
@@ -193,91 +225,164 @@ class Zavirani {
       const [x, z, th] = this.pozNaDraze(w, w.pre + TELO);   // koně jdou po dráze před vozem
       return new Trasa(w.tU + T_VYPREZ / 2, x, z, th);
     };
-    const prostredni = V.filter((w) => !w.krajni && w.predni), boky = prostredni.filter((w) => w.sFin < 0);
-    // prostřední řady: koně rovnou dovnitř placu – od předku dvě řady za předkem, od boků podél boku
-    const bx = boky.map((w) => this.pozNaDraze(w, w.sFin)[0]), bx0 = Math.min(...bx), bx1 = Math.max(...bx);
-    for (const w of prostredni) {
-      const tr = vypreh(w), rad = w.i % 2, b = tr.posledni;   // napřed kolmo od řady, ať nezavadí o sousední vůz
-      if (w.sFin >= 0) tr.jdi(b.x, w.sg * Math.min(Math.abs(b.z), ZM - 4)).jdi(XRP - 6, w.sg * Math.min(Math.abs(b.z), ZM - 4)).jdi(XRP - (rad ? 13.5 : 9), w.sg * (2 + 3.2 * w.i)).hotovo(Math.PI);
-      else {
-        const xf = this.pozNaDraze(w, w.sFin)[0], x = XZP + 12 + ((xf - bx0) * (XRP - 8 - XZP - 12)) / (bx1 - bx0);   // vždy před koňmi
-        tr.jdi(b.x, w.sg * (ZM - 4.5)).jdi(x, w.sg * (ZM - (rad ? 5.3 : 8.3))).hotovo(0);
-      }
-      w.trasa = tr;
-    }
-    // krajní řady: koně počkají v uličce (od předku vzadu u placu, od boku u svého vozu, od zadku za zadkem placu)
-    // a pak jdou na plac
-    const krajni = V.filter((w) => w.krajni || w.brana), bk = krajni.filter((w) => w.krajni && w.predni && w.sFin < 0);
-    const kx = bk.map((w) => this.pozNaDraze(w, w.sFin)[0]), kx0 = Math.min(...kx), kx1 = Math.max(...kx);
+    const dt = ROZ_TYMU / V_KONE, xVozu = (w) => this.pozNaDraze(w, w.sFin)[0];
+    // místa na placu (stádo); spřežení dostane volné místo, k němuž od vstupu vede cesta, kde nikdo nestojí
+    const mista = { [-1]: mistaNaPlacu(-1), [1]: mistaNaPlacu(1) };
+    const odUsecky = (q, ax, az, bx, bz) => {
+      const dx = bx - ax, dz = bz - az, u = Math.max(0, Math.min(1, ((q.x - ax) * dx + (q.z - az) * dz) / (dx * dx + dz * dz || 1)));
+      return Math.hypot(q.x - ax - u * dx, q.z - az - u * dz);
+    };
+    const vyber = (pole, cx, cz, gx, gz) => {
+      const kand = pole.filter((p) => p.volne).sort((a, b) => Math.hypot(a.x - cx, a.z - cz) - Math.hypot(b.x - cx, b.z - cz));
+      const p = kand.slice(0, 15).find((p) => pole.every((q) => q.volne || q === p || odUsecky(q, gx, gz, p.x, p.z) >= 4)) || kand[0];
+      p.volne = false;
+      return p;
+    };
+    // stádo: n volných míst nejblíž středu; obsazují se od nejvzdálenějšího od vstupu
+    const stado = (pole, n, [cx, cz], [ex, ez], sg) => pole.filter((p) => p.volne)
+      .sort((a, b) => Math.hypot(a.x - cx, a.z - sg * cz) - Math.hypot(b.x - cx, b.z - sg * cz)).slice(0, n)
+      .sort((a, b) => Math.hypot(b.x - ex, b.z - sg * ez) - Math.hypot(a.x - ex, a.z - sg * ez));
+    const naMisto = (tr, p, w) => { p.volne = false; tr.jdi(p.x, p.z).hotovo(tr.posledni.th + (nahoda(w.n) - 0.5) * 1.6); };
+    // mezery v boku placu: placní vůz dojede k předchozímu jen se zápřahem; mezerou (kde bude stát) projdou koně
+    const KP = KRUH.prostredni, stredMezery = (k) => XRP - OBLOUK + KP.s[k - 1] - S_POTAHEM / 2;
+    const MEZ0 = KP.s.findIndex((s) => s < 0), MEZ1 = KP.predni - 5;   // u zadního rohu jen vlastní koně placních vozů
+    const mezery = new Map();                             // `${sg}|${k}` → { x, vnejsi: [krajní vozy] }
+    for (const sg of [-1, 1]) for (let k = MEZ0; k <= MEZ1; k++) mezery.set(`${sg}|${k}`, { x: stredMezery(k), vnejsi: [] });
+    const krajni = V.filter((w) => w.krajni);
+    const A = [], C = [];                                  // koně čelem placu / zadkem placu
     for (const w of krajni) {
-      const tr = (w.trasa = vypreh(w)), b = tr.posledni;
-      if (w.brana) { w.cesta = "brana"; tr.jdi(b.x, w.sg * (ZM - 5)); }   // koně brány počkají vedle vozu
-      else if (!w.predni) { w.cesta = "zadek"; tr.jdi(XZ + 7, w.sg * Math.min(Math.abs(b.z), W2 - 4.8)).jdi(XRW, tr.posledni.z); }   // z rohu šikmo dovnitř
-      else if (w.sFin >= 0) {                             // od předku: uličkou mezi předky dozadu
-        const f = w.i % 2, x = XZP + 12 + 7 * Math.floor(w.i / 2);
-        w.cesta = "ulicka";
-        const z1 = w.sg * Math.min(Math.abs(b.z), W2 - 4);          // z oblouku napřed dovnitř, ne proti vozům boku
-        tr.jdi(b.x, z1).jdi(XR - 13, z1).jdi(XR - 13, w.sg * FS[f]).jdi(x, w.sg * FS[f]);
-      } else {
-        const xf = this.pozNaDraze(w, w.sFin)[0], x = XZ + 32 + ((xf - kx0) * (kx1 - XZ - 32)) / (kx1 - kx0);
-        w.cesta = "ulicka";
-        tr.jdi(b.x, w.sg * (W2 - 4.5)).jdi(x, w.sg * (SW + (w.i % 2 ? 4 : -4)));
-      }
-      w.pripraven = tr.konec;
+      if (!w.predni) { C.push(w); w.cesta = "zadek"; continue; }
+      if (w.sFin >= 0) { A.push(w); continue; }
+      const x = xVozu(w);
+      let nej = null;
+      for (let k = MEZ0; k <= MEZ1; k++) { const m = mezery.get(`${w.sg}|${k}`); if (!nej || Math.abs(m.x - x) < Math.abs(nej.x - x)) nej = m; }
+      if (Math.abs(nej.x - x) <= 3) { nej.vnejsi.push(w); w.cesta = "bok"; }
+      else if (x > nej.x) A.push(w);
+      else { C.push(w); w.cesta = "ulicka"; }
     }
-    // proud na plac: zadek placu je otevřený, až stojí poslední vůz boku placu a zadek placu čeká za rohem
+    // A: koně od předku a od boku před placem jdou otevřeným čelem placu dovnitř (prostřední řady čekají)
+    let tA = 0;
+    for (const sg of [-1, 1]) {
+      const k = A.filter((w) => w.sg === sg).map((w) => {
+        const tr = (w.trasa = vypreh(w)), b = tr.posledni;
+        if (w.sFin >= 0) { const z1 = sg * Math.min(Math.abs(b.z), W2 - 4); tr.jdi(b.x, z1).jdi(XA, z1); }   // z oblouku napřed dovnitř, pak za předek
+        else tr.jdi(b.x, sg * (W2 - 4.5));                  // od boku napřed dovnitř
+        const c = tr.posledni;
+        return { w, d: Math.hypot(EA[0] - c.x, sg * EA[1] - c.z), r: tr.konec };
+      }).sort((a, b) => a.r + a.d / V_KONE - (b.r + b.d / V_KONE));
+      const cile = stado(mista[sg].A, k.length, STRED_A, EA, sg);
+      let volno = 0;
+      k.forEach((o, j) => {
+        const m = Math.max(o.r + o.d / V_KONE, volno);
+        volno = m + dt;
+        naMisto(o.w.trasa.cekej(m - o.d / V_KONE).jdi(EA[0], sg * EA[1]), cile[j], o.w);
+        tA = Math.max(tA, m + (EA[0] - (XRP - 12)) / V_KONE);
+      });
+    }
+    this.tA = tA += 1;
+    // prostřední řady čekají před rohem placu, dokud koně od předku neprojdou čelem placu
+    for (const rada of this.rady) {
+      if (rada[0].krajni) continue;
+      const h = rada[0];
+      h.drzet = DRZET_CELA;
+      h.sRel = Math.min(volne(h, tA), h.pre, DRZET_CELA); h.tRel = tA;
+      for (const w of rada) {
+        if (!w.predni && w.pred.predni) zaBokem(w, w.pred.tFin);
+        plan(w);
+        if (!w.predni || w.sFin >= 0) continue;
+        // boční placní vůz: vlastní koně dovnitř, pak mezerou koně krajního vozu, teprve pak ho lidé přitlačí
+        const m = mezery.get(`${w.sg}|${w.i}`), xg = m ? m.x : this.pozNaDraze(w, w.pre + TELO)[0], vn = m ? m.vnejsi : [];
+        const zg = w.sg * (ZM - 3), pole = mista[w.sg].B;
+        const tr = (w.trasa = vypreh(w)), b = tr.posledni;
+        tr.jdi(xg, b.z).jdi(xg, zg);
+        naMisto(tr, vyber(pole, xg, w.sg * (ZM - 16), xg, zg), w);
+        // koně krajního vozu přijdou před mezeru, jakmile z ní vlastní koně vykročí; vůz se tlačí, až projdou
+        let tVolno = w.tU + 2;
+        const PRED = ZM + 3, ZA = ZM - 3.4;               // před mezerou; za ní (celí koně za vozy)
+        for (const o of vn) {
+          const t = (o.trasa = vypreh(o)), c = t.posledni, zc = w.sg * (SW + (w.i % 2 ? 4 : -4)), dE = Math.abs(Math.abs(zc) - PRED);
+          t.jdi(c.x, o.sg * (W2 - 4.5)).jdi(xg, zc);         // počká v uličce naproti mezeře
+          const tE = Math.max(t.konec + dE / V_KONE, tVolno);
+          t.cekej(tE - dE / V_KONE).jdi(xg, w.sg * PRED).jdi(xg, zg);
+          naMisto(t, vyber(pole, xg, w.sg * (ZM - 9), xg, zg), o);
+          tVolno = tE + dt;
+          w.tTlak = Math.max(w.tTlak, tE + (PRED - ZA) / V_KONE + 1);
+        }
+        w.tFin = w.tTlak + (w.sFin - w.pre) / V_TLAK;
+      }
+    }
+    // zadek hradby se zavře, až je celá kolona prostředních řad uvnitř (brána placu stojí za rohem placu)
+    const tUvnitr = Math.max(...V.filter((w) => w.brana).map((w) => w.tU)) + 5;
+    for (const rada of this.rady) for (const w of rada) {
+      if (!w.krajni || w.predni) continue;
+      if (w.pred.predni) zaBokem(w, Math.max(w.pred.tFin, tUvnitr));
+      plan(w);
+    }
+    // koně od předku placu: kousek za předek placu
+    for (const w of V.filter((w) => !w.krajni && w.predni && w.sFin >= 0)) {
+      const tr = (w.trasa = vypreh(w)), b = tr.posledni, z1 = w.sg * Math.min(Math.abs(b.z), ZM - 4);   // napřed kolmo od řady
+      tr.jdi(b.x, z1).jdi(XRP - 6, z1);
+      naMisto(tr, vyber(mista[w.sg].D, XRP - 12, w.sg * (2 + 3.2 * w.i), XRP - 6, z1), w);
+    }
+    // C: koně od boku hradby za placem, od zadku hradby a od brány placu jdou otevřeným zadkem placu dozadu
+    const kx = C.filter((w) => w.cesta === "ulicka").map(xVozu), kx0 = Math.min(...kx), kx1 = Math.max(...kx);
+    for (const w of C) {
+      const tr = (w.trasa = vypreh(w)), b = tr.posledni;
+      if (w.cesta === "zadek") tr.jdi(XZ + 7, w.sg * Math.min(Math.abs(b.z), W2 - 4.8)).jdi(XRW, tr.posledni.z);   // z rohu šikmo dovnitř
+      else { const x = XZ + 32 + ((xVozu(w) - kx0) * (XZP - 20 - XZ - 32)) / Math.max(1, kx1 - kx0); tr.jdi(b.x, w.sg * (W2 - 4.5)).jdi(x, w.sg * (SW + (w.i % 2 ? 4 : -4))); }
+    }
+    for (const w of V.filter((w) => w.brana)) { const tr = (w.trasa = vypreh(w)); tr.jdi(tr.posledni.x, w.sg * (ZM - 5)); w.cesta = "brana"; C.push(w); }
+    // zadek placu je otevřený, až stojí poslední vůz zadku placu před bránou a brána čeká za rohem
     let tBrana = 0;
     for (const w of V) if (!w.krajni && (w.i === P0 + NA_PLACU - 1 || w.brana)) tBrana = Math.max(tBrana, w.brana ? w.tU : w.tFin);
     this.tBrana = tBrana += 0.2;
-    const dt = ROZ_TYMU / V_KONE;
     let tZavrit = tBrana;
     for (const sg of [-1, 1]) {
-      // vzdálenost od stání po místo, kde se stezka f stáčí do placu
-      const k = krajni.filter((w) => w.sg === sg).map((w) => {
-        const b = w.trasa.posledni, az = Math.abs(b.z), d = [];
-        if (w.cesta === "zadek") d[0] = (XRL - XRW) + Math.abs(az - WK[0]) + (XC[0] - XRL);
-        else if (w.cesta === "brana") d[0] = Math.abs(az - WK[0]) + (XC[0] - b.x);
-        else for (const f of b.x > XC[1] + 1 ? [0, 1] : [0]) d[f] = Math.abs(az - P[f]) + Math.abs(b.x - XC[f]) + (P[f] - WK[f]);
-        return { w, d };
-      }).sort((a, b) => a.w.pripraven + a.d[0] / V_KONE - (b.w.pripraven + b.d[0] / V_KONE));
-      const volno = [tBrana, tBrana + dt / 2];
-      for (const o of k) {
-        let nej = null;
-        o.d.forEach((d, f) => { if (d === undefined) return; const m = Math.max(o.w.pripraven + d / V_KONE, volno[f]); if (!nej || m < nej.m) nej = { m, f }; });
-        Object.assign(o, nej);
-        volno[o.f] = o.m + dt;
-      }
-      k.sort((a, b) => a.m - b.m).forEach((o, j) => {
-        const { w, f } = o, tr = w.trasa, b = tr.posledni, [xt, zt] = naPlac(j);
-        tr.cekej(o.m - o.d[f] / V_KONE);
+      const zp = V.filter((w) => !w.krajni && !w.predni && !w.brana && w.sg === sg).sort((a, b) => a.tU - b.tU);
+      const kC = C.filter((w) => w.sg === sg).map((w) => {
+        const b = w.trasa.posledni, az = Math.abs(b.z), f = w.cesta === "ulicka" ? 1 : 0, kM = Math.hypot(MC[0] - LAT[f], MC[1] - WK[f]);
+        const d = w.cesta === "zadek" ? (XRL - XRW) + Math.abs(az - WK[0]) + (LAT[0] - XRL) + kM
+          : w.cesta === "brana" ? Math.abs(az - WK[0]) + (LAT[0] - b.x) + kM
+          : Math.abs(az - P1) + (XC1 - b.x) + (P1 - WK[1]) + (LAT[1] - XC1) + kM;
+        return { w, f, d, r: w.trasa.konec };
+      }).sort((a, b) => a.r + a.d / V_KONE - (b.r + b.d / V_KONE));
+      const cile = stado(mista[sg].C, zp.length + kC.length, STRED_C, MC, sg);
+      // koně zadku placu (stojí dřív) na nejvzdálenější místa
+      zp.forEach((w, j) => {
+        const tr = (w.trasa = vypreh(w)), b = tr.posledni, z1 = sg * Math.min(Math.abs(b.z), ZM - 3.05);
+        tr.jdi(XZP + 12, z1).jdi(MC[0], sg * MC[1]);
+        naMisto(tr, cile[j], w);
+      });
+      // jeden proud vstupem na plac: od boku uličkou zezadu (stezka 1), od zadku a od brány zadní chodbou (stezka 0)
+      // přes linii boku placu (za posledním vozem boku) a zadku placu smějí až po tBrana: od tam ke vstupu ~65 m
+      let volno = tBrana + 65 / V_KONE;
+      for (const o of kC) { o.m = Math.max(o.r + o.d / V_KONE, volno); volno = o.m + dt; }
+      kC.sort((a, b) => a.m - b.m).forEach((o, j) => {
+        const { w, f } = o, tr = w.trasa, b = tr.posledni;
+        tr.cekej(o.m - o.d / V_KONE);
         if (w.cesta === "zadek") tr.jdi(XRL, b.z).jdi(XRL, sg * WK[0]);
         else if (w.cesta === "brana") tr.jdi(b.x, sg * WK[0]);
-        else tr.jdi(b.x, sg * P[f]).jdi(XC[f], sg * P[f]).jdi(XC[f], sg * WK[f]);
-        tr.jdi(xt - 3.5, sg * WK[f]).jdi(xt - 3.5, sg * zt).jdi(xt, sg * zt).hotovo(0);
+        else tr.jdi(b.x, sg * P1).jdi(XC1, sg * P1).jdi(XC1, sg * WK[1]);
+        tr.jdi(LAT[f], sg * WK[f]).jdi(MC[0], sg * MC[1]);
+        naMisto(tr, cile[zp.length + j], w);
         tZavrit = Math.max(tZavrit, tr.prechod(XZP + 8));
       });
     }
     // brána placu: až jsou koně uvnitř, lidé dotlačí její vozy (všechny naráz, v rozestupech) a zavřou plac
     this.tZavrit = tZavrit += 0.5;
     for (const w of V) if (w.brana) { w.tTlak = tZavrit; w.tFin = tZavrit + (w.sFin - w.pre) / V_TLAK; }
-    // koně od zadku placu do zadní části placu
-    for (const w of V.filter((w) => !w.krajni && !w.predni && !w.brana)) {
-      const tr = (w.trasa = vypreh(w)), b = tr.posledni, j = w.i - P0;
-      const xt = XZP + 31 - 6 * Math.floor(j / 6), zt = w.sg * (2 + 3.5 * (j % 6));
-      const z1 = w.sg * Math.min(Math.abs(b.z), ZM - 3.05);         // z rohu šikmo dovnitř
-      tr.jdi(XZP + 7, z1).jdi(XZP + 7, zt).jdi(xt, zt).hotovo(0);
-    }
     this.tKone = Math.max(...V.map((w) => w.trasa.konec)) + T_OTOC;
 
     // kroky
-    const konecPredku = Math.max(...V.filter((w) => w.predni).map((w) => w.tFin));
-    const konecZadku = Math.max(konecPredku, tZavrit, ...V.filter((w) => w.krajni && !w.predni).map((w) => w.tFin));
+    const konecBoku = Math.max(tA, ...V.filter((w) => w.predni).map((w) => w.tFin));
+    const konecZadku = Math.max(konecBoku, tZavrit, ...V.filter((w) => w.krajni && !w.predni).map((w) => w.tFin));
     this.tH = Math.max(konecZadku, ...V.map((w) => w.tFin)) + 0.5;
     const tHaufci = Math.max(T_HAUFCI, this.tKone - this.tH);
     this.kroky = [
       { trvani: T_STOJI, popis: "Tisíc vozů ve čtyřech řadách, krajní „puoldruhéhokrát“ delší než prostřední, „aby se zavříti mohl předek i zadek“; u každého vozu jeho lidé." },
-      { trvani: konecPredku - t2, popis: "Předek: čela krajních řad se stočí k sobě, „aby jeden na druhého korúhev hleděl … aby rovně vozy zavřeli“, a stejně se zavře předek placu. Vůz dojede se zápřahem, koně se vypřáhnou a vůz dotlačí jeho lidé." },
-      { trvani: konecZadku - konecPredku, popis: "Zadek: vozy, „kteříž nazad ostaveni k zavření budú“, zavřou zadek. Koně od všech vozů se odvedou na plac mezi prostřední řady." },
+      { trvani: tA - t2, popis: "Předek: čela krajních řad se stočí k sobě, „aby jeden na druhého korúhev hleděl … aby rovně vozy zavřeli“. Vůz dojede se zápřahem, koně se vypřáhnou a vůz dotlačí jeho lidé. Prostřední řady čekají a koně od předku jdou na plac jeho otevřeným čelem." },
+      { trvani: konecBoku - tA, popis: "Prostřední řady zavřou čelo placu. Koně od boků jdou na plac mezerou mezi placními vozy, teprve pak lidé placní vozy přitlačí k sobě." },
+      { trvani: konecZadku - konecBoku, popis: "Zadek: vozy, „kteříž nazad ostaveni k zavření budú“, zavřou zadek; koně od zadku jdou na plac jeho otevřeným zadkem." },
       { trvani: this.tH - konecZadku, popis: "Prostřední řady zavřou plac i vzadu – koně stojí v ohradě z vozů." },
       { trvani: tHaufci, popis: "Lidé krajních řad – „haufci zděláni, jako po stu branných, uvedeni za ty řady, aby bránili vozuov jako zdí“." },
       { trvani: T_HOTOVO, popis: "Hradba je zavřená." },
@@ -299,8 +404,11 @@ class Zavirani {
     const uvolnen = w.tRel !== undefined && t >= w.tRel;
     let s = Math.min(uvolnen ? w.sRel + V_JIZDA * (t - w.tRel) : w.s0 + V_JIZDA * (t - this.t2), w.pre);
     const p = w.pred;
-    if (!uvolnen && p && p.roh !== w.roh) s = Math.min(s, this.pozNaDraze(p, sPred)[0] - (w.roh - OBLOUK) - R);   // první vůz zadku za posledním boku
-    if (p && p.roh === w.roh) s = Math.min(s, t < p.tU ? sPred - R : Math.min(w.sDoj + V_JIZDA * (t - p.tU), sPred - S_POTAHEM));
+    if (!uvolnen) {
+      if (w.drzet !== undefined) s = Math.min(s, w.drzet);   // čelo prostředních řad čeká před placem
+      if (p && p.roh !== w.roh) s = Math.min(s, this.pozNaDraze(p, sPred)[0] - (w.roh - OBLOUK) - R);   // první vůz zadku za posledním boku
+    }
+    if (p && p.roh === w.roh) s = Math.min(s, t < w.tDoj ? sPred - R : Math.min(w.sDoj + V_JIZDA * (t - w.tDoj), sPred - S_POTAHEM));
     return s;
   }
   // polohy všech vozů v čase t → pole [x, z, natočení] po indexech jednotek
@@ -354,10 +462,14 @@ class Zavirani {
         this.posun(k, x, z, p[2] + v.lrot);
         continue;
       }
-      // lidé u vozu: jdou u zápřahu, při vypřažení se postaví k vozu a tlačí, pak zůstanou u vozu (krajní řady
+      // lidé u vozu: jdou u zápřahu, když vůz stojí, čekají vedle něj, pak tlačí a zůstanou u vozu (krajní řady
       // se nakonec sejdou do haufců)
       const w = this.vozy[v.w], ven = p[2] + v.ven;
       let [x, z] = svet(p, v.lx, v.lz), rot = p[2] + v.lrot;
+      if (t > w.tU) {                                      // vůz stojí: čekají vedle něj, mezera před ním zůstane volná
+        const [cx, cz] = svet(p, k.ceka.lx, k.ceka.lz), e = plynule((t - w.tU) / T_LIDE);
+        x += (cx - x) * e; z += (cz - z) * e; if (e > 0.5) rot = ven;
+      }
       if (t > w.tTlak - T_VYPREZ) {
         const [tx, tz] = svet(p, k.tlak.lx, k.tlak.lz), e = plynule((t - w.tTlak + T_VYPREZ) / T_LIDE);
         x += (tx - x) * e; z += (tz - z) * e; if (e > 0.5) rot = p[2];
@@ -407,13 +519,16 @@ function postavHradbu({ rozvrh, sablonyVozu, jezdci }, seed = 1490) {
       const w = jednotky.length;
       vozIndex.set(`${rada.jm}|${i}`, w);
       jednotky.push({ druh: "vuz", rada: rada.jm, i, kusy: { vuz, tym, vozka }, oteze: sab.oteze || [], otezeTymu: sab.tym });
-      // 16–22 lidí u zápřahu (vzor z Heerzugu); při vypřažení se postaví k vozu a tlačí, na konci stojí za vozem
-      const d = kLidem(rada), vzor = vyber(vzory), n = Math.min(LIDI[0] + Math.floor(r() * (LIDI[1] - LIDI[0] + 1)), vzor.length), lidi = [];
+      // 16–22 lidí u zápřahu (vzor z Heerzugu); při vypřažení se postaví k vozu a tlačí, na konci stojí za vozem.
+      // U vozů zadku na opačné straně než u boku – po zatočení do zadku jsou pak uvnitř (u placu vně placu)
+      const zadni = i >= (rada.vozu === 300 ? KRUH.krajni : KRUH.prostredni).predni;
+      const d = kLidem(rada) * (zadni ? -1 : 1), vzor = vyber(vzory), n = Math.min(LIDI[0] + Math.floor(r() * (LIDI[1] - LIDI[0] + 1)), vzor.length), lidi = [];
       for (let m = 0; m < n; m++) {
         const p = vzor[m], dz = d > 0 ? -p.dz : p.dz, rot = d > 0 ? -p.rot : p.rot;
         const k = kus(p.typ, x + p.dx + (r() - 0.5) * 0.3, z + dz + (r() - 0.5) * 0.2, rot, p.s, (p.faze + 0.13 * r()) % 1, pestre(p.typ));
         k.lide = w;
         k.vazba = { w, lx: k.x - x, lz: k.z - z, lrot: rot, ven: (-d * Math.PI) / 2 };
+        k.ceka = { lx: ((m % 6) - 2.5) * 0.75, lz: d * (2.6 + Math.floor(m / 6) * 0.85) };
         k.tlak = { lx: ((m % 8) - 3.5) * 0.55, lz: d * (1.9 + Math.floor(m / 8) * 0.6) };
         k.klid = { lx: ((m % 3) - 1) * 1.15, lz: d * (3 + Math.floor(m / 3) * 1.1) };
         lidi.push(k);
@@ -431,8 +546,8 @@ function postavHradbu({ rozvrh, sablonyVozu, jezdci }, seed = 1490) {
   // haufci „jako po stu“: lidé pěti sousedních vozů krajní řady se po zavření sejdou za prostřední z nich (14 v řadě)
   let id = 0;
   for (const q of [kl, kp]) {
-    const d = dovnitr(q);
     for (let b = 0; b * NA_HAUFEC < q.vozu; b++) {
+      const d = dovnitr(q) * (b * NA_HAUFEC >= KRUH.krajni.predni ? -1 : 1);   // haufci zadku stojí uvnitř za zadkem
       const stred = vozIndex.get(`${q.jm}|${Math.min(q.vozu - 1, b * NA_HAUFEC + 2)}`), lidi = [];
       for (let i = b * NA_HAUFEC; i < Math.min(q.vozu, (b + 1) * NA_HAUFEC); i++) lidi.push(...lidiVozu.get(vozIndex.get(`${q.jm}|${i}`)));
       lidi.forEach((k, m) => { k.haufec = id; k.blok = { w: stred, lx: ((m % 14) - 6.5) * 1.15, lz: d * (3 + Math.floor(m / 14) * 1.1) }; });
@@ -443,7 +558,7 @@ function postavHradbu({ rozvrh, sablonyVozu, jezdci }, seed = 1490) {
   // korouhve: jezdec s korouhví u vozu na vnitřní straně
   const v = vyrobce(jezdci, r);
   const korouhev = (q, i, barva) => {
-    v.jezdec("korouhev", "korouhve", -1, q.x0 - i * R + 2, q.z + dovnitr(q) * 2.2);
+    v.jezdec("korouhev", "korouhve", -1, q.x0 - i * R + 2, q.z + dovnitr(q) * (i >= KRUH.krajni.predni ? -2.2 : 2.2));   // u zadku uvnitř
     const j = v.jednotky[v.jednotky.length - 1];
     j.barva = barva;
     for (const k of Object.values(j.kusy)) navaz(k, q, i);
@@ -463,18 +578,24 @@ function postavHradbu({ rozvrh, sablonyVozu, jezdci }, seed = 1490) {
 
   // plac: jede s čelem prostřední řady; tady rozestavený, jak bude stát v zavřeném placu, posunutý zpět
   const hlava = jednotky[vozIndex.get(`${pl.jm}|0`)].kusy.vuz, dxF = XRP - hlava.x;
-  const xk = XRP - 22;                                    // koně jízdních u korouhví prostředních řad
-  for (let i = 0; i < KONI; i++) {
-    const x = xk - Math.floor(i / 15) * 2.8 + (r() - 0.5) * 0.8, z = ((i % 15) - 7) * 2 + (r() - 0.5) * 0.6;
-    const k = kus("kun_jezdecky", x - dxF, z, (r() - 0.5) * 0.5, 0.97 + 0.06 * r(), r(), { srst: nahodnaSrst(r()), jas: 0.4 * r() - 0.2 });
+  // koně jízdních s pacholaty volně ve stádu u korouhví prostředních řad (Martin 2026-12-12: ne v řadách)
+  const stadoJ = [];
+  for (let min = 2.2; stadoJ.length < KONI + PACHOLAT; min *= 0.95) {
+    stadoJ.length = 0;
+    for (let n = 0; n < 40000 && stadoJ.length < KONI + PACHOLAT; n++) {
+      const u = 2 * r() - 1, w = 2 * r() - 1;
+      if (u * u + w * w > 1) continue;
+      const x = STADO_J.x + u * STADO_J.a, z = w * STADO_J.b;
+      if (stadoJ.every(([a, b]) => (a - x) ** 2 + (b - z) ** 2 >= min * min)) stadoJ.push([x, z]);
+    }
+  }
+  stadoJ.forEach(([x, z], i) => {
+    if (i % 11 === 5) { pesak("pechota_muz_O5", x - dxF, z).pacholek = true; kusy[kusy.length - 1].plac = true; return; }
+    const k = kus("kun_jezdecky", x - dxF, z, r() * 2 * Math.PI, 0.97 + 0.06 * r(), r(), { srst: nahodnaSrst(r()), jas: 0.4 * r() - 0.2 });
     k.volny = k.plac = true;
-  }
-  for (let i = 0; i < PACHOLAT; i++) {
-    const k = pesak("pechota_muz_O5", xk - 1 - Math.floor(i / 3) * 5.6 - dxF, ((i % 3) - 1) * 9 + 1);
-    k.pacholek = k.plac = true;
-  }
+  });
   // dva haufce s hejtmanem a praporcem: jeden u předku placu posílí předek, druhý u zadku zadek
-  for (const [jm, x] of [["předek", XRP - 88], ["zadek", XZP + 88]]) {
+  for (const [jm, x] of [["předek", HAUF_PRED], ["zadek", HAUF_ZAD]]) {
     for (const k of postavPesi("pesi500", { rozvrh }, seed, { dx: x - dxF, dz: 0, r }).kusy) { k.placHauf = jm; k.plac = true; kusy.push(k); }
     v.jezdec("korouhev", "hejtman", -1, x + 6 - dxF, 0);
     v.jednotky[v.jednotky.length - 1].role = "hejtman";
