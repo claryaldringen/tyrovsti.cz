@@ -5,7 +5,7 @@ import * as THREE from "three";
 
 const MAX = 2000;                                   // šipek najednou
 const RYCHLOST = 45;                                // m/s – odhad
-const ELEVACE = 0.26;                               // rad (~15°) – dolet asi 100 m
+const DOLET = [25, 35];                             // m – jízdní střílejí zblízka (Martin: pěší pod 50 m, jízdní ještě blíž)
 const G = 9.81;
 const DELKA_LETU = 0.06;                            // s – délka čárky v letu (rychlost × tento čas)
 const DELKA_V_ZEMI = 0.5;                           // m
@@ -24,12 +24,14 @@ export class Sipky {
     scene.add(this.cary);
   }
 
-  // výstřel z bodu [x, y, z] po směru prot (Dav: lokální +x → (cos θ, −sin θ)), s malým rozptylem
+  // výstřel z bodu [x, y, z] po směru prot (Dav: lokální +x → (cos θ, −sin θ)); náměr tak, aby šipka dopadla
+  // na zem v náhodném doletu z DOLET (t ≈ D / v, výška h nad zemí: sin el = (g t² / 2 − h) / D)
   vystrel([x, y, z], prot) {
     if (this.sipky.length >= MAX) return;
-    const smer = prot + (Math.random() - 0.5) * 0.06, el = ELEVACE + (Math.random() - 0.5) * 0.05;
+    const D = DOLET[0] + Math.random() * (DOLET[1] - DOLET[0]), t = D / RYCHLOST, h = y - this.vyska(x, z);
+    const smer = prot + (Math.random() - 0.5) * 0.06, el = Math.asin(Math.max(-0.5, Math.min(0.5, (0.5 * G * t * t - h) / D)));
     const vh = RYCHLOST * Math.cos(el);
-    this.sipky.push({ p: new THREE.Vector3(x, y, z), v: new THREE.Vector3(vh * Math.cos(smer), RYCHLOST * Math.sin(el), -vh * Math.sin(smer)), zem: null });
+    this.sipky.push({ start: [x, z], p: new THREE.Vector3(x, y, z), v: new THREE.Vector3(vh * Math.cos(smer), RYCHLOST * Math.sin(el), -vh * Math.sin(smer)), zem: null });
   }
 
   vycisti() {

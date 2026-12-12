@@ -120,7 +120,7 @@ import { SITUACE, situacePro } from "./situace.js?v=8";
 import { Kour } from "./kour.js?v=1";
 import { Korouhve } from "./korouhve.js?v=2";
 import { ustiKusu, sipkaKusu } from "./usti.js?v=2";
-import { Sipky } from "./sipky.js?v=1";
+import { Sipky } from "./sipky.js?v=2";
 
 const KROK_KONE = 1.09;          // m za cyklus chůze koně (jako /heerzug)
 const CYKLUS_KONE = 40 / 24;
@@ -216,7 +216,7 @@ const korouhve = new Korouhve(scene, renderer);      // korouhve 3 × 3 m se zna
 const sipky = new Sipky(scene, vyska);               // šipky z kuší jízdních střelců
 if (MOBIL) { dav.lodNasobek = 0.6; dav.stiny = false; }
 let jezdci = null, sik = null, stavba = null, pochod = null;
-window.LADENI = { camera, controls, renderer, dav, get sik() { return sik; }, get stavba() { return stavba; }, get pochod() { return pochod; } };
+window.LADENI = { camera, controls, renderer, dav, get sipky() { return sipky; }, get sik() { return sik; }, get stavba() { return stavba; }, get pochod() { return pochod; } };
 
 const nacitani = document.getElementById("nacitani");
 const postup = (text, podil) => {
