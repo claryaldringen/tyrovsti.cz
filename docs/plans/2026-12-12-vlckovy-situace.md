@@ -48,7 +48,7 @@ K ladění a rozhodnutí:
 - **Vozy k boji:** chybí samotné zavírání předku a zadku (stavění hradby). Je postavená jen sestava, ze které se zavírá.
 - **Chybějící modely:**
   - děla (haufnice, harcovnice);
-  - pěší oděnci, cepníci;
+  - (oděnci jsou pěší ve zbroji – ty už scéna má; cepníky zastoupí kdokoli se sudlicí – Martin 2026-12-12)
   - palcáty a vlastní jezdci s meči (teď J3 se šavlí);
   - král (teď J1);
   - trubači;

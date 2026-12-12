@@ -183,8 +183,8 @@ export const VOZY = "vozy";
 export const NAPRAVENI = {
   pocet: VOZY, vozy: true,
   citat: "Ty dva haufy poslední nebo i tři aby opeřil pěšími oděnými a pavézníky i těmi sudličníky a cepníky, a mezi ně s ručnicemi. A ti haufové tři ať stojí pohotově u vozích na placu, a z vozuo jich nevypúštěli, leč by toho potřeba kázala. Jeden z těch aby byl napřed vozuov vuokřídlí, a jeden z zadu vuokřídlí, a ten a najvětší u vozich v prostředku na placu. A ostatek pěších v krajních vozích s obú stran vojska, a na každém krajním voze ať jsú dvě hákovnice; a napřed před okřídlím ať jest najméň 10 haufnic, a 10 harcovnic, a nazad vojska rovně též; a na bociech vojska vně po několiko haufnicích, aby je zvláště vozili, kdeby potřebí bylo, a zvláště proti Turkóm. A tak má napraveno vojsko býti.",
-  // poznámky u haufů u vozů žádné, panel ukazuje jen součty (Martin 2026-12-12). Chybí modely oděnců, cepníků,
-  // haufnic a harcovnic; pěší jen u krajních vozů; haufy 6000–8000 (7000 vpředu „před valným haufem“, 7000 = 4000)
+  // poznámky u haufů u vozů žádné, panel ukazuje jen součty (Martin 2026-12-12). Chybí model děl
+  // (haufnice, harcovnice); oděnci = pěší ve zbroji, cepníky zastupují sudličníci; pěší jen u krajních vozů; haufy 6000–8000 (7000 vpředu „před valným haufem“, 7000 = 4000)
   poznamky: [],
 };
 
