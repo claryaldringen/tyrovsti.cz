@@ -39,7 +39,7 @@ export const SIKY = [
       // „každý haufec má jmíti jednoho staršieho“ – vede jen haufec, ne honce a posilce (Martin 2026-12-11)
       { jm: "haufec", pocet: 50, rady: [2, 3], pak: 4, vudcu: 1, strelcu: 4 },
     ],
-    poznamky: ["Jak mají jet honci a posilci, Vlček neříká – honci jedou rozptýleně, posilci v chumlu (odhad)."],
+    poznamky: [],
   },
   {
     pocet: 200,
