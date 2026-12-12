@@ -194,7 +194,7 @@ export const ZNAKY_HAUFU = { 3000: "bosna", 5000: "slezsko", 6000: "morava", 700
 export const BARVY_KOROUHVI = ["#a8231c", "#1f4a8f", "#2f6b34", "#d1a520", "#e8e4da", "#25221f", "#6b2f6e", "#b85c1e"];
 export function obarviKorouhve(jednotky) {
   let i = 0;
-  for (const j of jednotky) if (j.role === "korouhev" && !j.znak) j.barva = BARVY_KOROUHVI[i++ % BARVY_KOROUHVI.length];
+  for (const j of jednotky) if (j.role === "korouhev" && !j.znak && !j.barva) j.barva = BARVY_KOROUHVI[i++ % BARVY_KOROUHVI.length];
 }
 
 // krátké názvy korouhví pro popisky haufů
