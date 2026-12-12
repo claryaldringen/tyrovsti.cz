@@ -21,20 +21,20 @@ const BILA = "#f2efe6", CERNA = "#1f1c1a";                // korouhve „najlép
 
 // --- zavírání hradby -------------------------------------------------------------------------------------------
 // Krajní řada má o 100 vozů víc než prostřední: 50 vpředu a 50 vzadu z každé strany zavře předek i zadek, takže
-// krajní řady stojí 50 vozů od středu. Prostřední řady v třetinách (odhad). Pohyb je zrychlený.
-const W2 = 50 * R;                                        // m – krajní řady od středu
+// krajní řady stojí 50 vozů od středu. Vozy jedou se zapřaženými koňmi (R na vůz); jak dojedou na místo, stáhnou se
+// k sobě („vozy v hromadu strhovati“, oj pod předchozí vůz) a koně s vozkou se vypřáhnou a odvedou dovnitř.
+// Prostřední řady v třetinách (odhad). Pohyb je zrychlený.
+const R_HRADBY = 6.5;                                     // m na vůz v zavřené hradbě (odhad)
+const R_PROSTR = 6.3;                                     // m – prostřední řady o kousek hustší, ať se vejdou dovnitř
+const W2 = 50 * R_HRADBY;                                 // m – krajní řady od středu
 const ZM = W2 / 3;                                        // m – prostřední řady od středu (odhad)
-const VPRED = 750;                                        // m – o kolik vojsko popojede, než se rozestoupí
-const OBLOUK = 25;                                        // m – poloměr zatáčky v rohu
+const VPRED = 300;                                        // m – o kolik vojsko popojede, než se rozestoupí
+const OBLOUK = 10;                                        // m – poloměr zatáčky v rohu
 const PREDNICH = 250;                                     // vozy 0–249 krajní řady vedou předek, 250–299 zavřou zadek
-const NOHY = 0.05;                                        // zrychleno: kroky a kola jen pomalu (jinak by se míhaly)
-const KROKY_ZAVIRANI = [
-  { trvani: 4, popis: "Tisíc vozů ve čtyřech řadách, krajní „puoldruhéhokrát“ delší než prostřední." },
-  { trvani: 22, popis: "Řady se rozestoupí, „aby se zavříti mohl předek i zadek“ (zrychleno)." },
-  { trvani: 26, popis: "Předek: čela krajních řad se stočí k sobě, „aby jeden na druhého korúhev hleděl … aby rovně vozy zavřeli“." },
-  { trvani: 26, popis: "Zadek: vozy, „kteříž nazad ostaveni k zavření budú“, dojedou a zavřou zadek." },
-  { trvani: 6, popis: "Hradba je zavřená." },
-];
+const RYCHLOST_Z = 100;                                   // m/s – zrychleno
+const VYPREZ = 1.5, VYPREZ_DOVNITR = 12, VYPREZ_VZAD = 3; // s, m – koně odvedou dovnitř
+const NOHY = 0.03;                                        // zrychleno: kroky a kola jen pomalu (jinak by se míhaly)
+const T_STOJI = 4, T_ROZESTUP = 15, T_HOTOVO = 6;
 const plynule = (u) => (u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u));
 // dráha v rohu: po z = Z ke +x, v rohu xr oblouk o poloměru OBLOUK dovnitř (ke středu), pak rovně ke středu;
 // s = 0 na začátku oblouku → [x, z, natočení]; sg = strana (+1 vpravo, −1 vlevo)
@@ -44,7 +44,7 @@ function naDraze(s, xr, Z, sg) {
   if (s < A) { const f = s / r; return [xr - r + r * Math.sin(f), Z - sg * r + sg * r * Math.cos(f), sg * f]; }
   return [xr, Z - sg * r - sg * (s - A), (sg * Math.PI) / 2];
 }
-const konecDrahy = () => (Math.PI / 2) * OBLOUK + W2 - OBLOUK - R / 2;   // s, kde se čela obou stran potkají
+const KONEC = (Math.PI / 2) * OBLOUK + W2 - OBLOUK - R_HRADBY / 2;   // s, kde se čela obou stran potkají
 
 class Zavirani {
   constructor(st) {
@@ -52,30 +52,72 @@ class Zavirani {
     this.ujeto = 0;                                       // kamera stojí
     this.pauza = 6;
     this.vystrely = [];
-    this.kroky = KROKY_ZAVIRANI;
-    this.delka = this.kroky.reduce((a, k) => a + k.trvani, 0);
     this.vyska = st.vyska || null;
     this.kusy = st.kusy;
-    const [t0, t1, t2, t3] = this.kroky.reduce((a, k) => [...a, a[a.length - 1] + k.trvani], [0]);
-    this.casy = { rozestup: [t0 + this.kroky[0].trvani, t1 + this.kroky[1].trvani], predek: [t2, t2 + this.kroky[2].trvani], zadek: [t3, t3 + this.kroky[3].trvani] };
-    const K = konecDrahy();
+    const t2 = T_STOJI + T_ROZESTUP;
+    const xr = VPRED + OBLOUK;                            // roh předku (krajní řady mají čelo v x = 0)
+    const x249 = (xr - OBLOUK) + (KONEC - 249 * R_HRADBY);   // poslední vůz boku
+    const xz = x249 - 3;                                  // roh zadku: zatáčka kousek za posledním vozem boku
     this.vozy = st.jednotky.map((j) => {
       if (j.druh !== "vuz") return null;
       const q = st.rady.find((r) => r.jm === j.rada), sg = Math.sign(q.z), krajni = q.vozu === 300;
-      const w = { kusy: Object.values(j.kusy), x: j.kusy.vuz.x, dz: j.kusy.vuz.z - q.z, q, sg, i: j.i, krajni };
+      const w = { kusy: j.kusy, x: j.kusy.vuz.x, dz: j.kusy.vuz.z - q.z, q, sg, i: j.i, krajni };
       w.Z = sg * (krajni ? W2 : ZM);
       w.dZ = w.Z - q.z;
       w.thR = Math.atan2(-w.dZ, VPRED);                   // natočení při rozestupování (šikmo do strany)
-      if (krajni) {
-        w.xr = q.x0 + VPRED + OBLOUK;                     // roh předku
-        w.xz = (w.xr - OBLOUK) + (K - 249 * R) - 5;        // roh zadku: kousek za posledním vozem boku (249)
-        if (j.i < PREDNICH) w.s0 = (w.x + VPRED) - (w.xr - OBLOUK);
-        else w.s0 = (w.x + VPRED) - (w.xz - OBLOUK);
-        w.U = j.i < PREDNICH ? K : K - ((q.x0 - PREDNICH * R + VPRED) - (w.xz - OBLOUK));
-      } else w.U = (VPRED + OBLOUK - R) - (q.x0 + VPRED);   // prostřední řady dojedou čelem R za předek
+      const x1 = w.x + VPRED;                             // po rozestoupení
+      if (krajni && j.i < PREDNICH) Object.assign(w, { k: j.i, roh: xr, s0: x1 - (xr - OBLOUK), sFin: KONEC - j.i * R_HRADBY, vlak: "predek" });
+      else if (krajni) Object.assign(w, { k: j.i - PREDNICH, roh: xz, s0: x1 - (xz - OBLOUK), sFin: KONEC - (j.i - PREDNICH) * R_HRADBY, vlak: "zadek" });
+      else Object.assign(w, { k: j.i, roh: null, s0: x1, sFin: (xr - 25) - j.i * R_PROSTR, vlak: "predek" });   // čelo 25 m za předkem
+      w.D = w.sFin - w.s0;
       return w;
     });
-    this.plac = this.vozy.find((w) => w && !w.krajni).U;  // plac jede s prostředními řadami
+    const V = this.vozy.filter(Boolean);
+    const trvani = (vlak) => Math.max(...V.filter((w) => w.vlak === vlak).map((w) => w.D)) / RYCHLOST_Z + VYPREZ + 1;
+    const d2 = trvani("predek"), d3 = trvani("zadek"), t3 = t2 + d2;
+    for (const w of V) { w.tStart = w.vlak === "predek" ? t2 : t3; w.tStop = w.tStart + w.D / RYCHLOST_Z; }
+    // vypřažení: koně vozu se odvedou, když se zastaví vůz před ním (u čelního vozu při jeho zastavení)
+    const vlaky = new Map();
+    for (const w of V) { const kl = `${w.q.jm}|${w.vlak}`; if (!vlaky.has(kl)) vlaky.set(kl, []); vlaky.get(kl)[w.k] = w; }
+    for (const vl of vlaky.values()) vl.forEach((w, k) => {
+      w.tVyprez = k === 0 ? w.tStop : vl[k - 1].tStop;
+      const [x, z, th] = this.pozVozu(w, w.tVyprez), lx = -VYPREZ_VZAD, lz = -w.sg * VYPREZ_DOVNITR;
+      w.vyprez = { x, z, th, cx: x + lx * Math.cos(th) + lz * Math.sin(th), cz: z - lx * Math.sin(th) + lz * Math.cos(th) };
+    });
+    // cíle vypřažených koní rozestrčit: v rozích se sbíhají – nejméně 5 m od sebe i od stojících vozů
+    const vozyNaKonci = V.map((w) => this.pozVozu(w, w.tStop + 1));
+    const MEZ = 5, bunka = (x, z) => `${Math.floor(x / MEZ)},${Math.floor(z / MEZ)}`;
+    const mrizVozu = new Map();
+    for (const [x, z] of vozyNaKonci) { const b = bunka(x, z); if (!mrizVozu.has(b)) mrizVozu.set(b, []); mrizVozu.get(b).push([x, z]); }
+    const okoli = (m, x, z) => { const i = Math.floor(x / MEZ), k = Math.floor(z / MEZ), r = []; for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) r.push(...(m.get(`${i + a},${k + b}`) || [])); return r; };
+    for (let krok = 0; krok < 40; krok++) {
+      const mriz = new Map();
+      for (const w of V) { const b = bunka(w.vyprez.cx, w.vyprez.cz); if (!mriz.has(b)) mriz.set(b, []); mriz.get(b).push(w.vyprez); }
+      let hnuto = 0;
+      for (const w of V) {
+        const c = w.vyprez;
+        for (const o of okoli(mriz, c.cx, c.cz)) {
+          if (o === c) continue;
+          const dx = c.cx - o.cx, dz = c.cz - o.cz, d = Math.hypot(dx, dz) || 1e-3;
+          if (d < MEZ) { const p = (MEZ - d) / 2 / d; c.cx += dx * p; c.cz += dz * p; o.cx -= dx * p; o.cz -= dz * p; hnuto++; }
+        }
+        for (const [x, z] of okoli(mrizVozu, c.cx, c.cz)) {
+          const dx = c.cx - x, dz = c.cz - z, d = Math.hypot(dx, dz) || 1e-3;
+          if (d < MEZ) { c.cx += (dx * (MEZ - d)) / d; c.cz += (dz * (MEZ - d)) / d; hnuto++; }
+        }
+      }
+      if (!hnuto) break;
+    }
+    this.hlava = V.find((w) => !w.krajni && w.i === 0);   // plac jede s čelem prostřední řady
+    this.kroky = [
+      { trvani: T_STOJI, popis: "Tisíc vozů ve čtyřech řadách, krajní „puoldruhéhokrát“ delší než prostřední." },
+      { trvani: T_ROZESTUP, popis: "Řady se rozestoupí, „aby se zavříti mohl předek i zadek“ (zrychleno)." },
+      { trvani: d2, popis: "Předek: čela krajních řad se stočí k sobě, „aby jeden na druhého korúhev hleděl … aby rovně vozy zavřeli“. Vozy se stahují „v hromadu“, koně se vypřahají." },
+      { trvani: d3, popis: "Zadek: vozy, „kteříž nazad ostaveni k zavření budú“, dojedou a zavřou zadek." },
+      { trvani: T_HOTOVO, popis: "Hradba je zavřená, koně jsou uvnitř." },
+    ];
+    this.delka = this.kroky.reduce((a, k) => a + k.trvani, 0);
+    this.t2 = t2;
     this.restart();
   }
   restart() {
@@ -84,16 +126,13 @@ class Zavirani {
     for (const k of this.kusy) { k.px = k.x; k.pz = k.z; k.prot = k.rot; k.ujeto = 0; k.py = this.vyska ? this.vyska(k.x, k.z) : 0; }
     this.popis = this.kroky[0].popis;
   }
-  u(faze, t) { const [a, b] = this.casy[faze]; return (t - a) / (b - a); }
   // poloha vozu v čase t → [x, z, natočení]
   pozVozu(w, t) {
-    const ur = this.u("rozestup", t), e1 = plynule(ur);
+    const ur = (t - T_STOJI) / T_ROZESTUP, e1 = plynule(ur);
     if (ur < 1) return [w.x + VPRED * e1, w.Z - w.dZ + w.dz + w.dZ * e1, ur <= 0 ? 0 : w.thR * Math.min(1, 6 * ur, 6 * (1 - ur))];
-    const x1 = w.x + VPRED, z1 = w.Z + w.dz;
-    if (!w.krajni) return [x1 + w.U * plynule(this.u("predek", t)), z1, 0];
-    const e = w.i < PREDNICH ? plynule(this.u("predek", t)) : plynule(this.u("zadek", t));
-    if (e <= 0) return [x1, z1, 0];
-    const [x, z, th] = naDraze(w.s0 + w.U * e, w.i < PREDNICH ? w.xr : w.xz, w.Z, w.sg);
+    const s = w.s0 + Math.max(0, Math.min(w.D, (t - w.tStart) * RYCHLOST_Z));
+    if (w.roh === null) return [s, w.Z + w.dz, 0];
+    const [x, z, th] = naDraze(s, w.roh, w.Z, w.sg);
     return [x + w.dz * Math.sin(th), z + w.dz * Math.cos(th), th];
   }
   posun(k, x, z, rot) {
@@ -107,8 +146,18 @@ class Zavirani {
     this.t += dt;
     const t = Math.min(this.t, this.delka);
     const poz = this.vozy.map((w) => (w ? this.pozVozu(w, t) : null));
-    for (let n = 0; n < this.vozy.length; n++) if (this.vozy[n]) for (const k of this.vozy[n].kusy) this.posun(k, poz[n][0], poz[n][1], poz[n][2]);
-    const ep = plynule(this.u("predek", t)), dxPlac = VPRED * plynule(this.u("rozestup", t)) + this.plac * ep;
+    for (let n = 0; n < this.vozy.length; n++) {
+      const w = this.vozy[n];
+      if (!w) continue;
+      const [x, z, th] = poz[n];
+      this.posun(w.kusy.vuz, x, z, th);
+      const u = (t - w.tVyprez) / VYPREZ;                 // koně s vozkou: zapřažení, nebo odvádění dovnitř
+      let kx = x, kz = z, kth = th;
+      if (u > 0) { const e = plynule(u), v = w.vyprez; kx = v.x + (v.cx - v.x) * e; kz = v.z + (v.cz - v.z) * e; kth = v.th; }
+      this.posun(w.kusy.tym, kx, kz, kth);
+      this.posun(w.kusy.vozka, kx, kz, kth);
+    }
+    const h = this.hlava, ep = plynule((t - this.t2) / 4), dxPlac = poz[this.vozy.indexOf(h)][0] - h.x;
     for (const k of this.kusy) {
       if (k.plac) { this.posun(k, k.x + dxPlac, k.z, k.rot); continue; }
       const v = k.vazba;
@@ -188,7 +237,7 @@ function postavHradbu({ rozvrh, sablonyVozu, jezdci }, seed = 1490) {
       for (let m = 0; m < 100; m++) {
         const k = pesak(vyber(typyHaufu), xs + ((m % 25) - 12) * 1.2, q.z + dovnitr(q) * (4 + Math.floor(m / 25) * 1.2));
         k.haufec = id;
-        navaz(k, q, Math.round((q.x0 - k.x) / R));
+        navaz(k, q, s * NA_HAUFEC + NA_HAUFEC / 2);    // celý haufec jede s prostředním vozem svého úseku
       }
       id++;
     }
@@ -228,7 +277,7 @@ export const HRADBA = {
   titulek: "„Jiné šikování vuzuov“ – tisíc vozů, korouhve, haufci po stu, koně na placu",
   citat: "Jest-li žeby VMti bylo potřebí k boji s nepřátely vašimi, takto se rač kázati připraviti a boj postaviti, aby k tisíci vozuov dvadceti tisíc branných lidí bylo. Což bude vozuov v prostředních řadech počtem, aby puoldruhéhokrát v krajných řadech tolikéž bylo na pravé i na levé ruce, aby se zavříti mohl předek i zadek. Osm korúhví znamenitých neb zřetedlných k tomu má býti; a najlépe jest bílých a černých. … Před každým řadem vozuov, což koli jich bude, aby bylo dvadceti pěších s motykami, s lopalami a s sekyrami, aby cesty opravovali. … koni jejich mají na plac u prostřed vozuov uvedeni býti, k oněm dvěma korúhvem; a ty mají pacholata a lidé nebranní držeti. … Pak na pravé ruce i na levé v krajních řadech mají býti haufci zděláni, jako po stu branných, uvedeni za ty řady, aby bránili vozuov jako zdí. Pak máta dva haufce zuostavena a rozdělena býti, a hauf má každý jmíti svého hajtmana a jeden praporec anebo jednu korúhev a více nic. A ti haufové mají býti uvedeni na ten plac, kdež koně stojí: jest-li žeby bylo těžko předku, aby jeden hauf posílil; pakli by v zadek vskočili, aby druhý hauf zadku posílil",
   poznamky: [
-    "Šíři hradby Vlček neuvádí – odvozena z počtů: přebytek krajních řad (50 vozů vpředu a 50 vzadu z každé strany) zavře předek i zadek, krajní řady proto stojí 50 vozů od středu. Prostřední řady jsou v třetinách (odhad). Pohyb je zrychlený.",
+    "Šíři hradby Vlček neuvádí – odvozena z počtů: přebytek krajních řad (50 vozů vpředu a 50 vzadu z každé strany) zavře předek i zadek, krajní řady proto stojí 50 vozů od středu. Vozy se na místě stáhnou k sobě („vozy v hromadu strhovati“), asi 6,5 m na vůz, a koně se vypřáhnou dovnitř; prostřední řady jsou v třetinách (odhad). Pohyb je zrychlený.",
     "Korouhve jsou bílé a černé („najlépe jest bílých a černých“); u kterých vozů přesně, Vlček neurčuje – odhad.",
     "Zatím bez modelu: haufnice (10 vpředu, 4 vzadu, po 4 na bocích), taras s berlou, prkna pod vozy, čtyři vozníci na voze, vozataji s lebkami a pavézami a desátníci (jeden na deset krajních vozů).",
     "Haufců „jako po stu branných“ je za každou krajní řadou 30 – jeden na každých deset vozů, ve čtyřech řadách po 25 (počet a tvar odhad). Jak rozdělit všech dvacet tisíc branných, Vlček podrobně neříká.",
