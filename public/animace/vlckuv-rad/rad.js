@@ -169,8 +169,6 @@ export const VSECHNY = {
   korouhevHarcovniku: "korouhev toho, komu budú harcovníci poručeni, „ať se harcovníci znají“",
   poznamky: [
     "Pořadí haufů 1500–6000 Vlček výslovně neuvádí – postaveny podle pořadí výčtu. Výslovně stojí jen 7000 „před valným haufem“ a 1000 „hned za harcovníky“.",
-    "Šiky 100–900 jedou před harcovníky, jak je Vlček popisuje zepředu (výklad); 200 jsou podle textu posilci stovky. I s nimi je ve vojsku 42 010 jezdců.",
-    "Mezery mezi haufy Vlček neuvádí – postaveno 100 m.",
     "Kolik je harcovníků, Vlček neuvádí (jinde jen „což byste Rácuov měli a Vlachuov, té zběři … ty pusťte všecky na harc“) – postaven jen jejich velitel s korouhví, 30 m před haufem 1000.",
     "Jak korouhve vypadají, Vlček neuvádí – všechny mají stejný model, bez erbů.",
     "Vlček píše „summa 40.000 koní“, haufy 1000–8000 mají 37 500.",
