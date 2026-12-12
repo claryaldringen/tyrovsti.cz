@@ -188,6 +188,9 @@ export const NAPRAVENI = {
   poznamky: [],
 };
 
+// znaky korouhví (obrázky v znaky/): jen kde Vlček zemi jmenuje, ostatní korouhve jsou bez znaku (Martin 2026-12-12)
+export const ZNAKY_HAUFU = { 3000: "bosna", 5000: "slezsko", 6000: "morava", 7000: "cechy", 8000: "uhry" };
+
 // krátké názvy korouhví pro popisky haufů
 export const KOROUHEV_KRATCE = { 1000: "hejtman", 1500: "pán, začíná bitvu", 2000: "knížectví", 3000: "bosenský král", 4000: "hončí",
   5000: "slezská", 6000: "moravská", 7000: "česká", 8000: "uherská – valný hauf" };
@@ -251,7 +254,7 @@ export function vyrobce(jezdci, r) {
     return mix[0][0];
   };
   const typRole = { kopinik: () => vyber(kopinici), strelec: () => vyber(strelci), jezdec: typMix,
-    korouhev: () => "jezdec_ZA_korouhev", vudce: () => vyber(vudcove) };
+    korouhev: () => "jezdec_ZA", vudce: () => vyber(vudcove) };   // korouhev 3 × 3 m na žerdi kreslí korouhve.js
 
   const kusy = [], jednotky = [];
   const kus = (typ, x, z, rot, s, faze0, barvy) => {
@@ -332,6 +335,7 @@ export function postavSik(sik, jezdci, seed = 1490) {
     oddil(p, 0, sirka(v) + mezera + sirka(p));
   }
 
+  for (const j of jednotky) if (j.role === "korouhev" && ZNAKY_HAUFU[sik.pocet]) j.znak = ZNAKY_HAUFU[sik.pocet];
   const pocty = {
     jezdcu: jednotky.length,
     vudcu: jednotky.filter((j) => j.role === "vudce").length,
