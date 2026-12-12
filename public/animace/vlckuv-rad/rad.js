@@ -96,7 +96,7 @@ export const SIKY = [
     korouhev: "korouhev některého hejtmana, „ať jest hned za harcovníky“",
     citat: "Tisíc koní takto máš šikovati: 150 v jedněch stracencích a 200 v druhých stracencích a v haufě 650. Jedny stracence 5 na špici, 6 za nimi, po 7 ať v šicích jedú za nimi. V druhých stracencích, ve dvú set koní, 7 na špici a po 9 ať jedú za nimi. 650 v haufě, 10 na špici, 11 za nimi, po 14 ať jedú v šicích za nimi. Hauf ať vedú dva, každé stracence ať jeden vede.",
     oddily: [L(150, [5, 6], 7, jeden), P(200, [7], 9, jeden), V(650, [10, 11], 14, { vudcu: 2 })],
-    poznamky: ["Druhé stracence nemají řadu „za nimi“: 7 na špici, pak po 9."],
+    poznamky: [],                       // druhé stracence nemají řadu „za nimi“: 7 na špici, pak po 9
   },
   {
     pocet: 1500,
