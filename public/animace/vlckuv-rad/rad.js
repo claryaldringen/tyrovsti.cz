@@ -183,15 +183,9 @@ export const VOZY = "vozy";
 export const NAPRAVENI = {
   pocet: VOZY, vozy: true,
   citat: "Ty dva haufy poslední nebo i tři aby opeřil pěšími oděnými a pavézníky i těmi sudličníky a cepníky, a mezi ně s ručnicemi. A ti haufové tři ať stojí pohotově u vozích na placu, a z vozuo jich nevypúštěli, leč by toho potřeba kázala. Jeden z těch aby byl napřed vozuov vuokřídlí, a jeden z zadu vuokřídlí, a ten a najvětší u vozich v prostředku na placu. A ostatek pěších v krajních vozích s obú stran vojska, a na každém krajním voze ať jsú dvě hákovnice; a napřed před okřídlím ať jest najméň 10 haufnic, a 10 harcovnic, a nazad vojska rovně též; a na bociech vojska vně po několiko haufnicích, aby je zvláště vozili, kdeby potřebí bylo, a zvláště proti Turkóm. A tak má napraveno vojsko býti.",
-  poznamky: [
-    "Hákovnice nesou krajní vozy – jsou to dělové vozy z Vlčkova Heerzugu. Zatím bez modelu, a proto ve scéně chybí: pěší oděnci a cepníci kolem haufů, haufnice a harcovnice (nejméně 10 a 10 před okřídlím, stejně vzadu, několik haufnic vně na bocích).",
-    "Haufy jsou poslední tři z výčtu: 6000, 7000 a 8000. Hauf 7000 je vpředu, protože českou korouhev má „před valným haufem“, 6000 je proto vzadu. Kde přesně v okřídlí a na placu stojí, Vlček neuvádí – postaveny uprostřed.",
-    "Kolika pěšími haufy „opeřil“, Vlček neuvádí – postavena jedna řada po celém obvodu, 2,5 m od haufu, po 1,2 m. Pořadí pavézník, sudličník, pavézník, sudličník, ručničář je odhad.",
-    "Pěší jsou jen u krajních vozů („ostatek pěších v krajních vozích“), u každého 16–20 mužů jako ve Vlčkově Heerzugu.",
-    "Rozestup řad Vlček neuvádí („aby nevedli úzce ani široce“) – prostřední řady jsou od sebe tak, aby se mezi ně vešel valný hauf s pěšími a 10 m volna z každé strany, krajní řady jsou 12 m vně jako ve Vlčkově Heerzugu.",
-    "Vojsko táhne, „jak se k bitvě šikují“ – tak má podle Vlčka táhnout, když jsou nepřátelé blízko.",
-    "Hauf 7000: Vlček píše „3000 v haufě“, součet by pak byl 6000. Podle poznámky překladatele (chyba přepisu) postaveno 4000.",
-  ],
+  // poznámky u haufů u vozů žádné, panel ukazuje jen součty (Martin 2026-12-12). Chybí modely oděnců, cepníků,
+  // haufnic a harcovnic; pěší jen u krajních vozů; haufy 6000–8000 (7000 vpředu „před valným haufem“, 7000 = 4000)
+  poznamky: [],
 };
 
 // krátké názvy korouhví pro popisky haufů

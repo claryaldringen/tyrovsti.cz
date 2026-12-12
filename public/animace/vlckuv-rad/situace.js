@@ -31,6 +31,7 @@ export const SITUACE = [
         `<b>Vozy:</b> ${fmt(p.vozu)} ve čtyřech řadách (${st.rady.map((r) => r.vozu).join(" · ")}), u krajních ${fmt(p.pesichUVozu)} pěších`,
         `<b>Celkem ${fmt(p.jezdcu)} jezdců, ${fmt(p.pesichOkolo + p.pesichUVozu)} pěších a ${fmt(p.vozu)} vozů</b>`];
     },
+    celkem: (st, fmt) => `Celkem ${fmt(st.pocty.jezdcu)} jezdců, ${fmt(st.pocty.vozu)} vozů a ${fmt(st.pocty.pesichOkolo + st.pocty.pesichUVozu)} pěších`,
     popisky: (st, fmt) => [
       ...st.haufy.map((q) => ({ html: `<b>${fmt(q.pocet)}</b> · ${KOROUHEV_KRATCE[q.pocet]}`, x: q.x0 + 1, z: (q.z0 + q.z1) / 2 })),
       ...st.rady.map((r) => ({ html: `<b>${r.jm}</b> řada · ${fmt(r.vozu)} vozů`, x: r.x0 + 12, z: r.z })),
