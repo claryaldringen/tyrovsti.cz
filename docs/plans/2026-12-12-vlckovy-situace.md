@@ -45,7 +45,7 @@ Všech 12 situací je na stránce (`?jezdcu=<klíč>`) a v článku má každá 
 Poznámky na stránce vyjmenují všechny odhady (počty, rozestupy, tvar nepřítele, rychlosti). Nepřítel má jednotné tmavé kabáty jen proto, aby byl poznat. Formace stojí nebo táhnou, situace s nepřítelem běží jako scénář s popisem dění a tlačítkem Znovu.
 
 K ladění a rozhodnutí:
-- **Vozy k boji:** zavírání hradby (2026-12-12) odvozené z počtů a korouhví: řady se rozestoupí (krajní 50 vozů od středu, prostřední v třetinách – odhad), čela krajních řad se stočí k sobě a zavřou předek, posledních 50 vozů krajních řad dojede a zavře zadek. Vozy se na místě stáhnou k sobě („vozy v hromadu strhovati“, 6,5 m na vůz) a koně s vozkou se vypřáhnou 12 m dovnitř – zavřená hradba asi 1,3 × 0,65 km.
+- **Vozy k boji:** zavírání hradby (2026-12-12) odvozené z počtů a korouhví: řady se rozestoupí (krajní 50 vozů od středu, prostřední v třetinách – odhad), čela krajních řad se stočí k sobě a zavřou předek, posledních 50 vozů krajních řad dojede a zavře zadek. Podle Martina a Heerlageru (Hausbuch fol. 53r): vůz dojede se zápřahem, kam to jde, koně se vypřáhnou a odvedou doprostřed a vůz dotlačí jeho lidé (16–22 u každého vozu); vozy stojí tak těsně, že se jim překrývají kola (3,8 m na vůz, střídavě o 15 cm vedle sebe). Lidé krajních řad pak tvoří haufce po pěti vozech (asi sto). Zavřená hradba asi 0,76 × 0,38 km.
 - **Chybějící modely:**
   - děla (haufnice, harcovnice);
   - (oděnci jsou pěší ve zbroji – ty už scéna má; cepníky zastoupí kdokoli se sudlicí – Martin 2026-12-12)
