@@ -41,28 +41,25 @@
   #panel.sbaleny > :not(.hlava):not(#stav) { display: none; }
   #panel > * { flex-shrink: 0; }                                  /* při omezené výšce panel roluje, řádky se nesmrskávají */
   @media (max-width: 759px) { #panel { max-height: 55vh; } }   /* na mobilu zůstane spodek obrazu na šik */
-  #panel .podtitul, #autori, #stav { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  #panel .podtitul { font-size: 12px; font-style: italic; color: var(--sepie); }
-  #panel .stitek { font-size: 12px; color: var(--sepie); margin-top: 2px; }
+  #autori, #stav { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   #panel .radek { display: flex; flex-wrap: wrap; gap: 4px; }
   #panel .radek button { font-size: 14px; padding: 1px 8px; }
-  #panel .pocty button { min-width: 50px; font-variant-numeric: tabular-nums; }
   #panel button { font: inherit; font-size: 15px; background: var(--tlacitko); border: 1px solid var(--okraj); border-radius: 4px;
                   padding: 2px 10px; cursor: pointer; color: var(--inkoust); }
   #panel button:hover { border-color: var(--sepie); }
   #panel button:focus-visible { outline: 2px solid var(--zvyrazneni); outline-offset: 1px; }
   #panel button.aktivni { background: var(--tlacitko-aktivni); }
+  #panel select { font: inherit; font-size: 14px; background: var(--tlacitko); border: 1px solid var(--okraj); border-radius: 4px;
+                  padding: 2px 6px; color: var(--inkoust); cursor: pointer; max-width: 100%; align-self: flex-start; }
+  #panel select:hover { border-color: var(--sepie); }
+  #panel select:focus-visible { outline: 2px solid var(--zvyrazneni); outline-offset: 1px; }
   #deni { font-size: 15px; line-height: 1.25; margin: 0; font-weight: 500; color: var(--zvyrazneni); }
   #deni:empty { display: none; }
   #citat { font-size: 13.5px; line-height: 1.3; margin: 2px 0 0; font-style: italic; }
   #citat::before { content: "„"; } #citat::after { content: "“"; }
-  #postaveno { font-size: 13px; line-height: 1.3; margin: 0; padding: 0; list-style: none; }
-  #postaveno li b { font-weight: 500; }
   #poznamky { font-size: 12.5px; line-height: 1.25; margin: 0; padding-left: 16px; color: var(--zvyrazneni); }
   #poznamky:empty { display: none; }
-  #autori, #napoveda { font-size: 10.5px; color: var(--sepie); }
-  #napoveda { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-style: italic; }
-  @media (pointer: coarse) { #napoveda { display: none; } }
+  #autori { font-size: 10.5px; color: var(--sepie); }
   #autori a { color: inherit; }
   #stav { font-size: 10.5px; color: var(--sepie); font-family: var(--pismo-data); font-variant-numeric: tabular-nums; }
   #nacitani { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); background: var(--pergamen);
@@ -91,11 +88,7 @@
 <body>
 <div id="panel">
   <div class="hlava"><h1><b>V</b>lčkův řád</h1><button id="b_sbalit" aria-expanded="true">Skrýt ovládání</button></div>
-  <div class="podtitul">Šikování podle Václava Vlčka z Čenova (po 1490)</div>
-  <div class="stitek">Počet jezdců</div>
-  <div class="radek pocty" id="pocty"></div>
-  <div class="stitek">Další situace</div>
-  <div class="radek situace" id="situace"></div>
+  <select id="volba" aria-label="Počet jezdců nebo situace"></select>
   <div class="radek">
     <button data-pohled="celek" class="aktivni">Celek</button>
     <button data-pohled="plan">Plán</button>
@@ -106,10 +99,8 @@
   </div>
   <p id="deni" aria-live="polite"></p>
   <p id="citat"></p>
-  <ul id="postaveno"></ul>
   <ul id="poznamky"></ul>
-  <div id="napoveda">Posun: dva prsty nebo pravé tlačítko · přiblížení: sevření prstů nebo kolečko · otáčení: tah</div>
-  <div id="autori">Text: <a href="/ceske-vojenske-rady-a-spisy#vaclava-vlcka-z-cenova-nauceni-ku-krali-vladislavi-kterak-se-maji-sikovati-jizdni-pesi-i-vozy" target="_blank" rel="noopener">Naučení ku králi Vladislavovi</a> (ed. K. J. Erben) · jezdci z <a href="/animace/heerzug" target="_blank" rel="noopener">Heerzugu</a> · krajina z <a href="https://play0ad.com/" target="_blank" rel="noopener">0 A.D.</a> © Wildfire Games, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a></div>
+  <div id="autori">Krajina: <a href="https://play0ad.com/" target="_blank" rel="noopener">0 A.D.</a> © Wildfire Games, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a></div>
   <div id="stav"></div>
 </div>
 <div id="popisky"></div>
@@ -121,7 +112,7 @@ import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { Krajina, PROSTREDI_0AD as P0, vyska } from "./krajina.js?v=1";
 import { Dav, MODELY } from "../vlckuv-heerzug/dav.js?v=2";
-import { SIKY, VYCHOZI, VSE, KOROUHEV_KRATCE, sikPro, postavSik, postavVse, tvar, vudcu, Pochod, NEPREBARVOVAT, RYCHLOST } from "./rad.js?v=7";
+import { SIKY, VYCHOZI, VSE, KOROUHEV_KRATCE, sikPro, postavSik, postavVse, Pochod, NEPREBARVOVAT, RYCHLOST } from "./rad.js?v=7";
 import { SITUACE, situacePro } from "./situace.js?v=1";
 import { Kour } from "./kour.js?v=1";
 import { ustiKusu } from "./usti.js?v=1";
@@ -326,62 +317,19 @@ function souhrn(st) {
 }
 
 // --- panel ---------------------------------------------------------------------------------------------
-const elPocty = document.getElementById("pocty");
-for (const s of SIKY) {
-  const b = document.createElement("button");
-  b.textContent = fmt(s.pocet);
-  b.dataset.pocet = s.pocet;
-  b.title = `${fmt(s.pocet)} jezdců`;
-  b.addEventListener("click", () => zvolSik(s.pocet));
-  elPocty.appendChild(b);
-}
-{
-  const b = document.createElement("button");
-  b.textContent = "Všechny haufy";
-  b.dataset.pocet = VSE;
-  b.title = "Haufy 1000–8000 za sebou s korouhvemi";
-  b.addEventListener("click", () => zvolSik(VSE));
-  elPocty.appendChild(b);
-}
-const elSituace = document.getElementById("situace");
-for (const t of SITUACE) {
-  const b = document.createElement("button");
-  b.textContent = t.nazev;
-  b.dataset.pocet = t.pocet;
-  b.title = t.titulek;
-  b.addEventListener("click", () => zvolSik(t.pocet));
-  elSituace.appendChild(b);
-}
-// krátké názvy korouhví pro popisky haufů
-const vede = (n) => (n === 0 ? "vůdce Vlček neuvádí" : n === 1 ? "vede 1 z nich" : `vedou ${n} z nich`);
+const elVolba = document.getElementById("volba");
+const skupina = (nazev) => elVolba.appendChild(Object.assign(document.createElement("optgroup"), { label: nazev }));
+const elPocty = skupina("Počet jezdců");
+for (const s of SIKY) elPocty.appendChild(new Option(`${fmt(s.pocet)} jezdců`, s.pocet));
+elPocty.appendChild(new Option("Všechny haufy", VSE));
+const elSituace = skupina("Další situace");
+for (const t of SITUACE) elSituace.appendChild(new Option(t.nazev, t.pocet));
+elVolba.addEventListener("change", () => zvolSik(elVolba.value));
 function vypisSik() {
   document.getElementById("citat").textContent = sik.citat;
-  const li = (html) => `<li>${html}</li>`;
-  document.querySelectorAll("#pocty button, #situace button").forEach((b) => b.classList.toggle("aktivni", b.dataset.pocet === String(sik.pocet)));
-  if (sik.vse) {
-    const radky = [li(`<b>harcovníci</b> – počet Vlček neuvádí; jejich velitel: ${sik.korouhevHarcovniku}`),
-      ...stavba.haufy.map((h) => li(`<b>${fmt(h.pocet)}</b> – ${h.korouhev}`)),
-      li(`<b>Celkem ${fmt(stavba.pocty.vHaufech)} jezdců v haufech</b> + velitel harcovníků · Vlček: „summa 40.000 koní“`)];
-    document.getElementById("postaveno").innerHTML = radky.join("");
-    document.getElementById("poznamky").innerHTML = sik.poznamky.map((p) => li(p)).join("");
-    return;
-  }
-  if (sik.vypis) {
-    document.getElementById("postaveno").innerHTML = sik.vypis(stavba, fmt).map((r) => li(r)).join("");
-    document.getElementById("poznamky").innerHTML = sik.poznamky.map((q) => li(q)).join("");
-    return;
-  }
-  const radky = sik.oddily.map((o) => {
-    const t = o.volne ? `dvě volné řady po ${o.pak}` : o.rady.length ? tvar(o) : `po ${o.pak}`;
-    const str = o.strelcu ? ` + ${o.strelcu} střelci po stranách špice` : "";
-    return li(`<b>${o.jm} ${fmt(o.pocet)}</b>: ${t}${str} · ${vede(o.vudcu)}`);
-  });
-  radky.push(li(`<b>Korouhev:</b> ${sik.korouhev || `${sik.sto ? "v haufci" : "ve voji"} – čí, Vlček u tohoto počtu neuvádí`}`));
-  const vOddilech = sik.oddily.reduce((a, o) => a + o.pocet, 0);
-  radky.push(li(`<b>Celkem ${fmt(vOddilech)} jezdců</b>${vOddilech !== sik.pocet ? ` (v nadpisu ${fmt(sik.pocet)})` : ""}${stavba.pocty.vudcu ? `, z toho ${vudcu(stavba.pocty.vudcu)}` : ""}`));
-  document.getElementById("postaveno").innerHTML = radky.join("");
-  const pozn = [...sik.oddily.filter((o) => o.doplneno).map((o) => `${o.jm}: ${o.doplneno}`), ...sik.poznamky];
-  document.getElementById("poznamky").innerHTML = pozn.map((p) => li(p)).join("");
+  elVolba.value = String(sik.pocet);
+  const pozn = sik.oddily && !sik.vse ? [...sik.oddily.filter((o) => o.doplneno).map((o) => `${o.jm}: ${o.doplneno}`), ...sik.poznamky] : sik.poznamky;
+  document.getElementById("poznamky").innerHTML = pozn.map((p) => `<li>${p}</li>`).join("");
 }
 
 // popisky oddílů: štítek nad špicí oddílu
