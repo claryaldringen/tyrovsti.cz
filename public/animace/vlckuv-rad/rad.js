@@ -163,7 +163,6 @@ export const PRED_HAUFEM = 30;          // m – velitel harcovníků před hauf
 export const PORADI_HAUFU = [1000, 1500, 2000, 3000, 4000, 5000, 6000, 7000, 8000];   // zepředu dozadu
 // celé vojsko: šiky zepředu dozadu, jak je Vlček popisuje (Martin 2026-12-12)
 export const PORADI_VOJSKA = [100, 200, 300, 400, 500, 600, 700, 800, 900, ...PORADI_HAUFU];
-export const POZNAMKA_VOJSKA = "Před ním a za ním stojí ostatní haufy, jak je Vlček popisuje zepředu: 100, 200 … 900, harcovníci, 1000 … valný hauf 8000; mezery 100 m (odhad).";
 export const VSECHNY = {
   pocet: VSE, vse: true, summa: 40000,
   citat: "Do valního haufu dajte korúhev Uherskú, kdež osm tisíc koní; před valným haufem do toho haufu, kdež sedm tisíc koní, dajte Českú korúhev; do toho haufa, kdež šest tisíc, dajte Moravskú korúhev; do toho, kde pět tisíc, Slezskú korúhev; do toho haufu, kde čtyři tisíce, dajte hončí korúhev; do toho, kde tři tisíce, dajte Bozenského krále korúhev; do toho haufu, kde dva tisíce, dajte některého knížetstvie korúhev; do toho haufu, kdež 15 set koní, dajte některého pána korúhev, který má počátek bitvy mieti činiti; do toho haufu, který má tisíc koní v honcích, dajte některého hajtmana korúhev, ať jest hned za harcovníky; poručeni komu budú, dajte jemu nějakú korúhev, ať se harcovníci znají.",
