@@ -35,10 +35,11 @@ const VPRED = 200;                                        // m – o kolik vojsk
 const OBLOUK = 8;                                         // m – poloměr zatáčky v rohu
 const PREDNICH = 250;                                     // vozy 0–249 krajní řady vedou předek, 250–299 zavřou zadek
 const S_POTAHEM = 10.5;                                   // m – kam vůz dojede se zápřahem (koně až k zádi vozu před ním)
-const V_JIZDA = 120, V_TLAK = 50, V_KONE = 50;            // m/s – zrychleno
-const T_VYPREZ = 0.08, T_LIDE = 0.3;                      // s – vypřažení, přeskupení lidí (zrychleno)
+// rychlosti jako při rozestupování (Martin 2026-12-12: ne „vrtule“); zavření trvá pár minut, zrychlit jde tlačítkem
+const V_JIZDA = 20, V_TLAK = 12, V_KONE = 12;             // m/s
+const T_VYPREZ = 0.3, T_LIDE = 0.8;                       // s – vypřažení, přeskupení lidí
 const NOHY = 0.03;                                        // zrychleno: kroky a kola jen pomalu (jinak by se míhaly)
-const T_STOJI = 4, T_ROZESTUP = 12, T_HAUFCI = 5, T_HOTOVO = 5;
+const T_STOJI = 4, T_ROZESTUP = 12, T_HAUFCI = 8, T_HOTOVO = 6;
 const plynule = (u) => (u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u));
 // dráha v rohu: po z = Z ke +x, v rohu xr oblouk o poloměru OBLOUK dovnitř (ke středu), pak rovně ke středu;
 // s = 0 na začátku oblouku → [x, z, natočení]; sg = strana (+1 vpravo, −1 vlevo)

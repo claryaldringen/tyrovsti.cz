@@ -31,7 +31,7 @@
   #panel, #nacitani { z-index: 2; }
   #panel { position: fixed; left: calc(16px + env(safe-area-inset-left, 0px)); top: calc(14px + env(safe-area-inset-top, 0px));
            background: var(--pergamen); border: 1px solid var(--okraj); border-radius: 6px;
-           padding: 10px 14px 12px; max-width: min(510px, calc(100vw - 32px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)));
+           padding: 10px 14px 12px; max-width: min(550px, calc(100vw - 32px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)));
            max-height: calc(100vh - 28px); overflow-y: auto;
            display: flex; flex-direction: column; gap: 6px; box-sizing: border-box; }
   #panel h1 { font-family: var(--pismo-nadpis); font-weight: normal; font-size: 26px; line-height: 1.05; margin: 0; text-wrap: balance; }
@@ -96,6 +96,7 @@
     <button data-pohled="plan">Plán</button>
     <button data-pohled="spice">Špice</button>
     <button id="b_pauza">Pauza</button>
+    <button id="b_rychlost" title="Rychlost přehrávání (1×, 4×, 16×)">1×</button>
     <button id="b_popisky" class="aktivni" aria-pressed="true">Popisky</button>
     <button id="b_znovu" hidden>Znovu</button>
   </div>
@@ -116,7 +117,7 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { Krajina, PROSTREDI_0AD as P0, vyska, ZVLNENI } from "./krajina.js?v=2";
 import { Dav, MODELY } from "../vlckuv-heerzug/dav.js?v=2";
 import { SIKY, VYCHOZI, VSE, KOROUHEV_KRATCE, PRED_SPICI, sikPro, postavVojsko, obarviKorouhve, Pochod, NEPREBARVOVAT, RYCHLOST } from "./rad.js?v=24";
-import { SITUACE, situacePro } from "./situace.js?v=11";
+import { SITUACE, situacePro } from "./situace.js?v=12";
 import { Kour } from "./kour.js?v=1";
 import { Korouhve } from "./korouhve.js?v=2";
 import { ustiKusu, sipkaKusu } from "./usti.js?v=2";
@@ -527,7 +528,12 @@ function nastavPohled(jm) {
   controls.update();
 }
 document.querySelectorAll("[data-pohled]").forEach((b) => b.addEventListener("click", () => nastavPohled(b.dataset.pohled)));
-let pauza = false;
+let pauza = false, rychlost = 1;                     // rychlost přehrávání: 1×, 4×, 16×
+document.getElementById("b_rychlost").addEventListener("click", (e) => {
+  rychlost = rychlost === 1 ? 4 : rychlost === 4 ? 16 : 1;
+  e.target.textContent = `${rychlost}×`;
+  e.target.classList.toggle("aktivni", rychlost > 1);
+});
 document.getElementById("b_pauza").addEventListener("click", (e) => {
   pauza = !pauza;
   e.target.textContent = pauza ? "Pokračovat" : "Pauza";
@@ -553,8 +559,8 @@ function snimek() {
   const dt = Math.min(clock.getDelta(), 0.1);
   if (pochod) {
     if (!pauza) {
-      const u0 = pochod.ujeto;
-      pochod.update(dt);
+      const u0 = pochod.ujeto, dtr = dt * rychlost;
+      pochod.update(dtr);
       if (!pochod.vlastni) for (const k of stavba.naTerenu) k.py = vyska(k.px, k.pz);
       const dx = pochod.ujeto - u0;
       if (pochod.vystrely?.length) {                 // výstřely pěších: obláček u ústí hlavně
@@ -565,8 +571,8 @@ function snimek() {
           if (p) kour.vystrel(p, k.prot);
         }
       }
-      kour.update(dt);
-      sipky.update(dt);
+      kour.update(dtr);
+      sipky.update(dtr);
       korouhve.update();
       camera.position.x += dx;                     // kamera jede se šikem
       controls.target.x += dx;
