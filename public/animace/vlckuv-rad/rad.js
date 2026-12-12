@@ -44,15 +44,15 @@ export const SIKY = [
   {
     pocet: 200,
     citat: "Dvě stě koní takto máš šikovati: aby v posilcích bylo tomuto prvnímu haufci sto koní, dvoje stracence, v jedněch 25 koní, v druhých 35, a v haufě 140 koní. První stracence dva na špici, tři za nimi a po čtyřech ať jedú; a v druhých stracencích ať jedú tři na špici, čtyři za nimi a po pěti ať jedú v šiku.",
-    // tvar voje Vlček neuvádí: 3 na špici, pak jako u 300 – řady vyjdou celé (Martin 2026-12-12)
-    // (podle 300 jezdců 5 · 6 · po 7, před nimi 3); poznámky u 200 žádné (Martin 2026-12-12)
+    // tvar voje Vlček neuvádí: 3 na špici, pak jako u 300 (5 · 6 · po 7) – řady vyjdou celé; poznámky u 200 žádné (Martin 2026-12-12)
     oddily: [L(25, [2, 3], 4), P(35, [3, 4], 5), V(140, [3, 5, 6], 7)],
     poznamky: [],
   },
   {
     pocet: 300,
     citat: "Tři sta koní takto máš šikovati: 32 koní v stracencích, a druhé stracence 42, v haufě 226 koní. V jedněch stracencích tři na špici, čtyři za nimi, a po pěti ať jedú v šiku. Každý haufec ať jeden vede, a v haufě pět na špici, šest za nimi, po sedmi (ať jedú v šiku).",
-    oddily: [L(32, [3, 4], 5, jeden), P(42, [3, 4], 5, { ...jeden, doplneno: "tvar druhých stracenců Vlček neuvádí – doplněno podle prvních (3 · 4 · po 5)" }), V(226, [5, 6], 7, jeden)],
+    // tvar druhých stracenců Vlček neuvádí – podle prvních (3 · 4 · po 5); poznámky u 300 žádné (Martin 2026-12-12)
+    oddily: [L(32, [3, 4], 5, jeden), P(42, [3, 4], 5, jeden), V(226, [5, 6], 7, jeden)],
     poznamky: [],
   },
   {
