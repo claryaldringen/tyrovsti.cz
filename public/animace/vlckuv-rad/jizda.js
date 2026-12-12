@@ -1,7 +1,7 @@
 // Oddíly jízdy pro taktické situace Vlčkova řádu (čistý JS): obdélník jezdců v řadách podle Vlčkova zápisu
 // („N na špici, M za nimi, po K“), každý jezdec i jeho kůň nesou skupinu pro scénář.
 
-import { vyrobce, radyOddilu, ROZ_ZAST, ROZ_RAD } from "./rad.js";
+import { vyrobce, radyOddilu, volneBody, ROZ_ZAST, ROZ_RAD } from "./rad.js";
 
 export { ROZ_ZAST, ROZ_RAD };
 
@@ -20,6 +20,15 @@ export function jizda(jezdci, r) {
     const pul = ((Math.max(...rr) - 1) / 2) * roz;
     return { x0: x, x1: x - (rr.length - 1) * rozRad, z0: z - pul, z1: z + pul, pocet };
   };
+  // oddíl bez řad (rozptýleně, v chumlu – HONCI, POSILCI z rad.js): x, z je střed, a, b poloosy plochy
+  const volne = ({ pocet, x, z, skupina, a, b, mx, mz, otoc }) => {
+    const n0 = v.jednotky.length;
+    for (const [dx, dz] of volneBody(pocet, r, { a, b, mx, mz })) v.jezdec("jezdec", skupina, 0, x + dx, z + dz, otoc);
+    const nove = v.jednotky.slice(n0);
+    for (const j of nove) { j.kusy.jezdec.skupina = skupina; j.kusy.kun.skupina = skupina; }
+    const xs = nove.map((j) => j.kusy.jezdec.x), zs = nove.map((j) => j.kusy.jezdec.z);
+    return { x0: Math.max(...xs), x1: Math.min(...xs), z0: Math.min(...zs), z1: Math.max(...zs), pocet };
+  };
   // jeden jezdec volně (harcovníci, hloučky)
   const jeden = (role, skupina, x, z) => {
     v.jezdec(role, skupina, -1, x, z);
@@ -27,7 +36,7 @@ export function jizda(jezdci, r) {
     j.kusy.jezdec.skupina = skupina; j.kusy.kun.skupina = skupina;
     return j;
   };
-  return { kusy: v.kusy, jednotky: v.jednotky, oddil, jeden };
+  return { kusy: v.kusy, jednotky: v.jednotky, oddil, volne, jeden };
 }
 
 // nepřítel: jednotné tmavé kabáty (ať je na první pohled poznat) a čelem proti nám (k −x)

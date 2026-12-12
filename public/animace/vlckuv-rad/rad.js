@@ -25,15 +25,17 @@ const L = (pocet, rady, pak, x = {}) => ({ jm: "levé stracence", pocet, rady, p
 const P = (pocet, rady, pak, x = {}) => ({ jm: "pravé stracence", pocet, rady, pak, vudcu: 0, ...x });
 const V = (pocet, rady, pak, x = {}) => ({ jm: "voj", pocet, rady, pak, vudcu: 0, ...x });
 const jeden = { vudcu: 1 };
+// jak jedou honci a posilci, Vlček neuvádí: honci rozptýleně, posilci v chumlu (Martin 2026-12-12); a, b = poloosy plochy
+export const HONCI = { tvar: "rozptýleně", mx: 6, mz: 6, otoc: 0.25 };
+export const POSILCI = { tvar: "v chumlu", mx: 2.8, mz: 1.35, otoc: 0.12 };
 
 export const SIKY = [
   {
     pocet: 100, sto: true,
     citat: "Sto koní takto máš šikovati: 20 koní v honcích a 30 v posilcích a 50 v haufci za nimi. Každý haufec má jmíti jednoho staršieho, aby je vedl; a v těch padesáti koní v haufě s každé strany dva střelce v stracencích, dva kopinníky na špici, tři za nimi, po čtyřech ať jedú za nimi.",
     oddily: [
-      // honci rozptýleně, posilci v chumlu (Martin 2026-12-12)
-      { jm: "honci", pocet: 20, rady: [], vudcu: 0, volne: { tvar: "rozptýleně", a: 16, b: 36, mx: 6, mz: 6, otoc: 0.25 } },
-      { jm: "posilci", pocet: 30, rady: [], vudcu: 0, volne: { tvar: "v chumlu", a: 9.5, b: 7.5, mx: 2.8, mz: 1.35, otoc: 0.12 } },
+      { jm: "honci", pocet: 20, rady: [], vudcu: 0, volne: { ...HONCI, a: 16, b: 36 } },
+      { jm: "posilci", pocet: 30, rady: [], vudcu: 0, volne: { ...POSILCI, a: 9.5, b: 7.5 } },
       // „každý haufec má jmíti jednoho staršieho“ – vede jen haufec, ne honce a posilce (Martin 2026-12-11)
       { jm: "haufec", pocet: 50, rady: [2, 3], pak: 4, vudcu: 1, strelcu: 4 },
     ],
@@ -207,15 +209,24 @@ export const vudcu = (n) => `${n} ${n === 1 ? "vůdce" : n >= 2 && n <= 4 ? "vů
 // popis tvaru oddílu: „5 · 6 · po 7“
 export const tvar = (o) => [...o.rady, `po ${o.pak}`].join(" · ");
 // n bodů v elipse (poloosa a podél jízdy, b napříč, střed v 0, 0), žádné dva blíž než mx podél a zároveň mz napříč;
-// když se už nevejdou, elipsa se o 5 % zvětší
+// když se už nevejdou, elipsa se o 5 % zvětší; sousedy hledá v mřížce mx × mz
 export function volneBody(n, r, { a, b, mx, mz }) {
-  const body = [];
+  const body = [], mriz = new Map();
+  const klic = (i, k) => i * 100003 + k;
   for (let pokusu = 0; body.length < n; ) {
     if (++pokusu > 4000) { a *= 1.05; b *= 1.05; pokusu = 0; }
     const u = 2 * r() - 1, v = 2 * r() - 1;
     if (u * u + v * v > 1) continue;
-    const x = u * a, z = v * b;
-    if (body.every(([px, pz]) => Math.abs(x - px) >= mx || Math.abs(z - pz) >= mz)) body.push([x, z]);
+    const x = u * a, z = v * b, i = Math.floor(x / mx), k = Math.floor(z / mz);
+    let volno = true;
+    for (let di = -1; di <= 1 && volno; di++) for (let dk = -1; dk <= 1 && volno; dk++)
+      for (const [px, pz] of mriz.get(klic(i + di, k + dk)) || []) if (Math.abs(x - px) < mx && Math.abs(z - pz) < mz) { volno = false; break; }
+    if (!volno) continue;
+    body.push([x, z]);
+    const kk = klic(i, k);
+    if (!mriz.has(kk)) mriz.set(kk, []);
+    mriz.get(kk).push([x, z]);
+    pokusu = 0;
   }
   return body;
 }

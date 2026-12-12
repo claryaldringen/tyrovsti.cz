@@ -2,12 +2,12 @@
 // jeden za druhým. Táhne jako ostatní šiky (Pochod). Čistý JS.
 
 import { rng } from "../vlckuv-heerzug/vojsko.js";
-import { sikPro, postavSik, MEZERA_HAUFU, ROZ_ZAST, ROZ_RAD } from "./rad.js";
+import { sikPro, postavSik, MEZERA_HAUFU, HONCI, POSILCI } from "./rad.js";
 import { jizda } from "./jizda.js";
 
 const KONEBERCU = 12;                    // odhad
 const DVOJICE = [[200, -120], [222, -40], [230, 40], [212, 120], [150, -180], [150, 180]];   // m před čelem, z – odhad
-const JMENA = { 200: "napřed", 250: "v honcích", 500: "v posilcích", 1000: "", 2000: "" };
+const JMENA = { 200: "napřed", 250: "v honcích, rozptýleně", 500: "v posilcích, v chumlu", 1000: "", 2000: "" };
 
 function postavTazeni({ jezdci }, seed = 1490) {
   const kusy = [], jednotky = [], oddily = [], haufy = [];
@@ -25,11 +25,13 @@ function postavTazeni({ jezdci }, seed = 1490) {
     return st;
   };
   const prvni = pridej(200, postavSik(sikPro(200), jezdci, seed));
-  // honci: volné řady po 25, rozestupy dvojnásobné v řadě a o polovinu větší mezi řadami (odhad)
-  const j = jizda(jezdci, rng(seed + 250));
-  const o = j.oddil({ pocet: 250, rady: [], pak: 25, x: 0, z: 0, skupina: "honci", roz: 2 * ROZ_ZAST, rozRad: 1.5 * ROZ_RAD });
-  pridej(250, { kusy: j.kusy, jednotky: j.jednotky, oddily: [{ jm: "honci", pocet: 250, tvar: "volně po 25", ...o }] });
-  for (const p of [500, 1000, 2000]) pridej(p, postavSik(sikPro(p), jezdci, seed));
+  // honci rozptýleně, posilci v chumlu (jako u 100 jezdců; plocha je odhad)
+  for (const [p, jm, tvar, ab] of [[250, "honci", HONCI, { a: 45, b: 105, mx: 5, mz: 5 }], [500, "posilci", POSILCI, { a: 41, b: 32.5 }]]) {
+    const j = jizda(jezdci, rng(seed + p));
+    const o = j.volne({ pocet: p, x: 0, z: 0, skupina: jm, ...tvar, ...ab });
+    pridej(p, { kusy: j.kusy, jednotky: j.jednotky, oddily: [{ jm, tvar: tvar.tvar, ...o }] });
+  }
+  for (const p of [1000, 2000]) pridej(p, postavSik(sikPro(p), jezdci, seed));
 
   // koněberci: „ti ať koněberky z sebe vyšlí“ – z posledních řad voje dvě stě, ve dvojicích daleko napřed
   const zVoje = prvni.jednotky.filter((u) => u.oddil === "voj").sort((a, b) => b.rada - a.rada).slice(0, KONEBERCU);
@@ -50,8 +52,8 @@ export const TAZENI = {
   citat: "Když vojsko veliké táhne, pust dvě stě koní napřed; a ti ať koněberky z sebe vyšlí a stráže drží a hlédají. Item pusť za nimi puoltřetiho sta koní v honcích. It. pusť za nimi pět set v posilcích. It. za těmi tisíc. It. za těmi dva tisíce; a tak dále jiné haufy zprav jeden po druhém, jakož prvé psáno stojí. Bude-li vojsko větší, více daj ve všecky ty haufy; a bude-li menší, tehdy méně.",
   poznamky: [
     "Kolik koněberců dvě stě „z sebe vyšlí“, Vlček neuvádí – 12 jezdců ve dvojicích 150–230 m před čelem (odhad); ostatních 188 jede v šiku pro 200.",
-    "Jak jedou honci, Vlček neuvádí – volné řady po 25 s většími rozestupy (odhad).",
-    "500, 1000 a 2000 jedou v šicích pro stejný počet jezdců (šik pro 500 má podle textu 510: 80 + 80 + 350). Mezery mezi haufy 30 m (odhad, jako ve Všech haufech).",
+    "Jak jedou honci a posilci, Vlček neuvádí – honci jedou rozptýleně, posilci v chumlu (odhad, jako u 100 jezdců).",
+    "1000 a 2000 jedou v šicích pro stejný počet jezdců. Mezery mezi haufy 30 m (odhad, jako ve Všech haufech).",
     "„a tak dále jiné haufy zprav jeden po druhém“ – další haufy ukazuje tlačítko Všechny haufy; tady jsou jen ty, které Vlček v této pasáži jmenuje.",
   ],
   postav: postavTazeni,
