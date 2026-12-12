@@ -45,8 +45,9 @@ export const SIKY = [
     pocet: 200,
     citat: "Dvě stě koní takto máš šikovati: aby v posilcích bylo tomuto prvnímu haufci sto koní, dvoje stracence, v jedněch 25 koní, v druhých 35, a v haufě 140 koní. První stracence dva na špici, tři za nimi a po čtyřech ať jedú; a v druhých stracencích ať jedú tři na špici, čtyři za nimi a po pěti ať jedú v šiku.",
     // tvar voje Vlček neuvádí: 3 na špici, pak jako u 300 – řady vyjdou celé (Martin 2026-12-12)
-    oddily: [L(25, [2, 3], 4), P(35, [3, 4], 5), V(140, [3, 5, 6], 7, { doplneno: "tvar voje Vlček neuvádí – doplněno podle 300 jezdců (5 · 6 · po 7) a 3 na špici, aby řady vyšly celé" })],
-    poznamky: ["„aby v posilcích bylo tomuto prvnímu haufci sto koní“ – dvě stě jedou za stovkou jako její posilci (výklad); proč „sto koní“, není jasné – postaveno 25 + 35 + 140."],
+    // (podle 300 jezdců 5 · 6 · po 7, před nimi 3); poznámky u 200 žádné (Martin 2026-12-12)
+    oddily: [L(25, [2, 3], 4), P(35, [3, 4], 5), V(140, [3, 5, 6], 7)],
+    poznamky: [],
   },
   {
     pocet: 300,
