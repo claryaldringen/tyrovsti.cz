@@ -59,13 +59,13 @@ export const SIKY = [
     pocet: 400,
     citat: "Čtyři sta koní takto máš šikovati: 50 koní v jedněch stracencích, 3 na špici, 4 za nimi, po čtyřech ať jedú v šiku. V druhém haufci sto koní, pět na špici, šest za nimi, po šesti ať jedú v šiku za nimi; a v haufě ať je 250 koní, 5 na špici, 6 za nimi, po 7 ať jedú za nimi a po 8 ať jedú v šiku za nimi; a každý haufec ať jeden vede.",
     oddily: [L(50, [3, 4], 4, jeden), P(100, [5, 6], 6, jeden), V(250, [5, 6, 7], 8, jeden)],
-    poznamky: ["Překlad na webu řadu „po 7“ vynechává; podle originálu 5, 6, 7, pak po 8."],
+    poznamky: [],                       // překlad na webu řadu „po 7“ vynechává; podle originálu 5, 6, 7, pak po 8
   },
   {
     pocet: 500,
     citat: "Pět set koní takto máš šikovati: 80 koní v jedněch stracencích, a v druhých tolikéž koní, na špici 4, a po 5 za nimi, a po 6 ať jedú v šiku; v haufě 350 koní, 5 na špici, 6 za nimi, po 8 ať jedú v šiku.",
     oddily: [L(80, [4, 5], 6), P(80, [4, 5], 6), V(350, [5, 6], 8)],
-    poznamky: ["Součet podle textu je 510 (80 + 80 + 350)."],
+    poznamky: [],                       // součet podle textu je 510 (80 + 80 + 350)
   },
   {
     pocet: 600,
