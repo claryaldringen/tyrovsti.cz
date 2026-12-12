@@ -31,12 +31,13 @@ export const SIKY = [
     pocet: 100, sto: true,
     citat: "Sto koní takto máš šikovati: 20 koní v honcích a 30 v posilcích a 50 v haufci za nimi. Každý haufec má jmíti jednoho staršieho, aby je vedl; a v těch padesáti koní v haufě s každé strany dva střelce v stracencích, dva kopinníky na špici, tři za nimi, po čtyřech ať jedú za nimi.",
     oddily: [
-      { jm: "honci", pocet: 20, rady: [], pak: 10, vudcu: 0, volne: true },
-      { jm: "posilci", pocet: 30, rady: [], pak: 5, vudcu: 0 },
+      // honci rozptýleně, posilci v chumlu (Martin 2026-12-12)
+      { jm: "honci", pocet: 20, rady: [], vudcu: 0, volne: { tvar: "rozptýleně", a: 16, b: 36, mx: 6, mz: 6, otoc: 0.25 } },
+      { jm: "posilci", pocet: 30, rady: [], vudcu: 0, volne: { tvar: "v chumlu", a: 9.5, b: 7.5, mx: 2.8, mz: 1.35, otoc: 0.12 } },
       // „každý haufec má jmíti jednoho staršieho“ – vede jen haufec, ne honce a posilce (Martin 2026-12-11)
       { jm: "haufec", pocet: 50, rady: [2, 3], pak: 4, vudcu: 1, strelcu: 4 },
     ],
-    poznamky: ["Jak mají jet honci a posilci, Vlček neříká – honci ve dvou volných řadách po 10, posilci po 5."],
+    poznamky: ["Jak mají jet honci a posilci, Vlček neříká – honci jedou rozptýleně, posilci v chumlu (odhad)."],
   },
   {
     pocet: 200,
@@ -205,6 +206,19 @@ export function radyOddilu(pocet, rady, pak) {
 export const vudcu = (n) => `${n} ${n === 1 ? "vůdce" : n >= 2 && n <= 4 ? "vůdci" : "vůdců"}`;
 // popis tvaru oddílu: „5 · 6 · po 7“
 export const tvar = (o) => [...o.rady, `po ${o.pak}`].join(" · ");
+// n bodů v elipse (poloosa a podél jízdy, b napříč, střed v 0, 0), žádné dva blíž než mx podél a zároveň mz napříč;
+// když se už nevejdou, elipsa se o 5 % zvětší
+export function volneBody(n, r, { a, b, mx, mz }) {
+  const body = [];
+  for (let pokusu = 0; body.length < n; ) {
+    if (++pokusu > 4000) { a *= 1.05; b *= 1.05; pokusu = 0; }
+    const u = 2 * r() - 1, v = 2 * r() - 1;
+    if (u * u + v * v > 1) continue;
+    const x = u * a, z = v * b;
+    if (body.every(([px, pz]) => Math.abs(x - px) >= mx || Math.abs(z - pz) >= mz)) body.push([x, z]);
+  }
+  return body;
+}
 
 // --- typy jezdců ---------------------------------------------------------------------------------------------
 const KOPINICI = ["jezdec_ZA", "jezdec_ZB"];
@@ -239,11 +253,11 @@ export function vyrobce(jezdci, r) {
     kabat: r() < 0.35 ? null : vyber(PALETA_KABAT),
     nohavice: r() < 0.35 ? null : vyber(PALETA_NOHAVICE),
   });
-  const jezdec = (role, oddil, rada, x, z) => {
+  const jezdec = (role, oddil, rada, x, z, otoc = 0.03) => {
     const t = typRole[role]();
     const typ = jezdci[t] ? t : typMix();
     const mj = jezdci[typ];
-    const faze = r(), s = 0.97 + 0.06 * r(), rot = (r() - 0.5) * 0.06;
+    const faze = r(), s = 0.97 + 0.06 * r(), rot = (2 * r() - 1) * otoc;
     x += (r() - 0.5) * 0.5;
     z += (r() - 0.5) * 0.3;
     const j = kus(typ, x, z, rot, s, faze, pestre(typ));
@@ -261,6 +275,13 @@ export function postavSik(sik, jezdci, seed = 1490) {
   // oddíl se špicí v xSpice a středem v zStred; roz = rozestup v řadě, rozRad = mezi řadami
   const oddily = [];
   const oddil = (o, xSpice, zStred, { roz = ROZ_ZAST, rozRad = ROZ_RAD } = {}) => {
+    if (o.volne) {                                    // bez řad: rozptýleně nebo v chumlu, xSpice je střed
+      const body = volneBody(o.pocet, r, o.volne).map(([x, z]) => [xSpice + x, zStred + z]);
+      for (const [x, z] of body) jezdec("jezdec", o.jm, 0, x, z, o.volne.otoc);
+      const xs = body.map((q) => q[0]), zs = body.map((q) => q[1]);
+      oddily.push({ jm: o.jm, pocet: o.pocet, tvar: o.volne.tvar, x0: Math.max(...xs), x1: Math.min(...xs), z0: Math.min(...zs), z1: Math.max(...zs) });
+      return (Math.max(...zs) - Math.min(...zs)) / 2;
+    }
     const rady = radyOddilu(o.pocet - (o.strelcu || 0) - o.vudcu, o.rady, o.pak);
     const sirka = Math.max(...rady);
     rady.forEach((n, ri) => {
@@ -268,7 +289,7 @@ export function postavSik(sik, jezdci, seed = 1490) {
         let role = "jezdec";
         if (ri === 1 && c === Math.floor(n / 2) && o.jm === korouhevV) role = "korouhev";
         else if (ri < o.rady.length) role = "kopinik";
-        else if (!o.strelcu && !o.volne && ri < o.rady.length + 2 && (c === 0 || c === n - 1)) role = "strelec";
+        else if (!o.strelcu && ri < o.rady.length + 2 && (c === 0 || c === n - 1)) role = "strelec";
         jezdec(role, o.jm, ri, xSpice - ri * rozRad, zStred + (c - (n - 1) / 2) * roz);
       }
     });
@@ -288,10 +309,10 @@ export function postavSik(sik, jezdci, seed = 1490) {
   const korouhevV = sik.sto ? "haufec" : "voj";
   const od = Object.fromEntries(sik.oddily.map((o) => [o.jm, o]));
   if (sik.sto) {
-    // 100: honci volně daleko vpředu, posilci před haufcem, haufec za nimi (vzdálenosti jsou odhad)
+    // 100: honci rozptýleně daleko vpředu, posilci v chumlu před haufcem, haufec za nimi (vzdálenosti jsou odhad)
     oddil(od.haufec, 0, 0);
-    oddil(od.posilci, 30 + 5 * ROZ_RAD, 0);
-    oddil(od.honci, 80, 0, { roz: 2 * ROZ_ZAST, rozRad: 1.5 * ROZ_RAD });
+    oddil(od.posilci, 40, 0);
+    oddil(od.honci, 88, 0);
   } else {
     const sirka = (o) => ((Math.max(o.pak, ...o.rady.map((n) => Math.min(n, o.pocet))) - 1) / 2) * ROZ_ZAST;
     const v = od.voj, l = od["levé stracence"], p = od["pravé stracence"];

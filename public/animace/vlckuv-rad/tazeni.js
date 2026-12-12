@@ -25,7 +25,7 @@ function postavTazeni({ jezdci }, seed = 1490) {
     return st;
   };
   const prvni = pridej(200, postavSik(sikPro(200), jezdci, seed));
-  // honci: volné řady po 25, rozestupy dvojnásobné v řadě a o polovinu větší mezi řadami (jako honci u 100)
+  // honci: volné řady po 25, rozestupy dvojnásobné v řadě a o polovinu větší mezi řadami (odhad)
   const j = jizda(jezdci, rng(seed + 250));
   const o = j.oddil({ pocet: 250, rady: [], pak: 25, x: 0, z: 0, skupina: "honci", roz: 2 * ROZ_ZAST, rozRad: 1.5 * ROZ_RAD });
   pridej(250, { kusy: j.kusy, jednotky: j.jednotky, oddily: [{ jm: "honci", pocet: 250, tvar: "volně po 25", ...o }] });
@@ -50,7 +50,7 @@ export const TAZENI = {
   citat: "Když vojsko veliké táhne, pust dvě stě koní napřed; a ti ať koněberky z sebe vyšlí a stráže drží a hlédají. Item pusť za nimi puoltřetiho sta koní v honcích. It. pusť za nimi pět set v posilcích. It. za těmi tisíc. It. za těmi dva tisíce; a tak dále jiné haufy zprav jeden po druhém, jakož prvé psáno stojí. Bude-li vojsko větší, více daj ve všecky ty haufy; a bude-li menší, tehdy méně.",
   poznamky: [
     "Kolik koněberců dvě stě „z sebe vyšlí“, Vlček neuvádí – 12 jezdců ve dvojicích 150–230 m před čelem (odhad); ostatních 188 jede v šiku pro 200.",
-    "Jak jedou honci, Vlček neuvádí – volné řady po 25 s většími rozestupy (odhad, jako honci u 100 jezdců).",
+    "Jak jedou honci, Vlček neuvádí – volné řady po 25 s většími rozestupy (odhad).",
     "500, 1000 a 2000 jedou v šicích pro stejný počet jezdců (šik pro 500 má podle textu 510: 80 + 80 + 350). Mezery mezi haufy 30 m (odhad, jako ve Všech haufech).",
     "„a tak dále jiné haufy zprav jeden po druhém“ – další haufy ukazuje tlačítko Všechny haufy; tady jsou jen ty, které Vlček v této pasáži jmenuje.",
   ],
