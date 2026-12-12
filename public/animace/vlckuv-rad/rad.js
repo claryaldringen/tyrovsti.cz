@@ -190,6 +190,12 @@ export const NAPRAVENI = {
 
 // znaky korouhví (obrázky v znaky/): jen kde Vlček zemi jmenuje, ostatní korouhve jsou bez znaku (Martin 2026-12-12)
 export const ZNAKY_HAUFU = { 3000: "bosna", 5000: "slezsko", 6000: "morava", 7000: "cechy", 8000: "uhry" };
+// korouhve bez znaku jsou „jen různě barevné“ (Martin 2026-12-12): heraldické barvy po řadě, sousední se liší
+export const BARVY_KOROUHVI = ["#a8231c", "#1f4a8f", "#2f6b34", "#d1a520", "#e8e4da", "#25221f", "#6b2f6e", "#b85c1e"];
+export function obarviKorouhve(jednotky) {
+  let i = 0;
+  for (const j of jednotky) if (j.role === "korouhev" && !j.znak) j.barva = BARVY_KOROUHVI[i++ % BARVY_KOROUHVI.length];
+}
 
 // krátké názvy korouhví pro popisky haufů
 export const KOROUHEV_KRATCE = { 1000: "hejtman", 1500: "pán, začíná bitvu", 2000: "knížectví", 3000: "bosenský král", 4000: "hončí",

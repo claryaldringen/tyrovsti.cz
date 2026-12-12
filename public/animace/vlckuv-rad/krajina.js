@@ -77,6 +77,7 @@ function vyskaKopce(x, z) {
   return kopec.h * Math.exp(-(dx * dx + dz * dz) / (2 * kopec.sigma * kopec.sigma));
 }
 export function vyska(x, z) {
+  if (!kopec && Math.abs(z) <= ZVLNENI) return 0;                  // rovný pás kolem osy (zrychlí hromadné dotazy)
   const daleko = krok01(200, 2400, z), blizko = krok01(320, 1700, -z);
   const vlny = (fbm(x, z, 150, L, 11, 3) - 0.45) * 2;              // vlny kolem ±6 m, rozteč ~130 m
   let h = krok01(ZVLNENI, ZVLNENI + 70, Math.abs(z)) * 10 * vlny;  // naplno ~100 m od osy

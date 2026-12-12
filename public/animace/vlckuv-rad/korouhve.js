@@ -1,5 +1,5 @@
 // Korouhve 3 × 3 m na žerdi (Martin 2026-12-12): žerď navazuje na kopí korouhevníka (jezdec_ZA) a jede s ním,
-// prapor je rovný obdélník vlající dozadu, žerdí ke špici. Znak podle jednotka.znak, jinak korouhev bez znaku.
+// prapor je rovný obdélník vlající dozadu, žerdí ke špici. Znak podle jednotka.znak, jinak jednobarevná (jednotka.barva).
 //
 // Znaky (znaky/*.png, 512 × 512, čtvercový výřez):
 //   cechy   – Wikimedia Commons „Banner of the Bohemian Coat of Arms.svg“ (Jiří Louda), volné dílo (PD-CzechGov)
@@ -16,7 +16,6 @@ const VRCH = 7.9;                                   // m – vrchol žerdi nad z
 // kopí jezdce jezdec_ZA (změřeno v Blenderu, three.js: x vpřed, y nahoru, z vpravo): patka a hrot
 const PATKA = new THREE.Vector3(0.43, 0.65, 0.18);
 const HROT = new THREE.Vector3(0.61, 4.55, 0.28);
-const BEZ_ZNAKU = 0xd8cfb9;                         // nebarvené plátno
 
 export class Korouhve {
   constructor(scene, renderer) {
@@ -46,11 +45,11 @@ export class Korouhve {
     this.prapor = prapor;
   }
 
-  material(znak) {
-    const klic = znak || "";
+  material(znak, barva = "#d8cfb9") {
+    const klic = znak || barva;
     if (!this.textury.has(klic)) {
       let mat;
-      if (!znak) mat = new THREE.MeshLambertMaterial({ color: BEZ_ZNAKU, side: THREE.DoubleSide });
+      if (!znak) mat = new THREE.MeshLambertMaterial({ color: new THREE.Color(barva), side: THREE.DoubleSide });
       else {
         const t = this.loader.load(new URL(`./znaky/${znak}.png`, import.meta.url).href);
         t.colorSpace = THREE.SRGBColorSpace;
@@ -69,7 +68,7 @@ export class Korouhve {
     for (const j of jednotky) {
       if (j.role !== "korouhev" || !j.kusy?.jezdec) continue;
       const obj = new THREE.Group();
-      const z = new THREE.Mesh(this.zerd, this.matZerdi), p = new THREE.Mesh(this.prapor, this.material(j.znak));
+      const z = new THREE.Mesh(this.zerd, this.matZerdi), p = new THREE.Mesh(this.prapor, this.material(j.znak, j.barva));
       z.castShadow = p.castShadow = true;
       obj.add(z, p);
       this.skupina.add(obj);

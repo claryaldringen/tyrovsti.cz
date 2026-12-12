@@ -113,12 +113,12 @@ import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
-import { Krajina, PROSTREDI_0AD as P0, vyska } from "./krajina.js?v=1";
+import { Krajina, PROSTREDI_0AD as P0, vyska, ZVLNENI } from "./krajina.js?v=2";
 import { Dav, MODELY } from "../vlckuv-heerzug/dav.js?v=2";
-import { SIKY, VYCHOZI, VSE, KOROUHEV_KRATCE, PRED_SPICI, sikPro, postavVojsko, Pochod, NEPREBARVOVAT, RYCHLOST } from "./rad.js?v=21";
-import { SITUACE, situacePro } from "./situace.js?v=6";
+import { SIKY, VYCHOZI, VSE, KOROUHEV_KRATCE, PRED_SPICI, sikPro, postavVojsko, obarviKorouhve, Pochod, NEPREBARVOVAT, RYCHLOST } from "./rad.js?v=22";
+import { SITUACE, situacePro } from "./situace.js?v=7";
 import { Kour } from "./kour.js?v=1";
-import { Korouhve } from "./korouhve.js?v=1";
+import { Korouhve } from "./korouhve.js?v=2";
 import { ustiKusu } from "./usti.js?v=1";
 
 const KROK_KONE = 1.09;          // m za cyklus chůze koně (jako /heerzug)
@@ -403,6 +403,7 @@ async function zvolSik(pocet) {
       const z = await nactiZaklad();
       if (moje !== volba) return;
       nova = novy.postav({ ...z, jezdci, vyska });   // vyska: terén (situace na kopci)
+      nova.vyska ||= vyska;                          // scénář vede kusy po terénu (mimo rovný pás se zvlní)
       await pripravitTypy(nova);
     } catch (e) {
       console.error(e);
@@ -429,7 +430,11 @@ async function zvolSik(pocet) {
     stavba = nova || postavVojsko(jezdci);
     stavba.souhrn = souhrn(stavba);
     for (const j of stavba.jednotky) j.popisOtezi = otezeJednotky(j);
+    // kusy mimo rovný pás kolem osy stojí na terénu; při pochodu se jim výška dopočítává (Pochod ji neřeší)
+    stavba.naTerenu = sik.kopec ? stavba.kusy : stavba.kusy.filter((k) => Math.abs(k.z) > ZVLNENI - 5);
+    for (const k of stavba.naTerenu) k.py = vyska(k.px, k.pz);
     dav.postav(stavba);
+    obarviKorouhve(stavba.jednotky);
     korouhve.postav(stavba.jednotky);
     kour.vycisti();
     if (sik.pohyb) pochod = sik.pohyb(stavba);     // vlastní pohyb situace (pochod.vlastni = true)
@@ -547,6 +552,7 @@ function snimek() {
     if (!pauza) {
       const u0 = pochod.ujeto;
       pochod.update(dt);
+      if (!pochod.vlastni) for (const k of stavba.naTerenu) k.py = vyska(k.px, k.pz);
       const dx = pochod.ujeto - u0;
       if (pochod.vystrely?.length) {                 // výstřely pěších: obláček u ústí hlavně
         for (const k of pochod.vystrely.splice(0)) {
