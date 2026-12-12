@@ -11,7 +11,8 @@ export { RYCHLOST, Pochod, NEPREBARVOVAT };
 
 export const ROZ_ZAST = 1.7;            // m mezi jezdci v řadě (jako jízda ve Vlčkově Heerzugu)
 export const ROZ_RAD = 3.2;             // m mezi řadami
-export const MEZERA = 4;                // m mezi vojem a stracenci
+// m mezi vojem a stracenci – roste se šířkou formace W (od špice ke špici krajních řad; Martin 2026-12-12)
+export const mezeraStracencu = (W) => 2 + 0.1 * W;
 export const PRED_SPICI = 4.5;          // m – vůdci jedou před špicí
 const ROZ_VUDCU = 2.4;                  // m mezi vůdci vedle sebe
 
@@ -103,14 +104,14 @@ export const SIKY = [
     korouhev: "korouhev pána, „který má počátek bitvy mieti činiti“",
     citat: "Tisíc pět set koní takto máš šikovati: dvoje stracence, každých 250 koní, 7 na špici, po 9 za nimi v šicích. V haufě tisíc koní, 11 na špici, 13 za nimi, po 15 ať jedú v šicích za nimi. Hauf ať vedú dva, a každé stracence ať jeden vede.",
     oddily: [L(250, [7], 9, jeden), P(250, [7], 9, jeden), V(1000, [11, 13], 15, { vudcu: 2 })],
-    poznamky: ["Stracence nemají řadu „za nimi“: 7 na špici, pak po 9."],
+    poznamky: [],                       // stracence nemají řadu „za nimi“: 7 na špici, pak po 9
   },
   {
     pocet: 2000,
     korouhev: "korouhev některého knížectví",
     citat: "Dva tisíce koní takto máš šikovati: dvoje stracence po 400 koní s každé strany, 7 na špicích, po 8 za nimi, po 9 ať jedú za nimi. V haufě 12 set koní, na špici 14, za nimi po 16 ať jedú v šiku za nimi. Hauf ať dva vedú a každé stracence ať vede jeden.",
     oddily: [L(400, [7, 8], 9, jeden), P(400, [7, 8], 9, jeden), V(1200, [14], 16, { vudcu: 2 })],
-    poznamky: ["Voj nemá řadu „za nimi“: 14 na špici, pak po 16."],
+    poznamky: [],                       // voj nemá řadu „za nimi“: 14 na špici, pak po 16
   },
   {
     pocet: 3000,
@@ -145,7 +146,7 @@ export const SIKY = [
     korouhev: "česká korouhev, „před valným haufem“",
     citat: "Sedm tisíc koní takto máš šikovati: po 1500 v stracencích s každé strany haufu, po 11 na špicích, po 15 za nimi, po 18 v šicích ať jedú, 3000 v haufě, 35 na špici, 37 za nimi, 39 ať jedú v šicích; tři ať vedú hauf, a ty dvoje stracence každý ať dva vedeta.",
     oddily: [L(1500, [11, 15], 18, { vudcu: 2 }), P(1500, [11, 15], 18, { vudcu: 2 }), V(4000, [35, 37], 39, { vudcu: 3 })],
-    poznamky: ["Vlček píše „3000 v haufě“, součet by pak byl 6000. Podle poznámky překladatele (chyba přepisu) postaveno 4000."],
+    poznamky: [],                       // Vlček píše „3000 v haufě“ (součet 6000) – podle poznámky překladatele chyba přepisu, postaveno 4000
   },
   {
     pocet: 8000,
@@ -331,9 +332,10 @@ export function postavSik(sik, jezdci, seed = 1490) {
   } else {
     const sirka = (o) => ((Math.max(o.pak, ...o.rady.map((n) => Math.min(n, o.pocet))) - 1) / 2) * ROZ_ZAST;
     const v = od.voj, l = od["levé stracence"], p = od["pravé stracence"];
+    const mezera = mezeraStracencu(2 * (sirka(l) + sirka(v) + sirka(p)));
     oddil(v, 0, 0);
-    oddil(l, 0, -(sirka(v) + MEZERA + sirka(l)));
-    oddil(p, 0, sirka(v) + MEZERA + sirka(p));
+    oddil(l, 0, -(sirka(v) + mezera + sirka(l)));
+    oddil(p, 0, sirka(v) + mezera + sirka(p));
   }
 
   const pocty = {
