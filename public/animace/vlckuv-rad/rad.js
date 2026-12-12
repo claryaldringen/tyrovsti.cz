@@ -241,9 +241,9 @@ export function volneBody(n, r, { a, b, mx, mz }) {
 
 // --- typy jezdců ---------------------------------------------------------------------------------------------
 const KOPINICI = ["jezdec_ZA", "jezdec_ZB"];
-const STRELCI = ["jezdec_ZA_kuse_na_zadech", "jezdec_ZA_pistala_u_boku", "jezdec_ZB_pistala_u_boku"];
-const MIX = [["jezdec_ZA", 35], ["jezdec_ZB", 30], ["jezdec_ZA_pistala_u_boku", 8], ["jezdec_ZB_pistala_u_boku", 8],
-  ["jezdec_ZA_kuse_na_zadech", 7], ["jezdec_Z4", 4], ["jezdec_Z6", 4], ["jezdec_Z7", 4]];
+// jízdní střelci jsou střelci z kuší (Martin 2026-12-12) – jezdci s píšťalou u boku se nepoužívají
+const STRELCI = ["jezdec_ZA_kuse_na_zadech"];
+const MIX = [["jezdec_ZA", 35], ["jezdec_ZB", 30], ["jezdec_ZA_kuse_na_zadech", 23], ["jezdec_Z4", 4], ["jezdec_Z6", 4], ["jezdec_Z7", 4]];
 
 // --- stavba --------------------------------------------------------------------------------------------------
 // jezdci: obsah jezdec_*.json z /heerzug podle typu ({ kun, srst, pevna_srst, oteze }).

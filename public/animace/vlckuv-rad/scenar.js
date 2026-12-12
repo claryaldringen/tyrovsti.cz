@@ -3,10 +3,11 @@
 // skupiny vůči jejímu výchozímu postavení; během kroku se skupina posouvá rovnoměrně z dosavadního posunu do cíle.
 // Skupina, která v kroku není, stojí. Kdo se hýbe, hledí po směru pohybu (rot = atan2(−dz, dx)) a kroky nohou běží podle
 // ujeté dráhy (kus otočený na začátku jinam nese zakladRot); kdo stojí, hledí, kam naposledy šel. Na konci scénář chvíli stojí a začne znovu.
-// Krok může mít strelba: { skupiny: [jména], salvy: n } – každý pěší s píšťalou (USTI) z těch skupin vystřelí n-krát
-// v náhodné chvíli své salvy; výstřely se sbírají v this.vystrely (kusy), stránka k nim přidá kouř u ústí.
+// Krok může mít strelba: { skupiny: [jména], salvy: n } – každý pěší s píšťalou (USTI) a jezdec s kuší (KUSE) z těch
+// skupin vystřelí n-krát v náhodné chvíli své salvy; výstřely se sbírají v this.vystrely (kusy), stránka k nim přidá
+// kouř u ústí, resp. šipku.
 
-import { USTI } from "./usti.js";
+import { USTI, KUSE } from "./usti.js";
 
 export class Scenar {
   constructor(stavba, kroky, { pauza = 4 } = {}) {
@@ -42,7 +43,7 @@ export class Scenar {
       if (sb) {
         const n = sb.salvy || 1, dt = krok.trvani / n;
         for (const jm of sb.skupiny) for (const k of this.skupiny.get(jm)?.kusy || []) {
-          if (!USTI[k.typ]) continue;
+          if (!USTI[k.typ] && !KUSE[k.typ]) continue;
           for (let i = 0; i < n; i++) this.planVystrelu.push({ t: t0 + (i + 0.1 + 0.6 * nahoda()) * dt, kus: k });
         }
       }

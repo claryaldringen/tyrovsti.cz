@@ -50,7 +50,8 @@ function scenarMezi(st) {
   const ven = st.dz + st.hc + 10;                     // střelci za vnější okraj haufů
   return new Scenar(st, [
     { trvani: 5, popis: "Dva šiky střelců na koních kryjí pěší („aby jimi pěší zakryl“)." },
-    { trvani: 8, popis: "Při potkání střelci „před se tiskli a na nepřátely vystřelili“.", cile: { strelciL: [30, 0], strelciP: [30, 0] } },
+    { trvani: 8, popis: "Při potkání střelci „před se tiskli a na nepřátely vystřelili“.", cile: { strelciL: [30, 0], strelciP: [30, 0] },
+      strelba: { skupiny: ["strelciL", "strelciP"], salvy: 1 } },
     { trvani: 8, popis: "Střelci se rozjedou do stran – „a pěší tak budú odkryti“.", cile: { strelciL: [24, -(ven - st.hp / 2)], strelciP: [24, ven - st.hp / 2] } },
     { trvani: 8, popis: "„Ať pěší prvé vystúpí před jízdné, a na nepřátely ať trú a střélejí.“", cile: { pesi: [22, 0] } },
     { trvani: 8, popis: "Pěší střílejí, aby nepřátelům „šiky zruší“.", strelba: { skupiny: ["pesi"], salvy: 2 } },

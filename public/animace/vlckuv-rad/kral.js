@@ -10,7 +10,7 @@ const PORADI = [6000, 7000, 8000];
 const MEC = "jezdec_J3";                 // šavle vzhůru – nejblíž „nahým mečům“
 const KRAL = "jezdec_J1";                // bělouš s dečkou
 const KOPINICI = ["jezdec_ZA", "jezdec_ZB"];
-const STRELCI = ["jezdec_ZA_kuse_na_zadech", "jezdec_ZA_pistala_u_boku", "jezdec_ZB_pistala_u_boku"];
+const STRELCI = ["jezdec_ZA_kuse_na_zadech"];          // jízdní střelci s kušemi (Martin 2026-12-12)
 const PESI = [["pechota_halapartnik_N_paveza"], ["pechota_halapartnik_M_sudlice"], ["pechota_halapartnik_N_paveza"],
   ["pechota_halapartnik_M_sudlice"], ["pechota_strelec_B_pistala_rameno_vzhuru", "pechota_strelec_C_pistala_rameno_vzhuru",
     "pechota_strelec_L_pistala_rameno_vzhuru", "pechota_kusinik_pistala_rameno_vzhuru"]];

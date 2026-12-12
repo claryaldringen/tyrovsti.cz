@@ -16,6 +16,16 @@ export const USTI = {
   pechota_strelec_B_pistala_rameno_vzhuru: RAMENO_VZHURU,
 };
 
+// Jízdní střelci s kuší (Martin 2026-12-12): šipka vylétá u ramene jezdce (odhad z modelu; kuše je na zádech)
+export const KUSE = { jezdec_ZA_kuse_na_zadech: [0.35, 2.25, 0.15] };
+// světová poloha, odkud vylétá šipka kusu k → [x, y, z], nebo null
+export function sipkaKusu(k) {
+  const o = KUSE[k.typ];
+  if (!o) return null;
+  const c = Math.cos(k.prot || 0), s = Math.sin(k.prot || 0), m = k.s || 1;
+  return [k.px + m * (o[0] * c + o[2] * s), (k.py || 0) + m * o[1], k.pz + m * (-o[0] * s + o[2] * c)];
+}
+
 // světová poloha ústí kusu k (px, py, pz, prot, s, ujeto, faze0) pro typ s krokem krok (m za cyklus) → [x, y, z]
 export function ustiKusu(k, krok = 1.36) {
   const f = USTI[k.typ];

@@ -62,5 +62,5 @@ K ladění a rozhodnutí:
   - šturm města a noční lest s ohni.
 - **Pěší stojí v kroku**, stojící pózu má zatím jen pavézník.
 - **Pavézníci na pochodu** mají pavézu vždy vlevo, takže na pravém boku haufu míří dovnitř.
-- **Kouř** mají jen pěší s píšťalou. U jezdců s píšťalou u boku se ústí v modelu nenašlo.
+- **Kouř** mají pěší s píšťalou. Jízdní střelci jsou všichni s kuší (Martin 2026-12-12) a kde Vlček píše „vystřelili“ (Pěší mezi jízdou), vystřelí šipky (`sipky.js`).
 - **Položení u vrchu:** kopec (asi 22 m) je v krajině přidaný jen pro tuto situaci. Vozy se na svahu nenaklánějí.

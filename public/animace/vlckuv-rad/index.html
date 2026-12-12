@@ -115,11 +115,12 @@ import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { Krajina, PROSTREDI_0AD as P0, vyska, ZVLNENI } from "./krajina.js?v=2";
 import { Dav, MODELY } from "../vlckuv-heerzug/dav.js?v=2";
-import { SIKY, VYCHOZI, VSE, KOROUHEV_KRATCE, PRED_SPICI, sikPro, postavVojsko, obarviKorouhve, Pochod, NEPREBARVOVAT, RYCHLOST } from "./rad.js?v=22";
-import { SITUACE, situacePro } from "./situace.js?v=7";
+import { SIKY, VYCHOZI, VSE, KOROUHEV_KRATCE, PRED_SPICI, sikPro, postavVojsko, obarviKorouhve, Pochod, NEPREBARVOVAT, RYCHLOST } from "./rad.js?v=23";
+import { SITUACE, situacePro } from "./situace.js?v=8";
 import { Kour } from "./kour.js?v=1";
 import { Korouhve } from "./korouhve.js?v=2";
-import { ustiKusu } from "./usti.js?v=1";
+import { ustiKusu, sipkaKusu } from "./usti.js?v=2";
+import { Sipky } from "./sipky.js?v=1";
 
 const KROK_KONE = 1.09;          // m za cyklus chůze koně (jako /heerzug)
 const CYKLUS_KONE = 40 / 24;
@@ -207,11 +208,12 @@ const krajina = new Krajina(scene, nacti);
 krajina.nastavSlunce(SMER_SLUNCE);
 
 // --- jezdci: modely se připraví jednou, šik se pak jen přestaví ------------------------------------------
-const JEZDCI = ["J1", "J2", "J3", "J4", "J5", "J6a", "J6b", "Z4", "Z6", "Z7", "ZA", "ZB", "ZA_kuse_na_zadech",
-  "ZA_pistala_u_boku", "ZB_pistala_u_boku"].map((j) => "jezdec_" + j);
+const JEZDCI = ["J1", "J2", "J3", "J4", "J5", "J6a", "J6b", "Z4", "Z6", "Z7", "ZA", "ZB", "ZA_kuse_na_zadech"]
+  .map((j) => "jezdec_" + j);                        // jízdní střelci jen s kušemi (jezdci s píšťalou se nepoužívají)
 const dav = new Dav(scene);
 const kour = new Kour(scene);                        // dým výstřelů pěších
 const korouhve = new Korouhve(scene, renderer);      // korouhve 3 × 3 m se znaky
+const sipky = new Sipky(scene, vyska);               // šipky z kuší jízdních střelců
 if (MOBIL) { dav.lodNasobek = 0.6; dav.stiny = false; }
 let jezdci = null, sik = null, stavba = null, pochod = null;
 window.LADENI = { camera, controls, renderer, dav, get sik() { return sik; }, get stavba() { return stavba; }, get pochod() { return pochod; } };
@@ -437,6 +439,7 @@ async function zvolSik(pocet) {
     obarviKorouhve(stavba.jednotky);
     korouhve.postav(stavba.jednotky);
     kour.vycisti();
+    sipky.vycisti();
     if (sik.pohyb) pochod = sik.pohyb(stavba);     // vlastní pohyb situace (pochod.vlastni = true)
     else {
       pochod = new Pochod(stavba, RYCHLOST);
@@ -556,11 +559,14 @@ function snimek() {
       const dx = pochod.ujeto - u0;
       if (pochod.vystrely?.length) {                 // výstřely pěších: obláček u ústí hlavně
         for (const k of pochod.vystrely.splice(0)) {
+          const q = sipkaKusu(k);                    // jezdec s kuší: šipka
+          if (q) { sipky.vystrel(q, k.prot); continue; }
           const p = ustiKusu(k, dav.typy.get(k.typ)?.krok);
           if (p) kour.vystrel(p, k.prot);
         }
       }
       kour.update(dt);
+      sipky.update(dt);
       korouhve.update();
       camera.position.x += dx;                     // kamera jede se šikem
       controls.target.x += dx;
