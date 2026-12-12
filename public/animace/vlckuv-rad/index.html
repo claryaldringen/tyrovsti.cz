@@ -96,7 +96,7 @@
     <button data-pohled="plan">Plán</button>
     <button data-pohled="spice">Špice</button>
     <button id="b_pauza">Pauza</button>
-    <button id="b_rychlost" title="Rychlost přehrávání (1×, 4×, 16×)">1×</button>
+    <button id="b_rychlost" title="Rychlost přehrávání (1×, 4×, 16×, 64×)">1×</button>
     <button id="b_popisky" class="aktivni" aria-pressed="true">Popisky</button>
     <button id="b_znovu" hidden>Znovu</button>
   </div>
@@ -117,7 +117,7 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { Krajina, PROSTREDI_0AD as P0, vyska, ZVLNENI } from "./krajina.js?v=2";
 import { Dav, MODELY } from "../vlckuv-heerzug/dav.js?v=2";
 import { SIKY, VYCHOZI, VSE, KOROUHEV_KRATCE, PRED_SPICI, sikPro, postavVojsko, obarviKorouhve, Pochod, NEPREBARVOVAT, RYCHLOST } from "./rad.js?v=24";
-import { SITUACE, situacePro } from "./situace.js?v=13";
+import { SITUACE, situacePro } from "./situace.js?v=14";
 import { Kour } from "./kour.js?v=1";
 import { Korouhve } from "./korouhve.js?v=2";
 import { ustiKusu, sipkaKusu } from "./usti.js?v=2";
@@ -528,9 +528,9 @@ function nastavPohled(jm) {
   controls.update();
 }
 document.querySelectorAll("[data-pohled]").forEach((b) => b.addEventListener("click", () => nastavPohled(b.dataset.pohled)));
-let pauza = false, rychlost = 1;                     // rychlost přehrávání: 1×, 4×, 16×
+let pauza = false, rychlost = 1;                     // rychlost přehrávání: 1×, 4×, 16×, 64×
 document.getElementById("b_rychlost").addEventListener("click", (e) => {
-  rychlost = rychlost === 1 ? 4 : rychlost === 4 ? 16 : 1;
+  rychlost = rychlost >= 64 ? 1 : rychlost * 4;
   e.target.textContent = `${rychlost}×`;
   e.target.classList.toggle("aktivni", rychlost > 1);
 });
