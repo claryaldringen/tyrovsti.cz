@@ -1,5 +1,5 @@
 // „Jiné šikování vuzuov“: tisíc vozů ve čtyřech řadách (krajní 300, prostřední 200 – „puoldruhéhokrát“), u každého
-// vozu 16–22 lidí (jako ve Vlčkově Heerzugu), osm korouhví u určených vozů, kopáči před řadami, na placu koně jízdních
+// vozu 16–22 lidí (jako ve Vlčkově Heerzugu), osm korouhví u určených vozů, na placu koně jízdních
 // a dva haufce s hejtmany. Hradba se zavírá (Martin 2026-12-12, odvozeno z Vlčka): čela krajních řad se stočí k sobě
 // a zavřou předek, posledních 50 vozů krajních řad „nazad ostavených k zavření“ zavře zadek. Vůz dojede se zápřahem,
 // kam to jde, koně se vypřáhnou a na místo vůz dotlačí jeho lidé – vozy stojí korba ke korbě, kola se nepřekrývají.
@@ -12,7 +12,6 @@ import { vyrobce } from "./rad.js";
 import { postavPesi } from "./pesi.js";
 
 const R = SESTAVA.rozestup;                               // 15 m na vůz na pochodu (jako Vlčkův Heerzug)
-const KOPACI = ["pechota_sekernik_O3", "pechota_muz_O5"];
 const LIDI = [16, 22];                                    // lidí u vozu (Martin: jako v Heerzugu)
 const NA_HAUFEC = 5;                                      // vozů na haufec „jako po stu“ (5 × asi 19 lidí) – odhad
 const KONI = 300, PACHOLAT = 30;                          // odhad
@@ -41,7 +40,7 @@ const S_POTAHEM = 10.5;                                   // m – kam vůz doje
 // před sebou dojedou, až ten stojí; celé zavření trvá skoro hodinu, zrychlit jde tlačítkem
 const V_JIZDA = RYCHLOST, V_KONE = RYCHLOST, V_TLAK = RYCHLOST; // m/s
 const T_VYPREZ = 3, T_LIDE = 3;                           // s – vypřažení, přeskupení lidí
-const T_STOJI = 6, T_HAUFCI = 20, T_HOTOVO = 10, T_KOPACI = 30;
+const T_STOJI = 6, T_HAUFCI = 20, T_HOTOVO = 10;
 const TELO = 5.3;                                         // m – střed spřežení před počátkem modelu (koně x 3,3–7,3)
 const T_OTOC = 4;                                         // s – spřežení se otočí
 const ROZ_TYMU = 6;                                       // m – spřežení za sebou v proudu na plac
@@ -489,7 +488,7 @@ class Zavirani {
       this.posun(w.kusy.tym, kx, kz, kth);
       this.posun(w.kusy.vozka, kx, kz, kth);
     }
-    const ep = plynule((t - this.t2) / T_KOPACI), eh = plynule((t - this.tH) / T_HAUFCI);
+    const eh = plynule((t - this.tH) / T_HAUFCI);
     const dxPlac = poz[this.hlava.n][0] - this.hlava.x;
     const svet = (p, lx, lz) => { const c = Math.cos(p[2]), s = Math.sin(p[2]); return [p[0] + lx * c + lz * s, p[1] - lx * s + lz * c]; };
     for (const k of this.kusy) {
@@ -497,10 +496,8 @@ class Zavirani {
       const v = k.vazba;
       if (!v) continue;
       const p = poz[v.w];
-      if (k.lide === undefined) {                          // korouhve a kopáči jedou s vozem
-        let { lx, lz } = v;
-        if (v.odstup) { lx -= 22 * ep; lz += v.odstup * ep; }   // kopáči při zavírání ustoupí vedle čelního vozu
-        const [x, z] = svet(p, lx, lz);
+      if (k.lide === undefined) {                          // korouhve jedou s vozem
+        const [x, z] = svet(p, v.lx, v.lz);
         this.posun(k, x, z, p[2] + v.lrot);
         continue;
       }
@@ -550,7 +547,7 @@ function postavHradbu({ rozvrh, sablonyVozu, jezdci }, seed = 1490) {
   const kLidem = (q) => (q.vozu === 300 ? dovnitr(q) : -dovnitr(q));
   const vzory = vzoryHoufcu(rozvrh);
 
-  // vozy a jejich lidé; vozIndex: (řada, i) → index jednotky vozu (na vozy se váží lidé, korouhve a kopáči)
+  // vozy a jejich lidé; vozIndex: (řada, i) → index jednotky vozu (na vozy se váží lidé a korouhve)
   const vozIndex = new Map(), lidiVozu = new Map();
   for (const rada of rady) {
     for (let i = 0; i < rada.vozu; i++) {
@@ -609,15 +606,6 @@ function postavHradbu({ rozvrh, sablonyVozu, jezdci }, seed = 1490) {
   // „najlépe jest bílých a černých“: přední a nejzadnější bílé, u placu a k zavření černé
   for (const [q, i, b] of [[kp, 0, BILA], [kl, 0, BILA], [pl, 0, CERNA], [pp, 0, CERNA], [kl, 299, BILA], [kp, 299, BILA], [kl, 250, CERNA], [kp, 250, CERNA]]) korouhev(q, i, b);
 
-  // kopáči: dvacet před každou řadou, 5 × 4; při zavírání ustoupí za předek (u placu před něj)
-  for (const q of rady) {
-    for (let m = 0; m < 20; m++) {
-      const k = pesak(KOPACI[m % 2], q.x0 + 20 + Math.floor(m / 5) * 1.6, q.z + ((m % 5) - 2) * 1.3);
-      k.kopac = q.jm;
-      navaz(k, q, 0);
-      k.vazba.odstup = q.vozu === 300 ? 8 * dovnitr(q) : -7 * dovnitr(q);
-    }
-  }
 
   // plac: jede s čelem prostřední řady; tady rozestavený, jak bude stát v zavřeném placu, posunutý zpět
   const hlava = jednotky[vozIndex.get(`${pl.jm}|0`)].kusy.vuz, dxF = XRP - hlava.x;
@@ -658,7 +646,7 @@ export const HRADBA = {
   pocet: "hradba",
   nazev: "Vozy k boji",
   titulek: "„Jiné šikování vuzuov“ – tisíc vozů se zavře do hradby, korouhve, haufci po stu, koně na placu",
-  citat: "Jest-li žeby VMti bylo potřebí k boji s nepřátely vašimi, takto se rač kázati připraviti a boj postaviti, aby k tisíci vozuov dvadceti tisíc branných lidí bylo. Což bude vozuov v prostředních řadech počtem, aby puoldruhéhokrát v krajných řadech tolikéž bylo na pravé i na levé ruce, aby se zavříti mohl předek i zadek. Osm korúhví znamenitých neb zřetedlných k tomu má býti; a najlépe jest bílých a černých. … Před každým řadem vozuov, což koli jich bude, aby bylo dvadceti pěších s motykami, s lopalami a s sekyrami, aby cesty opravovali. … koni jejich mají na plac u prostřed vozuov uvedeni býti, k oněm dvěma korúhvem; a ty mají pacholata a lidé nebranní držeti. … Pak na pravé ruce i na levé v krajních řadech mají býti haufci zděláni, jako po stu branných, uvedeni za ty řady, aby bránili vozuov jako zdí. Pak máta dva haufce zuostavena a rozdělena býti, a hauf má každý jmíti svého hajtmana a jeden praporec anebo jednu korúhev a více nic. A ti haufové mají býti uvedeni na ten plac, kdež koně stojí: jest-li žeby bylo těžko předku, aby jeden hauf posílil; pakli by v zadek vskočili, aby druhý hauf zadku posílil",
+  citat: "Jest-li žeby VMti bylo potřebí k boji s nepřátely vašimi, takto se rač kázati připraviti a boj postaviti, aby k tisíci vozuov dvadceti tisíc branných lidí bylo. Což bude vozuov v prostředních řadech počtem, aby puoldruhéhokrát v krajných řadech tolikéž bylo na pravé i na levé ruce, aby se zavříti mohl předek i zadek. Osm korúhví znamenitých neb zřetedlných k tomu má býti; a najlépe jest bílých a černých. … koni jejich mají na plac u prostřed vozuov uvedeni býti, k oněm dvěma korúhvem; a ty mají pacholata a lidé nebranní držeti. … Pak na pravé ruce i na levé v krajních řadech mají býti haufci zděláni, jako po stu branných, uvedeni za ty řady, aby bránili vozuov jako zdí. Pak máta dva haufce zuostavena a rozdělena býti, a hauf má každý jmíti svého hajtmana a jeden praporec anebo jednu korúhev a více nic. A ti haufové mají býti uvedeni na ten plac, kdež koně stojí: jest-li žeby bylo těžko předku, aby jeden hauf posílil; pakli by v zadek vskočili, aby druhý hauf zadku posílil",
   poznamky: [
     "Šíři hradby Vlček neuvádí – odvozena z počtů: přebytek krajních řad (50 vozů vpředu a 50 vzadu z každé strany) zavře předek i zadek, krajní řady proto stojí 50 vozů od středu. Vozy stojí korba ke korbě; prostřední řady jsou v třetinách (odhad).",
     "Korouhve jsou bílé a černé („najlépe jest bílých a černých“); u kterých vozů přesně, Vlček neurčuje – odhad.",
@@ -674,7 +662,6 @@ export const HRADBA = {
   vypis: (st, fmt) => [
     `<b>Vozy:</b> ${st.rady.map((q) => q.vozu).join(" · ")} = ${fmt(st.rady.reduce((a, q) => a + q.vozu, 0))}`,
     "<b>Korouhve:</b> 8 u určených vozů",
-    `<b>Kopáči:</b> 20 před každou řadou`,
     `<b>Haufci po stu:</b> ${st.haufcu} za krajními řadami (lidé od vozů)`,
     `<b>Plac:</b> koně od vozů, ${KONI} koní jízdních, ${PACHOLAT} pacholat, dva haufce s hejtmany`,
     `<b>Celkem ${fmt(st.kusy.filter((k) => k.typ.startsWith("pechota_")).length)} pěších a ${fmt(st.rady.reduce((a, q) => a + q.vozu, 0))} vozů</b>`,
@@ -682,9 +669,9 @@ export const HRADBA = {
   // popisky jedou s kusy (hradba se zavírá)
   popisky: (st) => {
     const vuz = (q, i) => st.jednotky.find((j) => j.druh === "vuz" && j.rada === q.jm && j.i === i).kusy.vuz;
-    const [kl, pl] = st.rady;
+    const [kl] = st.rady;
     const h = st.kusy.find((k) => k.haufec === 0), pr = st.kusy.find((k) => k.placHauf === "předek"), za = st.kusy.find((k) => k.placHauf === "zadek");
-    const kun = st.kusy.find((k) => k.volny), kop = st.kusy.find((k) => k.kopac === pl.jm);
+    const kun = st.kusy.find((k) => k.volny);
     return [
       ...st.rady.map((q) => ({ html: `<b>${q.jm}</b> řada · ${q.vozu} vozů`, x: q.x0 + 12, z: q.z, kus: vuz(q, 0) })),
       { html: "<b>koně</b> jízdních", x: kun.x, z: 0, kus: kun },
@@ -692,7 +679,6 @@ export const HRADBA = {
       { html: "<b>haufec</b> posílí zadek", x: za.x + 1, z: 0, kus: za },
       { html: "<b>haufci po stu</b>", x: h.x, z: h.z, kus: h },
       { html: "<b>k zavření</b> zadku", x: kl.x0 - 250 * 15, z: kl.z, kus: vuz(kl, 250) },
-      { html: "<b>kopáči</b>", x: pl.x0 + 26, z: pl.z, kus: kop },
     ];
   },
 };
