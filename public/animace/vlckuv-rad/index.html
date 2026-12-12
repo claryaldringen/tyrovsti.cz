@@ -328,7 +328,7 @@ elVolba.addEventListener("change", () => zvolSik(elVolba.value));
 function vypisSik() {
   document.getElementById("citat").textContent = sik.citat;
   elVolba.value = String(sik.pocet);
-  const pozn = sik.oddily && !sik.vse ? [...sik.oddily.filter((o) => o.doplneno).map((o) => `${o.jm}: ${o.doplneno}`), ...sik.poznamky, POZNAMKA_VOJSKA] : sik.poznamky;
+  const pozn = sik.oddily && !sik.vse ? [...sik.oddily.filter((o) => o.doplneno).map((o) => `${o.jm}: ${o.doplneno}`), ...sik.poznamky, ...(sik.pocet === 100 ? [] : [POZNAMKA_VOJSKA])] : sik.poznamky;   // před stovkou nic nestojí
   document.getElementById("poznamky").innerHTML = pozn.map((p) => `<li>${p}</li>`).join("");
 }
 
