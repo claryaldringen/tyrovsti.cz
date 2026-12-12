@@ -112,7 +112,7 @@ import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { Krajina, PROSTREDI_0AD as P0, vyska } from "./krajina.js?v=1";
 import { Dav, MODELY } from "../vlckuv-heerzug/dav.js?v=2";
-import { SIKY, VYCHOZI, VSE, KOROUHEV_KRATCE, sikPro, postavSik, postavVse, Pochod, NEPREBARVOVAT, RYCHLOST } from "./rad.js?v=10";
+import { SIKY, VYCHOZI, VSE, KOROUHEV_KRATCE, PRED_SPICI, POZNAMKA_VOJSKA, sikPro, postavVojsko, Pochod, NEPREBARVOVAT, RYCHLOST } from "./rad.js?v=11";
 import { SITUACE, situacePro } from "./situace.js?v=4";
 import { Kour } from "./kour.js?v=1";
 import { ustiKusu } from "./usti.js?v=1";
@@ -328,7 +328,7 @@ elVolba.addEventListener("change", () => zvolSik(elVolba.value));
 function vypisSik() {
   document.getElementById("citat").textContent = sik.citat;
   elVolba.value = String(sik.pocet);
-  const pozn = sik.oddily && !sik.vse ? [...sik.oddily.filter((o) => o.doplneno).map((o) => `${o.jm}: ${o.doplneno}`), ...sik.poznamky] : sik.poznamky;
+  const pozn = sik.oddily && !sik.vse ? [...sik.oddily.filter((o) => o.doplneno).map((o) => `${o.jm}: ${o.doplneno}`), ...sik.poznamky, POZNAMKA_VOJSKA] : sik.poznamky;
   document.getElementById("poznamky").innerHTML = pozn.map((p) => `<li>${p}</li>`).join("");
 }
 
@@ -348,16 +348,17 @@ function postavPopisky() {
     popisky = sik.popisky(stavba, fmt).map((q) => Object.assign(popisek(q.html, q.x, q.z), { kus: q.kus }));
     return;
   }
-  if (sik.vse) {                                     // jeden štítek na hauf (nad špicí voje) a na harcovníky
-    const h = stavba.harcovnici;
-    popisky = [popisek("<b>harcovníci</b> · počet Vlček neuvádí", h.x + 1, h.z),
-      ...stavba.haufy.map((q) => {
-        const v = stavba.oddily.find((o) => o.hauf === q.pocet && o.jm === "voj");
-        return popisek(`<b>${fmt(q.pocet)}</b> · ${KOROUHEV_KRATCE[q.pocet]}`, v.x0 + 1, (v.z0 + v.z1) / 2);
-      })];
-    return;
-  }
-  popisky = stavba.oddily.map((o) => popisek(`<b>${o.jm}</b> ${fmt(o.pocet)} · ${o.tvar}`, o.x0 + 1, (o.z0 + o.z1) / 2));
+  // vojsko: štítek na hauf (nad špicí voje) a na harcovníky; u vybraného šiku napřed štítky jeho oddílů
+  const nadpis = (q) => {
+    const v = stavba.oddily.find((o) => o.hauf === q.pocet && (o.jm === "voj" || o.jm === "haufec"));
+    const k = KOROUHEV_KRATCE[q.pocet];
+    return Object.assign(popisek(`<b>${fmt(q.pocet)}</b>${k ? ` · ${k}` : ""}`, v.x0 + 1, (v.z0 + v.z1) / 2), { patra: true });
+  };
+  const h = stavba.harcovnici;
+  const harc = Object.assign(popisek("<b>harcovníci</b> · počet Vlček neuvádí", h.x + 1, h.z), { patra: true });
+  if (sik.vse) { popisky = [harc, ...stavba.haufy.map(nadpis)]; return; }
+  popisky = [...stavba.oddily.filter((o) => o.hauf === sik.pocet).map((o) => popisek(`<b>${o.jm}</b> ${fmt(o.pocet)} · ${o.tvar}`, o.x0 + 1, (o.z0 + o.z1) / 2)),
+    ...stavba.haufy.filter((q) => q.pocet !== sik.pocet).map(nadpis), harc];
 }
 const _p = new THREE.Vector3();
 function kresliPopisky() {
@@ -407,20 +408,32 @@ async function zvolSik(pocet) {
     }
     if (moje !== volba) return;                      // mezitím zvolen jiný šik
   }
+  // šiky stojí všechny v jednom vojsku: postaví se jednou, volba šiku pak jen přemíří kameru a popisky
+  if (!nova && !stavba?.vojsko) {
+    nacitani.hidden = false;
+    nacitani.classList.remove("chyba");
+    postup("Stavím vojsko…", 1);
+    await dalsiSnimek();
+    await dalsiSnimek();
+    if (moje !== volba) return;
+  }
   sik = novy;
   if (!sik.postav) krajina.nastavKopec(null);
-  const ujeto = pochod && !pochod.vlastni ? pochod.ujeto : 0;
-  stavba = nova || (sik.vse ? postavVse(jezdci) : postavSik(sik, jezdci));
-  stavba.souhrn = souhrn(stavba);
-  for (const j of stavba.jednotky) j.popisOtezi = otezeJednotky(j);
-  dav.postav(stavba);
-  kour.vycisti();
-  if (sik.pohyb) pochod = sik.pohyb(stavba);       // vlastní pohyb situace (pochod.vlastni = true)
-  else {
-    pochod = new Pochod(stavba, RYCHLOST);
-    pochod.ujeto = ujeto;                             // krajina jede dál, šik se jen přestaví
+  if (nova || !stavba?.vojsko) {
+    const ujeto = pochod && !pochod.vlastni ? pochod.ujeto : 0;
+    stavba = nova || postavVojsko(jezdci);
+    stavba.souhrn = souhrn(stavba);
+    for (const j of stavba.jednotky) j.popisOtezi = otezeJednotky(j);
+    dav.postav(stavba);
+    kour.vycisti();
+    if (sik.pohyb) pochod = sik.pohyb(stavba);     // vlastní pohyb situace (pochod.vlastni = true)
+    else {
+      pochod = new Pochod(stavba, RYCHLOST);
+      pochod.ujeto = ujeto;                           // krajina jede dál, vojsko se jen postaví
+    }
+    pochod.update(0);
+    nacitani.hidden = true;
   }
-  pochod.update(0);
   document.getElementById("b_znovu").hidden = !sik.pohyb || !!pochod.staticke;   // stojící šik nemá co opakovat
   elDeni.textContent = pochod.popis || "";
   postavPopisky();
@@ -435,8 +448,9 @@ function obrys() {
     const { x0, x1, z0, z1 } = stavba.obrys;
     return { x0, x1, z0, z1, hloubka: x0 - x1, sirka: z1 - z0, cx: (x0 + x1) / 2, cz: (z0 + z1) / 2 };
   }
-  const o = stavba.oddily;
-  const x0 = Math.max(...o.map((q) => q.x0), stavba.harcovnici ? stavba.harcovnici.x + 2 : -Infinity), x1 = Math.min(...o.map((q) => q.x1));
+  const jenHauf = stavba.vojsko && !sik.vse;          // vojsko: rámuje se jen vybraný hauf
+  const o = jenHauf ? stavba.oddily.filter((q) => q.hauf === sik.pocet) : stavba.oddily;
+  const x0 = Math.max(...o.map((q) => q.x0), stavba.harcovnici && !jenHauf ? stavba.harcovnici.x + 2 : -Infinity), x1 = Math.min(...o.map((q) => q.x1));
   const z0 = Math.min(...o.map((q) => q.z0)), z1 = Math.max(...o.map((q) => q.z1));
   return { x0, x1, z0, z1, hloubka: x0 - x1, sirka: z1 - z0, cx: (x0 + x1) / 2, cz: (z0 + z1) / 2 };
 }
@@ -476,10 +490,12 @@ const POHLEDY = {
   },
   spice: () => {
     // zepředu zleva na čelo voje (u 100 jezdců haufce): šířka čela určí vzdálenost
-    const v = stavba.obrys ? obrys() : stavba.oddily.find((o) => o.jm === "voj" || o.jm === "haufec");
+    const p = sik.vse ? 1000 : sik.pocet;
+    const v = stavba.obrys ? obrys() : stavba.oddily.find((o) => (o.hauf ?? p) === p && (o.jm === "voj" || o.jm === "haufec"));
     const sirka = v.z1 - v.z0 + 12;
     const d = Math.max(sik.vse ? 90 : 32, (sirka / 2 / Math.tan(pulHfov())) * 1.15);
-    const cil = new THREE.Vector3(sik.vse ? 0.4 * stavba.harcovnici.x : -0.12 * d, 1, (v.z0 + v.z1) / 2);
+    const xs = stavba.obrys ? 0 : v.x0 - PRED_SPICI;   // špice voje
+    const cil = new THREE.Vector3(sik.vse ? xs + 0.4 * (stavba.harcovnici.x - xs) : xs - 0.12 * d, 1, (v.z0 + v.z1) / 2);
     return { cil, kde: cil.clone().addScaledVector(new THREE.Vector3(1, 0.42, -0.45).normalize(), d) };
   },
 };
