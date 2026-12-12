@@ -112,7 +112,7 @@ import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { Krajina, PROSTREDI_0AD as P0, vyska } from "./krajina.js?v=1";
 import { Dav, MODELY } from "../vlckuv-heerzug/dav.js?v=2";
-import { SIKY, VYCHOZI, VSE, KOROUHEV_KRATCE, PRED_SPICI, POZNAMKA_VOJSKA, sikPro, postavVojsko, Pochod, NEPREBARVOVAT, RYCHLOST } from "./rad.js?v=11";
+import { SIKY, VYCHOZI, VSE, KOROUHEV_KRATCE, PRED_SPICI, POZNAMKA_VOJSKA, sikPro, postavVojsko, Pochod, NEPREBARVOVAT, RYCHLOST } from "./rad.js?v=12";
 import { SITUACE, situacePro } from "./situace.js?v=4";
 import { Kour } from "./kour.js?v=1";
 import { ustiKusu } from "./usti.js?v=1";
@@ -348,17 +348,17 @@ function postavPopisky() {
     popisky = sik.popisky(stavba, fmt).map((q) => Object.assign(popisek(q.html, q.x, q.z), { kus: q.kus }));
     return;
   }
-  // vojsko: štítek na hauf (nad špicí voje) a na harcovníky; u vybraného šiku napřed štítky jeho oddílů
-  const nadpis = (q) => {
-    const v = stavba.oddily.find((o) => o.hauf === q.pocet && (o.jm === "voj" || o.jm === "haufec"));
-    const k = KOROUHEV_KRATCE[q.pocet];
-    return Object.assign(popisek(`<b>${fmt(q.pocet)}</b>${k ? ` · ${k}` : ""}`, v.x0 + 1, (v.z0 + v.z1) / 2), { patra: true });
-  };
-  const h = stavba.harcovnici;
-  const harc = Object.assign(popisek("<b>harcovníci</b> · počet Vlček neuvádí", h.x + 1, h.z), { patra: true });
-  if (sik.vse) { popisky = [harc, ...stavba.haufy.map(nadpis)]; return; }
-  popisky = [...stavba.oddily.filter((o) => o.hauf === sik.pocet).map((o) => popisek(`<b>${o.jm}</b> ${fmt(o.pocet)} · ${o.tvar}`, o.x0 + 1, (o.z0 + o.z1) / 2)),
-    ...stavba.haufy.filter((q) => q.pocet !== sik.pocet).map(nadpis), harc];
+  if (sik.vse) {                                     // celé vojsko: štítek na hauf (nad špicí voje) a na harcovníky
+    const h = stavba.harcovnici;
+    popisky = [popisek("<b>harcovníci</b> · počet Vlček neuvádí", h.x + 1, h.z),
+      ...stavba.haufy.map((q) => {
+        const v = stavba.oddily.find((o) => o.hauf === q.pocet && (o.jm === "voj" || o.jm === "haufec")), k = KOROUHEV_KRATCE[q.pocet];
+        return popisek(`<b>${fmt(q.pocet)}</b>${k ? ` · ${k}` : ""}`, v.x0 + 1, (v.z0 + v.z1) / 2);
+      })];
+    return;
+  }
+  // vybraný šik: štítky jen jeho oddílů
+  popisky = stavba.oddily.filter((o) => o.hauf === sik.pocet).map((o) => popisek(`<b>${o.jm}</b> ${fmt(o.pocet)} · ${o.tvar}`, o.x0 + 1, (o.z0 + o.z1) / 2));
 }
 const _p = new THREE.Vector3();
 function kresliPopisky() {
