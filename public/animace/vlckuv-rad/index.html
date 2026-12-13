@@ -129,7 +129,7 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { Krajina, PROSTREDI_0AD as P0, vyska, ZVLNENI } from "./krajina.js?v=2";
 import { Dav, MODELY } from "../vlckuv-heerzug/dav.js?v=2";
 import { SIKY, VYCHOZI, VSE, KOROUHEV_KRATCE, PRED_SPICI, sikPro, postavVojsko, obarviKorouhve, Pochod, NEPREBARVOVAT, RYCHLOST } from "./rad.js?v=25";
-import { SITUACE, situacePro } from "./situace.js?v=42";
+import { SITUACE, situacePro } from "./situace.js?v=46";
 import { Kour } from "./kour.js?v=1";
 import { Korouhve } from "./korouhve.js?v=2";
 import { ustiKusu, sipkaKusu } from "./usti.js?v=2";
@@ -506,6 +506,7 @@ const POHLEDY = {
     const b = obrys();
     const r = 0.5 * Math.hypot(b.hloubka, b.sirka) + 8;
     const d = Math.max(30, (r / Math.sin(Math.min(pulVfovVolno(), pulHfov()))) * 0.8);
+    if (sik.kameraCelku) { const k = sik.kameraCelku(stavba); return { cil: new THREE.Vector3(...k.cil), kde: new THREE.Vector3(...k.kde) }; }   // situace s vlastním celkem
     const smer = new THREE.Vector3(0.62, 0.5, -0.6).normalize();
     const cil = new THREE.Vector3(b.cx, 0, b.cz);
     return { cil, kde: cil.clone().addScaledVector(smer, d) };

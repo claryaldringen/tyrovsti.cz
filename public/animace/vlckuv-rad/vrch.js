@@ -10,7 +10,9 @@ import { Scenar } from "./scenar.js";
 const R = 15;
 const NA_VRCHU = 16, PRI_STRANI = 12;                     // vozů – odhad
 const NEPRATEL = 1000;
-export const KOPEC = { x: 700, z: 300, h: 22, sigma: 110 };   // „vrch nebo stráň nevysoká“ – krajina ho dostane jen pro tuto situaci
+// „vrch nebo stráň nevysoká“ – krajina ho dostane jen pro tuto situaci; Martin 2026-12-13: větší, ať je názorné, že
+// jedno vojsko je na návrší (dřív 22 m, σ 110 m)
+export const KOPEC = { x: 700, z: 300, h: 45, sigma: 150 };
 
 // vrch v pásu za rovinou pochodu, který převyšuje všechna místa, kde stojí vojsko a nepřítel (po obou stranách a do
 // stran): skóre = výška vrcholu − nejvyšší z okolních míst
@@ -71,11 +73,14 @@ function scenarVrch(st) {
 export const VRCH = {
   pocet: "vrch",
   kopec: KOPEC,
+  // celek nízko zboku podél hřebene, ať je vidět profil návrší – nepřítel dole, krajní vozy nahoře, vojsko za nimi
+  // (Martin 2026-12-13: „skoro není vidět, že jedno vojsko je na návrší“)
+  kameraCelku: (st) => ({ cil: [st.vrch.x, 28, st.vrch.z - 10], kde: [st.vrch.x + 820, 52, st.vrch.z - 10] }),
   nazev: "Položení u vrchu",
   titulek: "„Krajné vozy nahoře na vrchu a vojsko při strani doluov“ – a když chtějí okolo, přeložit se kolem vrchu",
   citat: "Jest-li že kde budete proti sobě lidí míti a vojska proti sobě lehnú, takto je buohdá sklamáte: hleďte vždy zištného místa, položiti se při vrchu nebo při stráni nevysoké, aby se mohl při tom vrchu položiti, aby krajné vozy nahoře na vrchu byly a vojsko při strani doluov. Jest-li žeby proti vám táhli, poživete jich dobře z děl; vy budete moci k nim bíti, ale oni k vám nic; a v rovné dolině rovně též. Pakli by byli vám silní, a chtěli okolo k vám, tehdy muožte hned odtáhnúti okolo toho vrchu a též se opet položiti jako prvé okolo vrchu a krajné vozy na vrch; a vy k nim budete opět moci bíti, ale oni k vám nic. Tak vždy, kolikkrát by vám potřebí bylo.",
   poznamky: [
-    "Vrch (asi 20 m vysoký) je do krajiny přidaný jen pro tuto situaci; vozy se na něj položí podle tvaru terénu, na svahu se ale nenaklánějí.",
+    "Vrch (asi 45 m vysoký) je do krajiny přidaný jen pro tuto situaci; vozy se na něj položí podle tvaru terénu, na svahu se ale nenaklánějí.",
     "Kolik vozů a lidí, Vlček neuvádí: na vrchu 16 krajních vozů, při stráni dvě řady po 12 vozech a hauf 500; nepřítel 1000 jezdců (odhad). Tmavé kabáty má nepřítel jen proto, aby byl poznat.",
     "Děla, kterými „poživete jich dobře“, zatím nemají model.",
     "Kudy přesně kolem vrchu táhnout, Vlček neříká – vojsko jde kolem jednoho konce, nepřítel kolem druhého (odhad).",
