@@ -117,7 +117,7 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { Krajina, PROSTREDI_0AD as P0, vyska, ZVLNENI } from "./krajina.js?v=2";
 import { Dav, MODELY } from "../vlckuv-heerzug/dav.js?v=2";
 import { SIKY, VYCHOZI, VSE, KOROUHEV_KRATCE, PRED_SPICI, sikPro, postavVojsko, obarviKorouhve, Pochod, NEPREBARVOVAT, RYCHLOST } from "./rad.js?v=24";
-import { SITUACE, situacePro } from "./situace.js?v=21";
+import { SITUACE, situacePro } from "./situace.js?v=22";
 import { Kour } from "./kour.js?v=1";
 import { Korouhve } from "./korouhve.js?v=2";
 import { ustiKusu, sipkaKusu } from "./usti.js?v=2";
@@ -307,6 +307,7 @@ async function pripravitTypy(st) {
     } else if (t.startsWith("tym_")) cfg = { perioda: CYKLUS_KONE, krok: KROK_KONE, srst: "tym" };
     else if (t.startsWith("vozka_")) cfg = { perioda: CYKLUS_KONE, krok: KROK_KONE };
     else if (t.startsWith("vuz_")) cfg = { kola: zaklad?.vuzMeta[t]?.kola || {} };
+    else if (t === "houfnice") cfg = { kola: (await meta(t).catch(() => null))?.kola || {} };   // kola se točí jako u vozů
     else if (t.startsWith("kun_")) cfg = { perioda: CYKLUS_KONE, krok: KROK_KONE, srst: "kun" };
     else cfg = { perioda: CYKLUS_KONE, krok: KROK_KONE, prebarvit: !NEPREBARVOVAT.test(t) };
     cfg.kotvy = [...(kotvy.get(t) || [])];
