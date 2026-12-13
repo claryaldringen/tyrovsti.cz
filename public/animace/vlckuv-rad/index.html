@@ -70,8 +70,6 @@
   #citat::before { content: "„"; } #citat::after { content: "“"; }
   #celkem { font-size: 14px; margin: 0; font-weight: 500; }
   #celkem:empty { display: none; }
-  #poznamky { font-size: 12.5px; line-height: 1.25; margin: 0; padding-left: 16px; color: var(--zvyrazneni); }
-  #poznamky:empty { display: none; }
   #autori { font-size: 10.5px; color: var(--sepie); }
   #autori a { color: inherit; }
   #stav { font-size: 10.5px; color: var(--sepie); font-family: var(--pismo-data); font-variant-numeric: tabular-nums; }
@@ -118,7 +116,6 @@
   <p id="deni" aria-live="polite"></p>
   <p id="citat"></p>
   <p id="celkem"></p>
-  <ul id="poznamky"></ul>
   <div id="autori">Krajina: <a href="https://play0ad.com/" target="_blank" rel="noopener">0 A.D.</a> © Wildfire Games, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a></div>
   <div id="stav"></div>
 </div>
@@ -132,7 +129,7 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { Krajina, PROSTREDI_0AD as P0, vyska, ZVLNENI } from "./krajina.js?v=2";
 import { Dav, MODELY } from "../vlckuv-heerzug/dav.js?v=2";
 import { SIKY, VYCHOZI, VSE, KOROUHEV_KRATCE, PRED_SPICI, sikPro, postavVojsko, obarviKorouhve, Pochod, NEPREBARVOVAT, RYCHLOST } from "./rad.js?v=24";
-import { SITUACE, situacePro } from "./situace.js?v=32";
+import { SITUACE, situacePro } from "./situace.js?v=33";
 import { Kour } from "./kour.js?v=1";
 import { Korouhve } from "./korouhve.js?v=2";
 import { ustiKusu, sipkaKusu } from "./usti.js?v=2";
@@ -353,7 +350,7 @@ function vypisSik() {
   document.getElementById("citat").textContent = sik.citat;
   elVolba.value = String(sik.pocet);
   document.getElementById("celkem").innerHTML = sik.celkem ? sik.celkem(stavba, fmt) : "";   // situace: součty
-  document.getElementById("poznamky").innerHTML = sik.poznamky.map((p) => `<li>${p}</li>`).join("");
+  // poznámky ke scénám (odhady, odchylky od pramene) zůstávají jen v kódu – Martin 2026-12-13: na stránce rušily
 }
 
 // popisky oddílů: štítek nad špicí oddílu
