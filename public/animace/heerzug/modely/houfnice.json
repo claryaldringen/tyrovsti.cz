@@ -1,0 +1,25 @@
+{
+ "kola": {
+  "kolo_R": 0.825,
+  "kolo_L": 0.825
+ },
+ "osy": "three.js: x vpřed (ústí, směr jízdy vozů), y nahoru, z vpravo; počátek na zemi pod středem nápravy; metry",
+ "meritko": 1.5,
+ "polomer_kola": 0.825,
+ "naprava": {
+  "x": 0.0,
+  "y": 0.825
+ },
+ "rozchod": 1.68,
+ "sirka_pres_kola": 2.73,
+ "sirka_pres_obruce": 1.8,
+ "usti_x": 0.6,
+ "konec_ocasu_x": -2.325,
+ "delka": 2.925,
+ "predek_x": 0.825,
+ "delka_celkem": 3.15,
+ "vyska_osy_hlavne": 1.2,
+ "raze": 0.15,
+ "prumer_usti": 0.465,
+ "zdroj": "Hausbuch (Wolfegg), fol. 53r – houfnice v přední řadě vozů; poměr ke kolům sousedních vozů, zvětšeno jako vozy (podvozek.MERITKO)"
+}
