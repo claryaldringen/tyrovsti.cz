@@ -12,8 +12,12 @@ const RUCNICE = ["pechota_strelec_B_pistala_rameno_vzhuru", "pechota_strelec_C_p
   "pechota_strelec_L_pistala_rameno_vzhuru", "pechota_kusinik_pistala_rameno_vzhuru"];
 
 // sestava podle textu: stracence, první řada pavézníků a sudličníků, přes jizbu druhá, zbytek valný hauf
+// Martin 2026-12-13: zkouška – pavézníků je 30 % šiku. Kromě dvou řad napřed stojí ostatní po bocích valného haufu
+// („A ostatek pavézníkuov ať se zastrú s boku“ – u 500 výslovně, u 100 „týmž obyčejem“); valný hauf je o jeden
+// sloupec z každé strany užší, takže i s nimi je široký jako druhá řada (při mnoha pavéznících víc sloupců z boku)
+export const PODIL_PAVEZNIKU = 0.3;
 const SESTAVY = {
-  pesi100: { n: 100, strac: 6, p1: 3, s1: 3, p2: 7, s2: 7, boky: false },
+  pesi100: { n: 100, strac: 6, p1: 3, s1: 3, p2: 7, s2: 7, boky: true },
   pesi500: { n: 500, strac: 20, p1: 10, s1: 10, p2: 15, s2: 15, boky: true },
 };
 
@@ -50,21 +54,26 @@ export function postavPesi(klic, { rozvrh }, seed = 1490, moznosti = {}) {
   rada(o.p2, x2, PAV, "pavéznici2");
   rada(o.s2, x3, SUDLICNIK, "sudličníci2");
 
-  // valný hauf: zbytek v sevřeném šiku širokém jako druhá řada; u 500 „ostatek pavézníkuov ať se zastrú s boku“
+  // valný hauf: zbytek v sevřeném šiku; „ostatek pavézníkuov ať se zastrú s boku“ – pavézníci po jeho bocích
   const typyHaufu = vzoryHoufcu(rozvrh).flat().map((p) => p.typ);
   const zbytek = o.n - o.strac - o.p1 - o.s1 - o.p2 - o.s2;
-  const w = o.p2, radBoku = o.boky ? Math.floor(zbytek / (w + 2)) : 0;
-  let vHaufu = zbytek - 2 * radBoku;
+  const naBok = o.boky ? Math.max(0, Math.round((PODIL_PAVEZNIKU * o.n - o.p1 - o.p2) / 2)) : 0;   // na každé straně
+  const w = o.p2 - (naBok ? 2 : 0), vHaufuCelkem = zbytek - 2 * naBok;
+  const radBoku = Math.ceil(vHaufuCelkem / w), sloupcu = naBok ? Math.ceil(naBok / radBoku) : 0;
   const xh = x3 - 2 * RAD;
+  let vHaufu = vHaufuCelkem;
   for (let ri = 0; vHaufu > 0; ri++) {
     const n = Math.min(w, vHaufu);
     rada(n, xh - ri * RAD, () => vyber(typyHaufu), "hauf");
     vHaufu -= n;
-    if (ri < radBoku) for (const strana of [-1, 1]) pesak(PAV, xh - ri * RAD, strana * ((w - 1) / 2 * ROZ + ROZ), "boky");
+  }
+  for (const strana of [-1, 1]) for (let i = 0; i < naBok; i++) {   // sloupce zevnitř ven, každý odpředu dozadu
+    const sl = Math.floor(i / radBoku), ri = i % radBoku;
+    pesak(PAV, xh - ri * RAD, strana * (((w - 1) / 2) * ROZ + ROZ * (1 + sl)), "boky");
   }
 
   // stracence s ručnicemi napřed po stranách, po dvou vedle sebe
-  const kraj = Math.max(((w - 1) / 2) * ROZ + (o.boky ? ROZ : 0), ((o.p1 - 1) / 2) * ROZ) + 2.5;
+  const kraj = Math.max(((w - 1) / 2) * ROZ + sloupcu * ROZ, ((o.p1 - 1) / 2) * ROZ) + 2.5;
   for (const strana of [-1, 1]) {
     for (let i = 0; i < o.strac / 2; i++) pesak(vyber(RUCNICE), 0.5 - Math.floor(i / 2) * RAD, strana * (kraj + (i % 2) * ROZ), "stracence");
   }
@@ -115,7 +124,8 @@ export const PESI_100 = {
   poznamky: [
     ...SPOLECNE,
     "Kolik sudličníků stojí za sedmi pavézníky, Vlček neuvádí („Opět za nimi sudličníky“) – postaveno 7, jako u 500 („tolikéž“).",
-    "Zbylých 74 pěších stojí vzadu jako valný hauf (u 500 „před valním haufem“) – jeho tvar a složení Vlček neuvádí: sevřený šik široký jako druhá řada, pěší jako v houfcích Heerzugu (odhad).",
+    "Pavézníků je 30 % šiku (odhad): kromě deseti v řadách napřed stojí dalších 20 po bocích valného haufu, jako u 500 („A ostatek pavézníkuov ať se zastrú s boku“).",
+    "Zbylých 54 pěších stojí vzadu jako valný hauf (u 500 „před valním haufem“) – jeho tvar a složení Vlček neuvádí: sevřený šik, i s pavézníky z boku široký jako druhá řada, pěší jako v houfcích Heerzugu (odhad).",
   ],
   postav: (data) => postavPesi("pesi100", data),
   pohyb: stani("Pěší stojí zaťatí, aby se jízdní o pavézy „ustrčili“."),
@@ -129,8 +139,8 @@ export const PESI_500 = {
   citat: "It. pět set týmž během: vezmi 20 pěších v stracence s ručnicemi, nemají-li ručnic, ale s kušemi; deset pavézníkuov před valním haufem, a za nimi deset sudličníkuov; a za těmi podále přes jizbu 15 pavézníkuov, a za nimi opět tolikéž sudličníkuov, anebo s oštípy, a dřěví praporcčué holé bez praporcuov ať též přes pavézniky pochýleno jest a tuze v temi drží, pro jízdné, kdyby na pěší třeli, aby jim tím dřívím odepřeli. Než ať se nepotýkají jdúce s jízdnými, než ať se zatnú, aby se oni ustrčili a mohli pevně státi. A kdyžby již nemohli rozraziti, teprve předse na ně šikem, ažby pak jízdní prchli. A ostatek pavézníkuov ať se zastrú s boku jakž mohú. A kdyžby jízdní nemohli na ně doraziti a prchli, teprv za nimi aby hnuli. A ti střelci, kteříž budú za pavézníky, aby jim stříleli koně před potkáním i po potkání. A tak více-li bude pěších, více dávaj v stracence, tiem během jakož napřed psáno stojí.",
   poznamky: [
     ...SPOLECNE,
-    "Zbylých 430 pěších stojí vzadu jako valný hauf – jeho tvar a složení Vlček neuvádí: sevřený šik široký jako druhá řada, pěší jako v houfcích Heerzugu (odhad).",
-    "„A ostatek pavézníkuov ať se zastrú s boku“ – po jednom pavézníku z každé strany každé řady valného haufu; kolik jich je, Vlček neuvádí (odhad).",
+    "Zbylých 304 pěších stojí vzadu jako valný hauf – jeho tvar a složení Vlček neuvádí: sevřený šik, pěší jako v houfcích Heerzugu (odhad).",
+    "„A ostatek pavézníkuov ať se zastrú s boku“ – kolik jich je, Vlček neuvádí: pavézníků je celkem 30 % šiku (odhad), 126 jich stojí po bocích valného haufu, ve třech sloupcích z každé strany.",
     "Kde přesně stojí „střelci, kteříž budú za pavézníky“, Vlček neuvádí – jsou ve valném haufu.",
   ],
   postav: (data) => postavPesi("pesi500", data),

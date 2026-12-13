@@ -37,7 +37,7 @@ function postavMezi(data, seed = 1490) {
   const hc = ((HAUF.pak - 1) / 2) * 1.7, dz = hp + MEZERA + hc;
   const haufy = [-1, 1].map((s, i) => j.oddil({ ...HAUF, x: 0, z: s * dz, skupina: i ? "jizdaP" : "jizdaL" }));
   // dva šiky střelců na koních před pěšími, každý přes celou šířku pěších (polovina vlevo, polovina vpravo)
-  const naRadu = Math.floor(hp / 1.7) + 1;
+  const naRadu = Math.floor((hp - 1) / 1.7) + 1;          // mezi oběma šiky uprostřed aspoň 1 m
   const strelci = [-1, 1].map((s, i) => j.oddil({ pocet: 2 * naRadu, rady: [], pak: naRadu, x: 9.5, z: (s * hp) / 2, skupina: i ? "strelciP" : "strelciL", role: "strelec", kopiniciRad: 0 }));
   const kusy = [...pesi, ...j.kusy];
   const o = obrysKusu(kusy);
