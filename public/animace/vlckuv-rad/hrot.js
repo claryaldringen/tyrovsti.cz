@@ -7,7 +7,10 @@
 // řadou) zrušena – střelci se do ní nevešli. Šik pro opeření a pěší při jízdě staví dál postavPesi (pesi.js). Čistý JS.
 
 import { rng, vzoryHoufcu, PALETA_KABAT, PALETA_NOHAVICE, NEPREBARVOVAT } from "../vlckuv-heerzug/vojsko.js";
-import { stani, PESI_100, PAVEZNIK, SUDLICNIK, RUCNICE, ROZ, RAD, JIZBA, PODIL_PAVEZNIKU } from "./pesi.js";
+import { stani, PESI_100, PAVEZNIK, SUDLICNIK, RUCNICE, JIZBA } from "./pesi.js";
+
+// „dříví praporečné“ – dokud není hotový pěšák s dlouhým kopím, stojí v té řadě kušiník s oštěpem (Martin 2026-12-13)
+const DREVCE = "pechota_kusinik_ostep";
 
 const W = 0.52, OFF = 0.39, LEV = 0.06;   // m – šířka pavézy; střed štítu před postavou a vlevo od ní
 const ZA = 0.6, TESNE = 0.6;              // m – člověk za člověkem; rozestup v sevřené řadě bez pavéz – odhad
@@ -68,20 +71,33 @@ function postavVariantu(v, data, r) {
   const vysledek = { kusy, mezera: g, alfa, naKridlo: NA_BOK };
   // střelci hned za svými pavézníky na křídlech; druhá řada pavéz přes jizbu za sudličníky
   b.forEach(({ sg }, i) => { const [x, z] = strelci(b)[i]; muz(vyber(RUCNICE), x, z, ven(sg), "stracence"); });   // hledí jako jejich pavézník
-  const xP2 = sudl[0][0] - JIZBA;
-  for (let i = 0; i < P2; i++) pavez([xP2 + OFF, (i - (P2 - 1) / 2) * W], vpred, "pavéznici2");
-  const xDal = xP2 - ZA;
-  for (let i = 0; i < S2; i++) muz(SUDLICNIK, xDal, (i - (S2 - 1) / 2) * TESNE, vpred, "sudličníci2");
-
-  // valný hauf s pavézníky z boku (do 30 % pavézníků) – jako ve šiku Pěší 100
-  const typyHaufu = vzoryHoufcu(data.rozvrh).flat().map((p) => p.typ);
-  const zbytek = N - P1 - 2 * NA_BOK - STREL - S1 - P2 - S2;
-  const naBok = Math.max(0, Math.round((PODIL_PAVEZNIKU * N - P1 - 2 * NA_BOK - P2) / 2));
-  const w = P2 - 2, vHaufu = zbytek - 2 * naBok, rad = Math.ceil(vHaufu / w), xh = xDal - 2 * RAD;
-  for (let i = 0; i < vHaufu; i++) { const ri = Math.floor(i / w), c = i % w, nRada = Math.min(w, vHaufu - ri * w); muz(vyber(typyHaufu), xh - ri * RAD, (c - (nRada - 1) / 2) * ROZ, vpred, "hauf", true); }
-  for (const sg of [-1, 1]) for (let i = 0; i < naBok; i++) {
-    const sl = Math.floor(i / rad), ri = i % rad;
-    muz(PAVEZNIK, xh - ri * RAD, sg * (((w - 1) / 2) * ROZ + ROZ * (1 + sl)), vpred, "boky", true);
+  // Martin 2026-12-13: zbytek haufu nalepený na 7 sudličníků – za každým pavézníkem druhé řady sudličník, za ním
+  // dřevce a pak řady haufu po sedmi, vše člověk za člověkem; pavéz po bocích tolik, ať zcela zastřou boky
+  const xP2 = sudl[0][0] - JIZBA, p2 = Array.from({ length: P2 }, (_, i) => [xP2 + OFF, (i - (P2 - 1) / 2) * W]);
+  const p2Os = p2.map((S) => osoba(S, vpred));
+  for (const S of p2) pavez(S, vpred, "pavéznici2");
+  for (const [x, z] of p2Os) muz(SUDLICNIK, x - ZA, z, vpred, "sudličníci2");
+  for (const [x, z] of p2Os) muz(DREVCE, x - 2 * ZA, z, vpred, "dřevce");
+  const sloupce = p2Os.map(([, z]) => z), x0 = p2Os[0][0] - 3 * ZA, xPred = xP2 + OFF;
+  const radyHaufu = (h) => Math.ceil(h / P2);
+  const delkaBoku = (rad) => Math.ceil((xPred - (x0 - (rad - 1) * ZA - 0.3)) / W);   // pavéz na bok – až kus za poslední řadu
+  const zbytek = N - P1 - 2 * NA_BOK - STREL - S1 - P2 - S2 - P2;
+  let rad = 1, naBok = delkaBoku(1), vHaufu = zbytek - 2 * naBok;
+  while (vHaufu > rad * P2) { rad++; naBok = delkaBoku(rad); vHaufu = zbytek - 2 * naBok; }
+  rad = radyHaufu(vHaufu);
+  const typyHaufu = vzoryHoufcu(data.rozvrh).flat().map((p) => p.typ), hauf = [];
+  for (let i = 0; i < vHaufu; i++) {
+    const ri = Math.floor(i / P2), c = i % P2, nRada = Math.min(P2, vHaufu - ri * P2), c0 = Math.floor((P2 - nRada) / 2);
+    hauf.push([x0 - ri * ZA, sloupce[c0 + c]]);
+  }
+  for (const [x, z] of hauf) muz(vyber(typyHaufu), x, z, vpred, "hauf");
+  // pavézy boků hledí ven, od úrovně čelní řady dozadu; co nejblíž haufu, aby nikdo nestál v nikom
+  const vnitrni = [...p2Os, ...p2Os.map(([x, z]) => [x - ZA, z]), ...p2Os.map(([x, z]) => [x - 2 * ZA, z]), ...hauf];
+  const stityBokuHaufu = (sg, zS) => Array.from({ length: naBok }, (_, j) => [xPred - W / 2 - j * W, sg * zS]);
+  for (const sg of [-1, 1]) {
+    let zS = (P2 * W) / 2;
+    while (!stityBokuHaufu(sg, zS).every((S) => { const P = osoba(S, [0, sg]); return vnitrni.every(([x, z]) => Math.hypot(P[0] - x, P[1] - z) >= ODSTUP); })) zS += 0.01;
+    for (const S of stityBokuHaufu(sg, zS)) pavez(S, [0, sg], "boky");
   }
   vysledek.naBokHaufu = naBok; vysledek.vHaufu = vHaufu;
   return vysledek;
@@ -100,15 +116,15 @@ export const PESI_100_VARIANTY = {
   poznamky: [
     "Pavézy stojí hranou k hraně, aby jejich průmět na zem tvořil lichoběžník: napřed tři pavézníci a hned za nimi tři sudličníci, po stranách stracence rozvinuté jako křídla, za nimi „podál jako přes jizbu“ sedm pavézníků a sudličníci (tvar Vlček neuvádí, odhad).",
     "Před každým střelcem ve stracencích stojí pavézník; střelci stojí vedle sebe, aby mohli střílet všichni současně (Martin – jako pozdější liniové formace). Pavézky stracenců („dej šest s pavézkami napřed v stracencích s ručnicemi“) tu nesou pavézníci před střelci. Zatím bez modelu je „dříví praporečné“ (žerdě korouhví sklopené přes pavézníky).",
-    "Kolik sudličníků stojí za sedmi pavézníky, Vlček neuvádí („Opět za nimi sudličníky“) – postaveno 7, jako u 500 („tolikéž“). Pavézníků je 30 % šiku (odhad): kdo není v hrotu, na křídlech a v druhé řadě, stojí po bocích valného haufu („A ostatek pavézníkuov ať se zastrú s boku“) – v A jich je 14 a ve valném haufu 54 pěších, v A6 8 a 48.",
+    "Kolik sudličníků stojí za sedmi pavézníky, Vlček neuvádí („Opět za nimi sudličníky“) – postaveno 7, jako u 500 („tolikéž“). Pavéz po bocích haufu je tolik, aby boky zcela zastřely („A ostatek pavézníkuov ať se zastrú s boku“). Za sudličníky stojí zatím kušiníci s oštěpem místo dříví praporečného.",
     "A6: „dej šest s pavézkami napřed v stracencích s ručnicemi“ čteno jako šest v každém stracenci – po šesti pavéznících a šesti střelcích na každém křídle (A: šest dohromady, po třech). Křídla A6 jsou sklopená dozadu na 45° – víc to nejde, střelci by se uprostřed srazili – a posunutá o půl metru dozadu; k druhé řadě chybí asi 2,6 m.",
     "Vzdálenost „přes jizbu“ je 4,5 m – běžná jizba 13.–15. století měla 16–20 m² (archeologie zaniklých vsí). Pavéza je široká 0,52 m (Met 29.158.595), pavézník ji drží asi 0,39 m před sebou. Aby hned za pavézníky čela stáli tři sudličníci, nikdo se nesbíhal a hrot neodskakoval před křídla, začínají křídla v úrovni čela, odsunutá trochu do strany – zepředu je mezi čelem a křídlem malá mezera. Rozestupy v sevřených řadách 0,6 m – odhad.",
   ],
   postav: postavHrot,
   pohyb: stani("Pěší stojí zaťatí, aby se jízdní o pavézy „ustrčili“."),
   vypis: (st) => Object.entries(st.varianty).map(([v, x]) =>
-    `<b>${v}:</b> hrot 3 pavézníci a 3 sudličníci; v každém stracenci ${x.naKridlo} pavézníků a za nimi ${x.naKridlo} střelců (křídla ${90 - stupne(x.alfa)}° dozadu); přes jizbu 7 + 7; valný hauf ${x.vHaufu} + ${2 * x.naBokHaufu} pavézníků z boku`)
-    .concat([`<b>V každém šiku 100 pěších</b>, z toho 30 pavézníků`]),
+    `<b>${v}:</b> hrot 3 pavézníci a 3 sudličníci; v každém stracenci ${x.naKridlo} ${x.naKridlo < 5 ? "pavézníci" : "pavézníků"} a za nimi ${x.naKridlo} ${x.naKridlo < 5 ? "střelci" : "střelců"} (křídla ${90 - stupne(x.alfa)}° dozadu); přes jizbu 7 + 7; za sudličníky 7 kopiníků a valný hauf ${x.vHaufu}; po bocích ${2 * x.naBokHaufu} pavézníků (celkem ${x.kusy.filter((k) => k.typ === PAVEZNIK).length})`)
+    .concat([`<b>V každém šiku 100 pěších</b>`]),
   popisky: (st) => Object.entries(st.varianty).map(([v, x]) => {
     const ks = x.kusy.filter((k) => k.cast === "hrot-čelo");
     return { html: `<b>${v}</b> – v každém stracenci ${x.naKridlo} střelců`, x: Math.max(...ks.map((k) => k.x)) + 1.5, z: VARIANTY[v].z };
