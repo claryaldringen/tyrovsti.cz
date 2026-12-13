@@ -18,8 +18,8 @@ const N = 100, P1 = 3, P2 = 7, S1 = 3, S2 = 7;
 // s pavézkami napřed v stracencích“ čteno jako šest v každém stracenci, křídla sklopená k druhé řadě – 45° je nejvíc,
 // kdy se střelci za pavézníky ještě vejdou (k druhé řadě pak chybí asi 2,6 m)
 // navic = [o kolik dál do strany, o kolik dozadu] než nejmenší odsun (Martin 2026-12-13: u A6 „ještě trochu více do
-// stran a dozadu“)
-const VARIANTY = { A: { naKridlo: 3, alfa: 80, z: -11, navic: [0, 0] }, A6: { naKridlo: 6, alfa: 45, z: 11, navic: [0.5, 0.5] } };
+// stran a dozadu“, pak střelce „zase trochu blíž ke středu“ – do strany nic navíc, dozadu zůstává)
+const VARIANTY = { A: { naKridlo: 3, alfa: 80, z: -11, navic: [0, 0] }, A6: { naKridlo: 6, alfa: 45, z: 11, navic: [0, 0.5] } };
 
 const vlevo = (n) => [n[1], -n[0]];
 
@@ -101,7 +101,7 @@ export const PESI_100_VARIANTY = {
     "Pavézy stojí hranou k hraně, aby jejich průmět na zem tvořil lichoběžník: napřed tři pavézníci a hned za nimi tři sudličníci, po stranách stracence rozvinuté jako křídla, za nimi „podál jako přes jizbu“ sedm pavézníků a sudličníci (tvar Vlček neuvádí, odhad).",
     "Před každým střelcem ve stracencích stojí pavézník; střelci stojí vedle sebe, aby mohli střílet všichni současně (Martin – jako pozdější liniové formace). Pavézky stracenců („dej šest s pavézkami napřed v stracencích s ručnicemi“) tu nesou pavézníci před střelci. Zatím bez modelu je „dříví praporečné“ (žerdě korouhví sklopené přes pavézníky).",
     "Kolik sudličníků stojí za sedmi pavézníky, Vlček neuvádí („Opět za nimi sudličníky“) – postaveno 7, jako u 500 („tolikéž“). Pavézníků je 30 % šiku (odhad): kdo není v hrotu, na křídlech a v druhé řadě, stojí po bocích valného haufu („A ostatek pavézníkuov ať se zastrú s boku“) – v A jich je 14 a ve valném haufu 54 pěších, v A6 8 a 48.",
-    "A6: „dej šest s pavézkami napřed v stracencích s ručnicemi“ čteno jako šest v každém stracenci – po šesti pavéznících a šesti střelcích na každém křídle (A: šest dohromady, po třech). Křídla A6 jsou sklopená dozadu na 45° – víc to nejde, střelci by se uprostřed srazili – a posunutá o půl metru do stran a dozadu; k druhé řadě chybí asi 2,6 m.",
+    "A6: „dej šest s pavézkami napřed v stracencích s ručnicemi“ čteno jako šest v každém stracenci – po šesti pavéznících a šesti střelcích na každém křídle (A: šest dohromady, po třech). Křídla A6 jsou sklopená dozadu na 45° – víc to nejde, střelci by se uprostřed srazili – a posunutá o půl metru dozadu; k druhé řadě chybí asi 2,6 m.",
     "Vzdálenost „přes jizbu“ je 4,5 m – běžná jizba 13.–15. století měla 16–20 m² (archeologie zaniklých vsí). Pavéza je široká 0,52 m (Met 29.158.595), pavézník ji drží asi 0,39 m před sebou. Aby hned za pavézníky čela stáli tři sudličníci, nikdo se nesbíhal a hrot neodskakoval před křídla, začínají křídla v úrovni čela, odsunutá trochu do strany – zepředu je mezi čelem a křídlem malá mezera. Rozestupy v sevřených řadách 0,6 m – odhad.",
   ],
   postav: postavHrot,
