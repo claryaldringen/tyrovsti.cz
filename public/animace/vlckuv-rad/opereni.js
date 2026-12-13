@@ -29,10 +29,16 @@ export function rozmeryHloucku(data) {
 // jak široký pás zabere opeření od boku jízdy (pro rozestavení vozů kolem haufu)
 export const sirkaOpereni = (data) => OPERENI.mezera + rozmeryHloucku(data).hloubka;
 
+// počet hloučků na každém boku: z počtu pěších u haufu (pesich), jinak asi po OPERENI.rozestup podél haufu
+export const hlouckuNaBok = (q, pesich) => (pesich ? Math.round(pesich / (2 * VELIKOST)) : Math.max(1, Math.round((q.x0 - q.x1) / OPERENI.rozestup)));
+const VELIKOST = { pesi100: 100, pesi500: 500 }[OPERENI.sestava];
+
 // q = { pocet, x0, x1, z0, z1 } – obdélník haufu jízdy (x0 čelo, táhne k +x); data = { rozvrh }; pridej(k) dá kus
-// do scény; r = náhoda. Kusy dostanou opereni = q.pocet, hloucek = číslo hloučku a cast = místo v šiku. Vrací kusy.
-export function operit(q, data, pridej, r) {
-  const delka = q.x0 - q.x1, n = Math.max(1, Math.round(delka / OPERENI.rozestup)), vse = [];
+// do scény; r = náhoda; pesich = kolik pěších u haufu (jinak podle délky haufu). Kusy dostanou opereni = q.pocet,
+// hloucek = číslo hloučku a cast = místo v šiku. Hloučky jdou rovnoměrně podél haufu (při mnoha pěších hlouček
+// vedle hloučku). Vrací kusy.
+export function operit(q, data, pridej, r, { pesich } = {}) {
+  const delka = q.x0 - q.x1, n = hlouckuNaBok(q, pesich), vse = [];
   let cislo = 0;
   for (const sg of [-1, 1]) {
     const bok = sg > 0 ? q.z1 : q.z0;

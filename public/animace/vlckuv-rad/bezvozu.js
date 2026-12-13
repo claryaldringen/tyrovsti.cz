@@ -6,6 +6,9 @@ import { postavVse, KOROUHEV_KRATCE } from "./rad.js";
 import { operit } from "./opereni.js";
 
 const OPERENE = [7000, 8000];
+// Martin 2026-12-13: zkouška s 9 600 pěšími – hloučky po stovce hlouček vedle hloučku (souvislý pás po bocích);
+// rozdělení mezi oba haufy podle jejich délky
+const PESICH = 9600;
 
 export const BEZ_VOZU = {
   pocet: "bezvozu",
@@ -14,14 +17,20 @@ export const BEZ_VOZU = {
   citat: "Kdyžby bez vozuov k bitvě táhl, máš-li pěších dosti, opeř ten hauf jimi, kteří před valním haufem, a valní hauf též, a jiných nie, než ať táhnú vedlé zřízení před se.",
   poznamky: [
     "Hauf „před valním haufem“ je 7000 (česká korouhev), valní hauf je 8000. Ostatní haufy jsou bez pěších („a jiných nie“) a táhnou za sebou jako ve Všech haufech: mezery 30 m, napřed velitel harcovníků.",
-    "Kolika pěšími, Vlček neuvádí („máš-li pěších dosti“) – pěší jdou po bocích haufu po hloučcích po stovce, seřazení jako šik pro sto pěších čelem do boku, aby se při útoku z boku hned postavili; hloučky asi po 80 m, 6 m od haufu (odhad, jako u haufů u vozů).",
+    "Kolika pěšími, Vlček neuvádí („máš-li pěších dosti“) – postaveno 9 600 (odhad). Pěší jdou po bocích haufů po hloučcích po stovce hlouček vedle hloučku, seřazení jako šik pro sto pěších čelem do boku, aby se při útoku z boku hned postavili; 6 m od haufu (odhad).",
     "Hauf 7000: Vlček píše „3000 v haufě“, součet by pak byl 6000. Podle poznámky překladatele (chyba přepisu) postaveno 4000.",
   ],
   postav(data, seed = 1490) {
     const st = postavVse(data.jezdci, seed);
     const r = rng(seed + 11);
     st.pesich = {};
-    for (const p of OPERENE) st.pesich[p] = operit(st.haufy.find((q) => q.pocet === p), data, (k) => st.kusy.push(k), r).length;
+    const haufy = OPERENE.map((p) => st.haufy.find((q) => q.pocet === p)), delka = haufy.reduce((a, q) => a + q.x0 - q.x1, 0);
+    let zbyva = PESICH / 200;                         // dvojic hloučků (po jednom na každý bok)
+    haufy.forEach((q, i) => {
+      const dvojic = i === haufy.length - 1 ? zbyva : Math.round(((q.x0 - q.x1) / delka) * (PESICH / 200));
+      zbyva -= dvojic;
+      st.pesich[q.pocet] = operit(q, data, (k) => st.kusy.push(k), r, { pesich: dvojic * 200 }).length;
+    });
     return st;
   },
   vypis: (st, fmt) => [
