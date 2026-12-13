@@ -12,14 +12,16 @@ import { stani, PESI_100, PAVEZNIK, SUDLICNIK, RUCNICE, ROZ, RAD, JIZBA, PODIL_P
 const W = 0.52, OFF = 0.39, LEV = 0.06;   // m – šířka pavézy; střed štítu před postavou a vlevo od ní
 const ZA = 0.6, TESNE = 0.6;              // m – člověk za člověkem; rozestup v sevřené řadě bez pavéz – odhad
 const ODSTUP = 0.45;                      // m – nejmenší odstup lidí v rohu hrotu
-const N = 100, P1 = 3, NA_BOK = 3, P2 = 7, S1 = 3, S2 = 7, STREL = 6;
+const N = 100, P1 = 3, P2 = 7, S1 = 3, S2 = 7;
 const ALFA_A = (80 * Math.PI) / 180;      // křídla od směru dozadu – skoro napříč, jen mírně dozadu (odhad)
-const POSUN = { A: 0 };                   // m – kde vedle sebe stojí varianty
+// varianty vedle sebe: kolik dvojic pavézník + střelec je v každém stracenci (křídle) a kde varianta stojí (z);
+// Martin 2026-12-13: A6 – „dej šest s pavézkami napřed v stracencích“ čteno jako šest v každém stracenci
+const VARIANTY = { A: { naKridlo: 3, z: -11 }, A6: { naKridlo: 6, z: 11 } };
 
 const vlevo = (n) => [n[1], -n[0]];
 
 function postavVariantu(v, data, r) {
-  const dz = POSUN[v], kusy = [];
+  const dz = VARIANTY[v].z, NA_BOK = VARIANTY[v].naKridlo, STREL = 2 * NA_BOK, kusy = [];
   const vyber = (pole) => pole[Math.floor(r() * pole.length)];
   const pestre = (typ) => (NEPREBARVOVAT.test(typ) ? null : {
     kabat: r() < 0.35 ? null : vyber(PALETA_KABAT), nohavice: r() < 0.35 ? null : vyber(PALETA_NOHAVICE) });
@@ -57,7 +59,7 @@ function postavVariantu(v, data, r) {
   for (const [x, z] of sudl) muz(SUDLICNIK, x, z, vpred, "sudličníci1");
   const b = boky(delta);
   for (const { S, sg } of b) pavez(S, ven(sg), "hrot-bok");
-  const vysledek = { kusy, delta, alfa };
+  const vysledek = { kusy, delta, alfa, naKridlo: NA_BOK };
   // střelci hned za svými pavézníky na křídlech; druhá řada pavéz přes jizbu za sudličníky
   for (const [x, z] of strelci(b)) muz(vyber(RUCNICE), x, z, vpred, "stracence");
   const xP2 = sudl[0][0] - JIZBA;
@@ -75,43 +77,34 @@ function postavVariantu(v, data, r) {
     const sl = Math.floor(i / rad), ri = i % rad;
     muz(PAVEZNIK, xh - ri * RAD, sg * (((w - 1) / 2) * ROZ + ROZ * (1 + sl)), vpred, "boky", true);
   }
+  vysledek.naBokHaufu = naBok; vysledek.vHaufu = vHaufu;
   return vysledek;
 }
 
 function postavHrot(data, seed = 1490) {
-  const r = rng(seed + 333), A = postavVariantu("A", data, r);
-  const kusy = [...A.kusy], xs = kusy.map((k) => k.x), zs = kusy.map((k) => k.z);
-  return { kusy, jednotky: [], varianty: { A }, obrys: { x0: Math.max(...xs) + 3, x1: Math.min(...xs) - 3, z0: Math.min(...zs) - 3, z1: Math.max(...zs) + 3 } };
+  const r = rng(seed + 333), varianty = Object.fromEntries(Object.keys(VARIANTY).map((v) => [v, postavVariantu(v, data, r)]));
+  const kusy = Object.values(varianty).flatMap((x) => x.kusy), xs = kusy.map((k) => k.x), zs = kusy.map((k) => k.z);
+  return { kusy, jednotky: [], varianty, obrys: { x0: Math.max(...xs) + 3, x1: Math.min(...xs) - 3, z0: Math.min(...zs) - 3, z1: Math.max(...zs) + 3 } };
 }
 
 const stupne = (a) => Math.round((a * 180) / Math.PI);
 export const PESI_100_VARIANTY = {
   ...PESI_100,
-  titulek: "„Když máš sto pěších zpraviti“ – hrot z pavéz, stracence s ručnicemi rozvinuté na křídlech",
+  titulek: "„Když máš sto pěších zpraviti“ – hrot z pavéz, stracence s ručnicemi na křídlech: po třech (A) a po šesti (A6)",
   poznamky: [
     "Pavézy stojí hranou k hraně, aby jejich průmět na zem tvořil lichoběžník: napřed tři pavézníci a hned za nimi tři sudličníci, po stranách stracence rozvinuté jako křídla, za nimi „podál jako přes jizbu“ sedm pavézníků a sudličníci (tvar Vlček neuvádí, odhad).",
     "Před každým střelcem ve stracencích stojí pavézník; střelci stojí vedle sebe, aby mohli střílet všichni současně (Martin – jako pozdější liniové formace). Pavézky stracenců („dej šest s pavézkami napřed v stracencích s ručnicemi“) tu nesou pavézníci před střelci. Zatím bez modelu je „dříví praporečné“ (žerdě korouhví sklopené přes pavézníky).",
-    "Kolik sudličníků stojí za sedmi pavézníky, Vlček neuvádí („Opět za nimi sudličníky“) – postaveno 7, jako u 500 („tolikéž“). Pavézníků je 30 % šiku (odhad): kromě šestnácti v hrotu, na křídlech a v druhé řadě stojí 14 po bocích valného haufu („A ostatek pavézníkuov ať se zastrú s boku“), ve valném haufu je pak 54 pěších.",
+    "Kolik sudličníků stojí za sedmi pavézníky, Vlček neuvádí („Opět za nimi sudličníky“) – postaveno 7, jako u 500 („tolikéž“). Pavézníků je 30 % šiku (odhad): kdo není v hrotu, na křídlech a v druhé řadě, stojí po bocích valného haufu („A ostatek pavézníkuov ať se zastrú s boku“) – v A jich je 14 a ve valném haufu 54 pěších, v A6 8 a 48.",
+    "A6: „dej šest s pavézkami napřed v stracencích s ručnicemi“ čteno jako šest v každém stracenci – po šesti pavéznících a šesti střelcích na každém křídle (A: šest dohromady, po třech).",
     "Vzdálenost „přes jizbu“ je 4,5 m – běžná jizba 13.–15. století měla 16–20 m² (archeologie zaniklých vsí). Pavéza je široká 0,52 m (Met 29.158.595), pavézník ji drží asi 0,39 m před sebou. Aby hned za pavézníky čela stáli tři sudličníci a nikdo se nesbíhal, začínají křídla kousek za čelní řadou – zepředu se pavézy pořád kryjí, v plánu je v rohu malý schod. Rozestupy v sevřených řadách 0,6 m – odhad.",
   ],
   postav: postavHrot,
   pohyb: stani("Pěší stojí zaťatí, aby se jízdní o pavézy „ustrčili“."),
-  vypis: (st) => [
-    `<b>Hrot:</b> 3 pavézníci, za nimi 3 sudličníci`,
-    `<b>Stracence:</b> 3 + 3 s ručnicemi na křídlech, před každým pavézník – křídla ${90 - stupne(st.varianty.A.alfa)}° dozadu, začínají ${st.varianty.A.delta.toFixed(2).replace(".", ",")} m za čelem`,
-    `<b>Přes jizbu:</b> 7 pavézníků, za nimi 7 sudličníků`,
-    `<b>Valný hauf:</b> 54 pěších, z boku 14 pavézníků`,
-    `<b>Celkem 100 pěších</b>, z toho 30 pavézníků`,
-  ],
-  popisky: (st) => {
-    const ks = st.kusy, L = (cast, html) => { const k = ks.filter((q) => q.cast === cast); return { html, x: Math.max(...k.map((q) => q.x)) + 0.6, z: k.reduce((a, q) => a + q.z, 0) / k.length }; };
-    const vlevo = ks.filter((q) => q.cast === "stracence" && q.z < 0);
-    return [
-      L("hrot-čelo", "<b>3 pavézníci</b> napřed"),
-      L("sudličníci1", "<b>3 sudličníci</b>"),
-      { html: "<b>stracence</b> 3 + 3 s ručnicemi, před nimi pavézníci", x: Math.max(...vlevo.map((q) => q.x)) + 1.2, z: vlevo.reduce((a, q) => a + q.z, 0) / vlevo.length },
-      L("pavéznici2", "<b>7 pavézníků</b> přes jizbu"),
-      L("hauf", "<b>valný hauf</b> 54 + 14 pavézníků z boku"),
-    ];
-  },
+  vypis: (st) => Object.entries(st.varianty).map(([v, x]) =>
+    `<b>${v}:</b> hrot 3 pavézníci a 3 sudličníci; v každém stracenci ${x.naKridlo} pavézníků a za nimi ${x.naKridlo} střelců (křídla ${90 - stupne(x.alfa)}° dozadu); přes jizbu 7 + 7; valný hauf ${x.vHaufu} + ${2 * x.naBokHaufu} pavézníků z boku`)
+    .concat([`<b>V každém šiku 100 pěších</b>, z toho 30 pavézníků`]),
+  popisky: (st) => Object.entries(st.varianty).map(([v, x]) => {
+    const ks = x.kusy.filter((k) => k.cast === "hrot-čelo");
+    return { html: `<b>${v}</b> – v každém stracenci ${x.naKridlo} střelců`, x: Math.max(...ks.map((k) => k.x)) + 1.5, z: VARIANTY[v].z };
+  }),
 };
