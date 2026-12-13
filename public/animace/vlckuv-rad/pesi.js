@@ -6,9 +6,9 @@ import { rng, vzoryHoufcu, PALETA_KABAT, PALETA_NOHAVICE, NEPREBARVOVAT } from "
 export const ROZ = 1.2;                 // m mezi muži v řadě – odhad
 export const RAD = 1.4;                 // m mezi řadami – odhad
 export const JIZBA = 6;                 // m – „podál jako přes jizbu“ – odhad
-const PAVEZNIK = "pechota_halapartnik_N_paveza_stoji";   // stojí se štítem před sebou
-const SUDLICNIK = "pechota_halapartnik_M_sudlice";
-const RUCNICE = ["pechota_strelec_B_pistala_rameno_vzhuru", "pechota_strelec_C_pistala_rameno_vzhuru",
+export const PAVEZNIK = "pechota_halapartnik_N_paveza_stoji";   // stojí se štítem před sebou
+export const SUDLICNIK = "pechota_halapartnik_M_sudlice";
+export const RUCNICE = ["pechota_strelec_B_pistala_rameno_vzhuru", "pechota_strelec_C_pistala_rameno_vzhuru",
   "pechota_strelec_L_pistala_rameno_vzhuru", "pechota_kusinik_pistala_rameno_vzhuru"];
 
 // sestava podle textu: stracence, první řada pavézníků a sudličníků, přes jizbu druhá, zbytek valný hauf
@@ -26,7 +26,7 @@ const SESTAVY = {
 
 // pěší kus jako ve vojsko.js; stojí → px = x
 // posun = { dx, dz } celého šiku; skupina = jméno skupiny pro scénář (podrobné jméno pak nese k.cast)
-function vyrobce(r, { dx = 0, dz = 0, skupina: posunSkupina = null } = {}) {
+export function vyrobce(r, { dx = 0, dz = 0, skupina: posunSkupina = null } = {}) {
   const kusy = [];
   const vyber = (pole) => pole[Math.floor(r() * pole.length)];
   const pestre = (typ) => (NEPREBARVOVAT.test(typ) ? null : {

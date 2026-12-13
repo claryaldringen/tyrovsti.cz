@@ -8,6 +8,7 @@ import { NAPRAVENI, KOROUHEV_KRATCE } from "./rad.js";
 import { postavNapraveni } from "./napraveni.js";
 import { BEZ_VOZU } from "./bezvozu.js";
 import { PESI_100, PESI_500 } from "./pesi.js";
+import { PESI_HROT } from "./hrot.js";
 import { PESI_U_JIZDY, PESI_MEZI_JIZDOU } from "./pesijizda.js";
 import { TAZENI } from "./tazeni.js";
 import { KRAL_HAUF } from "./kral.js";
@@ -52,4 +53,6 @@ export const SITUACE = [
   VRCH,
 ];
 
-export const situacePro = (pocet) => SITUACE.find((s) => s.pocet === pocet) || null;
+// pracovní srovnání jen odkazem (?jezdcu=…), v nabídce nejsou
+const SKRYTE = [PESI_HROT];
+export const situacePro = (pocet) => SITUACE.find((s) => s.pocet === pocet) || SKRYTE.find((s) => s.pocet === pocet) || null;
