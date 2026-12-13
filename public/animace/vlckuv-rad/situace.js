@@ -27,7 +27,7 @@ export const SITUACE = [
     vypis: (st, fmt) => {
       const p = st.pocty;
       return [...st.haufy.map((h) => `<b>${fmt(h.pocet)}</b> ${h.kde} – ${h.korouhev}`),
-        `<b>Pěší kolem haufů:</b> ${fmt(p.pesichOkolo)} – pavézníci, sudličníci a ručničáři`,
+        `<b>Pěší po bocích haufů:</b> ${fmt(p.pesichOkolo)} v hloučcích po stovce – pavézníci, sudličníci, ručničáři`,
         `<b>Vozy:</b> ${fmt(p.vozu)} ve čtyřech řadách (${st.rady.map((r) => r.vozu).join(" · ")}), u krajních ${fmt(p.pesichUVozu)} pěších`,
         `<b>Celkem ${fmt(p.jezdcu)} jezdců, ${fmt(p.pesichOkolo + p.pesichUVozu)} pěších a ${fmt(p.vozu)} vozů</b>`];
     },

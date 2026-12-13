@@ -6,42 +6,14 @@
 
 import { rng, nahodnaSrst, vzoryHoufcu, SESTAVA, PALETA_KABAT, PALETA_NOHAVICE, NEPREBARVOVAT } from "../vlckuv-heerzug/vojsko.js";
 import { sikPro, postavSik } from "./rad.js";
+import { operit, sirkaOpereni } from "./opereni.js";
 
-export const ODSTUP_OPERENI = 2.5;     // m od obdélníku haufu k řadě pěších – odhad
-export const ROZ_OPERENI = 1.2;        // m mezi pěšími v řadě kolem haufu – odhad
-export const VOLNO = 10;               // m mezi pěšími kolem valného haufu a prostředními vozy – odhad
+export const VOLNO = 10;               // m mezi pěšími u valného haufu a prostředními vozy – odhad
 export const KRAJNI_VNE = 12;          // m krajní řada vně prostřední (jako ve Vlčkově Heerzugu)
 const PRED_VOZEM = 12;                 // m – zápřah před počátkem vozu
 const ZA_VOZEM = 6;                    // m – vůz za svým počátkem
 
-// pořadí v řadě kolem haufu (odhad): pavézník, sudličník, pavézník, sudličník, ručničář
-const OPERENI = [["pechota_halapartnik_N_paveza"], ["pechota_halapartnik_M_sudlice"], ["pechota_halapartnik_N_paveza"],
-  ["pechota_halapartnik_M_sudlice"],
-  ["pechota_strelec_B_pistala_rameno_vzhuru", "pechota_strelec_C_pistala_rameno_vzhuru", "pechota_strelec_L_pistala_rameno_vzhuru",
-    "pechota_kusinik_pistala_rameno_vzhuru"]];
-export const TYPY_OPERENI = [...new Set(OPERENI.flat())];
 const HAUFY = [[7000, "vpředu v okřídlí"], [8000, "uprostřed na placu"], [6000, "vzadu v okřídlí"]];   // zepředu dozadu
-
-// „opeřil pěšími“: jedna řada pěších po obvodu obdélníku haufu q ({ pocet, x0, x1, z0, z1 }) rozšířeného o ODSTUP,
-// od levého předního rohu po směru hodin (shora). kus(typ, x, z, rot, s, faze0, barvy) kus vytvoří, pestre(typ) dá barvy,
-// r = náhoda. Kusy dostanou opereni = q.pocet. Vrací počet pěších.
-export function operit(q, kus, pestre, r) {
-  const vyber = (pole) => pole[Math.floor(r() * pole.length)];
-  const X0 = q.x0 + ODSTUP_OPERENI, X1 = q.x1 - ODSTUP_OPERENI, Z0 = q.z0 - ODSTUP_OPERENI, Z1 = q.z1 + ODSTUP_OPERENI;
-  const d = X0 - X1, w = Z1 - Z0, obvod = 2 * (d + w);
-  const n = Math.floor(obvod / ROZ_OPERENI);
-  for (let m = 0; m < n; m++) {
-    let t = (m * obvod) / n, x, z;
-    if (t < w) { x = X0; z = Z0 + t; }                      // čelo zleva doprava
-    else if ((t -= w) < d) { x = X0 - t; z = Z1; }          // pravý bok dozadu
-    else if ((t -= d) < w) { x = X1; z = Z1 - t; }          // týl zprava doleva
-    else { t -= w; x = X1 + t; z = Z0; }                    // levý bok dopředu
-    const typ = vyber(OPERENI[m % OPERENI.length]);
-    const k = kus(typ, x + (r() - 0.5) * 0.3, z + (r() - 0.5) * 0.3, (r() - 0.5) * 0.1, 0.96 + 0.08 * r(), r(), pestre(typ));
-    k.opereni = q.pocet;
-  }
-  return n;
-}
 
 // obdélník šiku z oddílů (x0 = čelo i s vůdci)
 const obdelnik = (oddily) => ({
@@ -72,7 +44,7 @@ export function postavNapraveni({ rozvrh, sablonyVozu, jezdci }, seed = 1490) {
 
   // 2. řady vozů: mezi prostřední se vejde valný hauf s pěšími a volnem
   const h8 = siky[1].o;
-  const zP = Math.max(-h8.z0, h8.z1) + ODSTUP_OPERENI + VOLNO, zK = zP + KRAJNI_VNE;
+  const zP = Math.max(-h8.z0, h8.z1) + sirkaOpereni({ rozvrh }) + VOLNO, zK = zP + KRAJNI_VNE;
   const rady = SESTAVA.rady.map((q) => ({ ...q, z: Math.sign(q.z) * (q.druh === "delovy" ? zK : zP) }));
   const vzory = vzoryHoufcu(rozvrh);
   const sablony = { delovy: sablonyVozu.filter((s) => s.typ === "delovy"), proutenny: sablonyVozu.filter((s) => s.typ === "proutenny") };
@@ -114,7 +86,7 @@ export function postavNapraveni({ rozvrh, sablonyVozu, jezdci }, seed = 1490) {
     [rada1(pl) - ZA_VOZEM, rada1(kl) - ZA_VOZEM],
   ];
 
-  // 3. haufy do úseků (uprostřed) a pěší kolem nich
+  // 3. haufy do úseků (uprostřed) a pěší po jejich bocích (opereni.js)
   siky.forEach(({ p, kde, st, o, korouhev }, i) => {
     const [a, b] = useky[i];
     const dx = (a + b) / 2 - (o.x0 + o.x1) / 2, dz = -(o.z0 + o.z1) / 2;
@@ -124,7 +96,7 @@ export function postavNapraveni({ rozvrh, sablonyVozu, jezdci }, seed = 1490) {
     const q = { pocet: p, kde, korouhev, x0: o.x0 + dx, x1: o.x1 + dx, z0: o.z0 + dz, z1: o.z1 + dz };
     haufy.push(q);
 
-    operit(q, kus, pestre, r);
+    operit(q, { rozvrh }, (k) => kusy.push(k), r);
   });
 
   const pesichUVozu = kusy.filter((k) => k.uVozu).length, pesichOkolo = kusy.filter((k) => k.opereni).length;
@@ -134,8 +106,8 @@ export function postavNapraveni({ rozvrh, sablonyVozu, jezdci }, seed = 1490) {
     vudcu: jednotky.filter((j) => j.role === "vudce").length,
   };
   const obrys = {
-    x0: Math.max(rada0(kl) + PRED_VOZEM, ...haufy.map((q) => q.x0 + ODSTUP_OPERENI + 1)),
-    x1: Math.min(rada1(kl) - ZA_VOZEM, ...haufy.map((q) => q.x1 - ODSTUP_OPERENI - 1)),
+    x0: Math.max(rada0(kl) + PRED_VOZEM, ...haufy.map((q) => q.x0 + 1)),
+    x1: Math.min(rada1(kl) - ZA_VOZEM, ...haufy.map((q) => q.x1 - 1)),
     z0: -zK - 10, z1: zK + 10,
   };
   return {
