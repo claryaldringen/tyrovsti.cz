@@ -13,10 +13,11 @@ const W = 0.52, OFF = 0.39, LEV = 0.06;   // m – šířka pavézy; střed št�
 const ZA = 0.6, TESNE = 0.6;              // m – člověk za člověkem; rozestup v sevřené řadě bez pavéz – odhad
 const ODSTUP = 0.45;                      // m – nejmenší odstup lidí v rohu hrotu
 const N = 100, P1 = 3, P2 = 7, S1 = 3, S2 = 7;
-const ALFA_A = (80 * Math.PI) / 180;      // křídla od směru dozadu – skoro napříč, jen mírně dozadu (odhad)
-// varianty vedle sebe: kolik dvojic pavézník + střelec je v každém stracenci (křídle) a kde varianta stojí (z);
-// Martin 2026-12-13: A6 – „dej šest s pavézkami napřed v stracencích“ čteno jako šest v každém stracenci
-const VARIANTY = { A: { naKridlo: 3, z: -11 }, A6: { naKridlo: 6, z: 11 } };
+// varianty vedle sebe: kolik dvojic pavézník + střelec je v každém stracenci (křídle), úhel křídel od směru dozadu
+// a kde varianta stojí (z). A: křídla skoro napříč, jen mírně dozadu (odhad). Martin 2026-12-13: A6 – „dej šest
+// s pavézkami napřed v stracencích“ čteno jako šest v každém stracenci, křídla sklopená k druhé řadě – 45° je nejvíc,
+// kdy se střelci za pavézníky ještě vejdou (k druhé řadě pak chybí asi 1,9 m)
+const VARIANTY = { A: { naKridlo: 3, alfa: 80, z: -11 }, A6: { naKridlo: 6, alfa: 45, z: 11 } };
 
 const vlevo = (n) => [n[1], -n[0]];
 
@@ -39,7 +40,7 @@ function postavVariantu(v, data, r) {
   const vpred = [1, 0];
 
   // hrot: čelo 3 pavézy, boky po NA_BOK pavézách šikmo dozadu (od kraje čela, posunuté o δ dozadu)
-  const alfa = ALFA_A, kraj = (P1 * W) / 2;
+  const alfa = (VARIANTY[v].alfa * Math.PI) / 180, kraj = (P1 * W) / 2;
   const cela = Array.from({ length: P1 }, (_, i) => [0, (i - (P1 - 1) / 2) * W]);
   const smer = (sg) => [-Math.cos(alfa), sg * Math.sin(alfa)], ven = (sg) => [Math.sin(alfa), sg * Math.cos(alfa)];
   const stityBoku = (sg, delta) => Array.from({ length: NA_BOK }, (_, j) => { const d = smer(sg), t = W / 2 + j * W; return [-delta + d[0] * t, sg * kraj + d[1] * t]; });
@@ -61,7 +62,7 @@ function postavVariantu(v, data, r) {
   for (const { S, sg } of b) pavez(S, ven(sg), "hrot-bok");
   const vysledek = { kusy, delta, alfa, naKridlo: NA_BOK };
   // střelci hned za svými pavézníky na křídlech; druhá řada pavéz přes jizbu za sudličníky
-  for (const [x, z] of strelci(b)) muz(vyber(RUCNICE), x, z, vpred, "stracence");
+  b.forEach(({ sg }, i) => { const [x, z] = strelci(b)[i]; muz(vyber(RUCNICE), x, z, ven(sg), "stracence"); });   // hledí jako jejich pavézník
   const xP2 = sudl[0][0] - JIZBA;
   for (let i = 0; i < P2; i++) pavez([xP2 + OFF, (i - (P2 - 1) / 2) * W], vpred, "pavéznici2");
   const xDal = xP2 - ZA;
@@ -95,7 +96,7 @@ export const PESI_100_VARIANTY = {
     "Pavézy stojí hranou k hraně, aby jejich průmět na zem tvořil lichoběžník: napřed tři pavézníci a hned za nimi tři sudličníci, po stranách stracence rozvinuté jako křídla, za nimi „podál jako přes jizbu“ sedm pavézníků a sudličníci (tvar Vlček neuvádí, odhad).",
     "Před každým střelcem ve stracencích stojí pavézník; střelci stojí vedle sebe, aby mohli střílet všichni současně (Martin – jako pozdější liniové formace). Pavézky stracenců („dej šest s pavézkami napřed v stracencích s ručnicemi“) tu nesou pavézníci před střelci. Zatím bez modelu je „dříví praporečné“ (žerdě korouhví sklopené přes pavézníky).",
     "Kolik sudličníků stojí za sedmi pavézníky, Vlček neuvádí („Opět za nimi sudličníky“) – postaveno 7, jako u 500 („tolikéž“). Pavézníků je 30 % šiku (odhad): kdo není v hrotu, na křídlech a v druhé řadě, stojí po bocích valného haufu („A ostatek pavézníkuov ať se zastrú s boku“) – v A jich je 14 a ve valném haufu 54 pěších, v A6 8 a 48.",
-    "A6: „dej šest s pavézkami napřed v stracencích s ručnicemi“ čteno jako šest v každém stracenci – po šesti pavéznících a šesti střelcích na každém křídle (A: šest dohromady, po třech).",
+    "A6: „dej šest s pavézkami napřed v stracencích s ručnicemi“ čteno jako šest v každém stracenci – po šesti pavéznících a šesti střelcích na každém křídle (A: šest dohromady, po třech). Křídla A6 jsou sklopená dozadu na 45° – víc to nejde, střelci by se uprostřed srazili; k druhé řadě chybí asi 1,9 m.",
     "Vzdálenost „přes jizbu“ je 4,5 m – běžná jizba 13.–15. století měla 16–20 m² (archeologie zaniklých vsí). Pavéza je široká 0,52 m (Met 29.158.595), pavézník ji drží asi 0,39 m před sebou. Aby hned za pavézníky čela stáli tři sudličníci a nikdo se nesbíhal, začínají křídla kousek za čelní řadou – zepředu se pavézy pořád kryjí, v plánu je v rohu malý schod. Rozestupy v sevřených řadách 0,6 m – odhad.",
   ],
   postav: postavHrot,
