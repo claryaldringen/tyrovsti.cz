@@ -5,7 +5,9 @@ import { rng, vzoryHoufcu, PALETA_KABAT, PALETA_NOHAVICE, NEPREBARVOVAT } from "
 
 export const ROZ = 1.2;                 // m mezi muži v řadě – odhad
 export const RAD = 1.4;                 // m mezi řadami – odhad
-export const JIZBA = 6;                 // m – „podál jako přes jizbu“ – odhad
+// m – „podál jako přes jizbu“ (Martin 2026-12-13): běžná jizba 13.–15. stol. měla 16–20 m², zpravidla čtvercová
+// (archeologie zaniklých vsí na Moravě – Mstěnice, Bystřec, Pfaffenschlag), strana asi 4,5 m
+export const JIZBA = 4.5;
 export const PAVEZNIK = "pechota_halapartnik_N_paveza_stoji";   // stojí se štítem před sebou
 export const SUDLICNIK = "pechota_halapartnik_M_sudlice";
 export const RUCNICE = ["pechota_strelec_B_pistala_rameno_vzhuru", "pechota_strelec_C_pistala_rameno_vzhuru",
@@ -78,14 +80,14 @@ export function postavPesi(klic, { rozvrh }, seed = 1490, moznosti = {}) {
 
   if (VARIANTA_SIKU === 2) {
     // před každým střelcem pavézník; dvojice na šikmé hraně od první řady k druhé (vně o 2,5 rozestupu), střelec
-    // za pavézníkem dovnitř; když se na hranu nevejdou po ROZ, jdou ve více řadách (další řada o 2 RAD vně)
+    // za pavézníkem dovnitř; když se na hranu nevejdou po ROZ, jdou ve více řadách (další řada o 2 RAD dál do strany)
     const hw1 = ((o.p1 - 1) / 2) * ROZ, hw2 = ((o.p2 - 1) / 2) * ROZ, n = o.strac / 2;
     const A = [0, hw1 + 2.5 * ROZ], B = [x2, hw2 + 2.5 * ROZ], L = Math.hypot(B[0] - A[0], B[1] - A[1]);
     const d = [(B[0] - A[0]) / L, (B[1] - A[1]) / L], ven = [d[1], -d[0]];
     const rad = Math.ceil((n * ROZ) / L), naRadu = Math.ceil(n / rad), krok = L / naRadu;
     for (const strana of [-1, 1]) for (let i = 0; i < n; i++) {
       const ri = Math.floor(i / naRadu), t = ((i % naRadu) + 0.5) * krok;
-      const px = A[0] + d[0] * t + ven[0] * ri * 2 * RAD, pz = A[1] + d[1] * t + ven[1] * ri * 2 * RAD;
+      const px = A[0] + d[0] * t, pz = A[1] + d[1] * t + ri * 2 * RAD;   // další řada dvojic o 2 RAD dál do strany
       pesak(PAV, px, strana * pz, "stracence-pavéznici");
       pesak(vyber(RUCNICE), px - ven[0] * RAD, strana * (pz - ven[1] * RAD), "stracence");
     }
@@ -134,8 +136,8 @@ const SPOLECNE = [
     ? "Zatím bez modelu je „dříví praporečné“ (žerdě korouhví sklopené přes pavézníky). Pavézky stracenců („dej šest s pavézkami napřed v stracencích s ručnicemi“) tu nesou pavézníci před střelci."
     : "Pavézky stracenců a „dříví praporečné“ (žerdě korouhví sklopené přes pavézníky) zatím bez modelu.",
   VARIANTA_SIKU === 2
-    ? "Vzdálenost „jako přes jizbu“ postavena 6 m, rozestup v řadě 1,2 m a mezi řadami 1,4 m – odhad. Před každým střelcem ve stracencích stojí pavézník a stracence tvoří šikmé boky hrotu – lichoběžník od první řady pavézníků k druhé (tvar Vlček neuvádí, odhad)."
-    : "Vzdálenost „jako přes jizbu“ postavena 6 m, rozestup v řadě 1,2 m a mezi řadami 1,4 m – odhad. Stracence stojí po dvou vedle sebe napřed po stranách – tvar Vlček neuvádí.",
+    ? "Vzdálenost „jako přes jizbu“ postavena 4,5 m – běžná jizba 13.–15. století měla 16–20 m² (archeologie zaniklých vsí); rozestup v řadě 1,2 m a mezi řadami 1,4 m – odhad. Před každým střelcem ve stracencích stojí pavézník a stracence tvoří šikmé boky hrotu – lichoběžník od první řady pavézníků k druhé (tvar Vlček neuvádí, odhad)."
+    : "Vzdálenost „jako přes jizbu“ postavena 4,5 m – běžná jizba 13.–15. století měla 16–20 m² (archeologie zaniklých vsí); rozestup v řadě 1,2 m a mezi řadami 1,4 m – odhad. Stracence stojí po dvou vedle sebe napřed po stranách – tvar Vlček neuvádí.",
   "Pavézníci stojí se štítem před sebou; ostatní postavy umí zatím jen chůzi, a tak stojí v kroku.",
 ];
 
