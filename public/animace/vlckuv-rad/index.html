@@ -132,7 +132,7 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { Krajina, PROSTREDI_0AD as P0, vyska, ZVLNENI } from "./krajina.js?v=2";
 import { Dav, MODELY } from "../vlckuv-heerzug/dav.js?v=2";
 import { SIKY, VYCHOZI, VSE, KOROUHEV_KRATCE, PRED_SPICI, sikPro, postavVojsko, obarviKorouhve, Pochod, NEPREBARVOVAT, RYCHLOST } from "./rad.js?v=24";
-import { SITUACE, situacePro } from "./situace.js?v=28";
+import { SITUACE, situacePro } from "./situace.js?v=29";
 import { Kour } from "./kour.js?v=1";
 import { Korouhve } from "./korouhve.js?v=2";
 import { ustiKusu, sipkaKusu } from "./usti.js?v=2";
@@ -473,7 +473,7 @@ async function zvolSik(pocet) {
   postavPopisky();
   vypisSik();
   nastavPohled(aktualniPohled);
-  history.replaceState(null, "", `${location.pathname}?jezdcu=${sik.pocet}`);
+  history.replaceState(null, "", `${location.pathname}?scena=${sik.pocet}`);
 }
 
 // --- pohledy: podle rozměrů šiku ------------------------------------------------------------------------
@@ -635,7 +635,7 @@ function snimek() {
   }
 }
 renderer.setAnimationLoop(snimek);
-const zAdresy = params.get("jezdcu") || location.hash.slice(1) || VYCHOZI;
+const zAdresy = params.get("scena") || params.get("jezdcu") || location.hash.slice(1) || VYCHOZI;   // ?jezdcu= = staré odkazy
 sik = situacePro(zAdresy) || sikPro(zAdresy);
 Promise.all([pripravit(), krajina.postavit()]).then(() => {
   krajina.nastavStyl(false, scene);                 // obloha z 0 A.D. místo šedého pozadí

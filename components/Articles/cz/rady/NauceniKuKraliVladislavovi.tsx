@@ -6,7 +6,7 @@ import { PUBLICATIONS } from '../../../../shared/constants'
 
 // odkaz na 3D animaci šiku jízdy podle odstavce, na jehož konci stojí
 const Animace = ({ pocet }: { pocet: number | string }) => (
-  <Link href={`/animace/vlckuv-rad?jezdcu=${pocet}`} target="_blank">
+  <Link href={`/animace/vlckuv-rad?scena=${pocet}`} target="_blank">
     ukázka
   </Link>
 )

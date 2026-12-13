@@ -1,10 +1,10 @@
-// Srovnání hrotu šiku pro sto pěších (Martin 2026-12-13): pavézy stojí hranou k hraně, aby jejich průmět na zem
-// tvořil lichoběžník. A – hrot sám o sobě: 3 pavézy napřed, boky po 3 pavézách (pavézníci před střelci) šikmo
+// Scéna Pěší 100 – varianty šiku pro sto pěších vedle sebe (Martin 2026-12-13: různé varianty pěší formace se
+// ukazují v Pěší 100). Pavézy stojí hranou k hraně, aby jejich průmět na zem tvořil lichoběžník. A – hrot sám o sobě: 3 pavézy napřed, boky po 3 pavézách (pavézníci před střelci) šikmo
 // dozadu, otevřený dozadu; druhá řada 7 pavéz zůstává přes jizbu. B – boky dosednou na řadu 7 pavéz a lichoběžník
 // uzavřou; jizba zmizí. Pavéza 0,52 m (Met 29.158.595), pavézník ji drží 0,39 m před sebou a trochu vlevo; v rozích
 // by se pavézníci sbíhali, proto boky začínají kousek za čelní řadou (zepředu se pavézy pořád kryjí). Střelci
-// a sudličníci se do hrotu nevejdou – stojí co nejblíž za ním. Jen odkazem (?jezdcu=pesihrot), v nabídce není.
-// Čistý JS.
+// a sudličníci se do hrotu nevejdou – stojí co nejblíž za ním. Šik pro opeření a pěší při jízdě staví dál
+// postavPesi (pesi.js). Čistý JS.
 
 import { rng, vzoryHoufcu, PALETA_KABAT, PALETA_NOHAVICE, NEPREBARVOVAT } from "../vlckuv-heerzug/vojsko.js";
 import { stani, PESI_100, PAVEZNIK, SUDLICNIK, RUCNICE, ROZ, RAD, JIZBA, PODIL_PAVEZNIKU } from "./pesi.js";
@@ -102,22 +102,22 @@ function postavHrot(data, seed = 1490) {
 }
 
 const stupne = (a) => Math.round((a * 180) / Math.PI);
-export const PESI_HROT = {
-  pocet: "pesihrot",
-  nazev: "Pěší 100 – hrot A a B",
-  titulek: "Srovnání hrotu šiku pro sto pěších – pavézy hranou k hraně",
-  citat: PESI_100.citat,
+export const PESI_100_VARIANTY = {
+  ...PESI_100,
+  titulek: "„Když máš sto pěších zpraviti“ – varianty šiku vedle sebe: pavézy hranou k hraně",
   poznamky: [
-    "Pracovní srovnání (Martin): pavézy stojí hranou k hraně, aby jejich průmět na zem tvořil lichoběžník. A – hrot sám o sobě, druhá řada přes jizbu; B – boky hrotu dosednou na druhou řadu a jizba zmizí.",
+    "Varianty šiku vedle sebe – pavézy stojí hranou k hraně, aby jejich průmět na zem tvořil lichoběžník. A – hrot sám o sobě, druhá řada sedmi pavézníků „podál jako přes jizbu“; B – boky hrotu dosednou na druhou řadu a jizba zmizí (odhad).",
+    "Před každým střelcem ve stracencích stojí pavézník a stracence tvoří boky hrotu; pavézky stracenců („dej šest s pavézkami napřed v stracencích s ručnicemi“) tu nesou pavézníci před střelci. Zatím bez modelu je „dříví praporečné“ (žerdě korouhví sklopené přes pavézníky).",
+    "Kolik sudličníků stojí za sedmi pavézníky, Vlček neuvádí („Opět za nimi sudličníky“) – postaveno 7, jako u 500 („tolikéž“). Pavézníků je 30 % šiku (odhad): kromě šestnácti v hrotu a v druhé řadě stojí 14 po bocích valného haufu („A ostatek pavézníkuov ať se zastrú s boku“), ve valném haufu je pak 54 pěších.",
     "Pavéza je široká 0,52 m (Met 29.158.595), pavézník ji drží asi 0,39 m před sebou. V rozích by se pavézníci sbíhali, proto boky začínají kousek za čelní řadou (a v B zadní řada kousek za koncem boků) – zepředu se pavézy pořád kryjí, v plánu je v rohu malý schod.",
     "Střelci a sudličníci se do hrotu nevejdou – v A stojí střelci za pavézníky boků a sudličníci za hrotem, v B všichni za zadní řadou. Rozestupy v sevřených řadách 0,6 m – odhad.",
   ],
   postav: postavHrot,
-  pohyb: stani("Pěší stojí zaťatí – vlevo varianta A, vpravo B."),
+  pohyb: stani("Pěší stojí zaťatí, aby se jízdní o pavézy „ustrčili“ – varianty A a B vedle sebe."),
   vypis: (st) => [
     `<b>A:</b> boky hrotu ${stupne(st.varianty.A.alfa)}° od směru dozadu, začínají ${st.varianty.A.delta.toFixed(2).replace(".", ",")} m za čelem; druhá řada přes jizbu`,
     `<b>B:</b> boky ${stupne(st.varianty.B.alfa)}° dosednou na 7 pavéz, ${st.varianty.B.delta.toFixed(2).replace(".", ",")} m za čelem (zadní řada o ${st.varianty.B.eps.toFixed(2).replace(".", ",")} m dál)`,
-    `<b>V každém šiku 100 pěších</b>, z toho 30 pavézníků`,
+    `<b>V každém šiku 100 pěších:</b> 30 pavézníků, 6 střelců, 10 sudličníků, valný hauf 54 (+ 14 pavézníků z boku)`,
   ],
   popisky: () => [
     { html: "<b>A</b> – hrot sám o sobě", x: 3, z: POSUN.A },

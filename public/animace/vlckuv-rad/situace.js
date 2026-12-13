@@ -1,5 +1,5 @@
 // Registr dalších situací z Vlčkova Naučení na stránce Vlčkova řádu. Každá situace = tlačítko v řádku „Další situace“
-// a adresa ?jezdcu=<pocet>. Položka: { pocet (klíč), nazev, titulek, citat, poznamky, postav(data) → stavba,
+// a adresa ?scena=<pocet> (staré odkazy ?jezdcu= fungují dál). Položka: { pocet (klíč), nazev, titulek, citat, poznamky, postav(data) → stavba,
 // vypis(stavba, fmt) → řádky panelu (HTML), popisky(stavba, fmt) → [{ html, x, z, kus? }], pohyb?(stavba) → řízení }.
 // data = { rozvrh, sablonyVozu, tymMeta, vuzMeta, jezdci }. Stavba = { kusy, jednotky, obrys?: { x0, x1, z0, z1 }, … }.
 // Řízení pohybu (pohyb) má update(dt), ujeto (posun kamery), vlastni = true a popis (co se právě děje).
@@ -7,8 +7,8 @@
 import { NAPRAVENI, KOROUHEV_KRATCE } from "./rad.js";
 import { postavNapraveni } from "./napraveni.js";
 import { BEZ_VOZU } from "./bezvozu.js";
-import { PESI_100, PESI_500 } from "./pesi.js";
-import { PESI_HROT } from "./hrot.js";
+import { PESI_500 } from "./pesi.js";
+import { PESI_100_VARIANTY as PESI_100 } from "./hrot.js";
 import { PESI_U_JIZDY, PESI_MEZI_JIZDOU } from "./pesijizda.js";
 import { TAZENI } from "./tazeni.js";
 import { KRAL_HAUF } from "./kral.js";
@@ -53,6 +53,4 @@ export const SITUACE = [
   VRCH,
 ];
 
-// pracovní srovnání jen odkazem (?jezdcu=…), v nabídce nejsou
-const SKRYTE = [PESI_HROT];
-export const situacePro = (pocet) => SITUACE.find((s) => s.pocet === pocet) || SKRYTE.find((s) => s.pocet === pocet) || null;
+export const situacePro = (pocet) => SITUACE.find((s) => s.pocet === pocet) || null;
