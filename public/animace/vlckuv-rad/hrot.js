@@ -10,7 +10,7 @@ import { rng, vzoryHoufcu, PALETA_KABAT, PALETA_NOHAVICE, NEPREBARVOVAT } from "
 import { stani, PESI_100, PAVEZNIK, SUDLICNIK, RUCNICE, ROZ, RAD, JIZBA, PODIL_PAVEZNIKU } from "./pesi.js";
 
 const W = 0.52, OFF = 0.39, LEV = 0.06;   // m – šířka pavézy; střed štítu před postavou a vlevo od ní
-const ZA = 0.65, TESNE = 0.6;             // m – člověk za člověkem; rozestup v sevřené řadě bez pavéz – odhad
+const ZA = 0.6, TESNE = 0.6;              // m – člověk za člověkem; rozestup v sevřené řadě bez pavéz – odhad
 const ODSTUP = 0.45;                      // m – nejmenší odstup lidí v rohu hrotu
 const N = 100, P1 = 3, NA_BOK = 3, P2 = 7, S1 = 3, S2 = 7, STREL = 6;
 const ALFA_A = (45 * Math.PI) / 180;      // bok hrotu A od směru dozadu – odhad
@@ -42,42 +42,44 @@ function postavVariantu(v, data, r) {
   const cela = Array.from({ length: P1 }, (_, i) => [0, (i - (P1 - 1) / 2) * W]);
   const smer = (sg) => [-Math.cos(alfa), sg * Math.sin(alfa)], ven = (sg) => [Math.sin(alfa), sg * Math.cos(alfa)];
   const stityBoku = (sg, delta) => Array.from({ length: NA_BOK }, (_, j) => { const d = smer(sg), t = W / 2 + j * W; return [-delta + d[0] * t, sg * kraj + d[1] * t]; });
-  let delta = 0;                                     // aby se pavézníci v rohu nesbíhali
-  for (; delta < 1.5; delta += 0.01) {
-    const ok = [-1, 1].every((sg) => {
-      const krajni = osoba(sg > 0 ? cela[P1 - 1] : cela[0], vpred), prvni = osoba(stityBoku(sg, delta)[0], ven(sg));
-      return Math.hypot(krajni[0] - prvni[0], krajni[1] - prvni[1]) >= ODSTUP;
-    });
-    if (ok) break;
+  // Martin 2026-12-13: nejmenší rozestupy, při kterých zůstane Vlčkův popis – „tři pavezníky napřed a tři
+  // sudličníky za nimi“ hned za pavézníky čela, střelci za pavézníky boků (A), v B lichoběžník uzavře zadní řada.
+  // Boky proto začínají δ za čelní řadou: nejmenší δ (a v B posun zadní řady ε), kdy jsou si všichni aspoň ODSTUP.
+  const celoOs = cela.map((S) => osoba(S, vpred)), sudl = celoOs.map(([x, z]) => [x - ZA, z]);
+  const boky = (delta) => [-1, 1].flatMap((sg) => stityBoku(sg, delta).map((S) => ({ S, sg, P: osoba(S, ven(sg)) })));
+  const strelci = (b) => b.map(({ P, sg }) => { const n = ven(sg); return [P[0] - ZA * n[0], P[1] - ZA * n[1]]; });
+  const daleko = (body) => body.every((p, i) => body.slice(i + 1).every((q) => Math.hypot(p[0] - q[0], p[1] - q[1]) >= ODSTUP));
+  const zadni = (x) => Array.from({ length: P2 }, (_, i) => [x, (i - (P2 - 1) / 2) * W]);
+  let delta = 0, eps = 0;
+  hledani: for (; delta < 2.5; delta += 0.01) {
+    const b = boky(delta), body = [...celoOs, ...sudl, ...b.map((o) => o.P)];
+    if (v === "A") { if (daleko([...body, ...strelci(b)])) break; continue; }
+    const xk = -delta - NA_BOK * W * Math.cos(alfa);
+    for (eps = 0; eps < 0.6; eps += 0.01) {
+      const xz = xk - eps;
+      if (sudl.every(([x]) => x >= xz + 0.35) && daleko([...body, ...zadni(xz).map((S) => osoba(S, vpred))])) break hledani;
+    }
   }
   for (const S of cela) pavez(S, vpred, "hrot-čelo");
-  const pavBoku = [];
-  for (const sg of [-1, 1]) for (const S of stityBoku(sg, delta)) pavBoku.push([pavez(S, ven(sg), "hrot-bok"), sg]);
+  for (const [x, z] of sudl) muz(SUDLICNIK, x, z, vpred, "sudličníci1");
+  const b = boky(delta);
+  for (const { S, sg } of b) pavez(S, ven(sg), "hrot-bok");
   const xKonecBoku = -delta - NA_BOK * W * Math.cos(alfa);
 
   let xDal;                                          // x, odkud pokračuje šik za hrotem
-  const vysledek = { kusy, delta, alfa, eps: 0 };
+  const vysledek = { kusy, delta, alfa, eps: v === "B" ? eps : 0 };
   if (v === "A") {
-    // střelci za svými pavézníky; sudličníci za hrotem; druhá řada pavéz přes jizbu
-    for (const [k, sg] of pavBoku) { const n = ven(sg); muz(vyber(RUCNICE), k.x - ZA * n[0], k.z - dz - ZA * n[1], vpred, "stracence"); }
-    const xS1 = Math.min(...kusy.filter((k) => k.cast === "stracence").map((k) => k.x)) - ZA;
-    for (let i = 0; i < S1; i++) muz(SUDLICNIK, xS1, (i - (S1 - 1) / 2) * TESNE, vpred, "sudličníci1");
-    const xP2 = xS1 - JIZBA;
+    // střelci za svými pavézníky v hrotu; druhá řada pavéz přes jizbu za sudličníky
+    for (const [x, z] of strelci(b)) muz(vyber(RUCNICE), x, z, vpred, "stracence");
+    const xP2 = sudl[0][0] - JIZBA;
     for (let i = 0; i < P2; i++) pavez([xP2 + OFF, (i - (P2 - 1) / 2) * W], vpred, "pavéznici2");
     xDal = xP2 - ZA;
   } else {
-    // zadní řada uzavře lichoběžník (v rozích o kousek dál, aby se pavézníci nesbíhali); střelci a sudličníci za ní
-    const stityZad = (eps) => Array.from({ length: P2 }, (_, i) => [xKonecBoku - eps, (i - (P2 - 1) / 2) * W]);
-    let eps = 0;
-    for (; eps < 1; eps += 0.01) {
-      const zad = stityZad(eps).map((S) => osoba(S, vpred));
-      if (pavBoku.every(([k]) => zad.every(([x, z]) => Math.hypot(k.x - x, k.z - dz - z) >= ODSTUP))) break;
-    }
+    // zadní řada uzavře lichoběžník; střelci se dovnitř nevejdou – stojí za ní
     const xZad = xKonecBoku - eps;
-    vysledek.eps = eps;
-    for (const S of stityZad(eps)) pavez(S, vpred, "hrot-zadek");
-    const xR = xZad - OFF - ZA, rada = [...Array(STREL / 2).fill("s"), ...Array(S1).fill("d"), ...Array(STREL / 2).fill("s")];
-    rada.forEach((c, i) => muz(c === "s" ? vyber(RUCNICE) : SUDLICNIK, xR, (i - (rada.length - 1) / 2) * TESNE, vpred, c === "s" ? "stracence" : "sudličníci1"));
+    for (const S of zadni(xZad)) pavez(S, vpred, "hrot-zadek");
+    const xR = xZad - OFF - ZA;
+    for (let i = 0; i < STREL; i++) muz(vyber(RUCNICE), xR, (i - (STREL - 1) / 2) * TESNE, vpred, "stracence");
     xDal = xR - ZA;
   }
   for (let i = 0; i < S2; i++) muz(SUDLICNIK, xDal, (i - (S2 - 1) / 2) * TESNE, vpred, "sudličníci2");
@@ -109,8 +111,8 @@ export const PESI_100_VARIANTY = {
     "Varianty šiku vedle sebe – pavézy stojí hranou k hraně, aby jejich průmět na zem tvořil lichoběžník. A – hrot sám o sobě, druhá řada sedmi pavézníků „podál jako přes jizbu“; B – boky hrotu dosednou na druhou řadu a jizba zmizí (odhad).",
     "Před každým střelcem ve stracencích stojí pavézník a stracence tvoří boky hrotu; pavézky stracenců („dej šest s pavézkami napřed v stracencích s ručnicemi“) tu nesou pavézníci před střelci. Zatím bez modelu je „dříví praporečné“ (žerdě korouhví sklopené přes pavézníky).",
     "Kolik sudličníků stojí za sedmi pavézníky, Vlček neuvádí („Opět za nimi sudličníky“) – postaveno 7, jako u 500 („tolikéž“). Pavézníků je 30 % šiku (odhad): kromě šestnácti v hrotu a v druhé řadě stojí 14 po bocích valného haufu („A ostatek pavézníkuov ať se zastrú s boku“), ve valném haufu je pak 54 pěších.",
-    "Pavéza je široká 0,52 m (Met 29.158.595), pavézník ji drží asi 0,39 m před sebou. V rozích by se pavézníci sbíhali, proto boky začínají kousek za čelní řadou (a v B zadní řada kousek za koncem boků) – zepředu se pavézy pořád kryjí, v plánu je v rohu malý schod.",
-    "Střelci a sudličníci se do hrotu nevejdou – v A stojí střelci za pavézníky boků a sudličníci za hrotem, v B všichni za zadní řadou. Rozestupy v sevřených řadách 0,6 m – odhad.",
+    "Pavéza je široká 0,52 m (Met 29.158.595), pavézník ji drží asi 0,39 m před sebou. Aby hned za pavézníky čela stáli tři sudličníci („tři sudličníky za nimi“) a nikdo se nesbíhal, začínají boky asi metr za čelní řadou – nejmenší posun, kdy jsou si všichni aspoň 0,45 m od sebe (v B je i zadní řada kousek za koncem boků). Zepředu se pavézy pořád kryjí, v plánu je v rohu schod.",
+    "V A stojí střelci uvnitř hrotu za pavézníky boků; v B se dovnitř vejdou jen sudličníci, střelci stojí za zadní řadou. Rozestupy v sevřených řadách 0,6 m – odhad.",
   ],
   postav: postavHrot,
   pohyb: stani("Pěší stojí zaťatí, aby se jízdní o pavézy „ustrčili“ – varianty A a B vedle sebe."),
