@@ -9,9 +9,12 @@
 import { rng, vzoryHoufcu, PALETA_KABAT, PALETA_NOHAVICE, NEPREBARVOVAT } from "../vlckuv-heerzug/vojsko.js";
 import { stani, PESI_100, PAVEZNIK, SUDLICNIK, RUCNICE, JIZBA } from "./pesi.js";
 
-// „dříví praporečné“ – kopiník s dlouhým kopím (7 m, Cgm 356: 24 stop): pata v zemi 1,1 m za ním, kopí 39° po jeho
-// pravém boku mezerou mezi zástupy přes sudličníky a pavézníky před ním (mezery jen 2 cm – bez rozptylu velikosti)
-const DREVCE = "pechota_halapartnik_M_kopi_stoji", ZA_PATOU = 1.2;   // m – řada za kopiníky až za patami kopí
+// „dříví praporečné“ – kopiník s dlouhým kopím (7 m, Cgm 356: 24 stop). Martin 2026-12-13: kopí míří na jezdce na
+// koni – hrot 2,33 m nad zemí, 19,4°, pata v zemi 3,4 m za kopiníkem; kopí jde po jeho pravém boku mezerou mezi
+// zástupy přes sudličníky a pavézníky před ním a nízko mezi zástupy haufu za ním (mezery jen 3–5 cm – bez rozptylu
+// velikosti). Řady 0,6 a 1,2 m za kopiníky by měly kopí v rukávu – hauf začíná 1,8 m za nimi.
+const DREVCE = "pechota_halapartnik_M_kopi_stoji", ZA_KOPINIKY = 1.8;
+const KOPI = { pata: 3.4, vpravo: 0.26, sklon: (19.4 * Math.PI) / 180, odstup: 0.25 };   // m; odstup = od lidí do strany
 
 const W = 0.52, OFF = 0.39, LEV = 0.06;   // m – šířka pavézy; střed štítu před postavou a vlevo od ní
 const ZA = 0.6, TESNE = 0.6;              // m – člověk za člověkem; rozestup v sevřené řadě bez pavéz – odhad
@@ -79,7 +82,7 @@ function postavVariantu(v, data, r) {
   for (const S of p2) pavez(S, vpred, "pavéznici2", true);
   for (const [x, z] of p2Os) muz(SUDLICNIK, x - ZA, z, vpred, "sudličníci2", false, true);
   for (const [x, z] of p2Os) muz(DREVCE, x - 2 * ZA, z, vpred, "dřevce", false, true);
-  const sloupce = p2Os.map(([, z]) => z), x0 = p2Os[0][0] - 2 * ZA - ZA_PATOU, xPred = xP2 + OFF;
+  const sloupce = p2Os.map(([, z]) => z), x0 = p2Os[0][0] - 2 * ZA - ZA_KOPINIKY, xPred = xP2 + OFF;
   const radyHaufu = (h) => Math.ceil(h / P2);
   const delkaBoku = (rad) => Math.ceil((xPred - (x0 - (rad - 1) * ZA - 0.3)) / W);   // pavéz na bok – až kus za poslední řadu
   const zbytek = N - P1 - 2 * NA_BOK - STREL - S1 - P2 - S2 - P2;
@@ -93,11 +96,14 @@ function postavVariantu(v, data, r) {
   }
   for (const [x, z] of hauf) muz(vyber(typyHaufu), x, z, vpred, "hauf");
   // pavézy boků hledí ven, od úrovně čelní řady dozadu; co nejblíž haufu, aby nikdo nestál v nikom
-  const vnitrni = [...p2Os, ...p2Os.map(([x, z]) => [x - ZA, z]), ...p2Os.map(([x, z]) => [x - 2 * ZA, z]), ...hauf];   // kopí jde nad boční pavézníky
+  const vnitrni = [...p2Os, ...p2Os.map(([x, z]) => [x - ZA, z]), ...p2Os.map(([x, z]) => [x - 2 * ZA, z]), ...hauf];
+  // kopí krajního zástupu vpravo jde podél pravých bočních pavézníků – ti stojí od něj aspoň KOPI.odstup do strany
+  const kopiVpravo = Math.max(...p2Os.map(([, z]) => z)) + KOPI.vpravo, pataX = p2Os[0][0] - 2 * ZA - KOPI.pata;
+  const vKopi = ([x, z]) => { const h = (x - pataX) * Math.tan(KOPI.sklon); return h > 0.1 && h < 1.85 && Math.abs(z - kopiVpravo) < KOPI.odstup; };
   const stityBokuHaufu = (sg, zS) => Array.from({ length: naBok }, (_, j) => [xPred - W / 2 - j * W, sg * zS]);
   for (const sg of [-1, 1]) {
     let zS = (P2 * W) / 2;
-    while (!stityBokuHaufu(sg, zS).every((S) => { const P = osoba(S, [0, sg]); return vnitrni.every(([x, z]) => Math.hypot(P[0] - x, P[1] - z) >= ODSTUP); })) zS += 0.01;
+    while (!stityBokuHaufu(sg, zS).every((S) => { const P = osoba(S, [0, sg]); return !vKopi(P) && vnitrni.every(([x, z]) => Math.hypot(P[0] - x, P[1] - z) >= ODSTUP); })) zS += 0.01;
     for (const S of stityBokuHaufu(sg, zS)) pavez(S, [0, sg], "boky");
   }
   vysledek.naBokHaufu = naBok; vysledek.vHaufu = vHaufu;

@@ -129,7 +129,7 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { Krajina, PROSTREDI_0AD as P0, vyska, ZVLNENI } from "./krajina.js?v=2";
 import { Dav, MODELY } from "../vlckuv-heerzug/dav.js?v=2";
 import { SIKY, VYCHOZI, VSE, KOROUHEV_KRATCE, PRED_SPICI, sikPro, postavVojsko, obarviKorouhve, Pochod, NEPREBARVOVAT, RYCHLOST } from "./rad.js?v=25";
-import { SITUACE, situacePro } from "./situace.js?v=41";
+import { SITUACE, situacePro } from "./situace.js?v=42";
 import { Kour } from "./kour.js?v=1";
 import { Korouhve } from "./korouhve.js?v=2";
 import { ustiKusu, sipkaKusu } from "./usti.js?v=2";
@@ -138,12 +138,13 @@ import { Sipky } from "./sipky.js?v=2";
 const KROK_KONE = 1.09;          // m za cyklus chůze koně (jako /heerzug)
 const CYKLUS_KONE = 40 / 24;
 const params = new URLSearchParams(location.search);
+const VIDEO = params.has("video");   // natáčení videa: /_video/hradba_video.js jen z lokálního natáčecího serveru
 const stav = document.getElementById("stav");
 const MOBIL = matchMedia("(pointer: coarse)").matches || Math.min(innerWidth, innerHeight) < 600;
 const fmt = (n) => n.toLocaleString("cs-CZ");
 
 // --- renderer, scéna, světlo (jako Vlčkův Heerzug) ------------------------------------------------------
-const renderer = new THREE.WebGLRenderer({ antialias: !MOBIL, powerPreference: "high-performance" });
+const renderer = new THREE.WebGLRenderer({ antialias: !MOBIL, powerPreference: "high-performance", preserveDrawingBuffer: VIDEO });
 renderer.setPixelRatio(Math.min(devicePixelRatio, MOBIL ? 1.5 : 2));
 renderer.setSize(innerWidth, innerHeight);
 renderer.shadowMap.enabled = !MOBIL && !params.has("bezstinu");
@@ -639,6 +640,8 @@ Promise.all([pripravit(), krajina.postavit()]).then(() => {
   zvolSik(sik.pocet);
   window.HOTOVO = true;
   window.CAS_NACTENI = performance.now();
+  if (VIDEO) import("/_video/hradba_video.js").then((m) => m.natocit({ THREE, scene, camera, controls, renderer, slunce, SMER_SLUNCE,
+    krajina, dav, stav: () => ({ sik, stavba, pochod }) }));
 }).catch((e) => {
   console.error(e);
   nacitani.classList.add("chyba");
