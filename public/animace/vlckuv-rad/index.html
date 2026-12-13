@@ -49,6 +49,17 @@
   #panel button:hover { border-color: var(--sepie); }
   #panel button:focus-visible { outline: 2px solid var(--zvyrazneni); outline-offset: 1px; }
   #panel button.aktivni { background: var(--tlacitko-aktivni); }
+  /* animace se začátkem a koncem: klávesy jako na kazeťáku (na začátek, přehrát/pozastavit, rychlost) */
+  #panel .kazeta { display: inline-flex; }
+  #panel .kazeta[hidden] { display: none; }
+  #panel .kazeta button { display: inline-flex; align-items: center; justify-content: center; gap: 3px; min-width: 34px;
+                          padding: 1px 8px; border-radius: 0; margin-left: -1px; box-shadow: inset 0 -2px 0 rgba(51, 41, 27, 0.12); }
+  #panel .kazeta button:first-child { margin-left: 0; border-radius: 4px 0 0 4px; }
+  #panel .kazeta button:last-child { border-radius: 0 4px 4px 0; }
+  #panel .kazeta button:hover, #panel .kazeta button:focus-visible { position: relative; z-index: 1; }
+  #panel .kazeta button:active, #panel .kazeta button.aktivni { box-shadow: inset 0 2px 2px rgba(51, 41, 27, 0.18); }
+  #panel .kazeta svg { width: 14px; height: 14px; fill: currentColor; flex-shrink: 0; }
+  #panel .kazeta .nasobek { font-size: 11.5px; font-variant-numeric: tabular-nums; min-width: 2.2em; text-align: left; }
   #panel select { font: inherit; font-size: 14px; background: var(--tlacitko); border: 1px solid var(--okraj); border-radius: 4px;
                   padding: 2px 6px; color: var(--inkoust); cursor: pointer; max-width: 100%; }
   #panel select:hover { border-color: var(--sepie); }
@@ -97,8 +108,12 @@
     <button data-pohled="spice">Špice</button>
     <button id="b_pauza">Pauza</button>
     <button id="b_rychlost" title="Rychlost přehrávání (1×, 4×, 16×, 64×)">1×</button>
+    <span id="kazeta" class="kazeta" role="group" aria-label="Přehrávání" hidden>
+      <button id="k_zacatek" title="Na začátek" aria-label="Na začátek"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="3" width="2" height="10"/><path d="M13.5 3v10L5.5 8z"/></svg></button>
+      <button id="k_prehrat" title="Pozastavit" aria-label="Pozastavit"></button>
+      <button id="k_rychlost" title="Rychlost přehrávání (1×, 4×, 16×, 64×)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 3.5v9L7.5 8zM8 3.5v9L14.5 8z"/></svg><span class="nasobek">1×</span></button>
+    </span>
     <button id="b_popisky" class="aktivni" aria-pressed="true">Popisky</button>
-    <button id="b_znovu" hidden>Znovu</button>
   </div>
   <p id="deni" aria-live="polite"></p>
   <p id="citat"></p>
@@ -117,7 +132,7 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { Krajina, PROSTREDI_0AD as P0, vyska, ZVLNENI } from "./krajina.js?v=2";
 import { Dav, MODELY } from "../vlckuv-heerzug/dav.js?v=2";
 import { SIKY, VYCHOZI, VSE, KOROUHEV_KRATCE, PRED_SPICI, sikPro, postavVojsko, obarviKorouhve, Pochod, NEPREBARVOVAT, RYCHLOST } from "./rad.js?v=24";
-import { SITUACE, situacePro } from "./situace.js?v=22";
+import { SITUACE, situacePro } from "./situace.js?v=23";
 import { Kour } from "./kour.js?v=1";
 import { Korouhve } from "./korouhve.js?v=2";
 import { ustiKusu, sipkaKusu } from "./usti.js?v=2";
@@ -395,7 +410,7 @@ function kresliPopisky() {
 }
 
 const elDeni = document.getElementById("deni");
-document.getElementById("b_znovu").addEventListener("click", () => zvolSik(sik.pocet));
+document.getElementById("k_zacatek").addEventListener("click", () => zvolSik(sik.pocet));   // situace se postaví znovu od začátku
 let volba = 0;
 async function zvolSik(pocet) {
   const moje = ++volba, novy = situacePro(pocet) || sikPro(pocet);
@@ -450,7 +465,10 @@ async function zvolSik(pocet) {
     pochod.update(0);
     nacitani.hidden = true;
   }
-  document.getElementById("b_znovu").hidden = !sik.pohyb || !!pochod.staticke;   // stojící šik nemá co opakovat
+  // animace se začátkem a koncem: klávesy jako na kazeťáku; pochod bez konce a stojící šik: textová tlačítka
+  const kazeta = !!sik.pohyb && !pochod.staticke;
+  document.getElementById("kazeta").hidden = !kazeta;
+  elPauza.hidden = elRychlost.hidden = kazeta;
   elDeni.textContent = pochod.popis || "";
   postavPopisky();
   vypisSik();
@@ -530,16 +548,31 @@ function nastavPohled(jm) {
 }
 document.querySelectorAll("[data-pohled]").forEach((b) => b.addEventListener("click", () => nastavPohled(b.dataset.pohled)));
 let pauza = false, rychlost = 1;                     // rychlost přehrávání: 1×, 4×, 16×, 64×
-document.getElementById("b_rychlost").addEventListener("click", (e) => {
-  rychlost = rychlost >= 64 ? 1 : rychlost * 4;
-  e.target.textContent = `${rychlost}×`;
-  e.target.classList.toggle("aktivni", rychlost > 1);
-});
-document.getElementById("b_pauza").addEventListener("click", (e) => {
-  pauza = !pauza;
-  e.target.textContent = pauza ? "Pokračovat" : "Pauza";
-  e.target.classList.toggle("aktivni", pauza);
-});
+// stav pauzy a rychlosti se ukazuje v obou sadách tlačítek (textové i kazeťák), viditelná je jen jedna
+const elPauza = document.getElementById("b_pauza"), elRychlost = document.getElementById("b_rychlost");
+const elPrehrat = document.getElementById("k_prehrat"), elKRychlost = document.getElementById("k_rychlost");
+const IKONA_PREHRAT = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11L13.5 8z"/></svg>';
+const IKONA_POZASTAVIT = '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="3" width="3" height="10"/><rect x="9.5" y="3" width="3" height="10"/></svg>';
+function ukazPrehravani() {
+  elPauza.textContent = pauza ? "Pokračovat" : "Pauza";
+  elPauza.classList.toggle("aktivni", pauza);
+  elRychlost.textContent = `${rychlost}×`;
+  elRychlost.classList.toggle("aktivni", rychlost > 1);
+  const akce = pauza ? "Přehrát" : "Pozastavit";
+  elPrehrat.innerHTML = pauza ? IKONA_PREHRAT : IKONA_POZASTAVIT;
+  elPrehrat.title = akce;
+  elPrehrat.setAttribute("aria-label", akce);
+  elKRychlost.querySelector(".nasobek").textContent = `${rychlost}×`;
+  elKRychlost.setAttribute("aria-label", `Rychlost přehrávání ${rychlost}× (1×, 4×, 16×, 64×)`);
+  elKRychlost.classList.toggle("aktivni", rychlost > 1);
+}
+const prepniRychlost = () => { rychlost = rychlost >= 64 ? 1 : rychlost * 4; ukazPrehravani(); };
+const prepniPauzu = () => { pauza = !pauza; ukazPrehravani(); };
+elRychlost.addEventListener("click", prepniRychlost);
+elKRychlost.addEventListener("click", prepniRychlost);
+elPauza.addEventListener("click", prepniPauzu);
+elPrehrat.addEventListener("click", prepniPauzu);
+ukazPrehravani();
 document.getElementById("b_popisky").addEventListener("click", (e) => {
   const skryte = elPopisky.classList.toggle("skryte");
   e.target.classList.toggle("aktivni", !skryte);
