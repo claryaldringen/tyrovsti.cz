@@ -161,17 +161,14 @@ export const SIKY = [
 export const VSE = "vse";
 export const MEZERA_HAUFU = 30;         // m mezi haufy (situace) – Vlček neuvádí
 export const MEZERA_VOJSKA = 100;       // m mezi šiky v celém vojsku – delší, ať je vybraný hauf zřetelně sám (Martin 2026-12-12)
-export const PRED_HAUFEM = 30;          // m – velitel harcovníků před haufem 1000 – Vlček neuvádí
 export const PORADI_HAUFU = [1000, 1500, 2000, 3000, 4000, 5000, 6000, 7000, 8000];   // zepředu dozadu
 // celé vojsko: šiky zepředu dozadu, jak je Vlček popisuje (Martin 2026-12-12)
 export const PORADI_VOJSKA = [100, 200, 300, 400, 500, 600, 700, 800, 900, ...PORADI_HAUFU];
 export const VSECHNY = {
   pocet: VSE, vse: true, summa: 40000,
   citat: "Do valního haufu dajte korúhev Uherskú, kdež osm tisíc koní; před valným haufem do toho haufu, kdež sedm tisíc koní, dajte Českú korúhev; do toho haufa, kdež šest tisíc, dajte Moravskú korúhev; do toho, kde pět tisíc, Slezskú korúhev; do toho haufu, kde čtyři tisíce, dajte hončí korúhev; do toho, kde tři tisíce, dajte Bozenského krále korúhev; do toho haufu, kde dva tisíce, dajte některého knížetstvie korúhev; do toho haufu, kdež 15 set koní, dajte některého pána korúhev, který má počátek bitvy mieti činiti; do toho haufu, který má tisíc koní v honcích, dajte některého hajtmana korúhev, ať jest hned za harcovníky; poručeni komu budú, dajte jemu nějakú korúhev, ať se harcovníci znají.",
-  korouhevHarcovniku: "korouhev toho, komu budú harcovníci poručeni, „ať se harcovníci znají“",
   poznamky: [
     "Pořadí haufů 1500–6000 Vlček výslovně neuvádí – postaveny podle pořadí výčtu. Výslovně stojí jen 7000 „před valným haufem“ a 1000 „hned za harcovníky“.",
-    "Kolik je harcovníků, Vlček neuvádí (jinde jen „což byste Rácuov měli a Vlachuov, té zběři … ty pusťte všecky na harc“) – postaven jen jejich velitel s korouhví, 30 m před haufem 1000.",
     "Jak korouhve vypadají, Vlček neuvádí – všechny mají stejný model, bez erbů.",
     "Vlček píše „summa 40.000 koní“, haufy 1000–8000 mají 37 500.",
     "Hauf 7000: Vlček píše „3000 v haufě“, součet by pak byl 6000. Podle poznámky překladatele (chyba přepisu) postaveno 4000.",
@@ -350,19 +347,16 @@ export function postavSik(sik, jezdci, seed = 1490) {
   return { kusy, jednotky, pocty, oddily };
 }
 
-// Haufy za sebou (k +x): první vpředu (x0 = 0), mezi nimi mezera; před haufem 1000 velitel harcovníků
-// s korouhví (PRED_HAUFEM). Jednotky haufů nesou hauf = počet, oddíly taky.
+// Haufy za sebou (k +x): první vpředu (x0 = 0), mezi nimi mezera. Jednotky haufů nesou hauf = počet, oddíly taky.
+// Harcovníci, za kterými má hauf 1000 stát, jsou šiky 100–900 před ním (Martin 2026-12-13 – velitel harcovníků
+// s korouhví zrušen).
 function zaSebou(poradi, jezdci, seed, mezera) {
   const kusy = [], jednotky = [], oddily = [], haufy = [];
-  let predX1 = null, harcovnici = null;
+  let predX1 = null;
   for (const p of poradi) {
     const sik = sikPro(p), st = postavSik(sik, jezdci, seed);
     const x0 = Math.max(...st.oddily.map((o) => o.x0)), x1 = Math.min(...st.oddily.map((o) => o.x1));
-    let spice = predX1 === null ? 0 : predX1 - mezera;
-    if (p === 1000) {                                 // „ať jest hned za harcovníky“
-      harcovnici = { x: predX1 === null ? PRED_HAUFEM : spice, z: 0 };
-      spice = harcovnici.x - PRED_HAUFEM;
-    }
+    const spice = predX1 === null ? 0 : predX1 - mezera;
     const dx = spice - x0;
     for (const k of st.kusy) { k.x += dx; k.px += dx; }
     for (const j of st.jednotky) j.hauf = p;
@@ -374,19 +368,15 @@ function zaSebou(poradi, jezdci, seed, mezera) {
       z0: Math.min(...st.oddily.map((o) => o.z0)), z1: Math.max(...st.oddily.map((o) => o.z1)) });
     predX1 = x1 + dx;
   }
-  const v = vyrobce(jezdci, rng(seed + 1));
-  v.jezdec("korouhev", "harcovníci", -3, harcovnici.x, harcovnici.z);
-  kusy.push(...v.kusy);
-  jednotky.push(...v.jednotky);
   const pocty = {
     jezdcu: jednotky.length,
     vudcu: jednotky.filter((j) => j.role === "vudce").length,
     vOddilech: oddily.reduce((a, o) => a + o.pocet, 0),
     vHaufech: jednotky.filter((j) => j.hauf).length,
   };
-  return { kusy, jednotky, pocty, oddily, haufy, harcovnici };
+  return { kusy, jednotky, pocty, oddily, haufy };
 }
 // Všechny haufy s korouhvemi: 1000 vpředu, 8000 vzadu
 export const postavVse = (jezdci, seed = 1490) => zaSebou(PORADI_HAUFU, jezdci, seed, MEZERA_HAUFU);
-// Celé vojsko: 100 … 900, harcovníci, 1000 … 8000; každý šik ve vojsku stojí stejně jako samotný
+// Celé vojsko: 100 … 900 (harcovníci), 1000 … 8000; každý šik ve vojsku stojí stejně jako samotný
 export const postavVojsko = (jezdci, seed = 1490) => ({ ...zaSebou(PORADI_VOJSKA, jezdci, seed, MEZERA_VOJSKA), vojsko: true });
