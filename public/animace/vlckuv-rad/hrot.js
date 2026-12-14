@@ -31,14 +31,14 @@ const N = 100, P1 = 3, P2 = 7, S1 = 3, S2 = 7;
 // (45° je nejvíc, kdy se střelci za pavézníky ještě vejdou); navic = [o kolik dál do strany, o kolik dozadu] než
 // nejmenší odsun (Martin u A6: „ještě trochu více do stran a dozadu“, pak střelce „zase trochu blíž ke středu“ – do
 // strany nic navíc, dozadu zůstává); x, z = kde varianta stojí – v plánu řádek na výklad, a vlevo, b vpravo (čelo
-// hledí doleva)
+// hledí doleva); Martin 2026-12-14: od sebe aspoň 12 m, ať je jasné, kdo patří ke kterému útvaru
 const VARIANTY = {
-  "1a": { nazev: "stracence napřed", stracence: "napred", naKridlo: 0, strelcu: 6, x: 0, z: 27 },
-  "1b": { nazev: "stracence napřed", stracence: "napred", naKridlo: 0, strelcu: 12, x: -20, z: 27 },
+  "1a": { nazev: "stracence napřed", stracence: "napred", naKridlo: 0, strelcu: 6, x: 0, z: 37 },
+  "1b": { nazev: "stracence napřed", stracence: "napred", naKridlo: 0, strelcu: 12, x: -30, z: 37 },
   "2a": { nazev: "pavézník před střelcem", stracence: "napred", naKridlo: 3, strelcu: 6, x: 0, z: 0 },
-  "2b": { nazev: "pavézník před střelcem", stracence: "napred", naKridlo: 6, strelcu: 12, x: -20, z: 0 },
-  "3a": { nazev: "hrot 45°", naKridlo: 3, alfa: 45, navic: [0, 0.5], x: 0, z: -20 },
-  "3b": { nazev: "hrot 45°", naKridlo: 6, alfa: 45, navic: [0, 0.5], x: -20, z: -20 },
+  "2b": { nazev: "pavézník před střelcem", stracence: "napred", naKridlo: 6, strelcu: 12, x: -30, z: 0 },
+  "3a": { nazev: "hrot 45°", naKridlo: 3, alfa: 45, navic: [0, 0.5], x: 0, z: -29 },
+  "3b": { nazev: "hrot 45°", naKridlo: 6, alfa: 45, navic: [0, 0.5], x: -30, z: -29 },
 };
 const PORADI = Object.keys(VARIANTY);
 
