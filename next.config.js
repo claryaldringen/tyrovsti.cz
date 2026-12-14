@@ -42,10 +42,6 @@ module.exports = {
         destination: '/animace/heerzug/index.html',
       },
       {
-        source: '/animace/vlckuv-heerzug',
-        destination: '/animace/vlckuv-heerzug/index.html',
-      },
-      {
         source: '/animace/vlckuv-rad',
         destination: '/animace/vlckuv-rad/index.html',
       },
@@ -60,9 +56,15 @@ module.exports = {
         destination: '/animace/heerzug',
         permanent: true,
       },
+      // Vlčkův Heerzug zrušen (Martin 2026-12-14) – jeho moduly (dav.js, vojsko.js) dál používá Vlčkův řád
       {
         source: '/vlckuv-heerzug',
-        destination: '/animace/vlckuv-heerzug',
+        destination: '/animace/vlckuv-rad',
+        permanent: true,
+      },
+      {
+        source: '/animace/vlckuv-heerzug',
+        destination: '/animace/vlckuv-rad',
         permanent: true,
       },
       {
