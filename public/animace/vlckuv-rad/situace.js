@@ -7,8 +7,7 @@
 import { NAPRAVENI, KOROUHEV_KRATCE } from "./rad.js";
 import { postavNapraveni } from "./napraveni.js";
 import { BEZ_VOZU } from "./bezvozu.js";
-import { PESI_500 } from "./pesi.js";
-import { PESI_100_VARIANTY as PESI_100 } from "./hrot.js";
+import { PESI_100_VARIANTY as PESI_100, PESI_500_VARIANTY as PESI_500 } from "./hrot.js";
 import { PESI_U_JIZDY, PESI_MEZI_JIZDOU } from "./pesijizda.js";
 import { TAZENI } from "./tazeni.js";
 import { KRAL_HAUF } from "./kral.js";
