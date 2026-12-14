@@ -99,7 +99,7 @@ function postavVariantu(o, v, data, r) {
       g += V.navic[0]; zpet = V.navic[1];            // a ještě o kus dál do strany a dozadu (navic)
     }
     for (const S of cela) pavez(S, vpred, "hrot-čelo");
-    for (const [x, z] of sudl) muz(SUDLICNIK, x, z, vpred, "sudličníci1");
+    for (const [x, z] of sudl) muz(SUDLICNIK_STOJ, x, z, vpred, "sudličníci1");   // stojí (Martin 2026-12-14: ne v kroku)
     const b = boky(g, zpet);
     for (const { S, sg } of b) pavez(S, ven(sg), "hrot-bok");
     // střelci hned za svými pavézníky, hledí jako jejich pavézník – ven z křídla, střílejí všichni naráz
@@ -127,7 +127,8 @@ function postavVariantu(o, v, data, r) {
     const ri = Math.floor(i / P2), c = i % P2, nRada = Math.min(P2, vHaufu - ri * P2), c0 = Math.floor((P2 - nRada) / 2);
     hauf.push([x0 - ri * ZA, sloupce[c0 + c]]);
   }
-  for (const [x, z] of hauf) muz(vyber(typyHaufu), x, z, vpred, "hauf", false, x === x0);   // první řada bez rozptylu velikosti
+  // první řada bez rozptylu velikosti; kdo má stojící model, stojí v něm (sudličník)
+  for (const [x, z] of hauf) { const t = vyber(typyHaufu); muz(t === SUDLICNIK ? SUDLICNIK_STOJ : t, x, z, vpred, "hauf", false, x === x0); }
   // pavézy boků hledí ven, od úrovně čelní řady dozadu; co nejblíž, aby nikdo nestál v nikom
   const vnitrni = [...mista];
   // kopí krajního zástupu vpravo jde podél pravých bočních pavézníků – ti stojí od něj aspoň KOPI.odstup do strany

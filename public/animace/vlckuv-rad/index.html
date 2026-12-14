@@ -130,9 +130,9 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { Krajina, PROSTREDI_0AD as P0, vyska, ZVLNENI } from "./krajina.js?v=2";
-import { Dav, MODELY } from "../vlckuv-heerzug/dav.js?v=2";
+import { Dav, MODELY } from "../vlckuv-heerzug/dav.js?v=3";
 import { SIKY, VYCHOZI, VSE, PRED_SPICI, sikPro, postavVojsko, popiskySiku, obarviKorouhve, Pochod, NEPREBARVOVAT, RYCHLOST } from "./rad.js?v=26";
-import { SITUACE, situacePro, titulekSceny } from "./situace.js?v=61";
+import { SITUACE, situacePro, titulekSceny } from "./situace.js?v=62";
 import { VYCHOZI_JAZYK, jazykZ, preklad, textySceny } from "./texty.js?v=1";
 import { Kour } from "./kour.js?v=1";
 import { Korouhve } from "./korouhve.js?v=2";
@@ -339,7 +339,8 @@ async function pripravitTypy(st) {
     let cfg = {};
     if (t.startsWith("pechota_")) {
       const m = metaTypu[t] || { cyklus_m: 1.36, cyklus_s: 1 };
-      cfg = { perioda: m.cyklus_s, krok: m.cyklus_m, prebarvit: !NEPREBARVOVAT.test(t) };
+      // chodící pěšák umí i klidový postoj (stojí nohy u sebe, ne zastavený v kroku – Dav, k.stoji)
+      cfg = { perioda: m.cyklus_s, krok: m.cyklus_m, prebarvit: !NEPREBARVOVAT.test(t), klid: m.cyklus_m > 0 };
     } else if (t.startsWith("tym_")) cfg = { perioda: CYKLUS_KONE, krok: KROK_KONE, srst: "tym" };
     else if (t.startsWith("vozka_")) cfg = { perioda: CYKLUS_KONE, krok: KROK_KONE };
     else if (t.startsWith("vuz_")) cfg = { kola: zaklad?.vuzMeta[t]?.kola || {} };

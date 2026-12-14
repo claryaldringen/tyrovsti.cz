@@ -157,9 +157,13 @@ mat4 davKost(int b, int f) {
               texelFetch(uKosti, ivec2(x + 2, f), 0), texelFetch(uKosti, ivec2(x + 3, f), 0));
 }
 mat4 davSkin() {                       // vážený součet matic kostí, lineárně mezi dvěma snímky smyčky
-  float fz = fract(aFaze) * uSnimku, f0f = floor(fz), w = fz - f0f;
-  int f0 = int(f0f), f1 = f0 + 1;
-  if (f1 >= int(uSnimku + 0.5)) f1 = 0;
+  int f0, f1; float w;
+  if (aFaze < -0.5) { f0 = int(uSnimku + 0.5); f1 = f0; w = 0.0; }   // klidový snímek za smyčkou (kus stojí)
+  else {
+    float fz = fract(aFaze) * uSnimku, f0f = floor(fz);
+    w = fz - f0f; f0 = int(f0f); f1 = f0 + 1;
+    if (f1 >= int(uSnimku + 0.5)) f1 = 0;
+  }
   mat4 S = mat4(0.0);
   for (int k = 0; k < 4; k++) {
     float wk = skinWeight[k];
@@ -259,6 +263,7 @@ const _m = new THREE.Matrix4(), _k = new THREE.Matrix4(), _pre = new THREE.Matri
   _rz = new THREE.Matrix4(), _v = new THREE.Vector3(), _projekce = new THREE.Matrix4();
 const _frustum = new THREE.Frustum(), _koule = new THREE.Sphere();
 const stejne = (a, b) => a.length === b.length && a.every((x, i) => Math.abs(x - b[i]) < 1e-5);
+const PRAVA_NOHA = /^(pelvis|upperleg\d*|lowerleg\d*|foot|toe[\d-]*)\.R$/;   // kosti pravé nohy pěšáka (web_pesak.py)
 
 function textura(data, sirka, vyska) {
   const t = new THREE.DataTexture(data, sirka, vyska, THREE.RGBAFormat, THREE.FloatType);
@@ -284,7 +289,8 @@ export class Dav {
     this.oteze = new OtezeDavka(scene, MAX_OTEZI);
   }
 
-  // cfg: { perioda (s smyčky), krok (m za cyklus), prebarvit, srst: "kun" | "tym" | null, kola: {uzel: r}, kotvy: [jména] }
+  // cfg: { perioda (s smyčky), krok (m za cyklus), prebarvit, srst: "kun" | "tym" | null, kola: {uzel: r}, kotvy: [jména],
+  // klid (pěšák z web_pesak.py: zapéct i klidový postoj – kus s k.stoji pak stojí, ne zastavený v kroku) }
   async pripravTyp(klic, gltf, cfg = {}) {
     await MeshoptSimplifier.ready;
     const root = gltf.scene;
@@ -296,6 +302,11 @@ export class Dav {
     // zapečení animace: snímek f v čase f / n periody
     const klip = cfg.perioda && gltf.animations.length ? smycka(gltf.animations[0], cfg.perioda) : null;
     const n = klip ? Math.max(2, Math.round(cfg.perioda * FPS)) : 1;
+    // Martin 2026-12-14: stojící pěší mají stát, ne být zastavení uprostřed kroku. Pěšák z web_pesak.py má ve fázi 1/4
+    // levou a ve fázi 3/4 pravou nohu na zemi pod pánví (nohy se míjejí, ruce nekmitají, pánev stejně vysoko), druhá
+    // noha je ve vzduchu. Klidový postoj = horní polovina a levá noha z 1/4, pravá noha z 3/4 – nohy u sebe, obě na
+    // zemi. Uloží se jako snímek n za smyčkou (řádek textury navíc); kreslí ho kus s k.stoji (aFaze = −1).
+    const klid = !!(klip && cfg.klid), nr = n + (klid ? 1 : 0);
     const mixer = klip ? new THREE.AnimationMixer(root) : null;
     if (mixer) mixer.clipAction(klip).play();
     const kostry = new Map();                        // klíč kostry → {data, nb, meshe}
@@ -304,31 +315,38 @@ export class Dav {
     for (const m of meshe) {
       if (!m.isSkinnedMesh) continue;
       const kk = klicKostry(m);
-      if (!kostry.has(kk)) kostry.set(kk, { nb: m.skeleton.bones.length, data: new Float32Array(m.skeleton.bones.length * 16 * n), m });
+      if (!kostry.has(kk)) kostry.set(kk, { nb: m.skeleton.bones.length, data: new Float32Array(m.skeleton.bones.length * 16 * nr), m });
       kostraMeshe.set(m, kostry.get(kk));
     }
     const pevne = new Map();                         // síť bez kostry → matice po snímcích
-    for (const m of meshe) if (!m.isSkinnedMesh) pevne.set(m, new Float32Array(16 * n));
+    for (const m of meshe) if (!m.isSkinnedMesh) pevne.set(m, new Float32Array(16 * nr));
     const kotvy = (cfg.kotvy || []).map((jm) => [jm, root.getObjectByName(jm)]).filter(([, o]) => o);
     const kotvyData = new Map(kotvy.map(([jm]) => [jm, new Float32Array(3 * n)]));
-    for (let f = 0; f < n; f++) {
-      if (mixer) mixer.setTime((f / n) * cfg.perioda);
+    // matice kostí v čase cas do řádku f (jenNoha: jen kosti pravé nohy – klidový snímek)
+    const zapec = (cas, f, jenNoha = false) => {
+      if (mixer) mixer.setTime(cas);
       root.updateMatrixWorld(true);
       for (const K of kostry.values()) {
         const m = K.m, sk = m.skeleton;
         _pre.multiplyMatrices(m.matrixWorld, m.bindMatrixInverse);
         for (let b = 0; b < K.nb; b++) {
+          if (jenNoha && !PRAVA_NOHA.test(sk.bones[b].name)) continue;
           _k.multiplyMatrices(_pre, sk.bones[b].matrixWorld).multiply(sk.boneInverses[b]).multiply(m.bindMatrix);
           _k.toArray(K.data, (f * K.nb + b) * 16);
         }
       }
+      if (jenNoha) return;
       for (const [m, a] of pevne) m.matrixWorld.toArray(a, f * 16);
+    };
+    for (let f = 0; f < n; f++) {
+      zapec((f / n) * cfg.perioda, f);
       for (const [jm, o] of kotvy) o.getWorldPosition(_v).toArray(kotvyData.get(jm), f * 3);
     }
+    if (klid) { zapec(0.25 * cfg.perioda, n); zapec(0.75 * cfg.perioda, n, true); }
     if (mixer) { mixer.stopAllAction(); mixer.uncacheRoot(root); }
-    for (const K of kostry.values()) K.tex = textura(K.data, K.nb * 4, n);
+    for (const K of kostry.values()) K.tex = textura(K.data, K.nb * 4, nr);
 
-    const typ = { klic, cfg, n, krok: cfg.krok || 1, casti: [], kusy: [], kotvy: kotvyData, stred: new THREE.Vector3(), polomer: 1 };
+    const typ = { klic, cfg, n, klid, krok: cfg.krok || 1, casti: [], kusy: [], kotvy: kotvyData, stred: new THREE.Vector3(), polomer: 1 };
     const obal = new THREE.Box3();
     for (const m of meshe) {
       const g0 = m.geometry;
@@ -342,9 +360,9 @@ export class Dav {
       } else {
         const a = pevne.get(m);
         let pohybliva = false;
-        for (let f = 1; f < n && !pohybliva; f++) pohybliva = !stejne(a.subarray(0, 16), a.subarray(f * 16, f * 16 + 16));
+        for (let f = 1; f < nr && !pohybliva; f++) pohybliva = !stejne(a.subarray(0, 16), a.subarray(f * 16, f * 16 + 16));
         if (pohybliva) {                             // tuhý díl na animovaném uzlu → jedna „kost“
-          kosti = { tex: textura(a, 4, n), n };
+          kosti = { tex: textura(a, 4, nr), n };
           const nv = g0.attributes.position.count;
           g.setAttribute("skinIndex", new THREE.BufferAttribute(new Uint8Array(nv * 4), 4));
           const w = new Float32Array(nv * 4);
@@ -517,7 +535,7 @@ export class Dav {
         arr[o16 + 4] = 0; arr[o16 + 5] = s; arr[o16 + 6] = 0; arr[o16 + 7] = 0;
         arr[o16 + 8] = si * s; arr[o16 + 9] = 0; arr[o16 + 10] = co * s; arr[o16 + 11] = 0;
         arr[o16 + 12] = k.px; arr[o16 + 13] = k.py; arr[o16 + 14] = k.pz; arr[o16 + 15] = 1;
-        sd.faze.array[i] = k.ujeto / t.krok + k.faze0;
+        sd.faze.array[i] = k.stoji && t.klid ? -1 : k.ujeto / t.krok + k.faze0;   // stojí: klidový snímek
         for (const kl in sd.barvy) {
           const src = t.barvyKusu[kl], o = j * 8, b1 = sd.barvy[kl].b1.array, b2 = sd.barvy[kl].b2.array;
           for (let q = 0; q < 4; q++) { b1[i * 4 + q] = src[o + q]; b2[i * 4 + q] = src[o + 4 + q]; }

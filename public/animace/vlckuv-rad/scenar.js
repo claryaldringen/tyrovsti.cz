@@ -2,7 +2,8 @@
 // Kus nese skupina (jméno). Kroky jdou za sebou: { trvani (s), popis, cile: { skupina: [dx, dz] } } – cíl je posun
 // skupiny vůči jejímu výchozímu postavení; během kroku se skupina posouvá rovnoměrně z dosavadního posunu do cíle.
 // Skupina, která v kroku není, stojí. Kdo se hýbe, hledí po směru pohybu (rot = atan2(−dz, dx)) a kroky nohou běží podle
-// ujeté dráhy (kus otočený na začátku jinam nese zakladRot); kdo stojí, hledí, kam naposledy šel. Na konci scénář chvíli stojí a začne znovu.
+// ujeté dráhy (kus otočený na začátku jinam nese zakladRot); kdo stojí, hledí, kam naposledy šel a stojí v klidu
+// (k.stoji – pěší bez stojícího modelu nohy u sebe, ne zastavení v kroku). Na konci scénář chvíli stojí a začne znovu.
 // Krok může mít strelba: { skupiny: [jména], salvy: n } – každý pěší s píšťalou (USTI) a jezdec s kuší (KUSE) z těch
 // skupin vystřelí n-krát v náhodné chvíli své salvy; výstřely se sbírají v this.vystrely (kusy), stránka k nim přidá
 // kouř u ústí, resp. šipku.
@@ -90,6 +91,7 @@ export class Scenar {
         k.pz = k.z + z1;
         k.prot = s.smer === null ? k.rot : s.smer + k.rot - (k.zakladRot || 0);   // zakladRot: kam kus hledí na začátku (nepřítel π)
         k.ujeto += draha;
+        k.stoji = draha <= 1e-6;
         if (this.vyska && draha > 1e-6) k.py = this.vyska(k.px, k.pz);
       }
     }

@@ -104,8 +104,12 @@ export function postavPesi(klic, { rozvrh }, seed = 1490, moznosti = {}) {
   return { kusy, jednotky: [], obrys, sestava: o, zbytek, radBoku };
 }
 
-// šik stojí: kusy se nehýbou, kamera stojí
-export const stani = (popis) => () => ({ vlastni: true, staticke: true, ujeto: 0, popis, update() {} });
+// šik stojí: kusy se nehýbou, kamera stojí. Martin 2026-12-14: pěší normálně stojí, ne zastavení v kroku – kdo nemá
+// stojící model (*_stoji), stojí v klidovém postoji chůze (k.stoji, Dav: nohy u sebe, ruce nekmitají)
+export const stani = (popis) => (st) => {
+  for (const k of st?.kusy || []) k.stoji = true;
+  return { vlastni: true, staticke: true, ujeto: 0, popis, update() {} };
+};
 
 const skupina = (st, jm) => st.kusy.filter((k) => k.skupina === jm);
 const stred = (ks) => ({ x: Math.max(...ks.map((k) => k.x)) + 0.5, z: ks.reduce((a, k) => a + k.z, 0) / ks.length });
@@ -138,7 +142,7 @@ const SPOLECNE = [
   VARIANTA_SIKU === 2
     ? "Vzdálenost „jako přes jizbu“ postavena 4,5 m – běžná jizba 13.–15. století měla 16–20 m² (archeologie zaniklých vsí); rozestup v řadě 1,2 m a mezi řadami 1,4 m – odhad. Před každým střelcem ve stracencích stojí pavézník a stracence tvoří šikmé boky hrotu – lichoběžník od první řady pavézníků k druhé (tvar Vlček neuvádí, odhad)."
     : "Vzdálenost „jako přes jizbu“ postavena 4,5 m – běžná jizba 13.–15. století měla 16–20 m² (archeologie zaniklých vsí); rozestup v řadě 1,2 m a mezi řadami 1,4 m – odhad. Stracence stojí po dvou vedle sebe napřed po stranách – tvar Vlček neuvádí.",
-  "Pavézníci stojí se štítem před sebou; ostatní postavy umí zatím jen chůzi, a tak stojí v kroku.",
+  "Pavézníci stojí se štítem před sebou, sudličníci a kopiníci ve stojících modelech; ostatní postavy stojí v klidovém postoji chůze (nohy u sebe).",
 ];
 
 export const PESI_100 = {
