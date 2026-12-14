@@ -46,8 +46,8 @@ export const VaclavVlcekOfCenovHandbook = () => (
           current king of Bohemia, Vladislaus II. Jagiello. &ldquo;The learning
           for king Vladislaus, how to make formations of cavalry, infantry and
           wagons&rdquo; features various tactics, quite often to address
-          different kinds of enemies - The Germans, The Swiss, The Hungarians or
-          The Turks.
+          different kinds of enemies - the Germans, the Swiss, the Hungarians or
+          the Turks.
         </p>
         <p>&nbsp;</p>
       </Col>
@@ -370,226 +370,223 @@ export const VaclavVlcekOfCenovHandbook = () => (
         </h3>
         <p>
           A hundred horsemen are to be set up in this way: 20 riders in the
-          first vanguard, 30 in the second vanguard, and 50 in the troop behind
-          them. Each troop is to have one elder to lead it, and in that
-          50-member formation there are to be two (cavalry) shooters on each
-          side, two (cavalry) spearmen at the top, three behind them and then
-          have them follow them in fours. <Demo scena={100} />
+          vanguard, 30 as reinforcements, and 50 in the troop behind them. Each
+          troop is to have one elder to lead it, and in that 50-member formation
+          there are to be two (cavalry) shooters on each side, two (cavalry)
+          spearmen at the top, three behind them and then have them follow them
+          in fours. <Demo scena={100} />
         </p>
         <p>
           Two hundred horsemen are to be set up in this way: 100 horsemen are to
-          be assigned as reinforcements to the first band, two ranks on the
-          sides, 25 horsemen on one, 35 horsemen on the other, and 140 horsemen
-          in the main army. On the first edge section, let there be two at the
-          top, three behind them, and then let them go on four. And on the
-          second edge section, let three go at the top, four behind them, and
-          then let them go in the lines of five. <Demo scena={200} />
+          be assigned as reinforcements to the first troop, two side squads, 25
+          horsemen in one, 35 horsemen in the other, and 140 horsemen in the
+          main army. In the first side squad, let there be two at the top, three
+          behind them, and then let them go in fours. And in the second side
+          squad, let three go at the top, four behind them, and then let them go
+          in the lines of five. <Demo scena={200} />
         </p>
         <p>
-          Three hundred horsemen are to be set up in this way: on one side a
-          detachment of 32 horsemen, on the other side a detachment of 42
-          horsemen, and in the main army 226 horsemen. On one side three in the
-          front, four behind them, and then five in a row. Let each troop to be
-          lead by one, and in the main body five at the head, six behind them,
-          and then go in lines of seven. <Demo scena={300} />
+          Three hundred horsemen are to be set up in this way: one side squad of
+          32 horsemen, the other side squad of 42 horsemen, and in the main army
+          226 horsemen. In one side squad three in the front, four behind them,
+          and then five in a row. Let each troop be led by one, and in the main
+          army five at the head, six behind them, and then go in lines of seven.{' '}
+          <Demo scena={300} />
         </p>
         <p>
-          Four hundred horsemen are to be set up in this way: a party of 50
-          horsemen on one side - 3 at the top, 4 behind them, and then in a
-          formation of four. In the second section, one hundred horsemen - five
-          at the top, six behind them, and six in a line. Let there be 250
-          horses in the main army - 5 at the top, 6 behind them, 7 behind those,
-          and then let them go in the lines of eight. And let each troop be led
-          by one. <Demo scena={400} />
+          Four hundred horsemen are to be set up in this way: one side squad of
+          50 horsemen - 3 at the top, 4 behind them, and then in a formation of
+          four. In the second troop, one hundred horsemen - five at the top, six
+          behind them, and six in a line. Let there be 250 horses in the main
+          army - 5 at the top, 6 behind them, 7 behind those, and then let them
+          go in the lines of eight. And let each troop be led by one.{' '}
+          <Demo scena={400} />
         </p>
         <p>
-          Five hundred horsemen are to be set up in this way: on both sides a
-          detachment of 80 horsemen - 4 at the top, 5 behind them, and then in a
-          line of six. There are 350 riders in the main army, 5 at the top, 6
-          behind them, and then let them go in the lines of eight.{' '}
-          <Demo scena={500} />
+          Five hundred horsemen are to be set up in this way: two side squads of
+          80 horsemen - 4 at the top, 5 behind them, and then in a line of six.
+          There are 350 riders in the main army, 5 at the top, 6 behind them,
+          and then let them go in the lines of eight. <Demo scena={500} />
         </p>
         <p>
-          Six hundred horsemen are to be set up in this way: 100 riders in
-          sections on each side - 5 at the top, 6 behind them, and then 7 in a
-          line. 400 horsemen in the main army, 7 at the top, 9 behind them, and
-          then in the lines of 11. <Demo scena={600} />
+          Six hundred horsemen are to be set up in this way: 100 riders in each
+          side squad - 5 at the top, 6 behind them, and then 7 in a line. 400
+          horsemen in the main army, 7 at the top, 9 behind them, and then in
+          the lines of 11. <Demo scena={600} />
         </p>
         <p>
           Seven hundred horsemen are to be set up in this way: 125 riders in
-          each of the two extreme sections, 5 at the top, 6 behind them, and
-          then 7 in a row. 450 horsemen in the main army, 7 at the top, 9 behind
-          them, and then let them go in formation 11 in line.{' '}
-          <Demo scena={700} />
+          each of the two side squads, 5 at the top, 6 behind them, and then 7
+          in a row. 450 horsemen in the main army, 7 at the top, 9 behind them,
+          and then let them go in formation 11 in line. <Demo scena={700} />
         </p>
         <p>
-          Eight hundred horsemen are to be set up in this way: two outermost
-          squads of 150 horsemen, five at the top, six behind them, and seven in
-          line. 500 horsemen in the army, 9 at the top, 10 behind them, and then
+          Eight hundred horsemen are to be set up in this way: two side squads
+          of 150 horsemen, five at the top, six behind them, and seven in line.
+          500 horsemen in the main army, 9 at the top, 10 behind them, and then
           let them ride in formation 11 in line. <Demo scena={800} />
         </p>
         <p>
-          Nine hundred horsemen are to be set up in this way: two squads on the
-          sides of 150 horsemen, 5 at the front, 6 behind them, and then 7 in
-          the lines. In the army 600, 9 at the top, 11 behind them and then let
-          them go in lines of 14. Let two lead the troops, and let one lead the
-          squad on each side. <Demo scena={900} />
+          Nine hundred horsemen are to be set up in this way: two side squads of
+          150 horsemen, 5 at the front, 6 behind them, and then 7 in the lines.
+          In the main army 600, 9 at the top, 11 behind them and then let them
+          go in lines of 14. Let two lead the main army, and let one lead each
+          side squad. <Demo scena={900} />
         </p>
         <p>
-          Thousand of riders you should array in this way: 150 in one extreme
-          section and 200 in the other extreme section and 650 in the main army.
-          On one of the files at the sides 5 at the top, 6 behind them and then
-          let them go in lines of 7. In the second files on the sides - 7 on the
-          top and then let them go in lines of 9. 650 in the main army, 10 at
-          the top, 11 behind them, and then let them go in the lines of 14. Let
-          two lead the army, and let one lead each of the side troops.{' '}
-          <Demo scena={1000} />
+          A thousand riders you should array in this way: 150 in one side squad
+          and 200 in the other side squad and 650 in the main army. In one of
+          the side squads 5 at the top, 6 behind them and then let them go in
+          lines of 7. In the second side squad - 7 on the top and then let them
+          go in lines of 9. 650 in the main army, 10 at the top, 11 behind them,
+          and then let them go in the lines of 14. Let two lead the main army,
+          and let one lead each of the side squads. <Demo scena={1000} />
         </p>
         <p>
-          Fifteen hundred horsemen are to be arrayed in this way: two extreme
-          sections of 250 riders each, 7 at the top, and then 9 behind them in
-          the lines. A thousand riders in the main army, 11 at the top, 13
-          behind them, and then let them go in the lines of 15. Let two lead the
-          army, and let one lead each of the side troops. <Demo scena={1500} />
+          Fifteen hundred horsemen are to be arrayed in this way: two side
+          squads of 250 riders each, 7 at the top, and then 9 behind them in the
+          lines. A thousand riders in the main army, 11 at the top, 13 behind
+          them, and then let them go in the lines of 15. Let two lead the main
+          army, and let one lead each of the side squads. <Demo scena={1500} />
         </p>
         <p>
-          Two thousand horsemen are to be arrayed in this way: two troops of 400
-          horsemen at the sides, 7 on tips, 8 behind them, and then let them
-          ride in the lines of 9. There are 12 hundred riders in the army, 14 at
-          the top and 16 in the lines behind them. Let two lead the army, and
-          let one lead each of the side troops. <Demo scena={2000} />
+          Two thousand horsemen are to be arrayed in this way: two side squads
+          of 400 horsemen, 7 on tips, 8 behind them, and then let them ride in
+          the lines of 9. There are 12 hundred riders in the main army, 14 at
+          the top and 16 in the lines behind them. Let two lead the main army,
+          and let one lead each of the side squads. <Demo scena={2000} />
         </p>
         <p>
-          Three thousand horsemen are to be arrayed in this way: two squads on
-          the sides of 500 horsemen, 9 at the front, 10 behind them, and then 12
-          in the lines. There are 2000 riders in the main army, 18 at the top,
-          20 behind them, and then in formation of the lines of 22.{' '}
+          Three thousand horsemen are to be arrayed in this way: two side squads
+          of 500 horsemen, 9 at the front, 10 behind them, and then 12 in the
+          lines. There are 2000 riders in the main army, 18 at the top, 20
+          behind them, and then in formation of the lines of 22.{' '}
           <Demo scena={3000} />
         </p>
         <p>
           Four thousand horsemen are to be arrayed in this way: 700 in the two
-          squads on each side of the army, 9 at the tips, 10 behind them, and
-          then let them ride in the lines of 12. There are 2600 riders in the
-          main army, 20 at the top, 23 behind them, and then in formation in the
-          lines of 25. <Demo scena={4000} />
+          side squads on each side of the main army, 9 at the tips, 10 behind
+          them, and then let them ride in the lines of 12. There are 2600 riders
+          in the main army, 20 at the top, 23 behind them, and then in formation
+          in the lines of 25. <Demo scena={4000} />
         </p>
         <p>
           Five thousand horsemen are to be arrayed in this way: a thousand in
-          each of the two squads - on each side. 9 on the tip, 11 behind them,
-          and then in the lines of 15. There are 3000 riders in the main army,
-          25 at the top, 27 behind them, and then in formation in lines of 28.{' '}
-          <Demo scena={5000} />
+          each of the two side squads - on each side. 9 on the tip, 11 behind
+          them, and then in the lines of 15. There are 3000 riders in the main
+          army, 25 at the top, 27 behind them, and then in formation in lines of
+          28. <Demo scena={5000} />
         </p>
         <p>
           Six thousand horsemen are to be arrayed in this way: 12 hundred in the
-          squads on each side, 12 at the tip, 14 behind them, and then 16 in the
-          lines. There are 3600 riders in the main army, 28 at the top, 31
-          behind them, and then in the lines of 33 in formation. Let three lead
-          the army, and let two lead each of the side squads.{' '}
+          side squads on each side, 12 at the tip, 14 behind them, and then 16
+          in the lines. There are 3600 riders in the main army, 28 at the top,
+          31 behind them, and then in the lines of 33 in formation. Let three
+          lead the main army, and let two lead each of the side squads.{' '}
           <Demo scena={6000} />
         </p>
         <p>
           Seven thousand riders should be arrayed in this way: 1500 in each of
-          the squads on the sides, 11 in the tip, 15 behind them, and then let
-          them ride in the lines of 18. 3000 in the main army (trancribers note
-          - probably a mistake in the transcription - the correct number most
+          the side squads, 11 in the tip, 15 behind them, and then let them ride
+          in the lines of 18. 3000 in the main army (transcriber&apos;s note -
+          probably a mistake in the transcription - the correct number most
           likely should be 4000), 35 in the front, 37 behind them, and then let
-          them ride in the ranks of 39. Let three lead the army, and let two
-          lead each of the side squads. <Demo scena={7000} />
+          them ride in the ranks of 39. Let three lead the main army, and let
+          two lead each of the side squads. <Demo scena={7000} />
         </p>
         <p>
           Eight thousand riders should be arrayed in this way: 1500 in each of
-          the squads on the sides, 35 in the front, 37 behind them, and then in
-          the lines of 40. Five thousand in the main army, 38 in the front, 41
+          the side squads, 35 in the front, 37 behind them, and then in the
+          lines of 40. Five thousand in the main army, 38 in the front, 41
           behind them, and then let them ride in the ranks of 44. Let three lead
-          the army, and let two lead each of the side squads.{' '}
+          the main army, and let two lead each of the side squads.{' '}
           <Demo scena={8000} />
         </p>
-        <p>In all of these armies, the sum of riders is 40 000.</p>
+        <p>In all of these troops, the sum of riders is 40,000.</p>
         <p>
           The last two or even three troops - surround them with infantry in
-          full armour, pavisemen and men with halberds and flailes, and among
+          full armour, pavisemen, halberdiers and men with flails, and among
           them set the gunners as well. And these three troops should stand
-          ready at the open space near the wagons, and do not send them away
-          from the wagons, except if the need is very dire. One of these troops
-          to be in front of the wagons at the sides (wings), other in the back
-          at the wings and the largest in the open among the wagons. The rest of
-          the infantry is in the wagons at both sides of the army, and on each
+          ready on the square near the wagons, and do not send them away from
+          the wagons, except if the need is very dire. One of these troops to be
+          in front of the wagons at the sides (wings), other in the back at the
+          wings and the largest on the square among the wagons. The rest of the
+          infantry is in the side wagons at both sides of the army, and on each
           of the side wagons should be two hand guns. And in the front of the
-          wing at least 10 houfnice (howitzer) and 10 smaller canons, and in the
-          back of the army should be the same. And on the sides some houfnice,
+          wing at least 10 howitzers and 10 smaller cannons, and in the back of
+          the army should be the same. And on the sides some howitzers,
           especially they should be carried there, where they are necessary, and
           even more so against the Turks. And so an army should be arrayed.{' '}
           <Demo scena="vozy" />
         </p>
         <p>
-          Dear king! This arrangements of formations are to be used against the
-          Turks. That&apos;s why the squads on the sides are large, so the
-          troops can go through in the groups of three. From the large squads on
-          the sides can more sections be selected, and so five squads can be
-          sent against these strong Turks. And if you had some Serbians and
-          Wallachians in your army, the rabble not suitable for formations, send
-          them all to skirmish, and have someone reasonable to command them, so
-          he can press against the enemy with them, and be also able to withdraw
-          again, and to do so, signal with a horn for the attack, and with a
-          drum for the withdrawal. And command them, to listen carefully, and if
-          they hear the horn, they attack vigorously, and if they hear the
-          drums, they should stop and not pursue the enemy any further. And
-          behind them, advance with the wagons and even other troops, and God
-          will give, that you&apos;ll prevail even the most numerous foes.{' '}
+          Dear King! These arrangements of formations are to be used against the
+          Turks. That&apos;s why the side squads are large, so the troops can go
+          through in the groups of three. From the large side squads can more
+          side squads be selected, and so five troops can be sent against these
+          strong Turks. And if you had some Serbians and Wallachians in your
+          army, the rabble not suitable for formations, send them all to
+          skirmish, and have someone reasonable to command them, so he can press
+          against the enemy with them, and be also able to withdraw again, and
+          to do so, signal with a horn for the attack, and with a drum for the
+          withdrawal. And command them, to listen carefully, and if they hear
+          the horn, they attack vigorously, and if they hear the drums, they
+          should stop and not pursue the enemy any further. And behind them,
+          advance with the wagons and even other troops, and God will give, that
+          you&apos;ll prevail over even the most numerous foes.{' '}
           <Demo scena="harc" /> If you should fight without the wagons, then
           attack them, and with dear God, array your army as here stands
-          written. And to the battle use the motto: &rdquo;God with us! And
+          written. And to the battle use the motto: &ldquo;God with us! And
           Saint Michael!&rdquo; And you&apos;ll see, God will give, that nothing
           will stand against you.
         </p>
         <p>
-          In the main troop, where eight thousand riders are, put the hungarian
-          banner. In the troop in front of the main troop, where is seven
-          thousand riders, put the bohemian banner. In the troop, where is six
-          thousand riders, put the moravian banner. In the one, where is five
-          thousand riders, put the silesian banner, and where is four thousand,
-          put the skirmisher&apos;s banner. Where are three thousand riders, put
-          the banner of the bosnian king. In the one, where are two thousand,
-          put a banner of some principality. And in the one, where is fifteen
-          hundred riders, put the banner of some lord, who will start the
-          battle. And in the troup, which has a thousand horses in the vanguard,
-          put the banner of some hauptmann, and let him go right after the
-          skirmishers. Who will be in command, should have some banner
-          recognizable by the skirmishers. <Demo scena="vse" />
+          In the main troop, where eight thousand riders are, put the Hungarian
+          banner. In the troop in front of the main troop, where there are seven
+          thousand riders, put the Bohemian banner. In the troop, where there
+          are six thousand riders, put the Moravian banner. In the one, where
+          there are five thousand riders, put the Silesian banner, and where
+          there are four thousand, put the vanguard banner. Where there are
+          three thousand riders, put the banner of the Bosnian king. In the one,
+          where there are two thousand, put a banner of some principality. And
+          in the one, where there are fifteen hundred riders, put the banner of
+          some lord, who will start the battle. And in the troop, which has a
+          thousand horses in the vanguard, put the banner of some hauptmann, and
+          let him go right after the skirmishers. Who will be in command, should
+          have some banner recognizable by the skirmishers. <Demo scena="vse" />
         </p>
         <p>
           If the king wishes to be in the main troop, he should be in front of
           the banners, and put a line of riders with swords and maces drawn to
           him, and another to the line, where the banner is. If he wishes to
-          have own troop, so a fifty or a hundred of riders should guard him.
-          Even this way it can be done. And then in two more squads in front of
+          have his own troop, so fifty or a hundred riders should guard him.
+          Even this way it can be done. And then in two more troops in front of
           the royal troop should be two lines of men with swords and maces
           drawn, and at the banner. And infantry from both sides, like it has
           been written. And if the battle is at hand, the shooters, riding in
           front of the squires, should be at both sides of the tip, and shoot at
           the foe, before the armies clash, and preferably aim at the horses, so
-          the injured horses will disrupt their ranks. And if our front ranks
+          the injured horses will disrupt their ranks. And if our front troops
           are pushed back, or disperse, which, God give, won&apos;t happen, they
-          should be instructed not to go further than to the main army, and then
-          stand again next to the main army, against the foe, as befits for the
+          should be instructed not to go further than to the main troop, and
+          then stand again next to the main troop, against the foe, as befits
           good people. And this should be told to every troop. And at the main
-          army should be in the back in two squads two lines of spearmen, and
-          three lines of experienced shooters. So, God will give, that your
+          troop should be in the back in two side squads two lines of spearmen,
+          and three lines of experienced shooters. So, God will give, that your
           troops are well secured. <Demo scena="kral" />
         </p>
         <p>
           Dear King! Now I am sending you this file about arraying formations of
           the army. God give it will be to your honor, and to the honor of the
-          Bohemian crown. How should you organize many of your man-at-arms, even
-          if you have a thousand, two, three, riders hundred, two hundred, all
-          of that you can find here, from hundred to thousand, from thousand to
-          40 thousand.
+          Bohemian crown. How should you organize many of your men-at-arms, even
+          if you have a thousand, two, three, or a hundred, two hundred riders,
+          all of that you can find here, from a hundred to a thousand, from a
+          thousand to 40 thousand.
         </p>
         <p>
           Dear King! If the enemies will march against you, and armies will be
           set against each other, this way, God give, you&apos;ll fool them:
-          alway find a better place, a hill or at least a slope, so you can put
+          always find a better place, a hill or at least a slope, so you can put
           your army so you have the side wagons on the top and then the rest of
           the army downhill. If they are marching against you, feed them
           properly from your cannons. So then you can strike against them, but
@@ -598,26 +595,26 @@ export const VaclavVlcekOfCenovHandbook = () => (
           around the hill, same as the first, just on the other side, with the
           side wagons on the top again. Again, you&apos;ll be able to strike at
           them, but they won&apos;t be able to strike you. Do this as many times
-          is necessary. <Demo scena="vrch" />
+          as necessary. <Demo scena="vrch" />
         </p>
         <p>
           Dear King! This is the second piece: If you see that a large part of
-          the army is gone ransacking for the provisions, charge with your army
-          in the middle of the ransacking and the main army. This way they
-          won&apos;t be able to help each other, you&apos;ll defeat some of
-          them, the ones who&apos;ll want to help the ransackers, or the ones
-          wanting to return to the main army. <Demo scena="picovnici" />
+          the army is gone foraging for the provisions, charge with your army in
+          the middle of the foragers and the main army. This way they won&apos;t
+          be able to help each other, you&apos;ll defeat some of them, the ones
+          who&apos;ll want to help the foragers, or the ones wanting to return
+          to the main army. <Demo scena="picovnici" />
         </p>
         <p>
           Dear King! Another advantageous piece, a third one already: If they
           march against you in several troops, to find you, or to skirmish, or
-          to guard against you, you should array so secretely as possible behind
-          some hill near the battlefield. If they are thousand, sent a hundred
-          or two of riders against them. They will not flee in front of you, as
+          to guard against you, you should array as secretly as possible behind
+          some hill near the battlefield. If they are a thousand, send a hundred
+          or two riders against them. They will not flee in front of you, as
           they will not be afraid. So your riders should stop in front of them,
           quite near, as if they wanted to talk to them. If they charge against
           your riders, they should lead them to your army. If they do not
-          charge, sent a troop after a troop to help your people. This way when
+          charge, send a troop after a troop to help your people. This way when
           the enemies see, you are quickly marching to help your squad, they
           will want to flee and will turn around to go home. And in that moment,
           your squad will attack in their rear, meanwhile you&apos;ll come with
@@ -625,10 +622,10 @@ export const VaclavVlcekOfCenovHandbook = () => (
           them. <Demo scena="lest" />
         </p>
         <p>
-          And so put to every small troop or squad a one to command the troop,
-          and to every big troop, put two. And they should be courageous, to
-          stand in the front of the troop, and clash bravely with the enemy. If
-          the rottenmeisters are not fit for this, choose someone else from the
+          And so put to every small troop one to command the troop, and to every
+          big troop, put two. And they should be courageous, to stand in the
+          front of the troop, and clash bravely with the enemy. If the
+          rottenmeisters are not fit for this, choose someone else from the
           other troops. Regarding the organisation of the wagons, you should
           have many of them, and the one, who built them, should organize them,
           but it&apos;s the hauptmann, who commands where to put them in
@@ -637,39 +634,39 @@ export const VaclavVlcekOfCenovHandbook = () => (
           shoot your foes from cannons and they can&apos;t shoot at you. If
           there are some valleys on the plains, it&apos;s also good, so they
           can&apos;t see the whole army, or attack it. But always see that you
-          have on rank on the side above that valley, be it straight or at the
-          top, so they cannot safely get close to you, as you will be able to
-          shoot at them, but they won&apos;t at you. If they are more numerous,
-          and want to get against you from below, feed them from cannons, and
-          then you can set right behind the top, as they will not be able to get
-          at you, but you at them at your will. But always see that you have one
-          line of wagons at the top, and as many times as necessary, and the
-          rest behind the hill. Infantry should be around the side wagons, and
-          other footmen at the gates, and other troops, cavalry and infantry, in
-          the open near the king, and from that place they reinforce the
-          defense, if necessary. And if you have 600 wagons, and at each wagon
-          16 men, it will be 9600 men. If you have twice as much wagons, that is
-          19,200 men.
+          have one side row above that valley, be it straight or at the top, so
+          they cannot safely get close to you, as you will be able to shoot at
+          them, but they won&apos;t at you. If they are more numerous, and want
+          to get against you from below, feed them from cannons, and then you
+          can set right behind the top, as they will not be able to get at you,
+          but you at them at your will. But always see that you have one row of
+          wagons at the top, and as many times as necessary, and the rest behind
+          the hill. Infantry should be around the side wagons, and other footmen
+          at the gates, and other troops, cavalry and infantry, on the square
+          near the king, and from that place they reinforce the defense, if
+          necessary. And if you have 600 wagons, and at each wagon 16 men, it
+          will be 9600 men. If you have twice as many wagons, that is 19,200
+          men.
         </p>
         <p>
-          To each line of the wagons, give someone reasonable, to guide them
+          To each row of the wagons, give someone reasonable, to guide them
           accurately, not too wide, not too narrow, and two more, who&apos;ll
-          ride along the line, and help to hold it together. And the last one,
-          two should lead, one for each line. And in the front wings, one should
+          ride along the row, and help to hold it together. And the last one,
+          two should lead, one for each row. And in the front wings, one should
           lead from the right, and other from the left, so they see each other,
           and do not extend or narrow ranks, just so they meet. And at each of
           the front wagons should be one banner, so the wagons go in the same
           way. And if the wagons have to cross ravines, streams, forests, have 5
-          to 10 people from each rank, and if the terrain is worse, even more,
+          to 10 people from each row, and if the terrain is worse, even more,
           with shovels, axes and hoes, so they make roads right away, and so the
           wagons won&apos;t be delayed. And one should be ready to command them
           every day, and he must remember, or write it down, who was selected
           for these works each day, so he can command others the other day, and
-          so this work is divided fairly. For the campaign, divided all the
-          infantry and cavalry, not belonging to the side wagons, to three
+          so this work is divided fairly. For the campaign, divide all the
+          infantry and cavalry, not belonging to the side wagons, into three
           groups. First should go a day ahead, the second should go on the
           second day, and the third should go on the third day. And so it should
-          always be, save for the enemies be close, in that case, march as if
+          always be, save if the enemies are close, in that case, march as if
           arraying for battle, as stands above. And have the cannons out of the
           side wagons, in case they are necessary. From both sides of the army
           have several howitzers and some horses for them, so the cannons can
@@ -677,39 +674,39 @@ export const VaclavVlcekOfCenovHandbook = () => (
           two hand cannons for each wagon, so the enemies can&apos;t get close.
         </p>
         <p>
-          Cavalry troops should ride in the open, as when put in formation, and
-          some of the free troops should march inside next to the wagons, so
-          they can be let out and in if needed.
+          Cavalry troops should ride on the square, as when put in formation,
+          and some of the free troops should march inside next to the side
+          wagons, so they can be let out and in if needed.
         </p>
         <p>
           If you have enough of the infantry, and you are marching to the battle
-          without wagons, have them in the main army, and the troop in front of
-          the main army, but not the other troops, and they should march as
+          without wagons, have them in the main troop, and the troop in front of
+          the main troop, but not the other troops, and they should march as
           commanded in front of each other. <Demo scena="bezvozu" />
         </p>
         <p>
           When a large army is on the march, let 200 riders loose in the front,
-          so they ransack, guard and look for the enemy. Behind them let 250
-          riders go as skirmishers, and then 500 riders as reinforcements,
-          behind them a thousand, and after that two thousands, and so let them
-          ride one after another, as written above.
+          so they send outriders from among themselves, guard and look for the
+          enemy. Behind them let 250 riders go in the vanguard, and then 500
+          riders as reinforcements, behind them a thousand, and after that two
+          thousand, and so let them ride one after another, as written above.
         </p>
         <p>
           If your army is larger, make your troops larger, and if smaller, make
           the troops smaller. <Demo scena="tazeni" /> And if the Swiss or
           Germans form their infantry ranks, let them stand - they won&apos;t
-          hurt anyone, when standing on one place. Always attack the riders
+          hurt anyone, when standing in one place. Always attack the riders
           first, if you are stronger, and you&apos;ll see, you&apos;ll drive
           them away from the infantry, and God give, even slay them. And then
           drive your cannons upon the infantry, and deal with them, as you like.{' '}
           <Demo scena="svycari" /> And if they await you in trenches, set your
           army next to them - not too close, so their cannons won&apos;t hurt
-          you. And if they go ransacking, or else from that place, attack them,
-          and God give, it will be good and you&apos;ll win and disperse them.
-          Amen, as God will give, so it will happen.
+          you. And if they go foraging, or else move from that place, attack
+          them, and God give, it will be good and you&apos;ll win and disperse
+          them. Amen, as God will give, so it will happen.
         </p>
         <p>
-          And if you go to the battle, knee, and plead our good Lord, so
+          And if you go to the battle, kneel, and plead with our good Lord, so
           he&apos;ll help you win. And so, God willing, it will happen.
         </p>
       </Col>
@@ -810,46 +807,46 @@ export const VaclavVlcekOfCenovHandbook = () => (
         <h3>What concerns the formations of the infantry, without wagons.</h3>
         <p>
           If you are to array up a hundred infantry, first place six pavisemen
-          on the sides, along with shooters from handgunnes or crossbows. Then
-          place three pavisemen on the tip and three halberdiers behind them.
-          Behind them are seven pavisemen, at a distance like across the room.
-          Behind them, once again, the halberdiers, and behind them the long
-          spears on which the banners are usually carried, are to be tilted over
-          the pavises so that the horsemen do not reach them unharmed. By the
-          same formula, form even three hundred or four hundred infantrymen.{' '}
+          in the side squads, along with shooters with handgonnes or crossbows.
+          Then place three pavisemen on the tip and three halberdiers behind
+          them. Behind them are seven pavisemen, at a distance like across the
+          room. Behind them, once again, the halberdiers, and behind them the
+          long spears on which the banners are usually carried, are to be tilted
+          over the pavises so that the horsemen do not reach them unharmed. By
+          the same formula, form even three hundred or four hundred infantrymen.{' '}
           <Demo scena="pesi100" /> 500 footmen in the same manner: place 20
-          footmen with gonnes or crossbows on their sides, 10 pavises in front
-          of the main army and 10 halberdiers behind them, and 15 pavisemen
-          behind those at a distance across the room and the same number of
-          halberdiers or spearmen behind them, and let the standard-bearer spear
-          without banners be bent over the pavises and firmly driven into the
-          ground, so that they can reflect the attacks of the cavalry. But do
-          not let them go forth to fight with the cavalry, but stand in place so
-          that the cavalry may break upon them. And when the cavalry can no
-          longer break you, only then charge against it in a formation so that
-          the riders run away. And let the rest of the pavisemen cover
-          themselves as best they can. And when the riders are on the run and
-          can no longer threaten them, only then let them go after them. And
-          those shooters who will be behind the pavisemen, let them shoot on the
-          rider&apos;s horses before and after the clash. And when there are
-          more infantry, put more of them on the sides in the same way as
-          described above. <Demo scena="pesi500" />
+          footmen with gonnes or crossbows in the side squads, 10 pavisemen in
+          front of the main troop and 10 halberdiers behind them, and 15
+          pavisemen behind those at a distance across the room and the same
+          number of halberdiers or spearmen behind them, and let the
+          standard-bearer spear without banners be bent over the pavises and
+          firmly driven into the ground, so that they can reflect the attacks of
+          the cavalry. But do not let them go forth to fight with the cavalry,
+          but stand in place so that the cavalry may break upon them. And when
+          the cavalry can no longer break you, only then charge against it in a
+          formation so that the riders run away. And let the rest of the
+          pavisemen cover themselves as best they can. And when the riders are
+          on the run and can no longer threaten them, only then let them go
+          after them. And those shooters who will be behind the pavisemen, let
+          them shoot on the riders&apos; horses before and after the clash. And
+          when there are more infantry, put more of them in the side squads in
+          the same way as described above. <Demo scena="pesi500" />
         </p>
         <p>
-          If you have a infantry with cavalry, then put them from each side of
-          the cavalry in the same way. <Demo scena="pesijizda" /> If you want,
-          you can have them in the middle of the cavalry so that they have a
-          cavalry unit on each side and they themselves are in the middle. And
-          in front of them are two lines of shooters on horseback, those that
-          are to be on the sides of the horsemen to be covered by them on foot.
-          And when the clash is at hand, let the horsemen gather in front of the
+          If you have infantry with cavalry, then put them on each side of the
+          cavalry in the same way. <Demo scena="pesijizda" /> If you want, you
+          can have them in the middle of the cavalry so that they have a cavalry
+          troop on each side and they themselves are in the middle. And in front
+          of them are two lines of shooters on horseback, those that are to be
+          in the side squads of the horsemen to be covered by them on foot. And
+          when the clash is at hand, let the horsemen gather in front of the
           infantry and shoot at the enemy. Infantry will be exposed so. And so
           the cavalry and the infantry will stop and when it looks like there
           will be a clash, let the infantry get out in the front of the cavalry
           and hit the foes and shoot at them. And those mounted shooters from
           both sides should also move on the enemy because they will disrupt
-          their infantry lines and at that moment let them be attacked by a
-          heavy cavalry from both sides. <Demo scena="pesimezi" />
+          their infantry lines and at that moment let them be attacked by heavy
+          cavalry from both sides. <Demo scena="pesimezi" />
         </p>
         <p>
           And if you do not have reasonable hauptmanns for your soldiers, you
@@ -870,12 +867,12 @@ export const VaclavVlcekOfCenovHandbook = () => (
           make paths for the army. And add to them four or six rows of wagons,
           and with these wagons five or six thousand infantrymen. And to this
           small army assign a hauptmann, who knows these things, that they may
-          move in an orderly manner, and to the guns of another, that he may lay
+          move in an orderly manner, and to the guns another, that he may lay
           them where it is needed, and gather them again when the time is right.
           And let this small army go ahead, and let the hauptmanns take care
           that they approach the city through the gates of the suburbs. And
           immediately let them lay down their guns so that they can shoot at the
-          walls, even before the main army arrives, and let them immediately
+          walls, even before the large army arrives, and let them immediately
           open fire and the infantry troops be ready with God to attack as soon
           as the wall collapses, so that the defenders cannot block the city and
           so, God willing, you will conquer them before they organize the
@@ -883,12 +880,12 @@ export const VaclavVlcekOfCenovHandbook = () => (
           right away, they would have barricaded themselves at night, and they
           would have made those barricades even stronger than the original wall.
           And always leave some troops on the battlefield by the wagons, and
-          others to stand over the atacking units, if the enemies make an attack
-          from the city, whether on foot or on horseback, whether against the
-          attacking units or wagons, so as to prevent them from doing so. And if
-          God wiling, you organize your attack this way, if God gives, then you
-          will see that you will conquer everything and that nothing will stand
-          against you. And so, God willing, it will happen. Amen.
+          others to stand over the attacking units, if the enemies make an
+          attack from the city, whether on foot or on horseback, whether against
+          the attacking units or wagons, so as to prevent them from doing so.
+          And if God willing, you organize your attack this way, if God gives,
+          then you will see that you will conquer everything and that nothing
+          will stand against you. And so, God willing, it will happen. Amen.
         </p>
       </Col>
     </Row>
@@ -1015,8 +1012,9 @@ export const VaclavVlcekOfCenovHandbook = () => (
           armed men with a thousand wagons.
         </p>
         <p>
-          So that there are one and a half times more wagons on the sides than
-          in the middle rows so that both the front and the rear can be closed.
+          So that there are one and a half times more wagons in the side rows
+          than in the middle rows so that both the front and the rear can be
+          closed.
         </p>
         <p>
           Eight striking and distinct banners, preferably black and white, are
@@ -1042,28 +1040,28 @@ export const VaclavVlcekOfCenovHandbook = () => (
           close and to see which row to move to close the rear straight.
         </p>
         <p>
-          The remaining two banners are to be on the sided wagons, which will be
+          The remaining two banners are to be on the side wagons, which will be
           left behind for closing, so that you quickly get to the wagons, which
           are for closing of the wall.
         </p>
         <p>
-          Of this thousand of wagons, for the right and for the left side, the
-          best wagons with strong form are to be selected, and before the
-          battle, any tarps should be removed from them. Four horses are to be
-          harnessed in each wagon and no more. And on those horses are to be
-          mounted brave riders with helmets and pavises. Each of the wagons is
-          to be fitted with a second rider to mount the horse in case the first
-          one falls. And for every ten wagons on the side ranks, there is to be
-          one corporal to command the wagons to fill the gaps.
+          Of this thousand wagons, for the right and for the left side, the best
+          wagons with strong form are to be selected, and before the battle, any
+          tarps should be removed from them. Four horses are to be harnessed in
+          each wagon and no more. And on those horses are to be mounted brave
+          riders with helmets and pavises. Each of the wagons is to be fitted
+          with a second rider to mount the horse in case the first one falls.
+          And for every ten wagons in the side rows, there is to be one corporal
+          to command the wagons to fill the gaps.
         </p>
         <p>
           What will be on the right hand will also be on the left: on each side
           row is to be a cover with a support and a hole (&quot;taras s berlú a
-          ďerů&quot;), and under each wagon should be a board hanging, so the
-          people nor the horses can be injured. Two hand guns, two pounds of
-          powder, a pile (&quot;kopa&quot;/&quot;schock&quot;=60 pieces) of
-          bullets and two piles of arrows, two forged flails and two spears with
-          a hook are to be set to each wagon.
+          s děrú&quot;), and under each wagon should be a board hanging, so
+          neither the people nor the horses can be injured. Two hand guns, two
+          pounds of powder, a pile (&quot;kopa&quot;/&quot;schock&quot;=60
+          pieces) of bullets and two piles of arrows, two forged flails and two
+          spears with a hook are to be set to each wagon.
         </p>
         <p>
           To each wagon, the gutter from which the horses are fed, is to be tied
@@ -1084,7 +1082,7 @@ export const VaclavVlcekOfCenovHandbook = () => (
           Then to these wagons, men are to be armed as such: all the horsemen
           are to dismount, take off their spurs, sabatons, and dress (in armour)
           lightly. And their horses are to be brought to the square in the
-          middle of the waggons, to the banners mentioned above, and here they
+          middle of the wagons, to the banners mentioned above, and here they
           are to be kept by the unarmed and young.
         </p>
         <p>
@@ -1093,30 +1091,30 @@ export const VaclavVlcekOfCenovHandbook = () => (
           if the enemy suddenly wants to attack by the cavalry in your rear.
         </p>
         <p>
-          Then on the right and left hand, in the side ranks, units of one
-          hundred militants are to be formed, and brought behind those ranks to
+          Then on the right and left hand, in the side rows, troops of one
+          hundred militants are to be formed, and brought behind those rows to
           defend the wagons as walls.
         </p>
         <p>
-          Then two units are to be built, each with its own hauptmann, and one
-          banner or one flag. These two units are to be brought to the square
+          Then two troops are to be built, each with its own hauptmann, and one
+          banner or one flag. These two troops are to be brought to the square
           where the horses stand. If the situation was bad at the front, one
-          unit should strengthen it, and similarly, if the enemy attacked the
-          rear, the second unit should strengthen it. <Demo scena="hradba" />
+          troop should strengthen it, and similarly, if the enemy attacked the
+          rear, the second troop should strengthen it. <Demo scena="hradba" />
         </p>
         <p>
           If you were to go into battle with a day, two or three to go, employ
-          this ruse :go (to the enemy) downwind, and that&apos;s because the
+          this ruse: go (to the enemy) downwind, and that&apos;s because the
           noise, the screaming and the smoke from the guns and cannons,
           everything will go to them, and so fear will come to them. And also
           make sure that you have ravines, swamps or man-made ditches on one
-          hand. If they should avoid the clash, lay within a quarter or a half
+          hand. If they should avoid the clash, lie within a quarter or a half
           mile of them, so that you may command and manoeuvre in secret, and
-          command each man make as large fire as possible near his wagon. Go to
-          them with the units and first send a strong cavalry guard so that they
-          do not see if you are pulling your wagons with you. So even if they
-          happen to outnumber you twenty to one, they won&apos;t know what to
-          do.
+          command each man to make as large a fire as possible near his wagon.
+          Go to them with the units and first send a strong cavalry guard so
+          that they do not see if you are pulling your wagons with you. So even
+          if they happen to outnumber you twenty to one, they won&apos;t know
+          what to do.
         </p>
       </Col>
     </Row>
