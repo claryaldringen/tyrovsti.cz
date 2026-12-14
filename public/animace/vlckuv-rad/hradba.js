@@ -98,8 +98,9 @@ function kruh(Z, korba, predni, zadni, xr, mezPred = [], mezZad = [], zaobleny =
 }
 const KRUH_K = kruh(W2, KORBA.delovy, 250, 50, XR, [...HOUFNICE.predek, ...HOUFNICE.bok], HOUFNICE.zadek, true), XZ = KRUH_K.xz;   // roh zadku hradby
 // Martin 2026-12-12: plac leží uprostřed hradby – prostřední řady zastaví včas
-const XRP = (XR + XZ - kruh(ZM, KORBA.proutenny, 180, 20, 0).xz) / 2;
-const KRUH = { krajni: KRUH_K, prostredni: kruh(ZM, KORBA.proutenny, 180, 20, XRP) };
+// (Martin 2026-12-14: zadní rohy placu zaoblené jako u hradby)
+const XRP = (XR + XZ - kruh(ZM, KORBA.proutenny, 180, 20, 0, [], [], true).xz) / 2;
+const KRUH = { krajni: KRUH_K, prostredni: kruh(ZM, KORBA.proutenny, 180, 20, XRP, [], [], true) };
 const XZP = KRUH.prostredni.xz;                           // roh předku a zadku placu
 // Martin 2026-12-12: vnější obvod co nejrychleji; prostřední řady se zavřou hned, jen s několika branami pro koně.
 // Branní vůz před svým místem uhne o BRANA_BOK dovnitř placu, projede kolem něj a zastaví BRANA_PRED za ním; řada se
@@ -337,28 +338,28 @@ class Zavirani {
       plan(w);
     }
     for (const w of V) if (w.drzena) { w.tTlak1 = w.tTlak; w.tCek = w.tFin; }   // postavené natěsno za rohem
-    // vozy v oblouku zadního rohu hradby
-    for (const w of V) w.vRohu = w.krajni && !w.predni && w.sFin < (Math.PI / 2) * OBLOUK;
-    // poslední vůz zadku zastaví před obloukem rohu, aby jeho koně měli kudy vyjít; dotlačí ho, až odejdou
-    for (const w of V) if (w.krajni && w.i === KRUH.krajni.predni + KRUH.krajni.zadni - 1) { w.pre = w.sFin - S_POTAHEM; w.pozdejiTlak = 12; w.posledni = true; }
-    // Martin 2026-12-14: zadní rohy krásně kulaté jako přední – rohové vozy stojí na oblouku zrcadlově k přednímu
-    // rohu (střed oblouku uvnitř hradby) a natočí je jejich posádka. Vůz v oblouku dotlačí rohem zadku jako ostatní
-    // a natočí podél oblouku; poslední vůz dotlačí rovně podél boku až k poslednímu vozu boku a zadkem ho natočí
-    // dovnitř (otáčí se kolem přední hrany korby u rohu vozu boku). Dráha s pokračuje za sFin (natočení)
-    const pul = KORBA.delovy + SPARA / 2;
+    // vozy v oblouku zadního rohu hradby a placu, poslední vůz zadku
+    for (const w of V) { const K = w.krajni ? KRUH.krajni : KRUH.prostredni; w.vRohu = !w.predni && w.sFin < (Math.PI / 2) * OBLOUK; w.posledni = w.i === K.predni + K.zadni - 1; }
+    // poslední vůz zadku hradby zastaví před obloukem rohu, aby jeho koně měli kudy vyjít; dotlačí ho, až odejdou
+    for (const w of V) if (w.krajni && w.posledni) { w.pre = w.sFin - S_POTAHEM; w.pozdejiTlak = 12; }
+    // Martin 2026-12-14: zadní rohy hradby i placu krásně kulaté jako přední – rohové vozy stojí na oblouku zrcadlově
+    // k přednímu rohu (střed oblouku uvnitř) a natočí je jejich posádka. Vůz v oblouku dotlačí rohem zadku jako
+    // ostatní a natočí podél oblouku; poslední vůz dotlačí rovně podél boku až k poslednímu vozu boku a zadkem ho
+    // natočí dovnitř (otáčí se kolem přední hrany korby u rohu vozu boku). Dráha s pokračuje za sFin (natočení);
+    // u placu se to stane, až lidé zatlačí celý zadek placu
     for (const w of V) if (w.vRohu) {
-      const F = vZadnimRohu(w.sFin, w.roh, w.Z, w.sg), sg = w.sg;
+      const F = vZadnimRohu(w.sFin, w.roh, w.Z, w.sg), sg = w.sg, pul = (w.krajni ? KORBA.delovy : KORBA.proutenny) + SPARA / 2;
       if (w.posledni) {
         F[2] -= sg * Math.PI;                             // čelem k boku – natočí se jen o kus
         const c = Math.cos(F[2]), sn = Math.sin(F[2]), lz = (w.Z - sg * SIRKA - F[1] + pul * sn) / c;   // bod přední hrany u vnitřního líce boku
         const Px = F[0] + pul * c + lz * sn, Pz = F[1] - pul * sn + lz * c;
         const stred = (th) => [Px - pul * Math.cos(th) - lz * Math.sin(th), Pz + pul * Math.sin(th) - lz * Math.cos(th), th];
-        const A = naDraze(w.pre, w.roh, w.Z, sg), S = stred(0), L1 = Math.hypot(S[0] - A[0], S[1] - A[1]), L2 = 2 * pul * Math.abs(F[2]);
+        const s0 = w.drzena ? w.sCek : w.pre, A = naDraze(s0, w.roh, w.Z, sg), S = stred(0), L1 = Math.hypot(S[0] - A[0], S[1] - A[1]), L2 = 2 * pul * Math.abs(F[2]);
         w.natoc = [
-          { s0: w.pre, s1: w.pre + L1, poz: (u) => [A[0] + (S[0] - A[0]) * u, A[1] + (S[1] - A[1]) * u, 0] },
-          { s0: w.pre + L1, s1: w.pre + L1 + L2, poz: (u) => stred(F[2] * plynule(u)) },
+          { s0, s1: s0 + L1, poz: (u) => [A[0] + (S[0] - A[0]) * u, A[1] + (S[1] - A[1]) * u, 0] },
+          { s0: s0 + L1, s1: s0 + L1 + L2, poz: (u) => stred(F[2] * plynule(u)) },
         ];
-        w.sFin = w.pre + L1 + L2;
+        w.sFin = s0 + L1 + L2;
       } else {
         const H = naDraze(w.sFin, w.roh, w.Z, sg), D = Math.hypot(F[0] - H[0], F[1] - H[1]) + 2 * pul * Math.abs(F[2] - H[2]);
         w.natoc = [{ s0: w.sFin, s1: w.sFin + D, poz: (u) => H.map((h, k) => h + (F[k] - h) * plynule(u)) }];
@@ -534,7 +535,8 @@ class Zavirani {
     }
     // zadek placu: až jsou koně uvnitř, lidé zatlačí čekající vozy (všechny naráz, natěsno) a zavřou plac
     this.tZavrit = tZavrit += 0.5;
-    for (const w of V) if (w.drzena) { w.tTlak = tZavrit; w.tFin = tZavrit + (w.sFin - w.sCek) / V_TLAK; }
+    // (poslední vůz jde rovně podél boku – lidé počkají 4 s, ať předchozí vůz mezitím zatočí do zadku)
+    for (const w of V) if (w.drzena) { w.tTlak = tZavrit + (w.posledni ? 4 : 0); w.tFin = w.tTlak + (w.sFin - w.sCek) / V_TLAK; }
     this.brany = brany;
     this.tKone = Math.max(...[...V, ...H].map((w) => w.trasa.konec)) + T_OTOC;
     // lidé se postaví za vůz, až jejich koně odejdou z místa za vozem (Martin 2026-12-13: koně nejdou skrz lidi)
@@ -712,8 +714,8 @@ function postavHradbu({ rozvrh, sablonyVozu }, seed = 1490) {
       jednotky.push({ druh: "vuz", rada: rada.jm, i, kusy: { vuz, tym, vozka }, oteze: sab.oteze || [], otezeTymu: sab.tym });
       // 16–22 lidí u zápřahu (vzor z Heerzugu); při vypřažení se postaví k vozu a tlačí, na konci stojí za vozem.
       // U vozů zadku na opačné straně než u boku – po zatočení do zadku jsou pak uvnitř (u placu vně placu). Poslední
-      // vůz zadku hradby do zadku nezatočí (posádka ho v rohu natočí jen o kus), jeho lidé jdou jako u boku
-      const K = rada.vozu === 300 ? KRUH.krajni : KRUH.prostredni, zadni = i >= K.predni && !(rada.vozu === 300 && i === K.predni + K.zadni - 1);
+      // vůz zadku do zadku nezatočí (posádka ho v rohu natočí jen o kus), jeho lidé jdou jako u boku
+      const K = rada.vozu === 300 ? KRUH.krajni : KRUH.prostredni, zadni = i >= K.predni && i !== K.predni + K.zadni - 1;
       // (u branních vozů prostředních řad uvnitř placu)
       const d = kLidem(rada) * (zadni ? -1 : 1) * (rada.vozu !== 300 && BRANY.includes(i) ? -1 : 1), vzor = vyber(vzory), n = Math.min(LIDI[0] + Math.floor(r() * (LIDI[1] - LIDI[0] + 1)), vzor.length), lidi = [];
       for (let m = 0; m < n; m++) {
