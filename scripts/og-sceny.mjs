@@ -6,6 +6,11 @@
 // (začátek Vlčkova citátu) a obrázkem nahledy/<klíč>.jpg. next.config.js na ni přepíše ?scena=<klíč>
 // (i staré ?jezdcu=<klíč>); adresa v prohlížeči zůstává, takže JavaScript stránky funguje beze změny.
 //
+// Jiné jazyky (?lang=en): stejně sceny/<jazyk>/<klíč>.html s titulkem, popisem a obrázkem nahledy/<jazyk>/<klíč>.jpg
+// v tom jazyce (texty.js), og:locale a <html lang> jazyka, og:url s &lang=; sceny/<jazyk>/index.html je obecná stránka
+// pro ?lang=<jazyk> bez scény (titulek a popis z index.html přes slovník jazyka). Přepisy v next.config.js berou
+// jazyky z podadresářů sceny/.
+//
 // Spuštění: node scripts/og-sceny.mjs – dělá to `yarn build` i `yarn dev` (Vercel staví Yarnem 4, ten pre/post
 // skripty nespouští, proto je skript přímo v "build"). Adresář sceny/ je v .gitignore.
 // node scripts/og-sceny.mjs --klice vypíše klíče scén jako JSON (bere je scripts/nahledy-scen.py).
@@ -24,14 +29,26 @@ const MAX_POPIS = 200
 const nacti = (soubor) => import(pathToFileURL(path.join(ADR, soubor)).href)
 const RAD = await nacti('rad.js')
 const S = await nacti('situace.js')
+const T = await nacti('texty.js')
 
 // scény jako v nabídce stránky: šiky, Všechny haufy, situace; titulek „Vlčkův řád – …“ skládá titulekSceny ze
 // situace.js – stejně ho stránka po každé změně scény dá do záložky
-const sceny = [...RAD.SIKY, RAD.VSECHNY, ...S.SITUACE].map((s) => ({
-  klic: String(s.pocet),
-  titulek: S.titulekSceny(s),
-  citat: s.citat,
-}))
+const vsechnySceny = [...RAD.SIKY, RAD.VSECHNY, ...S.SITUACE]
+// texty bez překladu (zůstanou česky) – jen varování, ať nová česká scéna neshodí build; hlídá je test
+const bezPrekladu = new Set()
+const scenyJazyka = (jazyk) => {
+  const tr = T.preklad(jazyk)
+  const sc = vsechnySceny.map((s) => ({
+    klic: String(s.pocet),
+    titulek: S.titulekSceny(s, jazyk),
+    citat: T.textySceny(s, tr).citat,
+  }))
+  for (const t of tr.chybi) bezPrekladu.add(`${jazyk}: ${t}`)
+  return sc
+}
+const sceny = scenyJazyka(T.VYCHOZI_JAZYK)
+// další jazyky stránky (texty.js) – jejich stránky scén v sceny/<jazyk>/
+const JINE = Object.keys(T.JAZYKY).filter((j) => j !== T.VYCHOZI_JAZYK)
 const klice = new Set()
 for (const s of sceny) {
   if (!/^[a-z0-9]+$/.test(s.klic))
@@ -77,8 +94,10 @@ const TAGY = {
   'og:image': meta('og:image'),
   'og:url': meta('og:url'),
 }
+TAGY['og:locale'] = meta('og:locale')
+TAGY.html = /<html lang="[^"]*">/
 // šablona musí mít každý tag právě jednou (i ty, které se jen kopírují)
-const KOPIRUJI = ['og:image:width', 'og:image:height', 'og:type', 'og:locale']
+const KOPIRUJI = ['og:image:width', 'og:image:height', 'og:type']
 for (const [jm, re] of [
   ...Object.entries(TAGY),
   ...KOPIRUJI.map((p) => [p, meta(p)]),
@@ -95,34 +114,80 @@ for (const [jm, re] of [
 fs.rmSync(VYSTUP, { recursive: true, force: true })
 fs.mkdirSync(VYSTUP, { recursive: true })
 const bezObrazku = []
-for (const s of sceny) {
-  const titulek = s.titulek
-  const popis = atribut(zacatek(s.citat))
-  let obrazek = `nahledy/${s.klic}.jpg`
+// stránka s og tagy: jazyk, titulek, popis (už zkrácený), obrázek nahledy/[<jazyk>/]<klíč>.jpg, dotaz pro og:url
+function stranka(soubor, { jazyk, titulek, popis, klic, dotaz }) {
+  const pred = jazyk === T.VYCHOZI_JAZYK ? '' : `${jazyk}/`
+  let obrazek = `nahledy/${pred}${klic}.jpg`
   if (!fs.existsSync(path.join(ADR, obrazek))) {
-    bezObrazku.push(s.klic)
+    bezObrazku.push([jazyk, klic])
     obrazek = 'nahledy/vychozi.jpg'
   }
   const nove = {
     title: `<title>${titulek.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</title>`,
-    description: `<meta name="description" content="${popis}">`,
+    description: `<meta name="description" content="${atribut(popis)}">`,
     'og:title': `<meta property="og:title" content="${atribut(titulek)}">`,
-    'og:description': `<meta property="og:description" content="${popis}">`,
+    'og:description': `<meta property="og:description" content="${atribut(popis)}">`,
     'og:image': `<meta property="og:image" content="${WEB}/animace/vlckuv-rad/${obrazek}">`,
-    'og:url': `<meta property="og:url" content="${WEB}/animace/vlckuv-rad?scena=${s.klic}">`,
+    'og:url': `<meta property="og:url" content="${atribut(`${WEB}/animace/vlckuv-rad${dotaz}`)}">`,
+    'og:locale': `<meta property="og:locale" content="${T.JAZYKY[jazyk].og}">`,
+    html: `<html lang="${jazyk}">`,
   }
   let h = hlava
   for (const [jm, re] of Object.entries(TAGY)) h = h.replace(re, () => nove[jm])
-  fs.writeFileSync(
-    path.join(VYSTUP, `${s.klic}.html`),
-    h + sablona.slice(hlava.length)
+  fs.mkdirSync(path.dirname(soubor), { recursive: true })
+  fs.writeFileSync(soubor, h + sablona.slice(hlava.length))
+}
+const prvni = (re) => hlava.match(re)[0].replace(re, '$1')
+for (const jazyk of [T.VYCHOZI_JAZYK, ...JINE]) {
+  const cizi = jazyk !== T.VYCHOZI_JAZYK
+  const adr = cizi ? path.join(VYSTUP, jazyk) : VYSTUP
+  const lang = cizi ? `&lang=${jazyk}` : ''
+  const sc = cizi ? scenyJazyka(jazyk) : sceny
+  for (const s of sc) {
+    stranka(path.join(adr, `${s.klic}.html`), {
+      jazyk,
+      titulek: s.titulek,
+      popis: zacatek(s.citat),
+      klic: s.klic,
+      dotaz: `?scena=${s.klic}${lang}`,
+    })
+  }
+  if (cizi) {
+    // obecná stránka jazyka (?lang=<jazyk> bez scény): titulek a popis z index.html přeložené slovníkem
+    const tr = T.preklad(jazyk)
+    const odescapuj = (t) =>
+      t
+        .replace(/&quot;/g, '"')
+        .replace(/&lt;/g, '<')
+        .replace(/&gt;/g, '>')
+        .replace(/&amp;/g, '&')
+    stranka(path.join(adr, 'index.html'), {
+      jazyk,
+      titulek: tr(odescapuj(prvni(/<title>([^<]*)<\/title>/))),
+      popis: tr(
+        odescapuj(prvni(/<meta name="description" content="([^"]*)">/))
+      ),
+      klic: 'vychozi',
+      dotaz: `?lang=${jazyk}`,
+    })
+    for (const t of tr.chybi) bezPrekladu.add(`${jazyk}: ${t}`)
+  }
+  console.log(
+    `og-sceny: ${sc.length} stránek scén v ${path.relative(KOREN, adr)}/`
   )
 }
-console.log(
-  `og-sceny: ${sceny.length} stránek scén v ${path.relative(KOREN, VYSTUP)}/`
-)
-if (bezObrazku.length) {
+if (bezPrekladu.size) {
   console.warn(
-    `og-sceny: ${bezObrazku.length} scén bez náhledu dostane nahledy/vychozi.jpg – vyfoť je: uv run scripts/nahledy-scen.py ${bezObrazku.join(' ')}`
+    `og-sceny: bez překladu (zůstane česky): ${[...bezPrekladu].join(' | ')}`
+  )
+}
+if (bezObrazku.length) {
+  const prikazy = [...new Set(bezObrazku.map(([j]) => j))].map((j) => {
+    const lang = j === T.VYCHOZI_JAZYK ? '' : ` --lang ${j}`
+    const k = bezObrazku.filter(([jj]) => jj === j).map(([, kk]) => kk)
+    return `uv run scripts/nahledy-scen.py${lang} ${k.join(' ')}`
+  })
+  console.warn(
+    `og-sceny: ${bezObrazku.length} scén bez náhledu dostane nahledy/vychozi.jpg – vyfoť je: ${prikazy.join('; ')}`
   )
 }

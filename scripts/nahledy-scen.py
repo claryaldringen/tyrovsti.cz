@@ -13,11 +13,14 @@ Uloží:
   public/animace/vlckuv-rad/nahledy/<klíč>.jpg   scéna ?scena=<klíč>
   public/animace/vlckuv-rad/nahledy/vychozi.jpg  stránka bez ?scena (výchozí scéna)
   public/animace/heerzug/nahled.jpg              Heerzug
+S --lang <jazyk> (en) fotí stránku v tom jazyce (?lang=, popisky ve scéně v tom jazyce) do nahledy/<jazyk>/ – Heerzug
+jen česky.
 JPEG kolem 150 kB. Stránky s og tagy, které na obrázky odkazují, vyrábí scripts/og-sceny.mjs (při buildu).
 
 Spuštění z kořene repa (potřebuje uv, Node a Google Chrome – fotí se s grafickou kartou, trvá to pár minut):
     uv run scripts/nahledy-scen.py                       # všechno
     uv run scripts/nahledy-scen.py 300 hradba vychozi    # jen vybrané (klíče scén, vychozi, heerzug)
+    uv run scripts/nahledy-scen.py --lang en             # anglické náhledy všech scén (nahledy/en/)
 Nová scéna: vyfotit její klíč, obrázek prohlédnout a commitnout. Klíče bere z node scripts/og-sceny.mjs --klice.
 Bez Chromu zkusí Chromium z Playwrightu (uv run --with playwright playwright install chromium), bývá ale bez GPU.
 """
@@ -41,6 +44,8 @@ SIRKA, VYSKA = 1200, 630
 CIL_KB = 150
 NASOBEK = 2  # fotí se ve dvojnásobném rozlišení a zmenší – ostřejší hrany a písmo
 
+# přehrává se, když tlačítko ukazuje ikonu pozastavení (dva obdélníky) – popisek tlačítka je podle jazyka stránky
+HRAJE = """const hraje = (b) => !!b.querySelector("rect");"""
 # panel a načítání skrýt jen při focení; třída „sbaleny“ = stránka rámuje scénu na celý obraz (jako se skrytým ovládáním)
 SKRYT_PANEL = """addEventListener("DOMContentLoaded", () => {
   const st = document.createElement("style");
@@ -52,13 +57,15 @@ SKRYT_PANEL = """addEventListener("DOMContentLoaded", () => {
 HOTOVO_RAD = """() => window.HOTOVO && window.LADENI && window.LADENI.stavba && document.getElementById("nacitani").hidden"""
 # animace hned zastavit (stav na začátku) a scénu znovu zarámovat aktuálním pohledem
 ZASTAVIT_RAD = """() => {
+  """ + HRAJE + """
   const prehrat = document.getElementById("k_prehrat");
-  if (!document.getElementById("kazeta").hidden && prehrat.title === "Pozastavit") prehrat.click();
+  if (!document.getElementById("kazeta").hidden && hraje(prehrat)) prehrat.click();
   document.querySelector("[data-pohled].aktivni").click();
   return { scena: String(window.LADENI.sik.pocet), animace: !document.getElementById("kazeta").hidden };
 }"""
 # animaci nechat doběhnout do okamžiku cas (s) zrychleně a pak zastavit
 DO_CASU_RAD = """async ({ cas, rychlost }) => {
+  """ + HRAJE + """
   const L = window.LADENI, prehrat = document.getElementById("k_prehrat");
   const zrychlit = document.getElementById("k_rychlost");
   for (let i = 0; i < 4 && zrychlit.querySelector(".nasobek").textContent !== `${rychlost}×`; i++) zrychlit.click();
@@ -68,7 +75,7 @@ DO_CASU_RAD = """async ({ cas, rychlost }) => {
   });
   await cekej(() => L.pochod.t < cas);                  // už je dál – počkat, až animace začne znovu
   await cekej(() => L.pochod.t >= cas);
-  if (prehrat.title === "Pozastavit") prehrat.click();
+  if (hraje(prehrat)) prehrat.click();
   return L.pochod.t;
 }"""
 # vlastní záběr: kamera ze směru azimut (° od čela +x k divákovi −z) a výška (° nad obzorem) tak blízko, aby se vybrané
@@ -111,8 +118,9 @@ POHLED_RAD = """(p) => {
 
 # Heerzug: zastavit a vrátit pochod na začátek (kamera jede s ním)
 ZASTAVIT_HEERZUG = """() => {
+  """ + HRAJE + """
   const prehrat = document.getElementById("k_prehrat");
-  if (prehrat.title === "Pozastavit") prehrat.click();
+  if (hraje(prehrat)) prehrat.click();
   document.getElementById("k_zacatek").click();
 }"""
 
@@ -216,10 +224,23 @@ def vyfot(kontext, url, cil, hotovo, zastavit, pohled=None):
 
 def main():
     klice = klice_scen()
-    chci = sys.argv[1:] or [*klice, "vychozi", "heerzug"]
+    argv = sys.argv[1:]
+    jazyk = "cs"
+    if "--lang" in argv:
+        i = argv.index("--lang")
+        jazyk = argv[i + 1] if i + 1 < len(argv) else ""
+        del argv[i : i + 2]
+    if not jazyk.isalpha() or len(jazyk) != 2:
+        sys.exit("--lang chce kód jazyka stránky, např. en")
+    cizi = jazyk != "cs"
+    nahledy = NAHLEDY / jazyk if cizi else NAHLEDY
+    lang = f"&lang={jazyk}" if cizi else ""
+    chci = argv or [*klice, "vychozi", *([] if cizi else ["heerzug"])]
     nezname = [k for k in chci if k not in klice and k not in ("vychozi", "heerzug")]
     if nezname:
         sys.exit(f"Neznámé klíče: {', '.join(nezname)} (scény: {', '.join(klice)}, vychozi, heerzug)")
+    if cizi and "heerzug" in chci:
+        sys.exit("Heerzug je jen česky – foť ho bez --lang")
     srv = spust_server()
     koren = f"http://127.0.0.1:{srv.server_address[1]}"
     with sync_playwright() as p:
@@ -234,9 +255,11 @@ def main():
             if k == "heerzug":
                 url, cil, hotovo, zastavit = f"{koren}/animace/heerzug/", PUBLIC / "animace/heerzug/nahled.jpg", "() => window.HOTOVO", ZASTAVIT_HEERZUG
             elif k == "vychozi":
-                url, cil, hotovo, zastavit = f"{koren}/animace/vlckuv-rad/", NAHLEDY / "vychozi.jpg", HOTOVO_RAD, ZASTAVIT_RAD
+                url = f"{koren}/animace/vlckuv-rad/" + (f"?lang={jazyk}" if cizi else "")
+                cil, hotovo, zastavit = nahledy / "vychozi.jpg", HOTOVO_RAD, ZASTAVIT_RAD
             else:  # ?vse – vývojový režim, aby šly vyfotit i neschválené scény
-                url, cil, hotovo, zastavit = f"{koren}/animace/vlckuv-rad/?scena={k}&vse", NAHLEDY / f"{k}.jpg", HOTOVO_RAD, ZASTAVIT_RAD
+                url = f"{koren}/animace/vlckuv-rad/?scena={k}&vse{lang}"
+                cil, hotovo, zastavit = nahledy / f"{k}.jpg", HOTOVO_RAD, ZASTAVIT_RAD
             kb, info, chyby = vyfot(kontext, url, cil, hotovo, zastavit, POHLEDY.get(k))
             if info and k not in ("vychozi", "heerzug") and info["scena"] != k:
                 sys.exit(f"{k}: stránka otevřela scénu {info['scena']} – náhled by byl špatně")

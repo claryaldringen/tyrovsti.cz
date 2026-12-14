@@ -6,12 +6,14 @@ const path = require('path')
 // Náhledy scén Vlčkova řádu pro sociální sítě: scripts/og-sceny.mjs (spouští ho build i dev) vyrobí pro každou scénu
 // public/animace/vlckuv-rad/sceny/<klíč>.html s og tagy té scény. Přepis bere klíče z těch souborů, takže neznámý
 // klíč nepřepíše a spadne na běžný index.html.
-function hodnotaScen(skupina) {
-  const adr = path.join(__dirname, 'public/animace/vlckuv-rad/sceny')
+// Jiné jazyky (?lang=en) mají stránky scén v sceny/<jazyk>/ a obecnou sceny/<jazyk>/index.html (pro ?lang bez scény).
+const SCENY = path.join(__dirname, 'public/animace/vlckuv-rad/sceny')
+function hodnotaScen(skupina, jazyk = '') {
+  const adr = path.join(SCENY, jazyk)
   const klice = fs.existsSync(adr)
     ? fs
         .readdirSync(adr)
-        .filter((f) => /^[a-z0-9]+\.html$/.test(f))
+        .filter((f) => /^[a-z0-9]+\.html$/.test(f) && f !== 'index.html')
         .map((f) => f.slice(0, -'.html'.length))
     : []
   if (!klice.length) {
@@ -22,6 +24,42 @@ function hodnotaScen(skupina) {
   // ^…$ výslovně: Next je přidává sám, Vercel nemusí
   return `^(?<${skupina}>${klice.join('|')})$`
 }
+// přepisy pro jiné jazyky – před českými: ?scena=<klíč>&lang=<jazyk>, staré ?jezdcu=, ?lang=<jazyk> bez známé scény
+const JINE_JAZYKY = fs.existsSync(SCENY)
+  ? fs
+      .readdirSync(SCENY, { withFileTypes: true })
+      .filter((d) => d.isDirectory() && /^[a-z]{2}$/.test(d.name))
+      .map((d) => d.name)
+  : []
+const prepisyJazyku = () =>
+  JINE_JAZYKY.flatMap((jazyk) => {
+    const lang = { type: 'query', key: 'lang', value: `^${jazyk}$` }
+    const cil = `/animace/vlckuv-rad/sceny/${jazyk}`
+    return [
+      {
+        source: '/animace/vlckuv-rad',
+        has: [
+          { type: 'query', key: 'scena', value: hodnotaScen('scena', jazyk) },
+          lang,
+        ],
+        destination: `${cil}/:scena.html`,
+      },
+      {
+        source: '/animace/vlckuv-rad',
+        has: [
+          { type: 'query', key: 'jezdcu', value: hodnotaScen('jezdcu', jazyk) },
+          lang,
+        ],
+        missing: [{ type: 'query', key: 'scena' }],
+        destination: `${cil}/:jezdcu.html`,
+      },
+      {
+        source: '/animace/vlckuv-rad',
+        has: [lang],
+        destination: `${cil}/index.html`,
+      },
+    ]
+  })
 
 module.exports = {
   poweredByHeader: false,
@@ -61,6 +99,7 @@ module.exports = {
       // adresa v prohlížeči zůstává, stránka si scénu vybere sama. Musí být před soubory – Vercel jinak
       // /animace/vlckuv-rad obslouží rovnou jako adresář s index.html a k pozdějším přepisům se nedostane.
       beforeFiles: [
+        ...prepisyJazyku(),
         {
           source: '/animace/vlckuv-rad',
           has: [{ type: 'query', key: 'scena', value: hodnotaScen('scena') }],

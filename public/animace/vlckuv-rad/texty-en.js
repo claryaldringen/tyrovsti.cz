@@ -101,8 +101,11 @@ export default {
 
   // český text (klíč) → anglický; {0}, {1}… = hodnoty
   texty: {
-    // stránka (index.html)
+    // stránka (index.html); titulek a popis z hlavičky jen pro obecnou anglickou stránku s og tagy (og-sceny.mjs)
     "Vlčkův řád – {0}": "Vlček’s Order – {0}",
+    "Vlčkův řád – šikování jízdy": "Vlček’s Order – cavalry formations",
+    "Šikování jízdy podle Václava Vlčka z Čenova: voj a stracence pro 100 až 8000 jezdců, jak je popisuje Naučení ku králi Vladislavovi.":
+      "Cavalry formations after Václav Vlček of Čenov: the main army and side squads for 100 to 8000 horsemen, as described in his handbook to King Vladislaus.",
     "<b>V</b>lčkův řád": "<b>V</b>lček’s Order",
     "Skrýt ovládání": "Hide controls",
     "Ovládání": "Controls",
