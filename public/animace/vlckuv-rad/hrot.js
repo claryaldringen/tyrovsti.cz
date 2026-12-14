@@ -191,7 +191,7 @@ export const PESI_100_VARIANTY = {
     "Vzdálenost „přes jizbu“ je 4,5 m – běžná jizba 13.–15. století měla 16–20 m² (archeologie zaniklých vsí). Pavéza je široká 0,52 m (Met 29.158.595), pavézník ji drží asi 0,39 m před sebou.",
   ],
   postav: postavHrot,
-  pohyb: stani("Pěší stojí zaťatí, aby se jízdní o pavézy „ustrčili“."),
+  pohyb: stani(),
   vypis: (st) => PORADI.map((v) => {
     const x = st.varianty[v], pav = x.kusy.filter((k) => k.typ === PAVEZNIK).length;
     return `<b>${oznaceni(v)}:</b> ${PREDEK[v](x)}; přes jizbu 7 + 7; za sudličníky 7 kopiníků a valný hauf ${x.vHaufu}; po bocích ${2 * x.naBokHaufu} pavézníků (celkem ${pav})`;

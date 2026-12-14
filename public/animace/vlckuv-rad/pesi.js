@@ -153,7 +153,7 @@ export const PESI_100 = {
     "Zbylých 54 pěších stojí vzadu jako valný hauf (u 500 „před valním haufem“) – jeho tvar a složení Vlček neuvádí: sevřený šik, i s pavézníky z boku široký jako druhá řada, pěší jako v houfcích Heerzugu (odhad).",
   ],
   postav: (data) => postavPesi("pesi100", data),
-  pohyb: stani("Pěší stojí zaťatí, aby se jízdní o pavézy „ustrčili“."),
+  pohyb: stani(),
   vypis, popisky,
 };
 
@@ -169,6 +169,6 @@ export const PESI_500 = {
     "Kde přesně stojí „střelci, kteříž budú za pavézníky“, Vlček neuvádí – jsou ve valném haufu.",
   ],
   postav: (data) => postavPesi("pesi500", data),
-  pohyb: stani("Pěší stojí zaťatí, aby se jízdní o pavézy „ustrčili“."),
+  pohyb: stani(),
   vypis, popisky,
 };
