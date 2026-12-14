@@ -1,15 +1,13 @@
 // Scéna Pěší 100 – výklady šiku pro sto pěších vedle sebe (Martin 2026-12-14: všechny varianty, co jsme prošli;
-// přední část jak tehdy byla, zadní část – 7 + 7 přes jizbu, kopiníci, nalepený hauf, boky zastřené pavézami –
-// všude stejná jako teď).
+// zadní část – 7 + 7 přes jizbu, kopiníci, nalepený hauf, boky zastřené pavézami – všude stejná). Každý výklad ve
+// dvou čteních „dej šest s pavézkami napřed v stracencích“ vedle sebe: a – šest dohromady (3 + 3), b – šest v každém
+// stracenci (6 + 6; Martin: 3 a A6 je stejná formace, jen jiný výklad počtu mužů ve stracencích).
 //   1 – stracence napřed po stranách (první výklad v pesi.js); Martin 2026-12-14: pavézníci čela k sobě, sudličníci
 //       hned za nimi, střelci stracenců vedle sebe v jedné řadě, ať mají co největší pokrytí palby;
-//   2 – pavézník před každým střelcem (dřív volný šik se šikmými boky, pesi.js); Martin 2026-12-14: jako 1, jen před
-//       každým střelcem jeho pavézník;
-//   3 – pavézy hranou k hraně, hrot otevřený dozadu, boky po 3 pavézách 45°; Martin 2026-12-14: pavézníci a střelci
-//       ve stracencích jako v A6 – křídla u čela, střelci hledí ven z křídla (dřív boky metr za čelem, střelci dopředu);
-//   (uzavřený lichoběžník B – Martin 2026-12-14 zrušen);
-//   A – stracence rozvinuté na křídlech, po třech (Martin: jako liniové formace – střílejí všichni současně);
-//   A6 – po šesti na každém křídle, křídla sklopená na 45°.
+//   2 – jako 1, jen před každým střelcem jeho pavézník (dřív volný šik se šikmými boky, pesi.js);
+//   3 – pavézy hranou k hraně, hrot otevřený dozadu, křídla 45° u čela, střelci za pavézníky hledí ven z křídla
+//       (Martin: jako liniové formace – střílejí všichni současně; dřív A6, ve 3a boky metr za čelem, střelci dopředu).
+// Zrušené: uzavřený lichoběžník B a křídla po třech skoro napříč A (Martin 2026-12-14).
 // Pavéza 0,52 m (Met 29.158.595), pavézník ji drží 0,39 m před sebou a trochu vlevo. Šik pro opeření a pěší při
 // jízdě staví dál postavPesi (pesi.js). Čistý JS.
 
@@ -29,21 +27,20 @@ const W = 0.52, OFF = 0.39, LEV = 0.06;   // m – šířka pavézy; střed št�
 const ZA = 0.6;                           // m – člověk za člověkem – odhad
 const ODSTUP = 0.45;                      // m – nejmenší odstup lidí v rohu hrotu
 const N = 100, P1 = 3, P2 = 7, S1 = 3, S2 = 7;
-// naKridlo = pavézníků ve stracenci (křídle, boku hrotu), strelcu = střelců celkem; alfa = úhel boků od směru dozadu;
-// x, z = kde varianta stojí – v plánu dvě řady (tři a dvě), čtou se zleva doprava (čelo hledí doleva)
-// A: křídla skoro napříč, jen mírně dozadu (odhad). Martin 2026-12-13: A6 – „dej šest s pavézkami napřed v stracencích“
-// čteno jako šest v každém stracenci, křídla sklopená k druhé řadě – 45° je nejvíc, kdy se střelci za pavézníky ještě
-// vejdou. navic = [o kolik dál do strany, o kolik dozadu] než nejmenší odsun (Martin: u A6 „ještě trochu více do stran
-// a dozadu“, pak střelce „zase trochu blíž ke středu“ – do strany nic navíc, dozadu zůstává)
+// naKridlo = pavézníků ve stracenci (křídle, boku hrotu), strelcu = střelců celkem; alfa = úhel boků od směru dozadu
+// (45° je nejvíc, kdy se střelci za pavézníky ještě vejdou); navic = [o kolik dál do strany, o kolik dozadu] než
+// nejmenší odsun (Martin u A6: „ještě trochu více do stran a dozadu“, pak střelce „zase trochu blíž ke středu“ – do
+// strany nic navíc, dozadu zůstává); x, z = kde varianta stojí – v plánu řádek na výklad, a vlevo, b vpravo (čelo
+// hledí doleva)
 const VARIANTY = {
-  1: { nazev: "stracence napřed", stracence: "napred", naKridlo: 0, strelcu: 6, x: 0, z: 9 },
-  2: { nazev: "pavézník před střelcem", stracence: "napred", naKridlo: 3, strelcu: 6, x: -20, z: 9 },
-  3: { nazev: "hrot 45°", naKridlo: 3, alfa: 45, navic: [0, 0.5], x: -40, z: 9 },
-  A: { nazev: "křídla po třech", naKridlo: 3, alfa: 80, navic: [0, 0], x: 0, z: -9 },
-  A6: { nazev: "křídla po šesti", naKridlo: 6, alfa: 45, navic: [0, 0.5], x: -20, z: -9 },
+  "1a": { nazev: "stracence napřed", stracence: "napred", naKridlo: 0, strelcu: 6, x: 0, z: 27 },
+  "1b": { nazev: "stracence napřed", stracence: "napred", naKridlo: 0, strelcu: 12, x: -20, z: 27 },
+  "2a": { nazev: "pavézník před střelcem", stracence: "napred", naKridlo: 3, strelcu: 6, x: 0, z: 0 },
+  "2b": { nazev: "pavézník před střelcem", stracence: "napred", naKridlo: 6, strelcu: 12, x: -20, z: 0 },
+  "3a": { nazev: "hrot 45°", naKridlo: 3, alfa: 45, navic: [0, 0.5], x: 0, z: -20 },
+  "3b": { nazev: "hrot 45°", naKridlo: 6, alfa: 45, navic: [0, 0.5], x: -20, z: -20 },
 };
-const PORADI = ["1", "2", "3", "A", "A6"];
-const oznaceni = (v) => { const c = PORADI.indexOf(v) + 1; return String(c) === v ? v : `${c} (${v})`; };
+const PORADI = Object.keys(VARIANTY);
 
 const vlevo = (n) => [n[1], -n[0]];
 
@@ -157,17 +154,17 @@ function postavHrot(data, seed = 1490) {
 
 const stupne = (a) => Math.round((a * 180) / Math.PI);
 const mnozne = (n, dva, pet) => `${n} ${n < 5 ? dva : pet}`;
+const strac = (x) => `${x.strelcu / 2} + ${x.strelcu / 2}`;
 const PREDEK = {
-  1: () => "3 pavézníci hranou k hraně a hned za nimi 3 sudličníci; stracence 3 + 3 střelců napřed po stranách vedle sebe v řadě, pavézky nesou sami",
-  2: () => "3 pavézníci hranou k hraně a hned za nimi 3 sudličníci; stracence 3 + 3 střelců napřed po stranách vedle sebe v řadě, před každým pavézník",
-  A: (x) => `hrot 3 pavézníci a 3 sudličníci; v každém stracenci ${mnozne(x.naKridlo, "pavézníci", "pavézníků")} a za nimi ${mnozne(x.naKridlo, "střelci", "střelců")} (křídla ${90 - stupne(x.alfa)}° dozadu)`,
+  1: (x) => `3 pavézníci hranou k hraně a hned za nimi 3 sudličníci; stracence ${strac(x)} střelců napřed po stranách vedle sebe v řadě, pavézky nesou sami`,
+  2: (x) => `3 pavézníci hranou k hraně a hned za nimi 3 sudličníci; stracence ${strac(x)} střelců napřed po stranách vedle sebe v řadě, před každým pavézník`,
+  3: (x) => `hrot 3 pavézníci a 3 sudličníci; v každém stracenci ${mnozne(x.naKridlo, "pavézníci", "pavézníků")} a za nimi ${mnozne(x.naKridlo, "střelci", "střelců")} (křídla ${90 - stupne(x.alfa)}° dozadu)`,
 };
-PREDEK[3] = PREDEK.A6 = PREDEK.A;
 export const PESI_100_VARIANTY = {
   ...PESI_100,
-  titulek: "„Když máš sto pěších zpraviti“ – výklady šiku vedle sebe (1–5)",
+  titulek: "„Když máš sto pěších zpraviti“ – výklady šiku vedle sebe, stracence 3 + 3 a 6 + 6",
   poznamky: [
-    "Výklady, které jsme prošli, stojí vedle sebe, všechny mají pavézy hranou k hraně, aby jejich průmět na zem tvořil lichoběžník. Zadní část je u všech stejná (Martin). Pavézky stracenců („dej šest s pavézkami napřed v stracencích s ručnicemi“) nesou v 1 střelci sami, v ostatních pavézníci před střelci. V 1 a 2 stojí střelci stracenců vedle sebe po 1,2 m (odhad).",
+    "Výklady, které jsme prošli, stojí vedle sebe, každý ve dvou čteních „dej šest s pavézkami napřed v stracencích“: šest dohromady (a, 3 + 3) a šest v každém stracenci (b, 6 + 6). Všechny mají pavézy hranou k hraně, aby jejich průmět na zem tvořil lichoběžník. Zadní část je u všech stejná (Martin). Pavézky stracenců („dej šest s pavézkami napřed v stracencích s ručnicemi“) nesou v 1 střelci sami, v ostatních pavézníci před střelci. V 1 a 2 stojí střelci stracenců vedle sebe po 1,2 m (odhad).",
     "Kolik sudličníků stojí za sedmi pavézníky, Vlček neuvádí („Opět za nimi sudličníky“) – postaveno 7, jako u 500 („tolikéž“). Pavéz po bocích haufu je tolik, aby boky zcela zastřely („A ostatek pavézníkuov ať se zastrú s boku“). Za sudličníky stojí kopiníci (kopí 3,78 m, výpad jako pikenýr) místo dříví praporečného.",
     "Vzdálenost „přes jizbu“ je 4,5 m – běžná jizba 13.–15. století měla 16–20 m² (archeologie zaniklých vsí). Pavéza je široká 0,52 m (Met 29.158.595), pavézník ji drží asi 0,39 m před sebou.",
   ],
@@ -175,11 +172,11 @@ export const PESI_100_VARIANTY = {
   pohyb: stani(),
   vypis: (st) => PORADI.map((v) => {
     const x = st.varianty[v], pav = x.kusy.filter((k) => k.typ === PAVEZNIK).length;
-    return `<b>${oznaceni(v)}:</b> ${PREDEK[v](x)}; přes jizbu 7 + 7; za sudličníky 7 kopiníků a valný hauf ${x.vHaufu}; po bocích ${2 * x.naBokHaufu} pavézníků (celkem ${pav})`;
+    return `<b>${v}:</b> ${PREDEK[v[0]](x)}; přes jizbu 7 + 7; za sudličníky 7 kopiníků a valný hauf ${x.vHaufu}; po bocích ${2 * x.naBokHaufu} pavézníků (celkem ${pav})`;
   }).concat([`<b>V každém šiku 100 pěších</b>`]),
   // štítek na straně k divákovi (−z): v celku visí nad variantou, v plánu je pod ní – nezasahuje do sousední
   popisky: (st) => PORADI.map((v) => {
     const ks = st.varianty[v].kusy, xs = ks.map((k) => k.x);
-    return { html: `<b>${oznaceni(v)}</b> – ${VARIANTY[v].nazev}`, x: (Math.max(...xs) + Math.min(...xs)) / 2, z: Math.min(...ks.map((k) => k.z)) - 2 };
+    return { html: `<b>${v}</b> – ${VARIANTY[v].nazev}, ${strac(st.varianty[v])}`, x: (Math.max(...xs) + Math.min(...xs)) / 2, z: Math.min(...ks.map((k) => k.z)) - 2 };
   }),
 };
