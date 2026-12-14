@@ -8,7 +8,8 @@
 // krajina_0ad_glb.py). Souřadnice three.js: pochod jde k +x, divák stojí na straně −z, „do dáli“ je +z.
 import * as THREE from "three";
 
-export const L = 1600;                 // délka dílu krajiny (m)
+import { L, DILU, Z_OD, Z_DO, rozsahX } from "./okraj.js";
+export { L };                          // délka dílu krajiny (m) – rozsah terénu je v okraj.js
 const VOLNO = 140;                     // |z| < VOLNO bez keřů – šik 8000 jezdců je široký ±110 m
 const HORY_P = 6000;                   // perioda hor (m)
 // prostředí mírného pásma z 0 A.D. (maps/random/rmbiome/generic/temperate.json): slunce, okolní světlo, mlha, úprava
@@ -183,12 +184,12 @@ function materialHor(kresba) {
 // --- síť terénu jednoho dílu ----------------------------------------------------------------------------
 function radkyZ() {
   const z = [];
-  for (let v = -1700; v < -400; v += 50) z.push(v);
+  for (let v = Z_OD; v < -400; v += 50) z.push(v);
   for (let v = -400; v < -130; v += 10) z.push(v);
   for (let v = -130; v < 130; v += 5) z.push(v);
   for (let v = 130; v < 600; v += 10) z.push(v);
   for (let v = 600; v < 1400; v += 20) z.push(v);
-  for (let v = 1400; v <= 3000; v += 40) z.push(v);
+  for (let v = 1400; v <= Z_DO; v += 40) z.push(v);
   return z;
 }
 function sitTerenu() {
@@ -427,7 +428,7 @@ export class Krajina {
       delete polozky.ker_maly; delete polozky.ker; delete polozky.ker_velky;
     }
     this.pocty = Object.fromEntries(Object.entries(polozky).map(([k, v]) => [k, v.length]));
-    for (let i = 0; i < 5; i++) {                    // pět kopií dílu (pochod je 2,7 km dlouhý)
+    for (let i = 0; i < DILU; i++) {                 // pět kopií dílu (pochod je 2,7 km dlouhý)
       const dil = new THREE.Group();
       const teren = new THREE.Mesh(sit, mat);
       teren.receiveShadow = true;
@@ -455,9 +456,11 @@ export class Krajina {
     this.pocty.siti = n;
   }
 
-  update(cil) {                                       // cíl kamery (x jede s pochodem)
-    const k = Math.floor(cil.x / L);
-    this.dily.forEach((d, i) => { d.position.x = (k + i - 2) * L; });
+  // cíl kamery (x jede s pochodem); pevneX: díly terénu stojí kolem pevného x situace (Vozy k boji – Turci vyjedou
+  // zpoza okraje terénu), jinak jedou s kamerou
+  update(cil, pevneX = null) {
+    const [x0, x1] = rozsahX(pevneX ?? cil.x);
+    this.dily.forEach((d, i) => { d.position.x = x0 + i * L; });
     const t = Math.floor(cil.x / TRAVA_P);
     this.travy.forEach((d, i) => {
       const x = (t + i - 2) * TRAVA_P;
@@ -465,6 +468,7 @@ export class Krajina {
         d.position.x = d.userData.posun = x;
         prepocitatVysky(d, x);
       }
+      d.visible = x >= x0 && x + TRAVA_P <= x1;      // tráva jen na terénu (ne za jeho okrajem)
     });
     if (this.hory) {                                  // hory skoro s kamerou, posun po celých periodách
       const posun = cil.x * HORY_PARALAXA;

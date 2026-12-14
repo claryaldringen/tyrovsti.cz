@@ -137,7 +137,7 @@ POHLEDY = {
     # haufy 7000 a 8000 s pěšími
     "bezvozu": {"kusy": "k.x > -2900 && k.x < -2140", "azimut": 35, "vyska": 25, "zaber": 1.3},
     # voj šiku 8000 pod tureckou korouhví u čela zavřené hradby, z vozů se střílí (dým)
-    "hradba": {"cas": 4700, "rychlost": 64, "kusy": "!k.skryt && k.px > -160 && k.px < 260 && Math.abs(k.pz) < 330", "azimut": 35, "vyska": 28, "zaber": 1.25},
+    "hradba": {"cas": 3936, "rychlost": 64, "kusy": "!k.skryt && k.px > -160 && k.px < 260 && Math.abs(k.pz) < 330", "azimut": 35, "vyska": 28, "zaber": 1.25},
     # bez koněberců daleko napřed
     "tazeni": {"kusy": "k.x < 5", "azimut": 22, "vyska": 24, "zaber": 1.1},
     # hauf 7000 s pěšími a za ním valný hauf s králem

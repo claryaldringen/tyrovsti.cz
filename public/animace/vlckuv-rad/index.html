@@ -129,10 +129,10 @@ import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
-import { Krajina, PROSTREDI_0AD as P0, vyska, ZVLNENI } from "./krajina.js?v=2";
+import { Krajina, PROSTREDI_0AD as P0, vyska, ZVLNENI } from "./krajina.js?v=3";
 import { Dav, MODELY } from "../vlckuv-heerzug/dav.js?v=4";
 import { SIKY, VYCHOZI, VSE, PRED_SPICI, sikPro, postavVojsko, popiskySiku, obarviKorouhve, Pochod, NEPREBARVOVAT, RYCHLOST } from "./rad.js?v=26";
-import { SITUACE, situacePro, titulekSceny } from "./situace.js?v=64";
+import { SITUACE, situacePro, titulekSceny } from "./situace.js?v=65";
 import { VYCHOZI_JAZYK, jazykZ, preklad, textySceny } from "./texty.js?v=1";
 import { Kour } from "./kour.js?v=1";
 import { Korouhve } from "./korouhve.js?v=3";
@@ -626,7 +626,7 @@ function snimek() {
     dav.update(camera);
     casDavu = 0.95 * casDavu + 0.05 * (performance.now() - t0);
   }
-  krajina.update(controls.target);
+  krajina.update(controls.target, sik?.krajinaX);   // situace s pevnou krajinou (okraj terénu stojí)
   slunce.position.copy(controls.target).addScaledVector(SMER_SLUNCE, 150);
   slunce.target.position.set(controls.target.x, 0, controls.target.z);
   controls.update();

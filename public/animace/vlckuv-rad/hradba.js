@@ -4,15 +4,17 @@
 // a zavřou předek, posledních 50 vozů krajních řad „nazad ostavených k zavření“ zavře zadek. Vůz dojede se zápřahem,
 // kam to jde, koně se vypřáhnou a na místo vůz dotlačí jeho lidé – vozy stojí korba ke korbě, kola se nepřekrývají.
 // Prostřední řady se stejně zavřou do placu a koně od všech vozů se odvedou na plac – stojí v ohradě z vozů (Martin
-// podle Heerlageru v Hausbuchu). Zadek placu zůstane otevřený, dokud jím koně neprojdou. Martin 2026-12-14: po
-// zavření stojí lidé u vozů čelem ven, z každého krajního vozu vylezou dva střelci na vůz a hradbu napadne šik 8000
-// pod tureckou korouhví (utok.js) – z hradby se po něm střílí, do hradby se nedostane a odtáhne. Čistý JS.
+// podle Heerlageru v Hausbuchu). Zadek placu zůstane otevřený, dokud jím koně neprojdou. Martin 2026-12-14: jakmile
+// vůz stojí, jeho lidé stojí čelem ven, z každého krajního vozu vylezou dva střelci na vůz; ještě během zavírání zadku
+// vyjede zpoza okraje terénu šik 8000 pod tureckou korouhví (utok.js) – z hradby se po něm střílí, do hradby se
+// nedostane a odjede zpátky za okraj. Čistý JS.
 
 import { rng, nahodnaSrst, SESTAVA, RYCHLOST, PALETA_KABAT, PALETA_NOHAVICE, NEPREBARVOVAT, vzoryHoufcu } from "../vlckuv-heerzug/vojsko.js";
 import { CESKY } from "./texty.js";
 import { USTI } from "./usti.js";
 import { RUCNICE } from "./pesi.js";
 import { postavNepritele, Utok } from "./utok.js";
+import { rozsahX } from "./okraj.js";
 
 const R = SESTAVA.rozestup;                               // 15 m na vůz na pochodu (jako Vlčkův Heerzug)
 const LIDI = [16, 22];                                    // lidí u vozu (Martin: jako v Heerzugu)
@@ -57,6 +59,9 @@ const T_STOJI = 6, T_HOTOVO = 10;
 // vuz_delovy.glb).
 const VUZ = { podlaha: 1.035, strilna: [1.35, 1.27, 0.12], bouda: [0.43, 0.825, 0.6], strelec: 0.6, kraj: 0.96 };
 const T_OTOC_VEN = 1.5, T_VYLEZ = 1.6;                    // s – otočení čelem ven, výstup na vůz
+// Martin 2026-12-14: Turci vyjedou zpoza okraje terénu a zase za něj odjedou – krajina scény se proto s kamerou
+// neposouvá (díly terénu kolem KRAJINA_X: x od −6400 do 1600, pochod i hradba na nich); okraj před hradbou je OKRAJ
+const KRAJINA_X = -2400, OKRAJ = rozsahX(KRAJINA_X)[1];
 const TELO = 5.3;                                         // m – střed spřežení před počátkem modelu (koně x 3,3–7,3)
 const T_OTOC = 4;                                         // s – spřežení se otočí
 const ROZ_TYMU = 6;                                       // m – spřežení za sebou v proudu na plac
@@ -585,18 +590,24 @@ class Zavirani {
       k.naVoze.t2 = k.naVoze.t1 + T_VYLEZ;
       tStrelci = Math.max(tStrelci, k.naVoze.t2);
     }
-    // zdroje palby: střílny ve stěně (střelci na voze), střílny boudy (hákovnice), houfnice v mezerách ústím ven
+    // zdroje palby: střílny ve stěně (střelci na voze), střílny boudy (hákovnice), houfnice v mezerách ústím ven;
+    // od = odkdy střílí – střelec je na voze, vůz stojí na místě, houfnice je v mezeře (Martin 2026-12-14: útok začne
+    // ještě během zavírání, střílí se jen ze stojících vozů)
     const vy = (x, z) => (this.vyska ? this.vyska(x, z) : 0);
-    const zdroje = [];
+    const zdroje = [], strelci = new Map();
+    for (const k of st.kusy) if (k.naVoze) strelci.set(`${k.vazba.w}|${k.naVuz}`, k);
     for (const w of V.filter((w) => w.krajni)) for (const sg of [-1, 1]) {
+      const strelec = strelci.get(`${w.n}|${sg > 0 ? 1 : 0}`);
       for (const [zdroj, [lx, ly, lz]] of [["ručnice", VUZ.strilna], ["hákovnice", VUZ.bouda]]) {
         const [x, z] = svetVozu(w.F, sg * lx, w.ven * lz);
-        zdroje.push({ zdroj, bod: [x, vy(w.F[0], w.F[1]) + VUZ.podlaha + ly, z], smer: w.rotVen });
+        const z_ = { zdroj, bod: [x, vy(w.F[0], w.F[1]) + VUZ.podlaha + ly, z], smer: w.rotVen, vuz: w.n, od: w.tFin + T_LIDE };
+        if (zdroj === "ručnice") Object.assign(z_, { strelec, od: strelec.naVoze.t2 });
+        zdroje.push(z_);
       }
     }
     for (const g of H) {
       const [x, z, th] = g.draha.poz(g.sKonec), rot = th + Math.PI;
-      zdroje.push({ zdroj: "houfnice", bod: [x + 0.75 * Math.cos(rot), vy(x, z) + 1.2, z - 0.75 * Math.sin(rot)], smer: rot });
+      zdroje.push({ zdroj: "houfnice", bod: [x + 0.75 * Math.cos(rot), vy(x, z) + 1.2, z - 0.75 * Math.sin(rot)], smer: rot, vuz: g.n, od: g.tU + T_VYPREZ });
     }
 
     // kroky
@@ -604,19 +615,29 @@ class Zavirani {
     const konecBoku = Math.max(...bezBran.filter((w) => w.predni).map((w) => w.tFin));
     const konecZadku = Math.max(konecBoku, ...bezBran.filter((w) => !w.predni).map((w) => w.tFin), ...H.map((g) => g.tU + T_VYPREZ));
     this.tH = Math.max(konecZadku, ...V.map((w) => w.tFin)) + 0.5;
-    this.kroky = [
+    const zavirani = [
       { trvani: T_STOJI, popis: "Tisíc vozů ve čtyřech řadách, krajní „puoldruhéhokrát“ delší než prostřední, „aby se zavříti mohl předek i zadek“; u každého vozu jeho lidé." },
       { trvani: konecBoku - t2, popis: "Předek: čela krajních řad se stočí k sobě, „aby jeden na druhého korúhev hleděl … aby rovně vozy zavřeli“. Vůz dojede se zápřahem, koně se vypřáhnou a vůz dotlačí jeho lidé. Houfnice jedou vně vedle krajních řad; jakmile stojí oba vozy u mezery, koně houfnici vtáhnou do mezery, ústím ven. Koně jdou na plac jeho otevřeným čelem; až ho prostřední řady zavřou, branami v bocích placu (branní vůz uhne stranou)." },
       { trvani: konecZadku - konecBoku, popis: "Zadek: vozy, „kteříž nazad ostaveni k zavření budú“, zavřou zadek; ostatní za prvním z nich se dotáhnou, než se pohne. Houfnice zadku přejedou za roh, až projede poslední vůz. Vozy zadku placu čekají vypřažené za rohem, koně jdou na plac jeho otevřeným zadkem." },
       { trvani: this.tH - konecZadku, popis: "Lidé dotlačí branní vozy a zatlačí celý zadek placu – koně stojí v ohradě z vozů." },
       { trvani: 0, popis: "Hradba je zavřená. Lidé u vozů stojí čelem ven, z každého krajního vozu vylezou dva střelci na vůz." },
     ];
-    // Martin 2026-12-14: po zavření útočí šik 8000 pod tureckou korouhví (utok.js)
-    const tA = Math.max(this.tH + T_HOTOVO + Math.max(0, this.tKone - this.tH), tStrelci + 5);
-    this.kroky[this.kroky.length - 1].trvani = tA - this.tH;
-    this.utok = new Utok(st.nepritel, obrysH, zdroje, tA, this.vyska);
-    this.kroky.push(...this.utok.kroky);
-    this.delka = this.kroky.reduce((a, k) => a + k.trvani, 0);
+    const konecZavirani = Math.max(this.tH + T_HOTOVO + Math.max(0, this.tKone - this.tH), tStrelci + 5);
+    zavirani[zavirani.length - 1].trvani = konecZavirani - this.tH;
+    // Martin 2026-12-14: šik 8000 pod tureckou korouhví vyjede zpoza okraje terénu ještě během zavírání, aby stracence
+    // dorazily k zadku těsně po jeho zavření (vozy zadku krajních řad a houfnice zadku na místě) – utok.js
+    this.tZadek = Math.max(...V.filter((w) => w.krajni && !w.predni).map((w) => w.tFin), ...H.filter((g) => g.kde === "zadek").map((g) => g.tU));
+    this.utok = new Utok(st.nepritel, obrysH, zdroje, { okraj: OKRAJ, tZadek: this.tZadek, vyska: this.vyska });
+    // kroky zavírání a útoku podle času začátku (útok začíná během zavírání zadku)
+    const zacatky = [];
+    let t0 = 0;
+    for (const k of zavirani) { zacatky.push({ t: t0, popis: k.popis }); t0 += k.trvani; }
+    t0 = this.utok.tA;
+    for (const k of this.utok.kroky) { zacatky.push({ t: t0, popis: k.popis }); t0 += k.trvani; }
+    const konec = Math.max(konecZavirani, t0);
+    zacatky.sort((a, b) => a.t - b.t);
+    this.kroky = zacatky.map((k, i) => ({ trvani: (zacatky[i + 1]?.t ?? konec) - k.t, popis: k.popis }));
+    this.delka = konec;
     this.restart();
   }
   restart() {
@@ -834,8 +855,8 @@ function postavHradbu({ rozvrh, sablonyVozu, jezdci }, seed = 1490) {
 
   let x0 = -Infinity, x1 = Infinity, z0 = Infinity, z1 = -Infinity;
   for (const k of kusy) { x0 = Math.max(x0, k.x); x1 = Math.min(x1, k.x); z0 = Math.min(z0, k.z); z1 = Math.max(z1, k.z); }
-  // Martin 2026-12-14: po zavření útočí šik 8000 pod tureckou korouhví – do zavření schovaný (utok.js)
-  const nepritel = postavNepritele(jezdci, XR + SIRKA, seed);
+  // Martin 2026-12-14: šik 8000 pod tureckou korouhví – do vyjetí zpoza okraje terénu schovaný (utok.js)
+  const nepritel = postavNepritele(jezdci, OKRAJ, seed);
   kusy.push(...nepritel.kusy);
   jednotky.push(...nepritel.jednotky);
   // obrys: sestava i zavřená hradba s cestami nepřítele po bocích (nepřítel na příjezdu do obrysu nepatří)
@@ -856,6 +877,7 @@ export const HRADBA = {
     "Vlček posílá na plac jen koně jízdních; tady se tam odvedou i koně od všech vozů a prostřední řady se kolem nich zavřou jako ohrada (podle Heerlageru v Hausbuchu). Koně jdou na plac otevřeným čelem a zadkem placu, jinak branami v bocích placu, které se pak zakryjí vozem zevnitř (odhad).",
     "Vlčkovy další rady k boji – „vítr aby na ně šel“, rokle nebo bahna po jedné ruce, noční lest s ohni u vozů – scéna zatím neukazuje.",
   ],
+  krajinaX: KRAJINA_X,                                   // krajina stojí (okraj terénu, za který Turci odjedou)
   postav: postavHradbu,
   pohyb: (st) => new Zavirani(st),
   vypis: (st, fmt) => [
