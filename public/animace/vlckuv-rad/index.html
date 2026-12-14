@@ -64,8 +64,7 @@
                   padding: 2px 6px; color: var(--inkoust); cursor: pointer; max-width: 100%; }
   #panel select:hover { border-color: var(--sepie); }
   #panel select:focus-visible { outline: 2px solid var(--zvyrazneni); outline-offset: 1px; }
-  #deni { font-size: 15px; line-height: 1.25; margin: 0; font-weight: 500; color: var(--zvyrazneni); }
-  #deni:empty { display: none; }
+  #vyvoj { font-size: 12.5px; font-style: italic; color: var(--sepie); margin: 0; }
   #citat { font-size: 13.5px; line-height: 1.3; margin: 2px 0 0; font-style: italic; }
   #citat::before { content: "„"; } #citat::after { content: "“"; }
   #celkem { font-size: 14px; margin: 0; font-weight: 500; }
@@ -109,7 +108,7 @@
       <button id="k_rychlost" title="Rychlost přehrávání (1×, 4×, 16×, 64×)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 3.5v9L7.5 8zM8 3.5v9L14.5 8z"/></svg><span class="nasobek">1×</span></button>
     </span>
   </div>
-  <p id="deni" aria-live="polite"></p>
+  <p id="vyvoj" hidden></p>
   <p id="citat"></p>
   <p id="celkem"></p>
   <div id="autori">Krajina: <a href="https://play0ad.com/" target="_blank" rel="noopener">0 A.D.</a> © Wildfire Games, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a></div>
@@ -135,6 +134,17 @@ const KROK_KONE = 1.09;          // m za cyklus chůze koně (jako /heerzug)
 const CYKLUS_KONE = 40 / 24;
 const params = new URLSearchParams(location.search);
 const VIDEO = params.has("video");   // natáčení videa: /_video/hradba_video.js jen z lokálního natáčecího serveru
+// Martin 2026-12-14: návštěvníci vidí jen schválené scény (schvalene.json – bere z něj i článek); vývojový režim
+// (?vse, prohlížeč si ho zapamatuje, ?vse=0 ho vypne) ukáže všechny a v nabídce označí schválené ✓ a rozpracované ✎
+const KLIC_VYVOJ = "tyrovsti-animace-vse";
+let VYVOJ = false;
+try {
+  if (params.has("vse")) params.get("vse") === "0" ? localStorage.removeItem(KLIC_VYVOJ) : localStorage.setItem(KLIC_VYVOJ, "1");
+  VYVOJ = localStorage.getItem(KLIC_VYVOJ) === "1";
+} catch { /* bez úložiště (soukromé okno) – jen schválené */ }
+const SCHVALENE = new Set(await fetch("./schvalene.json", { cache: "no-cache" }).then((r) => r.json()).catch(() => []));
+const schvalena = (pocet) => SCHVALENE.has(String(pocet));
+const smimVidet = (pocet) => VYVOJ || schvalena(pocet);
 const stav = document.getElementById("stav");
 const MOBIL = matchMedia("(pointer: coarse)").matches || Math.min(innerWidth, innerHeight) < 600;
 const fmt = (n) => n.toLocaleString("cs-CZ");
@@ -337,11 +347,22 @@ function souhrn(st) {
 // --- panel ---------------------------------------------------------------------------------------------
 const elVolba = document.getElementById("volba");
 const skupina = (nazev) => elVolba.appendChild(Object.assign(document.createElement("optgroup"), { label: nazev }));
+// jen scény, které smím vidět; ve vývojovém režimu se značkou ✓ schválená / ✎ rozpracovaná
+const pridejVolbu = (sk, text, pocet) => {
+  if (!smimVidet(pocet)) return;
+  sk.appendChild(new Option(VYVOJ ? `${schvalena(pocet) ? "✓" : "✎"} ${text}` : text, pocet));
+};
 const elPocty = skupina("Počet jezdců");
-for (const s of SIKY) elPocty.appendChild(new Option(`${fmt(s.pocet)} jezdců`, s.pocet));
-elPocty.appendChild(new Option("Všechny haufy", VSE));
+for (const s of SIKY) pridejVolbu(elPocty, `${fmt(s.pocet)} jezdců`, s.pocet);
+pridejVolbu(elPocty, "Všechny haufy", VSE);
 const elSituace = skupina("Další situace");
-for (const t of SITUACE) elSituace.appendChild(new Option(t.nazev, t.pocet));
+for (const t of SITUACE) pridejVolbu(elSituace, t.nazev, t.pocet);
+for (const sk of [elPocty, elSituace]) if (!sk.children.length) sk.remove();
+if (VYVOJ) {
+  const el = document.getElementById("vyvoj");
+  el.textContent = "Vývojový režim: ✓ schválené (vidí je návštěvníci), ✎ rozpracované (jen ty). Vypnout: ?vse=0";
+  el.hidden = false;
+}
 elVolba.addEventListener("change", () => zvolSik(elVolba.value));
 function vypisSik() {
   document.getElementById("citat").textContent = sik.citat;
@@ -400,7 +421,6 @@ function kresliPopisky() {
   }
 }
 
-const elDeni = document.getElementById("deni");
 document.getElementById("k_zacatek").addEventListener("click", () => zvolSik(sik.pocet));   // situace se postaví znovu od začátku
 let volba = 0;
 async function zvolSik(pocet) {
@@ -459,7 +479,7 @@ async function zvolSik(pocet) {
   // Martin 2026-12-14: každá animace má kazeťák jako Vozy k boji (na začátek, přehrát/pozastavit, rychlost), stojící
   // šik žádné přehrávání
   document.getElementById("kazeta").hidden = !!pochod.staticke;
-  elDeni.textContent = pochod.popis || "";
+  // popis kroku scénáře (pochod.popis) se neukazuje – Martin 2026-12-14: v panelu jen citát pasáže z Vlčka
   postavPopisky();
   vypisSik();
   nastavPohled(aktualniPohled);
@@ -591,7 +611,6 @@ function snimek() {
     }
     const t0 = performance.now();
     dav.update(camera);
-    if (pochod.vlastni && elDeni.textContent !== (pochod.popis || "")) elDeni.textContent = pochod.popis || "";
     casDavu = 0.95 * casDavu + 0.05 * (performance.now() - t0);
   }
   krajina.update(controls.target);
@@ -615,6 +634,7 @@ function snimek() {
 renderer.setAnimationLoop(snimek);
 const zAdresy = params.get("scena") || params.get("jezdcu") || location.hash.slice(1) || VYCHOZI;   // ?jezdcu= = staré odkazy
 sik = situacePro(zAdresy) || sikPro(zAdresy);
+if (!smimVidet(sik.pocet)) sik = sikPro(VYCHOZI);   // neschválená scéna – návštěvník dostane výchozí
 Promise.all([pripravit(), krajina.postavit()]).then(() => {
   krajina.nastavStyl(false, scene);                 // obloha z 0 A.D. místo šedého pozadí
   nacitani.hidden = true;
