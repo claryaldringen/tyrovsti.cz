@@ -262,6 +262,7 @@ transformed = (uLocal * vec4(transformed, 1.0)).xyz;
 const _m = new THREE.Matrix4(), _k = new THREE.Matrix4(), _pre = new THREE.Matrix4(), _root = new THREE.Matrix4(),
   _rz = new THREE.Matrix4(), _v = new THREE.Vector3(), _projekce = new THREE.Matrix4();
 const _frustum = new THREE.Frustum(), _koule = new THREE.Sphere();
+const _e = new THREE.Euler(), _q = new THREE.Quaternion(), _s3 = new THREE.Vector3();
 const stejne = (a, b) => a.length === b.length && a.every((x, i) => Math.abs(x - b[i]) < 1e-5);
 const PRAVA_NOHA = /^(pelvis|upperleg\d*|lowerleg\d*|foot|toe[\d-]*)\.R$/;   // kosti pravé nohy pěšáka (web_pesak.py)
 
@@ -522,6 +523,7 @@ export class Dav {
       const sx0 = t.stred.x, sy0 = t.stred.y, sz0 = t.stred.z;
       for (let j = 0; j < kusy.length; j++) {
         const k = kusy[j];
+        if (k.skryt) continue;                       // schovaný kus (nepřítel před příjezdem, za obzorem)
         const s = k.s, co = Math.cos(k.prot), si = Math.sin(k.prot);
         const sx = k.px + (sx0 * co + sz0 * si) * s, sy = k.py + sy0 * s, sz = k.pz + (-sx0 * si + sz0 * co) * s;
         _koule.center.set(sx, sy, sz);
@@ -535,6 +537,10 @@ export class Dav {
         arr[o16 + 4] = 0; arr[o16 + 5] = s; arr[o16 + 6] = 0; arr[o16 + 7] = 0;
         arr[o16 + 8] = si * s; arr[o16 + 9] = 0; arr[o16 + 10] = co * s; arr[o16 + 11] = 0;
         arr[o16 + 12] = k.px; arr[o16 + 13] = k.py; arr[o16 + 14] = k.pz; arr[o16 + 15] = 1;
+        if (k.naklon || k.sklon) {                   // kus nakloněný kolem své osy x (kůň na boku) a z (jezdec na zádech)
+          _e.set(k.naklon || 0, k.prot, k.sklon || 0, "YXZ");
+          _m.compose(_v.set(k.px, k.py, k.pz), _q.setFromEuler(_e), _s3.setScalar(s)).toArray(arr, o16);
+        }
         sd.faze.array[i] = k.stoji && t.klid ? -1 : k.ujeto / t.krok + k.faze0;   // stojí: klidový snímek
         for (const kl in sd.barvy) {
           const src = t.barvyKusu[kl], o = j * 8, b1 = sd.barvy[kl].b1.array, b2 = sd.barvy[kl].b2.array;
@@ -587,6 +593,7 @@ export class Dav {
     const blizke = [];
     for (const j of this.jednotky) {
       const k = j.druh === "vuz" ? j.kusy.tym : j.kusy.kun;
+      if (k.skryt || k.naklon || k.sklon) continue;  // schovaný nebo padlý (otěže by visely ve vzduchu)
       const d2 = (k.px + 3 - cx) ** 2 + (k.pz - cz) ** 2 + (k.py + 1.5 - cy) ** 2;
       if (d2 < D_OTEZE * D_OTEZE) blizke.push([d2, j]);
     }

@@ -130,12 +130,12 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { Krajina, PROSTREDI_0AD as P0, vyska, ZVLNENI } from "./krajina.js?v=2";
-import { Dav, MODELY } from "../vlckuv-heerzug/dav.js?v=3";
+import { Dav, MODELY } from "../vlckuv-heerzug/dav.js?v=4";
 import { SIKY, VYCHOZI, VSE, PRED_SPICI, sikPro, postavVojsko, popiskySiku, obarviKorouhve, Pochod, NEPREBARVOVAT, RYCHLOST } from "./rad.js?v=26";
-import { SITUACE, situacePro, titulekSceny } from "./situace.js?v=62";
+import { SITUACE, situacePro, titulekSceny } from "./situace.js?v=63";
 import { VYCHOZI_JAZYK, jazykZ, preklad, textySceny } from "./texty.js?v=1";
 import { Kour } from "./kour.js?v=1";
-import { Korouhve } from "./korouhve.js?v=2";
+import { Korouhve } from "./korouhve.js?v=3";
 import { ustiKusu, sipkaKusu } from "./usti.js?v=2";
 import { Sipky } from "./sipky.js?v=2";
 
@@ -421,7 +421,7 @@ function kresliPopisky() {
       const y2 = y + patro * (h + 4), r = [x - w / 2, y2 - h, x + w / 2, y2];
       if (!prekryva(r)) { y = y2; obdelnik = r; }
     }
-    const vidim = _p.z < 1 && Math.abs(_p.x) < 1.2 && Math.abs(_p.y) < 1.2 && !prekryva(obdelnik) && y - h > nahore;
+    const vidim = !p.kus?.skryt && _p.z < 1 && Math.abs(_p.x) < 1.2 && Math.abs(_p.y) < 1.2 && !prekryva(obdelnik) && y - h > nahore;
     p.el.style.visibility = vidim ? "visible" : "hidden";
     if (!vidim) continue;
     obsazeno.push(obdelnik);
@@ -606,6 +606,10 @@ function snimek() {
       const dx = pochod.ujeto - u0;
       if (pochod.vystrely?.length) {                 // výstřely pěších: obláček u ústí hlavně
         for (const k of pochod.vystrely.splice(0)) {
+          if (k.bod) {                               // výstřel z místa (střílny vozů, houfnice): obláček, u houfnice větší
+            for (let i = k.zdroj === "houfnice" ? 3 : 1; i > 0; i--) kour.vystrel(k.bod, k.smer);
+            continue;
+          }
           const q = sipkaKusu(k);                    // jezdec s kuší: šipka
           if (q) { sipky.vystrel(q, k.prot); continue; }
           const p = ustiKusu(k, dav.typy.get(k.typ)?.krok);

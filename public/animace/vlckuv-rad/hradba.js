@@ -4,10 +4,15 @@
 // a zavřou předek, posledních 50 vozů krajních řad „nazad ostavených k zavření“ zavře zadek. Vůz dojede se zápřahem,
 // kam to jde, koně se vypřáhnou a na místo vůz dotlačí jeho lidé – vozy stojí korba ke korbě, kola se nepřekrývají.
 // Prostřední řady se stejně zavřou do placu a koně od všech vozů se odvedou na plac – stojí v ohradě z vozů (Martin
-// podle Heerlageru v Hausbuchu). Zadek placu zůstane otevřený, dokud jím koně neprojdou. Čistý JS.
+// podle Heerlageru v Hausbuchu). Zadek placu zůstane otevřený, dokud jím koně neprojdou. Martin 2026-12-14: po
+// zavření stojí lidé u vozů čelem ven, z každého krajního vozu vylezou dva střelci na vůz a hradbu napadne šik 8000
+// pod tureckou korouhví (utok.js) – z hradby se po něm střílí, do hradby se nedostane a odtáhne. Čistý JS.
 
 import { rng, nahodnaSrst, SESTAVA, RYCHLOST, PALETA_KABAT, PALETA_NOHAVICE, NEPREBARVOVAT, vzoryHoufcu } from "../vlckuv-heerzug/vojsko.js";
 import { CESKY } from "./texty.js";
+import { USTI } from "./usti.js";
+import { RUCNICE } from "./pesi.js";
+import { postavNepritele, Utok } from "./utok.js";
 
 const R = SESTAVA.rozestup;                               // 15 m na vůz na pochodu (jako Vlčkův Heerzug)
 const LIDI = [16, 22];                                    // lidí u vozu (Martin: jako v Heerzugu)
@@ -43,6 +48,15 @@ const S_POTAHEM = 10.5;                                   // m – kam vůz doje
 const V_JIZDA = RYCHLOST, V_KONE = RYCHLOST, V_TLAK = RYCHLOST; // m/s
 const T_VYPREZ = 3, T_LIDE = 3;                           // s – vypřažení, přeskupení lidí
 const T_STOJI = 6, T_HOTOVO = 10;
+// Martin 2026-12-14: obrana – jakmile vůz stojí na svém místě, jeho lidé se otočí čelem ven z hradby (v obloucích rohů
+// ven podle oblouku). Z hloučku každého vozu krajních řad odejdou dva střelci na vůz: dělový vůz má na podlaze korby
+// (1,035 m nad zemí, ±0,96 m) uprostřed stěnu (líc 0,105 m od osy, ±2,025 m, výška 1,8 m) se dvěma střílnami
+// (±1,35 m, 1,27 m nad podlahou) a uprostřed boudu na dělo (±0,863 m) se šikmými zavěšenými prkny a kulatými
+// střílnami (±0,43 m, 0,83 m nad podlahou, 0,55 m od osy). Střelec stojí na vnitřní polovině podlahy u střílny ve
+// stěně, čelem ven ke stěně, 0,6 m od osy – stěnou, prkny boudy ani hlavní ručnice stříškou neprojde (změřeno v modelu
+// vuz_delovy.glb).
+const VUZ = { podlaha: 1.035, strilna: [1.35, 1.27, 0.12], bouda: [0.43, 0.825, 0.6], strelec: 0.6, kraj: 0.96 };
+const T_OTOC_VEN = 1.5, T_VYLEZ = 1.6;                    // s – otočení čelem ven, výstup na vůz
 const TELO = 5.3;                                         // m – střed spřežení před počátkem modelu (koně x 3,3–7,3)
 const T_OTOC = 4;                                         // s – spřežení se otočí
 const ROZ_TYMU = 6;                                       // m – spřežení za sebou v proudu na plac
@@ -62,6 +76,8 @@ function vZadnimRohu(s, xz, Z, sg) {
   const r = OBLOUK, f = Math.max(0, Math.min(s / r, Math.PI / 2));
   return [xz + r - r * Math.sin(f), Z - sg * r + sg * r * Math.cos(f), sg * (Math.PI - f)];
 }
+// bod v místních souřadnicích vozu (lx podél vozu, lz vpravo) na pozici [x, z, natočení] → [x, z]
+const svetVozu = (p, lx, lz) => { const c = Math.cos(p[2]), s = Math.sin(p[2]); return [p[0] + lx * c + lz * s, p[1] - lx * s + lz * c]; };
 // obdélník vozu (pul = půldélka korby i s půlkou spáry) a mezera mezi dvěma obdélníky (< 0 = v sobě)
 const obd = ([x, z, th], pul) => ({ x, z, u: [Math.cos(th), -Math.sin(th)], v: [Math.sin(th), Math.cos(th)], a: pul, b: SIRKA });
 function mezera(p, q) {
@@ -548,6 +564,41 @@ class Zavirani {
       w.tKlid = Math.max(w.tFin, t);
     }
 
+    // --- obrana po zavření: čelem ven, dva střelci na každém krajním voze, palba z hradby -------------------------
+    const konecny = V.map((w) => this.pozVozu(w, w.sFin));
+    const xs = konecny.map((p) => p[0]), zs = konecny.map((p) => p[1]);
+    const stredX = (Math.max(...xs) + Math.min(...xs)) / 2;
+    V.forEach((w, i) => {
+      const F = (w.F = konecny[i]), n = [Math.sin(F[2]), Math.cos(F[2])];   // místní +z vozu ve světě
+      w.ven = Math.sign((F[0] - stredX) * n[0] + F[1] * n[1]) || 1;           // místní strana vozu, která hledí ven
+      w.rotVen = Math.atan2(-w.ven * n[1], w.ven * n[0]);                     // natočení čelem ven
+    });
+    const obrysH = { x0: Math.max(...xs) + SIRKA, x1: Math.min(...xs) - SIRKA, z: Math.max(...zs.map(Math.abs)) + SIRKA };
+    // střelci: po T_LIDE od postavení za vozem dojdou k vozu (vnitřní strana, u své střílny) a vylezou na podlahu
+    let tStrelci = 0;
+    for (const k of st.kusy) {
+      if (k.naVuz === undefined) continue;
+      const w = this.vozy[k.vazba.w], lx = (k.naVuz ? 1 : -1) * VUZ.strilna[0];
+      const odkud = svetVozu(w.F, k.klid.lx, k.klid.lz), pod = svetVozu(w.F, lx, -w.ven * (VUZ.kraj + 0.5));
+      k.naVoze = { lx, t0: w.tKlid + T_LIDE + 1.5 + 2 * k.naVuz };
+      k.naVoze.t1 = k.naVoze.t0 + Math.hypot(pod[0] - odkud[0], pod[1] - odkud[1]) / V_TLAK;
+      k.naVoze.t2 = k.naVoze.t1 + T_VYLEZ;
+      tStrelci = Math.max(tStrelci, k.naVoze.t2);
+    }
+    // zdroje palby: střílny ve stěně (střelci na voze), střílny boudy (hákovnice), houfnice v mezerách ústím ven
+    const vy = (x, z) => (this.vyska ? this.vyska(x, z) : 0);
+    const zdroje = [];
+    for (const w of V.filter((w) => w.krajni)) for (const sg of [-1, 1]) {
+      for (const [zdroj, [lx, ly, lz]] of [["ručnice", VUZ.strilna], ["hákovnice", VUZ.bouda]]) {
+        const [x, z] = svetVozu(w.F, sg * lx, w.ven * lz);
+        zdroje.push({ zdroj, bod: [x, vy(w.F[0], w.F[1]) + VUZ.podlaha + ly, z], smer: w.rotVen });
+      }
+    }
+    for (const g of H) {
+      const [x, z, th] = g.draha.poz(g.sKonec), rot = th + Math.PI;
+      zdroje.push({ zdroj: "houfnice", bod: [x + 0.75 * Math.cos(rot), vy(x, z) + 1.2, z - 0.75 * Math.sin(rot)], smer: rot });
+    }
+
     // kroky
     const bezBran = V.filter((w) => !w.brana && !w.drzena);
     const konecBoku = Math.max(...bezBran.filter((w) => w.predni).map((w) => w.tFin));
@@ -558,15 +609,21 @@ class Zavirani {
       { trvani: konecBoku - t2, popis: "Předek: čela krajních řad se stočí k sobě, „aby jeden na druhého korúhev hleděl … aby rovně vozy zavřeli“. Vůz dojede se zápřahem, koně se vypřáhnou a vůz dotlačí jeho lidé. Houfnice jedou vně vedle krajních řad; jakmile stojí oba vozy u mezery, koně houfnici vtáhnou do mezery, ústím ven. Koně jdou na plac jeho otevřeným čelem; až ho prostřední řady zavřou, branami v bocích placu (branní vůz uhne stranou)." },
       { trvani: konecZadku - konecBoku, popis: "Zadek: vozy, „kteříž nazad ostaveni k zavření budú“, zavřou zadek; ostatní za prvním z nich se dotáhnou, než se pohne. Houfnice zadku přejedou za roh, až projede poslední vůz. Vozy zadku placu čekají vypřažené za rohem, koně jdou na plac jeho otevřeným zadkem." },
       { trvani: this.tH - konecZadku, popis: "Lidé dotlačí branní vozy a zatlačí celý zadek placu – koně stojí v ohradě z vozů." },
-      { trvani: T_HOTOVO + Math.max(0, this.tKone - this.tH), popis: "Hradba je zavřená." },
+      { trvani: 0, popis: "Hradba je zavřená. Lidé u vozů stojí čelem ven, z každého krajního vozu vylezou dva střelci na vůz." },
     ];
+    // Martin 2026-12-14: po zavření útočí šik 8000 pod tureckou korouhví (utok.js)
+    const tA = Math.max(this.tH + T_HOTOVO + Math.max(0, this.tKone - this.tH), tStrelci + 5);
+    this.kroky[this.kroky.length - 1].trvani = tA - this.tH;
+    this.utok = new Utok(st.nepritel, obrysH, zdroje, tA, this.vyska);
+    this.kroky.push(...this.utok.kroky);
     this.delka = this.kroky.reduce((a, k) => a + k.trvani, 0);
     this.restart();
   }
   restart() {
     this.t = 0;
     this.vystrely = [];
-    for (const k of this.kusy) { k.px = k.x; k.pz = k.z; k.prot = k.rot; k.ujeto = 0; k.py = this.vyska ? this.vyska(k.x, k.z) : 0; }
+    for (const k of this.kusy) { k.px = k.x; k.pz = k.z; k.prot = k.rot; k.ujeto = 0; k.py = this.vyska ? this.vyska(k.x, k.z) : 0; k.stoji = false; }
+    this.utok?.restart();
     this.popis = this.kroky[0].popis;
   }
   // poloha na dráze; branní vůz těsně před svým stáním uhne o BRANA_BOK dovnitř placu (a tak ho i dotlačí)
@@ -625,6 +682,7 @@ class Zavirani {
     if (d > 1e-6 && this.vyska) k.py = this.vyska(x, z);
     k.ujeto += k.vzad ? -d : d;                           // houfnice jede ocasem napřed – kola se točí pozpátku
     k.px = x; k.pz = z; k.prot = rot;
+    k.stoji = d < 1e-6;                                   // kdo stojí, stojí v klidu (pěší nohy u sebe – Dav)
   }
   update(dt) {
     if (this.t > this.delka + this.pauza) this.restart();
@@ -675,16 +733,35 @@ class Zavirani {
       if (t > w.tKlid) {                                   // nakonec stojí za vozem (i v zadním rohu uvnitř hradby)
         const [ax, az] = svet(p, k.tlak.lx, k.tlak.lz), [bx, bz] = svet(p, k.klid.lx, k.klid.lz), e = plynule((t - w.tKlid) / T_LIDE);
         x = ax + (bx - ax) * e; z = az + (bz - az) * e; if (e > 0.5) rot = ven;
+        // Martin 2026-12-14: vůz stojí na místě – lidé se otočí čelem ven z hradby (brání ji)
+        if (t > w.tKlid + T_LIDE) rot = otoc(ven, w.rotVen + (k.venOdchylka || 0), (t - w.tKlid - T_LIDE) / T_OTOC_VEN);
+      }
+      let nad = 0;                                         // výška nad zemí (střelec na voze)
+      const nv = k.naVoze;
+      if (nv && t > nv.t0) {                               // dva střelci krajního vozu: k vozu a na podlahu u střílny
+        const odkud = [x, z], pod = svet(p, nv.lx, -w.ven * (VUZ.kraj + 0.5)), na = svet(p, nv.lx, -w.ven * VUZ.strelec);
+        if (t < nv.t1) {
+          const u = (t - nv.t0) / (nv.t1 - nv.t0);
+          x = odkud[0] + (pod[0] - odkud[0]) * u; z = odkud[1] + (pod[1] - odkud[1]) * u;
+          rot = Math.atan2(-(pod[1] - odkud[1]), pod[0] - odkud[0]);
+        } else {
+          const u = plynule((t - nv.t1) / T_VYLEZ);
+          x = pod[0] + (na[0] - pod[0]) * u; z = pod[1] + (na[1] - pod[1]) * u;
+          nad = VUZ.podlaha * plynule(Math.min(1, (t - nv.t1) / (0.7 * T_VYLEZ)));
+          rot = w.rotVen;
+        }
       }
       this.posun(k, x, z, rot);
+      if (nad > 0) k.py = (this.vyska ? this.vyska(w.kusy.vuz.px, w.kusy.vuz.pz) : 0) + nad;
     }
+    this.utok.update(t, this.vystrely);
     let a = 0;
     this.popis = this.kroky.find((k) => (a += k.trvani) > Math.min(t, this.delka - 1e-6)).popis;
   }
 }
 
-function postavHradbu({ rozvrh, sablonyVozu }, seed = 1490) {
-  const r = rng(seed + 1000);
+function postavHradbu({ rozvrh, sablonyVozu, jezdci }, seed = 1490) {
+  const r = rng(seed + 1000), r2 = rng(seed + 2024);      // r2: střelci na vozech a natočení čelem ven (r beze změny)
   const vyber = (pole) => pole[Math.floor(r() * pole.length)];
   const kusy = [], jednotky = [];
   const kus = (typ, x, z, rot = 0, s = 1, faze0 = 0, barvy = null) => {
@@ -728,7 +805,15 @@ function postavHradbu({ rozvrh, sablonyVozu }, seed = 1490) {
         k.tlak = { lx: ((m % 8) - 3.5) * 0.55, lz: d * (1.9 + Math.floor(m / 8) * 0.6) };
         // lidé posledního vozu boku krajní řady stojí o kus dál od zadního rohu – kolem jdou koně posledního vozu zadku
         k.klid = { lx: ((m % 3) - 1) * 1.15 + (rada.vozu === 300 && i === KRUH.krajni.predni - 1 ? 2.5 : 0), lz: d * (3 + Math.floor(m / 3) * 1.1) };
+        k.venOdchylka = (r2() - 0.5) * 0.2;              // čelem ven, ne jako podle pravítka
         lidi.push(k);
+      }
+      // dva střelci na voze krajní řady (Martin 2026-12-14; Vlček: „na každém krajním voze ať jsú dvě hákovnice“) –
+      // napřed střelci s ručnicí z hloučku, chybí-li, vezme ručnici jiný; na voze nejvýš velikost 1 (stříška nad stěnou)
+      if (rada.vozu === 300) {
+        const strelci = lidi.filter((k) => USTI[k.typ]).slice(0, 2);
+        for (const k of lidi) { if (strelci.length >= 2) break; if (!strelci.includes(k)) { k.typ = RUCNICE[Math.floor(r2() * RUCNICE.length)]; k.barvy = null; strelci.push(k); } }
+        strelci.forEach((k, slot) => { k.naVuz = slot; k.s = Math.min(k.s, 1); });
       }
       lidiVozu.set(w, lidi);
     }
@@ -749,15 +834,19 @@ function postavHradbu({ rozvrh, sablonyVozu }, seed = 1490) {
 
   let x0 = -Infinity, x1 = Infinity, z0 = Infinity, z1 = -Infinity;
   for (const k of kusy) { x0 = Math.max(x0, k.x); x1 = Math.min(x1, k.x); z0 = Math.min(z0, k.z); z1 = Math.max(z1, k.z); }
-  // obrys: sestava i zavřená hradba
-  return { kusy, jednotky, rady,
-    obrys: { x0: Math.max(x0, XR + 30) + 10, x1: x1 - 10, z0: Math.min(z0, -W2 - 15) - 10, z1: Math.max(z1, W2 + 15) + 10 } };
+  // Martin 2026-12-14: po zavření útočí šik 8000 pod tureckou korouhví – do zavření schovaný (utok.js)
+  const nepritel = postavNepritele(jezdci, XR + SIRKA, seed);
+  kusy.push(...nepritel.kusy);
+  jednotky.push(...nepritel.jednotky);
+  // obrys: sestava i zavřená hradba s cestami nepřítele po bocích (nepřítel na příjezdu do obrysu nepatří)
+  return { kusy, jednotky, rady, nepritel,
+    obrys: { x0: Math.max(x0, XR + 30) + 10, x1: x1 - 10, z0: Math.min(z0, -W2 - 110) - 10, z1: Math.max(z1, W2 + 110) + 10 } };
 }
 
 export const HRADBA = {
   pocet: "hradba",
   nazev: "Vozy k boji",
-  titulek: "„Jiné šikování vuzuov“ – tisíc vozů se zavře do hradby, koně od vozů na placu",
+  titulek: "„Jiné šikování vuzuov“ – tisíc vozů se zavře do hradby a ubrání se šiku 8000 jezdců",
   citat: "Jest-li žeby VMti bylo potřebí k boji s nepřátely vašimi, takto se rač kázati připraviti a boj postaviti, aby k tisíci vozuov dvadceti tisíc branných lidí bylo. Což bude vozuov v prostředních řadech počtem, aby puoldruhéhokrát v krajných řadech tolikéž bylo na pravé i na levé ruce, aby se zavříti mohl předek i zadek. … K těm vozóm napřed haufnic deset; pakli víc, a lépe. It. nazad u vozuov haufnice čtyři, pakli víc, a lép. Na každém boce v krajních řadech vozích na pravé i na levé ruce po čtyřech haufnicích; a to právě dosti",
   poznamky: [
     "Šíři hradby Vlček neuvádí – odvozena z počtů: přebytek krajních řad (50 vozů vpředu a 50 vzadu z každé strany) zavře předek i zadek, krajní řady proto stojí 50 vozů od středu. Vozy stojí korba ke korbě; prostřední řady jsou v třetinách (odhad).",
@@ -773,13 +862,17 @@ export const HRADBA = {
     `<b>Vozy:</b> ${st.rady.map((q) => q.vozu).join(" · ")} = ${fmt(st.rady.reduce((a, q) => a + q.vozu, 0))}`,
     `<b>Houfnice:</b> ${st.jednotky.filter((j) => j.druh === "houfnice").length} – 10 vpředu, 4 vzadu, po 4 v bocích`,
     "<b>Plac:</b> koně od vozů",
+    "<b>Na každém krajním voze:</b> dva střelci u střílen",
+    `<b>Nepřítel:</b> šik ${fmt(st.nepritel.jednotky.length)} jezdců pod tureckou korouhví – voj 5 000, dvoje stracence po 1 500`,
     `<b>Celkem ${fmt(st.kusy.filter((k) => k.typ.startsWith("pechota_")).length)} pěších a ${fmt(st.rady.reduce((a, q) => a + q.vozu, 0))} vozů</b>`,
   ],
   // popisky jedou s kusy (hradba se zavírá)
-  popisky: (st, _fmt, tr = CESKY) => {
+  popisky: (st, fmt, tr = CESKY) => {
     const vuz = (q, i) => st.jednotky.find((j) => j.druh === "vuz" && j.rada === q.jm && j.i === i).kusy.vuz;
-    const [kl] = st.rady;
+    const [kl] = st.rady, kor = st.nepritel.jednotky.find((j) => j.role === "korouhev");
     return [
+      // nepřítel: štítek jede s korouhevníkem (do zavření hradby schovaný)
+      { html: tr("<b>Turci</b> {0} jezdců", fmt(st.nepritel.jednotky.length)), x: kor.kusy.kun.x, z: kor.kusy.kun.z, kus: kor.kusy.kun },
       ...st.rady.map((q) => ({ html: tr("<b>{0}</b> řada · {1} vozů", tr(q.jm), q.vozu), x: q.x0 + 12, z: q.z, kus: vuz(q, 0) })),
       { html: tr("<b>k zavření</b> zadku"), x: kl.x0 - 250 * 15, z: kl.z, kus: vuz(kl, 250) },
       ...[st.jednotky.find((j) => j.druh === "houfnice")].map((j) => ({ html: tr("<b>houfnice</b>"), x: j.kusy.houfnice.x, z: j.kusy.houfnice.z, kus: j.kusy.houfnice })),

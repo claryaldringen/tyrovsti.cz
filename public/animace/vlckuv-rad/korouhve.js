@@ -8,6 +8,12 @@
 //   uhry    – „Flag of Hungary (15th century, rectangular).svg“ (Sir Iain), volné dílo – prapor od Baie 1467
 //   bosna   – modré pole, stříbrné břevno, 3 + 3 zlaté lilie (Kotromanićové); lilie z „Banner of King Tvrtko I
 //             of Bosnia.svg“ (Mrmw), CC0
+//   turecko – osmanská korouhev (Vozy k boji, nepřítel): rumělkově červené pole, tmavý půlměsíc rohy nahoru se
+//             zubatou mřížkou, jak ho kreslí Konrad Grünenberg na čtvercových vlajkách osmanské lodi (Beschreibung der
+//             Reise von Konstanz nach Jerusalem, kolem 1487, Badische Landesbibliothek Karlsruhe, Cod. St. Peter
+//             pap. 32, fol. 50r; Wikimedia Commons, volné dílo); červené praporce s půlměsíci i v Caoursinově
+//             Obléhání Rhodu (BnF Lat. 6067, kolem 1483). Překresleno podle skenu, barva pole ze skenu
+//             (220, 85, 42). Osmanské obrazy 15. století chybí – půlměsíc je doložen jen západními prameny.
 
 import * as THREE from "three";
 
@@ -80,6 +86,7 @@ export class Korouhve {
   // poloha a natočení podle kusu (Dav: lokální +x → (cos θ, −sin θ) v xz, tj. rotace kolem y o θ)
   update() {
     for (const { obj, kus } of this.kusy) {
+      obj.visible = !kus.skryt;
       obj.position.set(kus.px, kus.py || 0, kus.pz);
       obj.rotation.y = kus.prot;
       obj.scale.setScalar(kus.s || 1);

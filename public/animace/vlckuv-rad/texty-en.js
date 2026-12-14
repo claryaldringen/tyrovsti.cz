@@ -69,7 +69,7 @@ export default {
     },
     hradba: {
       nazev: "Wagons for battle",
-      titulek: "“Another way of wagon array” – a thousand wagons close into a wall, the wagon horses in the square",
+      titulek: "“Another way of wagon array” – a thousand wagons close into a wall and hold off an array of 8,000 horsemen",
       citat: "If it be necessary for you to fight your enemies, give orders to prepare and stand up for battle in this way: that there may be 20,000 armed men with a thousand wagons. So that there are one and a half times more wagons on the sides than in the middle rows so that both the front and the rear can be closed. … To the front wagons, put at least ten howitzers, the more, the better. To the rear wagons, at least four howitzers, the more, the better. On each side row, four howitzers. That's just right.",
     },
     lest: {
@@ -184,6 +184,7 @@ export default {
     "<b>kopiníci a střelci</b>": "<b>spearmen and shooters</b>",
     "<b>k zavření</b> zadku": "<b>to close</b> the rear",
     "<b>houfnice</b>": "<b>howitzer</b>",
+    "<b>Turci</b> {0} jezdců": "<b>Turks</b> {0} horsemen",
     "<b>nepřítel</b>": "<b>enemy</b>",
     "<b>nepřítel</b> 1 000": "<b>enemy</b> 1,000",
     "<b>haufek</b> 200": "<b>squad</b> 200",
