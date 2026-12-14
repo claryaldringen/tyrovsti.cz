@@ -22,6 +22,7 @@ import { MobilmachungsplanKurfuerstAlbrecht1477 } from '../components/Articles/d
 import { OrdnungDesMarkgrafenAlbrecht } from '../components/Articles/de/ordnungen/OrdnungDesMarkgrafenAlbrecht'
 import { VegetiusUeberDieWagenburgCgm356 } from '../components/Articles/de/ordnungen/VegetiusUeberDieWagenburgCgm356'
 import { PhilippVonSeldeneckWagenordnung } from '../components/Articles/de/ordnungen/PhilippVonSeldeneckWagenordnung'
+import { OrdnungUndEideDerEidgenossen } from '../components/Articles/de/ordnungen/OrdnungUndEideDerEidgenossen'
 import { PhilippVonSeldenecksSchriftenUeberDieSchlachtordnung } from '../components/Articles/de/ordnungen/PhilippVonSeldenecksSchriftenUeberDieSchlachtordnung'
 
 const Page = () => {
@@ -59,6 +60,7 @@ const Page = () => {
             <MobilmachungsplanKurfuerstAlbrecht1477 />
             <OrdnungDesMarkgrafenAlbrecht />
             <PhilippVonSeldeneckWagenordnung />
+            <OrdnungUndEideDerEidgenossen />
             <PhilippVonSeldenecksSchriftenUeberDieSchlachtordnung />
             <VegetiusUeberDieWagenburgCgm356 />
             <Sources />

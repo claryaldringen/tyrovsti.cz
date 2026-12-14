@@ -22,6 +22,7 @@ import { ElectorAlbrechtsMobilisationPlan1477 } from '../components/Articles/en/
 import { MargraveAlbrechtsOrder } from '../components/Articles/en/orders/MargraveAlbrechtsOrder'
 import { VegetiusOnTheWagonFortCgm356 } from '../components/Articles/en/orders/VegetiusOnTheWagonFortCgm356'
 import { PhilipOfSeldenecksWagonOrder } from '../components/Articles/en/orders/PhilipOfSeldenecksWagonOrder'
+import { OrderAndOathsOfTheSwissConfederates } from '../components/Articles/en/orders/OrderAndOathsOfTheSwissConfederates'
 import { PhilipOfSeldenecksWritingsOnBattleOrder } from '../components/Articles/en/orders/PhilipOfSeldenecksWritingsOnBattleOrder'
 
 const Page = () => {
@@ -59,6 +60,7 @@ const Page = () => {
             <ElectorAlbrechtsMobilisationPlan1477 />
             <MargraveAlbrechtsOrder />
             <PhilipOfSeldenecksWagonOrder />
+            <OrderAndOathsOfTheSwissConfederates />
             <PhilipOfSeldenecksWritingsOnBattleOrder />
             <VegetiusOnTheWagonFortCgm356 />
             <Sources />

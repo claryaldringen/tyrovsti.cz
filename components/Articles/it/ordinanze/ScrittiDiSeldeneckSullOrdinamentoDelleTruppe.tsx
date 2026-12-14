@@ -1,5 +1,6 @@
 import { Col, Row } from 'reactstrap'
 import React from 'react'
+import Link from 'next/link'
 import { Cit } from '../../../Citation'
 import { Qt } from '../../../Quote/Qt'
 import { ImageWithTitle } from '../../../ImageWithTitle/ImageWithTitle'
@@ -22,8 +23,12 @@ export const ScrittiDiSeldeneckSullOrdinamentoDelleTruppe = () => (
           furono scritti altri testi militari. Ai fogli 87v–91r si trovano
           l’ordinanza e i giuramenti dei Confederati svizzeri, ai fogli 91v–93v
           il giuramento comune che principi, signori e città fanno prestare ai
-          loro fanti, ai fogli 94r–96r un’ordinanza dei fanti per una battaglia
-          campale con tre schizzi e ai fogli 101r–116r una lettera di Filippo di
+          loro fanti (tradotti entrambi{' '}
+          <Link href="/ordinanze-militari-tedesche#ordinanza-e-giuramenti-dei-confederati-svizzeri">
+            sopra
+          </Link>
+          ), ai fogli 94r–96r un’ordinanza dei fanti per una battaglia campale
+          con tre schizzi e ai fogli 101r–116r una lettera di Filippo di
           Seldeneck al figlio Federico su come ordinare un esercito in campo. I
           fogli 96v–100v e 116v–122v sono rimasti bianchi; dal foglio 123r
           seguono le figure del Vegezio.

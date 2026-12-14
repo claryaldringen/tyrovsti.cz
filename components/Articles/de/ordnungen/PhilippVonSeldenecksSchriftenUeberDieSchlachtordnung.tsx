@@ -1,5 +1,6 @@
 import { Col, Row } from 'reactstrap'
 import React from 'react'
+import Link from 'next/link'
 import { Cit } from '../../../Citation'
 import { Qt } from '../../../Quote/Qt'
 import { ImageWithTitle } from '../../../ImageWithTitle/ImageWithTitle'
@@ -22,7 +23,11 @@ export const PhilippVonSeldenecksSchriftenUeberDieSchlachtordnung = () => (
           weitere militärische Texte eingetragen. Auf den Blättern 87v–91r
           stehen die Ordnung und die Eide der Eidgenossen, auf den Blättern
           91v–93v der gemeine Eid, den Fürsten, Herren und Städte ihre Knechte
-          schwören lassen, auf den Blättern 94r–96r eine Ordnung der Fußknechte
+          schwören lassen (beide{' '}
+          <Link href="/deutsche-militaerordnungen#ordnung-und-eide-der-eidgenossen">
+            oben
+          </Link>{' '}
+          wiedergegeben), auf den Blättern 94r–96r eine Ordnung der Fußknechte
           zu einer Feldschlacht mit drei Skizzen und auf den Blättern 101r–116r
           ein Brief Philipps von Seldeneck an seinen Sohn Friedrich darüber, wie
           man ein Heer im Feld ordnet. Die Blätter 96v–100v und 116v–122v

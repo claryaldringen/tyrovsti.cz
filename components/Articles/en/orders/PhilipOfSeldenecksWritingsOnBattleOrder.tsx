@@ -1,5 +1,6 @@
 import { Col, Row } from 'reactstrap'
 import React from 'react'
+import Link from 'next/link'
 import { Cit } from '../../../Citation'
 import { Qt } from '../../../Quote/Qt'
 import { ImageWithTitle } from '../../../ImageWithTitle/ImageWithTitle'
@@ -20,11 +21,15 @@ export const PhilipOfSeldenecksWritingsOnBattleOrder = () => (
           After Seldeneck’s wagon order, further military texts were entered in
           the codex Cod. Durlach 18. Folios 87v–91r hold the order and oaths of
           the Swiss Confederates, folios 91v–93v the common oath that princes,
-          lords and cities have their soldiers swear, folios 94r–96r an order of
-          the foot soldiers for a field battle with three diagrams, and folios
-          101r–116r a letter from Philip of Seldeneck to his son Frederick on
-          how to organise an army in the field. Folios 96v–100v and 116v–122v
-          were left blank; from folio 123r follow the pictures to Vegetius.
+          lords and cities have their soldiers swear (both translated{' '}
+          <Link href="/german-military-orders-and-writings#order-and-oaths-of-the-swiss-confederates">
+            above
+          </Link>
+          ), folios 94r–96r an order of the foot soldiers for a field battle
+          with three diagrams, and folios 101r–116r a letter from Philip of
+          Seldeneck to his son Frederick on how to organise an army in the
+          field. Folios 96v–100v and 116v–122v were left blank; from folio 123r
+          follow the pictures to Vegetius.
           <Qt
             publication={PUBLICATIONS.DURLACH18}
             href="https://digital.blb-karlsruhe.de/blbhs/content/structure/1609781"

@@ -1,5 +1,6 @@
 import { Col, Row } from 'reactstrap'
 import React from 'react'
+import Link from 'next/link'
 import { Cit } from '../../../Citation'
 import { Qt } from '../../../Quote/Qt'
 import { ImageWithTitle } from '../../../ImageWithTitle/ImageWithTitle'
@@ -15,11 +16,15 @@ export const FilipaSeldeneckaSpisyOSikovaniVojsk = () => (
           Za Seldeneckovým řádem vozovým jsou v kodexu Cod. Durlach 18 zapsány
           další vojenské texty. Na listech 87v–91r je řád a přísahy švýcarských
           spříseženců, na listech 91v–93v obecná přísaha, kterou knížata, páni a
-          města dávají přísahat svým pacholkům, na listech 94r–96r řád pěších
-          pacholků k polní bitvě se třemi nákresy a na listech 101r–116r list
-          Filipa ze Seldenecku synovi Fridrichovi o tom, jak uspořádat vojsko v
-          poli. Listy 96v–100v a 116v–122v zůstaly prázdné, od listu 123r
-          následují obrázky k Vegetiovi.
+          města dávají přísahat svým pacholkům (obojí přeloženo{' '}
+          <Link href="/nemecke-vojenske-rady-a-spisy#rad-a-prisahy-svycarskych-sprisezencu">
+            výše
+          </Link>
+          ), na listech 94r–96r řád pěších pacholků k polní bitvě se třemi
+          nákresy a na listech 101r–116r list Filipa ze Seldenecku synovi
+          Fridrichovi o tom, jak uspořádat vojsko v poli. Listy 96v–100v a
+          116v–122v zůstaly prázdné, od listu 123r následují obrázky k
+          Vegetiovi.
           <Qt
             publication={PUBLICATIONS.DURLACH18}
             href="https://digital.blb-karlsruhe.de/blbhs/content/structure/1609781"
