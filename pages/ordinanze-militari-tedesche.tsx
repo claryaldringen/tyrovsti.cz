@@ -18,7 +18,7 @@ import { OrdinanzaCarriCavalieriTedeschi } from '../components/Articles/it/ordin
 import { OrdinanzaCarriFrancoforte } from '../components/Articles/it/ordinanze/OrdinanzaCarriFrancoforte'
 import { OrdinanzaCarriNorimberga } from '../components/Articles/it/ordinanze/OrdinanzaCarriNorimberga'
 import { IstruzioneDifesaCarri } from '../components/Articles/it/ordinanze/IstruzioneDifesaCarri'
-import { IstruzioneFormazioneCarri } from '../components/Articles/it/ordinanze/IstruzioneFormazioneCarri'
+import { PianoMobilitazioneElettoreAlbrecht1477 } from '../components/Articles/it/ordinanze/PianoMobilitazioneElettoreAlbrecht1477'
 import { OrdinanzaDelMargravioAlbrecht } from '../components/Articles/it/ordinanze/OrdinanzaDelMargravioAlbrecht'
 import { VegezioSulForteDeiCarriCgm356 } from '../components/Articles/it/ordinanze/VegezioSulForteDeiCarriCgm356'
 import { OrdinanzaCarriSeldeneck } from '../components/Articles/it/ordinanze/OrdinanzaCarriSeldeneck'
@@ -55,7 +55,7 @@ const Page = () => {
             <OrdinanzaCarriFrancoforte />
             <OrdinanzaCarriNorimberga />
             <IstruzioneDifesaCarri />
-            <IstruzioneFormazioneCarri />
+            <PianoMobilitazioneElettoreAlbrecht1477 />
             <OrdinanzaDelMargravioAlbrecht />
             <OrdinanzaCarriSeldeneck />
             <VegezioSulForteDeiCarriCgm356 />

@@ -18,7 +18,7 @@ import { WagonOrderOfGermanKnights } from '../components/Articles/en/orders/Wago
 import { FrankfurtWagonOrder } from '../components/Articles/en/orders/FrankfurtWagonOrder'
 import { NurembergWagonOrder } from '../components/Articles/en/orders/NurembergWagonOrder'
 import { MargravesInstructionOnDefendingTheWagonFort } from '../components/Articles/en/orders/MargravesInstructionOnDefendingTheWagonFort'
-import { MargravesInstructionOnWagonFormation } from '../components/Articles/en/orders/MargravesInstructionOnWagonFormation'
+import { ElectorAlbrechtsMobilisationPlan1477 } from '../components/Articles/en/orders/ElectorAlbrechtsMobilisationPlan1477'
 import { MargraveAlbrechtsOrder } from '../components/Articles/en/orders/MargraveAlbrechtsOrder'
 import { VegetiusOnTheWagonFortCgm356 } from '../components/Articles/en/orders/VegetiusOnTheWagonFortCgm356'
 import { PhilipOfSeldenecksWagonOrder } from '../components/Articles/en/orders/PhilipOfSeldenecksWagonOrder'
@@ -55,7 +55,7 @@ const Page = () => {
             <FrankfurtWagonOrder />
             <NurembergWagonOrder />
             <MargravesInstructionOnDefendingTheWagonFort />
-            <MargravesInstructionOnWagonFormation />
+            <ElectorAlbrechtsMobilisationPlan1477 />
             <MargraveAlbrechtsOrder />
             <PhilipOfSeldenecksWagonOrder />
             <VegetiusOnTheWagonFortCgm356 />

@@ -18,7 +18,7 @@ import { WagenordnungDerDeutschenRitter } from '../components/Articles/de/ordnun
 import { FrankfurterWagenordnung } from '../components/Articles/de/ordnungen/FrankfurterWagenordnung'
 import { NuernbergerWagenordnung } from '../components/Articles/de/ordnungen/NuernbergerWagenordnung'
 import { InstruktionVerteidigung } from '../components/Articles/de/ordnungen/InstruktionVerteidigung'
-import { InstruktionWagenaufstellung } from '../components/Articles/de/ordnungen/InstruktionWagenaufstellung'
+import { MobilmachungsplanKurfuerstAlbrecht1477 } from '../components/Articles/de/ordnungen/MobilmachungsplanKurfuerstAlbrecht1477'
 import { OrdnungDesMarkgrafenAlbrecht } from '../components/Articles/de/ordnungen/OrdnungDesMarkgrafenAlbrecht'
 import { VegetiusUeberDieWagenburgCgm356 } from '../components/Articles/de/ordnungen/VegetiusUeberDieWagenburgCgm356'
 import { PhilippVonSeldeneckWagenordnung } from '../components/Articles/de/ordnungen/PhilippVonSeldeneckWagenordnung'
@@ -55,7 +55,7 @@ const Page = () => {
             <FrankfurterWagenordnung />
             <NuernbergerWagenordnung />
             <InstruktionVerteidigung />
-            <InstruktionWagenaufstellung />
+            <MobilmachungsplanKurfuerstAlbrecht1477 />
             <OrdnungDesMarkgrafenAlbrecht />
             <PhilippVonSeldeneckWagenordnung />
             <VegetiusUeberDieWagenburgCgm356 />

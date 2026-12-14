@@ -13,7 +13,7 @@ import { RadVozovyRytiruNemeckych } from '../components/Articles/cz/rady/RadVozo
 import { VozovyRadFrankfurtsky } from '../components/Articles/cz/rady/VozovyRadFrankfurtsky'
 import { NorimberskyRadVozovy } from '../components/Articles/cz/rady/NorimberskyRadVozovy'
 import { InstrukceMarkrabiAlbrechtaOHajeniVozovehoSiku } from '../components/Articles/cz/rady/InstrukceMarkrabiAlbrechtaOHajeniVozovehoSiku'
-import { InstrukceMarkrabiAlbrechtaOSikovaniVozu } from '../components/Articles/cz/rady/InstrukceMarkrabiAlbrechtaOSikovaniVozu'
+import { MobilizacniPlanKurfirstaAlbrechta1477 } from '../components/Articles/cz/rady/MobilizacniPlanKurfirstaAlbrechta1477'
 import { RadMarkrabiAlbrechta } from '../components/Articles/cz/rady/RadMarkrabiAlbrechta'
 import { VegetiusOVozoveHradbeCgm356 } from '../components/Articles/cz/rady/VegetiusOVozoveHradbeCgm356'
 import { FilipaSeldeneckaRadVozovy } from '../components/Articles/cz/rady/FilipaSeldeneckaRadVozovy'
@@ -55,7 +55,7 @@ const Page = () => {
             <VozovyRadFrankfurtsky />
             <NorimberskyRadVozovy />
             <InstrukceMarkrabiAlbrechtaOHajeniVozovehoSiku />
-            <InstrukceMarkrabiAlbrechtaOSikovaniVozu />
+            <MobilizacniPlanKurfirstaAlbrechta1477 />
             <RadMarkrabiAlbrechta />
             <FilipaSeldeneckaRadVozovy />
             <VegetiusOVozoveHradbeCgm356 />
