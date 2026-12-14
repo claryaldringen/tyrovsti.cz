@@ -355,7 +355,7 @@ export const VaclavVlcekOfCenovHandbook = () => (
           them. Each troop is to have one elder to lead it, and in that
           50-member formation there are to be two (cavalry) shooters on each
           side, two (cavalry) spearmen at the top, three behind them and then
-          have them follow them on all fours.
+          have them follow them in fours.
         </p>
         <p>
           Two hundred horsemen are to be set up in this way: 100 horsemen are to
@@ -376,11 +376,12 @@ export const VaclavVlcekOfCenovHandbook = () => (
         </p>
         <p>
           Four hundred horsemen are to be set up in this way: a party of 50
-          horsemen on one side - 3 at the top, 4 behind them, and on the other,
-          in a formation of four. In the second section, one hundred horsemen -
-          five at the top, six behind them, and six in a line. Let there be 250
-          horses in the main army - 5 at the top, 6 behind them, and then let
-          them go in the lines of eight.
+          horsemen on one side - 3 at the top, 4 behind them, and then in a
+          formation of four. In the second section, one hundred horsemen - five
+          at the top, six behind them, and six in a line. Let there be 250
+          horses in the main army - 5 at the top, 6 behind them, 7 behind those,
+          and then let them go in the lines of eight. And let each troop be led
+          by one.
         </p>
         <p>
           Five hundred horsemen are to be set up in this way: on both sides a
@@ -391,14 +392,14 @@ export const VaclavVlcekOfCenovHandbook = () => (
         <p>
           Six hundred horsemen are to be set up in this way: 100 riders in
           sections on each side - 5 at the top, 6 behind them, and then 7 in a
-          line. 400 horsemen in line, 7 at the top, 9 behind them, and then in
-          the lines of 11.
+          line. 400 horsemen in the main army, 7 at the top, 9 behind them, and
+          then in the lines of 11.
         </p>
         <p>
-          Seven hundred horsemen are to be set up in this way: 125 riders in the
-          two extreme sections, 5 at the top, 6 behind them, and then 7 in a
-          row. 450 horsemen in the main army, 7 at the top, 9 behind them, and
-          then let them go in formation 11 in line.
+          Seven hundred horsemen are to be set up in this way: 125 riders in
+          each of the two extreme sections, 5 at the top, 6 behind them, and
+          then 7 in a row. 450 horsemen in the main army, 7 at the top, 9 behind
+          them, and then let them go in formation 11 in line.
         </p>
         <p>
           Eight hundred horsemen are to be set up in this way: two outermost
@@ -417,19 +418,17 @@ export const VaclavVlcekOfCenovHandbook = () => (
           Thousand of riders you should array in this way: 150 in one extreme
           section and 200 in the other extreme section and 650 in the main army.
           On one of the files at the sides 5 at the top, 6 behind them and then
-          let them go in in lines of 7. In the second files on the sides - 7 on
-          the top and then let them go in lines of 9. 650 in the main army, 10
-          at the top, 11 behind them, and then let them go in the lines of 14.
-          Let two lead the army, and let one lead each of the side troops.
+          let them go in lines of 7. In the second files on the sides - 7 on the
+          top and then let them go in lines of 9. 650 in the main army, 10 at
+          the top, 11 behind them, and then let them go in the lines of 14. Let
+          two lead the army, and let one lead each of the side troops.
         </p>
         <p>
-          A thousand of riders you should array in this way: 150 in one extreme
-          section and 200 in the other extreme section and 650 in the main army.
-          On one of the files at the sides 5 at the top, 6 behind them and then
-          let them go in in lines of 7. In the second files on the sides - 7 on
-          the top and then let them go in lines of 9. 650 in the main army, 10
-          at the top, 11 behind them, and then let them go in the lines of 14.
-          Let two lead the army, and let one lead each of the side troops.
+          Fifteen hundred horsemen are to be arrayed in this way: two extreme
+          sections of 250 riders each, 7 at the top, and then 9 behind them in
+          the lines. A thousand riders in the main army, 11 at the top, 13
+          behind them, and then let them go in the lines of 15. Let two lead the
+          army, and let one lead each of the side troops.
         </p>
         <p>
           Two thousand horsemen are to be arrayed in this way: two troops of 400
@@ -441,7 +440,7 @@ export const VaclavVlcekOfCenovHandbook = () => (
         <p>
           Three thousand horsemen are to be arrayed in this way: two squads on
           the sides of 500 horsemen, 9 at the front, 10 behind them, and then 12
-          in the lines. There are 1000 riders in the main army, 18 at the top,
+          in the lines. There are 2000 riders in the main army, 18 at the top,
           20 behind them, and then in formation of the lines of 22.
         </p>
         <p>
@@ -525,10 +524,11 @@ export const VaclavVlcekOfCenovHandbook = () => (
           put the skirmisher&apos;s banner. Where are three thousand riders, put
           the banner of the bosnian king. In the one, where are two thousand,
           put a banner of some principality. And in the one, where is fifteen
-          hundred riders, put the banner of the lord, who will start the battle.
-          And in the troup, which has thousand horses, put the banner of some
-          hauptmann, and let him go right after the skirmishers. Who will be in
-          command, should have some banner recognizable by the skirmishers.
+          hundred riders, put the banner of some lord, who will start the
+          battle. And in the troup, which has a thousand horses in the vanguard,
+          put the banner of some hauptmann, and let him go right after the
+          skirmishers. Who will be in command, should have some banner
+          recognizable by the skirmishers.
         </p>
         <p>
           If the king wishes to be in the main troop, he should be in front of
