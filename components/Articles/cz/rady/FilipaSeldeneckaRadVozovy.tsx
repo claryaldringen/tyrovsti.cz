@@ -1,5 +1,6 @@
 import { Col, Row } from 'reactstrap'
 import React from 'react'
+import Link from 'next/link'
 import { Qt } from '../../../Quote/Qt'
 import { PUBLICATIONS } from '../../../../shared/constants'
 
@@ -20,10 +21,14 @@ export const FilipaSeldeneckaRadVozovy = () => (
           87r na něj navazuje přídavek o 7 odstavcích{' '}
           <i>Wie du mit wenig wägen ein wagenburg machen sollt</i>, určený pro
           malé poměry. Na další listy byly vepsány různé stati o šikování vojsk
-          a o vojenství vůbec, určené Seldeneckovým synům. Z poznámek na listech
-          111b a 115b vyplývá, že je pisatel pořizoval již jako stařec, který
-          vzpomíná na války v Čechách, Polsku a Prusku jako na události svého
-          mládí.
+          a o vojenství vůbec, určené Seldeneckovým synům. Řád pěších a list
+          synovi Fridrichovi jsou přeloženy{' '}
+          <Link href="/nemecke-vojenske-rady-a-spisy#filipa-seldenecka-spisy-o-sikovani-vojsk">
+            níže
+          </Link>
+          . Z poznámek na listech 111b a 115b vyplývá, že je pisatel pořizoval
+          již jako stařec, který vzpomíná na války v Čechách, Polsku a Prusku
+          jako na události svého mládí.
           <Qt
             publication={PUBLICATIONS.TOMAN}
             href="https://kramerius5.nkp.cz/view/uuid:0723c370-14ea-11dd-959f-000d606f5dc6?page=uuid:93623095-6ff0-44b0-b4cd-e22e76c52925"

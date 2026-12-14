@@ -17,6 +17,7 @@ import { MobilizacniPlanKurfirstaAlbrechta1477 } from '../components/Articles/cz
 import { RadMarkrabiAlbrechta } from '../components/Articles/cz/rady/RadMarkrabiAlbrechta'
 import { VegetiusOVozoveHradbeCgm356 } from '../components/Articles/cz/rady/VegetiusOVozoveHradbeCgm356'
 import { FilipaSeldeneckaRadVozovy } from '../components/Articles/cz/rady/FilipaSeldeneckaRadVozovy'
+import { FilipaSeldeneckaSpisyOSikovaniVojsk } from '../components/Articles/cz/rady/FilipaSeldeneckaSpisyOSikovaniVojsk'
 import { HeadExtended } from '../components/HeadExtended'
 import { ImageWithTitle } from '../components/ImageWithTitle/ImageWithTitle'
 import { Payment } from '../components/Payment'
@@ -58,6 +59,7 @@ const Page = () => {
             <MobilizacniPlanKurfirstaAlbrechta1477 />
             <RadMarkrabiAlbrechta />
             <FilipaSeldeneckaRadVozovy />
+            <FilipaSeldeneckaSpisyOSikovaniVojsk />
             <VegetiusOVozoveHradbeCgm356 />
             <Sources />
             <Payment />

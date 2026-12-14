@@ -1,5 +1,6 @@
 import { Col, Row } from 'reactstrap'
 import React from 'react'
+import Link from 'next/link'
 import { Qt } from '../../../Quote/Qt'
 import { PUBLICATIONS } from '../../../../shared/constants'
 
@@ -23,9 +24,14 @@ export const PhilipOfSeldenecksWagonOrder = () => (
           <i>Wie du mit wenig wägen ein wagenburg machen sollt</i>, intended for
           smaller circumstances. Various treatises on army formation and
           military matters in general, intended for Seldeneck&apos;s sons, were
-          written on further folios. Notes on folios 111b and 115b show that the
-          writer made them as an old man who recalled the wars in Bohemia,
-          Poland and Prussia as events of his youth.
+          written on further folios. The order of the foot soldiers and the
+          letter to his son Frederick are translated{' '}
+          <Link href="/german-military-orders-and-writings#philip-of-seldenecks-writings-on-battle-order">
+            below
+          </Link>
+          . Notes on folios 111b and 115b show that the writer made them as an
+          old man who recalled the wars in Bohemia, Poland and Prussia as events
+          of his youth.
           <Qt
             publication={PUBLICATIONS.TOMAN}
             href="https://kramerius5.nkp.cz/view/uuid:0723c370-14ea-11dd-959f-000d606f5dc6?page=uuid:93623095-6ff0-44b0-b4cd-e22e76c52925"

@@ -1,5 +1,6 @@
 import { Col, Row } from 'reactstrap'
 import React from 'react'
+import Link from 'next/link'
 import { Qt } from '../../../Quote/Qt'
 import { PUBLICATIONS } from '../../../../shared/constants'
 
@@ -25,10 +26,15 @@ export const OrdinanzaCarriSeldeneck = () => (
           <i>Wie du mit wenig wägen ein wagenburg machen sollt</i>, destinato a
           circostanze più modeste. Sui fogli successivi furono trascritti vari
           trattati sulla formazione dell&apos;esercito e sulle questioni
-          militari in generale, destinati ai figli di Seldeneck. Dalle
-          annotazioni sui fogli 111b e 115b risulta che chi le scrisse era ormai
-          anziano e ricordava le guerre in Boemia, Polonia e Prussia come eventi
-          della propria giovinezza.
+          militari in generale, destinati ai figli di Seldeneck.
+          L&apos;ordinanza dei fanti e la lettera al figlio Federico sono
+          tradotte{' '}
+          <Link href="/ordinanze-militari-tedesche#scritti-di-seldeneck-sull-ordinamento-delle-truppe">
+            più avanti
+          </Link>
+          . Dalle annotazioni sui fogli 111b e 115b risulta che chi le scrisse
+          era ormai anziano e ricordava le guerre in Boemia, Polonia e Prussia
+          come eventi della propria giovinezza.
           <Qt
             publication={PUBLICATIONS.TOMAN}
             href="https://kramerius5.nkp.cz/view/uuid:0723c370-14ea-11dd-959f-000d606f5dc6?page=uuid:93623095-6ff0-44b0-b4cd-e22e76c52925"

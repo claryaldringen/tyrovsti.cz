@@ -945,6 +945,13 @@ export const PUBLICATIONS: Record<string, Publication> = {
     year: undefined,
     href: 'https://digital.blb-karlsruhe.de/id/1609781',
   },
+  NEUBAUER1963: {
+    name: 'Das Kriegsbuch des Philipp von Seldeneck vom Ausgang des 15. Jahrhunderts. Untersuchung und kritische Herausgabe des Textes der Karlsruher Handschrift',
+    author: 'Kurt Neubauer',
+    city: 'Heidelberg',
+    year: 1963,
+    href: 'https://ds.ub.uni-bielefeld.de/viewer/metadata/1037994/1/',
+  },
   FRAKNOI1895: {
     name: 'Mátyás király levelei. Külügyi osztály. II. kötet (1480–1490)',
     author: 'Vilmos Fraknói (ed.)',

@@ -22,6 +22,7 @@ import { PianoMobilitazioneElettoreAlbrecht1477 } from '../components/Articles/i
 import { OrdinanzaDelMargravioAlbrecht } from '../components/Articles/it/ordinanze/OrdinanzaDelMargravioAlbrecht'
 import { VegezioSulForteDeiCarriCgm356 } from '../components/Articles/it/ordinanze/VegezioSulForteDeiCarriCgm356'
 import { OrdinanzaCarriSeldeneck } from '../components/Articles/it/ordinanze/OrdinanzaCarriSeldeneck'
+import { ScrittiDiSeldeneckSullOrdinamentoDelleTruppe } from '../components/Articles/it/ordinanze/ScrittiDiSeldeneckSullOrdinamentoDelleTruppe'
 
 const Page = () => {
   return (
@@ -58,6 +59,7 @@ const Page = () => {
             <PianoMobilitazioneElettoreAlbrecht1477 />
             <OrdinanzaDelMargravioAlbrecht />
             <OrdinanzaCarriSeldeneck />
+            <ScrittiDiSeldeneckSullOrdinamentoDelleTruppe />
             <VegezioSulForteDeiCarriCgm356 />
             <Sources />
             <Payment />

@@ -1,5 +1,6 @@
 import { Col, Row } from 'reactstrap'
 import React from 'react'
+import Link from 'next/link'
 import { Qt } from '../../../Quote/Qt'
 import { PUBLICATIONS } from '../../../../shared/constants'
 
@@ -26,7 +27,12 @@ export const PhilippVonSeldeneckWagenordnung = () => (
           kleinere Verhältnisse bestimmt ist. Auf weiteren Blättern wurden
           verschiedene Abhandlungen über die Heeresaufstellung und das
           Militärwesen im Allgemeinen eingetragen, die für Seldenecks Söhne
-          bestimmt waren. Aus Anmerkungen auf den Blättern 111b und 115b geht
+          bestimmt waren. Die Ordnung der Fußknechte und der Brief an den Sohn
+          Friedrich sind{' '}
+          <Link href="/deutsche-militaerordnungen#philipp-von-seldenecks-schriften-ueber-die-schlachtordnung">
+            unten
+          </Link>{' '}
+          wiedergegeben. Aus Anmerkungen auf den Blättern 111b und 115b geht
           hervor, dass der Schreiber sie als alter Mann verfasste, der sich an
           die Kriege in Böhmen, Polen und Preußen als Ereignisse seiner Jugend
           erinnerte.
