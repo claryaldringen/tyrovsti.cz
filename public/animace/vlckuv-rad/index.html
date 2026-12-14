@@ -67,8 +67,6 @@
   #vyvoj { font-size: 12.5px; font-style: italic; color: var(--sepie); margin: 0; }
   #citat { font-size: 13.5px; line-height: 1.3; margin: 2px 0 0; font-style: italic; }
   #citat::before { content: "„"; } #citat::after { content: "“"; }
-  #celkem { font-size: 14px; margin: 0; font-weight: 500; }
-  #celkem:empty { display: none; }
   #autori { font-size: 10.5px; color: var(--sepie); }
   #autori a { color: inherit; }
   #stav { font-size: 10.5px; color: var(--sepie); font-family: var(--pismo-data); font-variant-numeric: tabular-nums; }
@@ -110,7 +108,6 @@
   </div>
   <p id="vyvoj" hidden></p>
   <p id="citat"></p>
-  <p id="celkem"></p>
   <div id="autori">Krajina: <a href="https://play0ad.com/" target="_blank" rel="noopener">0 A.D.</a> © Wildfire Games, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a></div>
   <div id="stav"></div>
 </div>
@@ -367,7 +364,7 @@ elVolba.addEventListener("change", () => zvolSik(elVolba.value));
 function vypisSik() {
   document.getElementById("citat").textContent = sik.citat;
   elVolba.value = String(sik.pocet);
-  document.getElementById("celkem").innerHTML = sik.celkem ? sik.celkem(stavba, fmt) : "";   // situace: součty
+  // součty situace (sik.celkem) se neukazují – Martin 2026-12-14: v panelu jen citát pasáže z Vlčka
   // poznámky ke scénám (odhady, odchylky od pramene) zůstávají jen v kódu – Martin 2026-12-13: na stránce rušily
 }
 
