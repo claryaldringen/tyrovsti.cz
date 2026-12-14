@@ -480,7 +480,7 @@ export const MobilizacniPlanKurfirstaAlbrechta1477 = () => (
           X mužů, kteří mají být vypraveni, jak bude ukázáno dále.
         </p>
         <p>
-          Dále 2000 koní tam, mimo frontu a mimo ty, které přivedeme my, jak
+          Dále 2000 koní tam, mimo přátele a mimo ty, které přivedeme my, jak
           také následuje.
         </p>
         <p>
@@ -573,7 +573,7 @@ export const MobilizacniPlanKurfirstaAlbrechta1477 = () => (
           mužů, tedy tisíc vozových pacholků, tisíc kopáčů, kteří kopají zeminu
           pro opevnění a potřebu vojska a dobytí zámku a 8000 dobře vyzbrojených
           trabantů; to je rozdělení do desítek, které patří ke každému vozu a ti
-          zůstanou z poloviny na voze a z poloviny na místě.
+          zůstanou z poloviny u vozů a z poloviny na placu.
         </p>
       </Col>
     </Row>
@@ -623,16 +623,16 @@ export const MobilizacniPlanKurfirstaAlbrechta1477 = () => (
           plátnem.
         </p>
         <p>
-          Mezi tisíci vozy musí být 400 vozů, které slouží k nejkrajnějšímu
-          konci, který se musí uzavřít; každý musí mít jedno prkno, které v
+          Mezi tisíci vozy musí být 400 vozů, které slouží pro nejkrajnější
+          řadu, kterou je třeba uzavřít; každý musí mít jedno prkno, které v
           případě nutnosti zavěsí na vnější stranu vozové hradby, které se
           zavěsí úplně nahoru na štafle a musí sahat dolů až do poloviny kola a
-          dole u dvou vozů mezi dvěma koly zavěšené prkno. Také těchto 400 vozů
-          musí mít řetězy, aby se společně svázaly. A ostatních 600 vozů musí
-          mít provaz, aby se zavřely jako jiné vozy, a všechny musí být podle
-          vzoru, který jsme nechali v Berlíně. Je také třeba mít asi sto
-          kamenných děl a tarasnic, velkých i malých, které lze použít před
-          hrady, a část také ve vozové hradbě.
+          dole na voze mezi koly zavěšené prkno. Také těchto 400 vozů musí mít
+          řetězy, aby se společně svázaly. A ostatních 600 vozů musí mít provaz,
+          aby se zavřely jako jiné vozy, a všechny musí být podle vzoru, který
+          jsme nechali v Berlíně. Je také třeba mít asi sto kamenných děl a
+          tarasnic, velkých i malých, které lze použít před hrady, a část také
+          ve vozové hradbě.
         </p>
         <p>
           Dále sto hákovnic, které jsou také potřeba k použití ve vojsku a před
@@ -1206,15 +1206,16 @@ export const MobilizacniPlanKurfirstaAlbrechta1477 = () => (
       <Col md={6}>
         <h5>Vozová hradba</h5>
         <p>
-          E.G. táhne s velkou vozovou hradbou a postaví stráž nejspíš dopředu,
-          dozadu a před vozovou hradbu a zůstane s veškerým lidem uprostřed
-          vedle vozové hradby, aby mohli přijít na pomoc, když budou napadeni
-          zepředu nebo zezadu, neboť jsem z toho už dříve viděl škodu a hanbu.
-          Jedna vozová hradba nemůže jet na všech místech přes vodu, příkop,
-          údolí, hory a lesy ve IV řadách, jak se patří, a jde-li ve dvou
-          řadách, musí se tedy roztáhnout do délky, proto se může občas vzadu
-          nebo vpředu odklonit jedno kolo, obzvláště (když) jak jsem slyšel, měl
-          E.F.G v poli přes tisíc vojenských vozů, bez vozů s proviantem.
+          E.G. táhne s velkou vozovou hradbou a postaví stráž velmi dobře
+          vpředu, vzadu i před vozovou hradbou a zůstane s veškerým lidem
+          uprostřed vedle vozové hradby, aby mohli přijít na pomoc, když budou
+          napadeni zepředu nebo zezadu, neboť jsem z toho už dříve viděl škodu a
+          hanbu. Jedna vozová hradba nemůže jet na všech místech přes vodu,
+          příkop, údolí, hory a lesy ve IV řadách, jak se patří, a jde-li ve
+          dvou řadách, musí se tedy roztáhnout do délky, proto se může občas
+          vzadu nebo vpředu odklonit jedno kolo, obzvláště (když) jak jsem
+          slyšel, měl E.F.G v poli přes tisíc vojenských vozů, bez vozů s
+          proviantem.
           <Qt
             publication={PUBLICATIONS.TOMAN}
             href="https://kramerius5.nkp.cz/view/uuid:0723c370-14ea-11dd-959f-000d606f5dc6?page=uuid:1a5fff7e-12a4-4ef8-9374-71fcfbdf16cd"

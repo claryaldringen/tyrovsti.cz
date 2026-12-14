@@ -523,7 +523,7 @@ export const PianoMobilitazioneElettoreAlbrecht1477 = () => (
           come sarà indicato più avanti.
         </p>
         <p>
-          Inoltre 2000 cavalli là, fuori dal fronte e oltre a quelli che
+          Inoltre 2000 cavalli là, oltre agli amici e oltre a quelli che
           porteremo noi, come segue.
         </p>
         <p>

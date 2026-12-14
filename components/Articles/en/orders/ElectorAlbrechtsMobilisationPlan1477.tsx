@@ -501,7 +501,7 @@ export const ElectorAlbrechtsMobilisationPlan1477 = () => (
           be shown below.
         </p>
         <p>
-          Also 2,000 horses there, outside the front and besides those whom we
+          Also 2,000 horses there, besides the friends and besides those whom we
           bring, as also follows.
         </p>
         <p>
