@@ -4,8 +4,8 @@
   "packageManager": "yarn@4.18.0",
   "private": true,
   "scripts": {
-    "dev": "next dev -p 3005",
-    "build": "next build",
+    "dev": "node scripts/og-sceny.mjs && next dev -p 3005",
+    "build": "node scripts/og-sceny.mjs && next build",
     "postbuild": "next-sitemap",
     "start": "next start",
     "lint": "eslint ."

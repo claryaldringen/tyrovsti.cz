@@ -44,3 +44,6 @@ yarn-error.log*
 
 # vercel
 .vercel
+
+# stránky scén Vlčkova řádu pro sociální sítě – vyrábí je scripts/og-sceny.mjs při buildu
+/public/animace/vlckuv-rad/sceny/

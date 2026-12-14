@@ -1,3 +1,28 @@
+/* eslint-disable @typescript-eslint/no-var-requires -- next.config.js je CommonJS */
+const fs = require('fs')
+const path = require('path')
+/* eslint-enable @typescript-eslint/no-var-requires */
+
+// Náhledy scén Vlčkova řádu pro sociální sítě: scripts/og-sceny.mjs (spouští ho build i dev) vyrobí pro každou scénu
+// public/animace/vlckuv-rad/sceny/<klíč>.html s og tagy té scény. Přepis bere klíče z těch souborů, takže neznámý
+// klíč nepřepíše a spadne na běžný index.html.
+function hodnotaScen(skupina) {
+  const adr = path.join(__dirname, 'public/animace/vlckuv-rad/sceny')
+  const klice = fs.existsSync(adr)
+    ? fs
+        .readdirSync(adr)
+        .filter((f) => /^[a-z0-9]+\.html$/.test(f))
+        .map((f) => f.slice(0, -'.html'.length))
+    : []
+  if (!klice.length) {
+    throw new Error(
+      'Chybí stránky scén v public/animace/vlckuv-rad/sceny – spusť node scripts/og-sceny.mjs (dělá to yarn build i yarn dev).'
+    )
+  }
+  // ^…$ výslovně: Next je přidává sám, Vercel nemusí
+  return `^(?<${skupina}>${klice.join('|')})$`
+}
+
 module.exports = {
   poweredByHeader: false,
 
@@ -40,6 +65,19 @@ module.exports = {
       {
         source: '/animace/heerzug',
         destination: '/animace/heerzug/index.html',
+      },
+      // scéna Vlčkova řádu (?scena=<klíč>, staré odkazy ?jezdcu=<klíč>): kopie index.html s og tagy té scény,
+      // adresa v prohlížeči zůstává, stránka si scénu vybere sama
+      {
+        source: '/animace/vlckuv-rad',
+        has: [{ type: 'query', key: 'scena', value: hodnotaScen('scena') }],
+        destination: '/animace/vlckuv-rad/sceny/:scena.html',
+      },
+      {
+        source: '/animace/vlckuv-rad',
+        has: [{ type: 'query', key: 'jezdcu', value: hodnotaScen('jezdcu') }],
+        missing: [{ type: 'query', key: 'scena' }],
+        destination: '/animace/vlckuv-rad/sceny/:jezdcu.html',
       },
       {
         source: '/animace/vlckuv-rad',
