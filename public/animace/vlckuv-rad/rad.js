@@ -6,6 +6,7 @@
 // Špice voje je v x = 0, voj je uprostřed (z = 0), stracence po jeho stranách.
 
 import { rng, nahodnaSrst, PALETA_KABAT, PALETA_NOHAVICE, NEPREBARVOVAT, RYCHLOST, Pochod } from "../vlckuv-heerzug/vojsko.js";
+import { CESKY } from "./texty.js";
 
 export { RYCHLOST, Pochod, NEPREBARVOVAT };
 
@@ -198,6 +199,18 @@ export function obarviKorouhve(jednotky) {
 export const KOROUHEV_KRATCE = { 1000: "hejtman", 1500: "pán, začíná bitvu", 2000: "knížectví", 3000: "bosenský král", 4000: "hončí",
   5000: "slezská", 6000: "moravská", 7000: "česká", 8000: "uherská – valný hauf" };
 
+// štítky šiků ve 3D (stránka, když scéna nemá vlastní popisky): vybraný šik ve vojsku – jeho oddíly; Všechny haufy –
+// štítek na hauf nad špicí voje (u 100 haufce) s korouhví. Pořadí = přednost při překrývání.
+export function popiskySiku(sik, stavba, fmt, tr = CESKY) {
+  if (sik.vse) {
+    return stavba.haufy.map((q) => {
+      const v = stavba.oddily.find((o) => o.hauf === q.pocet && (o.jm === "voj" || o.jm === "haufec")), k = KOROUHEV_KRATCE[q.pocet];
+      return { html: `<b>${fmt(q.pocet)}</b>${k ? ` · ${tr(k)}` : ""}`, x: v.x0 + 1, z: (v.z0 + v.z1) / 2 };
+    });
+  }
+  return stavba.oddily.filter((o) => o.hauf === sik.pocet).map((o) => ({ html: popisekOddilu(o, fmt, tr), x: o.x0 + 1, z: (o.z0 + o.z1) / 2 }));
+}
+
 export const VYCHOZI = 200;
 export const sikPro = (pocet) => (pocet === VSE ? VSECHNY : pocet === VOZY ? NAPRAVENI : null) || SIKY.find((s) => s.pocet === Number(pocet)) || SIKY.find((s) => s.pocet === VYCHOZI);
 
@@ -211,8 +224,10 @@ export function radyOddilu(pocet, rady, pak) {
 }
 // čeština: 1 vůdce, 2–4 vůdci, 5 a víc vůdců
 export const vudcu = (n) => `${n} ${n === 1 ? "vůdce" : n >= 2 && n <= 4 ? "vůdci" : "vůdců"}`;
-// popis tvaru oddílu: „5 · 6 · po 7“
-export const tvar = (o) => [...o.rady, `po ${o.pak}`].join(" · ");
+// popis tvaru oddílu: „5 · 6 · po 7“ (tr: překladač z texty.js)
+export const tvar = (o, tr = CESKY) => [...o.rady, tr("po {0}", o.pak)].join(" · ");
+// štítek oddílu šiku ve 3D: „<b>voj</b> 140 · 3 · 5 · 6 · po 7“, honci a posilci „· rozptýleně“, „· v chumlu“
+export const popisekOddilu = (o, fmt, tr = CESKY) => `<b>${tr(o.jm)}</b> ${fmt(o.pocet)} · ${o.rady ? tvar(o, tr) : tr(o.tvar)}`;
 // n bodů v elipse (poloosa a podél jízdy, b napříč, střed v 0, 0), žádné dva blíž než mx podél a zároveň mz napříč;
 // když se už nevejdou, elipsa se o 5 % zvětší; sousedy hledá v mřížce mx × mz
 export function volneBody(n, r, { a, b, mx, mz }) {
@@ -317,7 +332,7 @@ export function postavSik(sik, jezdci, seed = 1490) {
     // vůdci před špicí
     for (let v = 0; v < o.vudcu; v++) jezdec("vudce", o.jm, -2, xSpice + PRED_SPICI, zStred + (v - (o.vudcu - 1) / 2) * ROZ_VUDCU);
     const pul = ((sirka - 1) / 2) * roz + (o.strelcu ? 2.5 : 0);
-    oddily.push({ jm: o.jm, pocet: o.pocet, tvar: o.rady.length ? tvar(o) : `po ${o.pak}`,
+    oddily.push({ jm: o.jm, pocet: o.pocet, tvar: tvar(o), rady: o.rady, pak: o.pak,
       x0: xSpice + PRED_SPICI, x1: xSpice - (rady.length - 1) * rozRad, z0: zStred - pul, z1: zStred + pul });
     return pul;
   };

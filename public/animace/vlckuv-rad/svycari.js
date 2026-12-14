@@ -5,6 +5,7 @@ import { rng, PALETA_NOHAVICE } from "../vlckuv-heerzug/vojsko.js";
 import { sikPro, postavSik } from "./rad.js";
 import { jizda, nepratelsky, KABAT_NEPRITELE } from "./jizda.js";
 import { Scenar } from "./scenar.js";
+import { CESKY } from "./texty.js";
 
 const XN = 300;                                            // čelo nepřítele – odhad
 const SIKY = [[-40], [40]];                                // dva pěší šiky 20 × 20 – odhad
@@ -69,13 +70,13 @@ export const SVYCARI = {
     `<b>Nepřítel:</b> dva pěší šiky po 400 a ${fmt(JIZDNICH)} jízdných`,
     `<b>Vaše haufy:</b> dva po 1 000 jezdcích`,
   ],
-  popisky: (st) => {
+  popisky: (st, _fmt, tr = CESKY) => {
     const prvni = (jm) => st.kusy.find((k) => k.skupina === jm && (/^jezdec_|^pechota_/.test(k.typ)));
     return [
-      { html: "<b>pěší šiky</b> nepřítele", x: 0, z: 0, kus: prvni("sik1") },
-      { html: "<b>jízdní</b> nepřítele", x: 0, z: 0, kus: prvni("jizdni") },
-      { html: "<b>hauf</b> na jízdné", x: 0, z: 0, kus: prvni("haufA") },
-      { html: "<b>hauf</b> na pěší", x: 0, z: 0, kus: prvni("haufB") },
+      { html: tr("<b>pěší šiky</b> nepřítele"), x: 0, z: 0, kus: prvni("sik1") },
+      { html: tr("<b>jízdní</b> nepřítele"), x: 0, z: 0, kus: prvni("jizdni") },
+      { html: tr("<b>hauf</b> na jízdné"), x: 0, z: 0, kus: prvni("haufA") },
+      { html: tr("<b>hauf</b> na pěší"), x: 0, z: 0, kus: prvni("haufB") },
     ];
   },
 };

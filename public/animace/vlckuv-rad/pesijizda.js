@@ -7,6 +7,7 @@ import { jizda, obrysKusu } from "./jizda.js";
 import { stani } from "./pesi.js";
 import { postavSikPesich } from "./hrot.js";
 import { Scenar } from "./scenar.js";
+import { CESKY } from "./texty.js";
 
 export const MEZERA = 6;                // m mezi pěšími a jízdou – odhad
 const HAUF = { pocet: 650, rady: [10, 11], pak: 14 };   // voj u 1000 jezdců – odhad velikosti
@@ -76,10 +77,10 @@ export const PESI_U_JIZDY = {
   pohyb: stani("Pěší s obou stran haufu jízdy."),
   vypis: (st, fmt) => [`<b>Hauf jízdy:</b> ${fmt(jezdcu(st))} jezdců (10, 11, po 14)`,
     `<b>Pěší:</b> ${fmt(pesichKusu(st) / 2)} z každé strany, šik pro 500 ve výkladu 3a (hrot 45°)`, `<b>Celkem ${fmt(jezdcu(st))} jezdců a ${fmt(pesichKusu(st))} pěších</b>`],
-  popisky: (st, fmt) => [
-    { html: `<b>hauf jízdy</b> ${fmt(jezdcu(st))}`, x: st.hauf.x0 + 1, z: 0 },
-    { html: "<b>pěší</b> vlevo", x: 1, z: -st.dz },
-    { html: "<b>pěší</b> vpravo", x: 1, z: st.dz },
+  popisky: (st, fmt, tr = CESKY) => [
+    { html: tr("<b>hauf jízdy</b> {0}", fmt(jezdcu(st))), x: st.hauf.x0 + 1, z: 0 },
+    { html: tr("<b>pěší</b> vlevo"), x: 1, z: -st.dz },
+    { html: tr("<b>pěší</b> vpravo"), x: 1, z: st.dz },
   ],
 };
 
@@ -97,13 +98,13 @@ export const PESI_MEZI_JIZDOU = {
   vypis: (st, fmt) => [`<b>Haufy jízdy:</b> ${st.haufy.map((h) => fmt(h.pocet)).join(" + ")} jezdců, vlevo a vpravo`,
     `<b>Pěší uprostřed:</b> ${fmt(pesichKusu(st))}, šik pro 500 ve výkladu 3a (hrot 45°)`,
     `<b>Střelci na koních:</b> ${fmt(st.strelci.reduce((a, h) => a + h.pocet, 0))} ve dvou šicích před pěšími`],
-  popisky: (st, fmt) => {
+  popisky: (st, fmt, tr = CESKY) => {
     const prvni = (jm) => st.kusy.find((k) => k.skupina === jm);
     return [
-      { html: "<b>pěší</b> uprostřed", x: 1, z: 0, kus: prvni("pesi") },
-      { html: `<b>hauf</b> ${fmt(st.haufy[0].pocet)}`, x: 1, z: -st.dz, kus: prvni("jizdaL") },
-      { html: `<b>hauf</b> ${fmt(st.haufy[1].pocet)}`, x: 1, z: st.dz, kus: prvni("jizdaP") },
-      { html: "<b>střelci</b> na koních", x: 10, z: -st.hp / 2, kus: prvni("strelciL") },
+      { html: tr("<b>pěší</b> uprostřed"), x: 1, z: 0, kus: prvni("pesi") },
+      { html: tr("<b>hauf</b> {0}", fmt(st.haufy[0].pocet)), x: 1, z: -st.dz, kus: prvni("jizdaL") },
+      { html: tr("<b>hauf</b> {0}", fmt(st.haufy[1].pocet)), x: 1, z: st.dz, kus: prvni("jizdaP") },
+      { html: tr("<b>střelci</b> na koních"), x: 10, z: -st.hp / 2, kus: prvni("strelciL") },
     ];
   },
 };

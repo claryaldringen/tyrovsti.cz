@@ -6,6 +6,7 @@ import { rng, nahodnaSrst } from "../vlckuv-heerzug/vojsko.js";
 import { sikPro, postavSik } from "./rad.js";
 import { jizda, nepratelsky } from "./jizda.js";
 import { Scenar } from "./scenar.js";
+import { CESKY } from "./texty.js";
 
 const R = 15;
 const NA_VRCHU = 16, PRI_STRANI = 12;                     // vozů – odhad
@@ -92,12 +93,12 @@ export const VRCH = {
     `<b>Při stráni:</b> ${2 * PRI_STRANI} vozů a hauf 500`,
     `<b>Nepřítel:</b> ${fmt(NEPRATEL)} jezdců`,
   ],
-  popisky: (st) => {
+  popisky: (st, _fmt, tr = CESKY) => {
     const prvni = (jm) => st.kusy.find((k) => k.skupina === jm);
     return [
-      { html: "<b>krajní vozy</b> na vrchu", x: 0, z: 0, kus: prvni("krajni") },
-      { html: "<b>vojsko</b> při stráni", x: 0, z: 0, kus: prvni("vojsko") },
-      { html: "<b>nepřítel</b>", x: 0, z: 0, kus: st.kusy.find((k) => k.skupina === "nepritel" && /^jezdec_/.test(k.typ)) },
+      { html: tr("<b>krajní vozy</b> na vrchu"), x: 0, z: 0, kus: prvni("krajni") },
+      { html: tr("<b>vojsko</b> při stráni"), x: 0, z: 0, kus: prvni("vojsko") },
+      { html: tr("<b>nepřítel</b>"), x: 0, z: 0, kus: st.kusy.find((k) => k.skupina === "nepritel" && /^jezdec_/.test(k.typ)) },
     ];
   },
 };

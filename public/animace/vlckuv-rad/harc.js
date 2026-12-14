@@ -5,6 +5,7 @@ import { rng, nahodnaSrst } from "../vlckuv-heerzug/vojsko.js";
 import { sikPro, postavSik } from "./rad.js";
 import { jizda, nepratelsky } from "./jizda.js";
 import { Scenar } from "./scenar.js";
+import { CESKY } from "./texty.js";
 
 const HARCOVNIKU = 400, NEPRATEL = 600;                   // odhad
 const RADY = [{ z: -40, vozu: 30, druh: "delovy", posun: 0 }, { z: -28, vozu: 20, druh: "proutenny", posun: 5 },
@@ -69,12 +70,12 @@ export const HARC = {
     `<b>Nepřítel:</b> ${fmt(NEPRATEL)} jezdců`,
     `<b>Vozy:</b> ${st.jednotky.filter((j) => j.druh === "vuz").length} a hauf 500 na placu`,
   ],
-  popisky: (st) => {
+  popisky: (st, _fmt, tr = CESKY) => {
     const prvni = (jm) => st.kusy.find((k) => k.skupina === jm && /^jezdec_/.test(k.typ));
     return [
-      { html: "<b>harcovníci</b>", x: 0, z: 0, kus: prvni("harcovnici") },
-      { html: "<b>nepřítel</b>", x: 0, z: 0, kus: prvni("nepritel") },
-      { html: "<b>vozy</b> a haufy", x: 0, z: 0, kus: st.kusy.find((k) => k.skupina === "vozy") },
+      { html: tr("<b>harcovníci</b>"), x: 0, z: 0, kus: prvni("harcovnici") },
+      { html: tr("<b>nepřítel</b>"), x: 0, z: 0, kus: prvni("nepritel") },
+      { html: tr("<b>vozy</b> a haufy"), x: 0, z: 0, kus: st.kusy.find((k) => k.skupina === "vozy") },
     ];
   },
 };

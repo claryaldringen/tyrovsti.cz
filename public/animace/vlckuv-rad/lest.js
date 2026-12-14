@@ -6,6 +6,7 @@ import { rng } from "../vlckuv-heerzug/vojsko.js";
 import { sikPro, postavSik } from "./rad.js";
 import { jizda, nepratelsky } from "./jizda.js";
 import { Scenar } from "./scenar.js";
+import { CESKY } from "./texty.js";
 
 const XN = 380;                                     // čelo nepřítele – odhad
 const NEPRITEL = [[330, -60], [340, 0], [330, 60]];  // haufy nepřítele: počet, z – odhad
@@ -73,13 +74,13 @@ export const LEST = {
     "<b>Haufek:</b> 200 jezdců",
     "<b>Vlastní haufy:</b> 1 000 a 1 500 jezdců, skryté vzadu",
   ],
-  popisky: (st) => {
+  popisky: (st, _fmt, tr = CESKY) => {
     const prvni = (jm) => st.kusy.find((k) => k.skupina === jm && /^jezdec_/.test(k.typ));
     return [
-      { html: "<b>nepřítel</b> 1 000", x: 0, z: 0, kus: prvni("nep2") },
-      { html: "<b>haufek</b> 200", x: 0, z: 0, kus: prvni("haufek") },
-      { html: "<b>hauf</b> 1 000", x: 0, z: 0, kus: prvni("hauf1") },
-      { html: "<b>hauf</b> 1 500", x: 0, z: 0, kus: prvni("hauf2") },
+      { html: tr("<b>nepřítel</b> 1 000"), x: 0, z: 0, kus: prvni("nep2") },
+      { html: tr("<b>haufek</b> 200"), x: 0, z: 0, kus: prvni("haufek") },
+      { html: tr("<b>hauf</b> 1 000"), x: 0, z: 0, kus: prvni("hauf1") },
+      { html: tr("<b>hauf</b> 1 500"), x: 0, z: 0, kus: prvni("hauf2") },
     ];
   },
 };

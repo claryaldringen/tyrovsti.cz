@@ -5,6 +5,7 @@
 import { rng, NEPREBARVOVAT } from "../vlckuv-heerzug/vojsko.js";
 import { sikPro, postavSik, MEZERA_HAUFU, KOROUHEV_KRATCE } from "./rad.js";
 import { operit } from "./opereni.js";
+import { CESKY } from "./texty.js";
 
 const PORADI = [6000, 7000, 8000];
 const MEC = "jezdec_J3";                 // šavle vzhůru – nejblíž „nahým mečům“
@@ -89,16 +90,16 @@ export const KRAL_HAUF = {
       : ` · dva šiky s meči při korouhvi, z obou stran ${fmt(pesich(st, h.pocet))} pěších`}`),
     `<b>Celkem ${fmt(st.jednotky.length)} jezdců a ${fmt(pesich(st, 6000) + pesich(st, 7000))} pěších</b>`,
   ],
-  popisky: (st, fmt) => {
+  popisky: (st, fmt, tr = CESKY) => {
     const kral = st.jednotky.find((j) => j.role === "kral").kusy.jezdec;
     const h8 = st.haufy.find((h) => h.pocet === 8000);
     return [
       ...st.haufy.map((q) => {
         const v = st.oddily.find((o) => o.hauf === q.pocet && o.jm === "voj");
-        return { html: `<b>${fmt(q.pocet)}</b> · ${KOROUHEV_KRATCE[q.pocet]}`, x: v.x0 + 1, z: (v.z0 + v.z1) / 2 };
+        return { html: `<b>${fmt(q.pocet)}</b> · ${tr(KOROUHEV_KRATCE[q.pocet])}`, x: v.x0 + 1, z: (v.z0 + v.z1) / 2 };
       }),
-      { html: "<b>král</b> u korouhve", x: kral.x, z: kral.z },
-      { html: "<b>kopiníci a střelci</b>", x: h8.x1 + 20, z: h8.z0 + 15 },
+      { html: tr("<b>král</b> u korouhve"), x: kral.x, z: kral.z },
+      { html: tr("<b>kopiníci a střelci</b>"), x: h8.x1 + 20, z: h8.z0 + 15 },
     ];
   },
 };

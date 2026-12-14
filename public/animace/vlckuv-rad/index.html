@@ -77,6 +77,7 @@
   #vyvoj { font-size: 12.5px; font-style: italic; color: var(--sepie); margin: 0; }
   #citat { font-size: 13.5px; line-height: 1.3; margin: 2px 0 0; font-style: italic; }
   #citat::before { content: "„"; } #citat::after { content: "“"; }
+  html[lang="en"] #citat::before { content: "“"; } html[lang="en"] #citat::after { content: "”"; }
   #autori { font-size: 10.5px; color: var(--sepie); }
   #autori a { color: inherit; }
   #stav { font-size: 10.5px; color: var(--sepie); font-family: var(--pismo-data); font-variant-numeric: tabular-nums; }
@@ -104,12 +105,12 @@
 </head>
 <body>
 <div id="panel">
-  <div class="hlava"><h1><b>V</b>lčkův řád</h1><button id="b_sbalit" aria-expanded="true">Skrýt ovládání</button></div>
+  <div class="hlava"><h1 data-t><b>V</b>lčkův řád</h1><button id="b_sbalit" aria-expanded="true" data-t>Skrýt ovládání</button></div>
   <div class="radek">
     <select id="volba" aria-label="Počet jezdců nebo situace"></select>
-    <button data-pohled="celek" class="aktivni">Celek</button>
-    <button data-pohled="plan">Plán</button>
-    <button data-pohled="spice">Špice</button>
+    <button data-pohled="celek" class="aktivni" data-t>Celek</button>
+    <button data-pohled="plan" data-t>Plán</button>
+    <button data-pohled="spice" data-t>Špice</button>
     <span id="kazeta" class="kazeta" role="group" aria-label="Přehrávání" hidden>
       <button id="k_zacatek" title="Na začátek" aria-label="Na začátek"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="3" width="2" height="10"/><path d="M13.5 3v10L5.5 8z"/></svg></button>
       <button id="k_prehrat" title="Pozastavit" aria-label="Pozastavit"></button>
@@ -118,11 +119,11 @@
   </div>
   <p id="vyvoj" hidden></p>
   <p id="citat"></p>
-  <div id="autori">Krajina: <a href="https://play0ad.com/" target="_blank" rel="noopener">0 A.D.</a> © Wildfire Games, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a></div>
+  <div id="autori"><span data-t>Krajina:</span> <a href="https://play0ad.com/" target="_blank" rel="noopener">0 A.D.</a> © Wildfire Games, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a></div>
   <div id="stav"></div>
 </div>
 <div id="popisky"></div>
-<div id="nacitani" role="status"><div class="text">Načítám jízdu…</div><div class="lista"><div></div></div></div>
+<div id="nacitani" role="status"><div class="text" data-t>Načítám jízdu…</div><div class="lista"><div></div></div></div>
 <script type="module">
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
@@ -130,8 +131,9 @@ import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { Krajina, PROSTREDI_0AD as P0, vyska, ZVLNENI } from "./krajina.js?v=2";
 import { Dav, MODELY } from "../vlckuv-heerzug/dav.js?v=2";
-import { SIKY, VYCHOZI, VSE, KOROUHEV_KRATCE, PRED_SPICI, sikPro, postavVojsko, obarviKorouhve, Pochod, NEPREBARVOVAT, RYCHLOST } from "./rad.js?v=25";
-import { SITUACE, situacePro, titulekSceny } from "./situace.js?v=60";
+import { SIKY, VYCHOZI, VSE, PRED_SPICI, sikPro, postavVojsko, popiskySiku, obarviKorouhve, Pochod, NEPREBARVOVAT, RYCHLOST } from "./rad.js?v=26";
+import { SITUACE, situacePro, titulekSceny } from "./situace.js?v=61";
+import { VYCHOZI_JAZYK, jazykZ, preklad, textySceny } from "./texty.js?v=1";
 import { Kour } from "./kour.js?v=1";
 import { Korouhve } from "./korouhve.js?v=2";
 import { ustiKusu, sipkaKusu } from "./usti.js?v=2";
@@ -141,6 +143,14 @@ const KROK_KONE = 1.09;          // m za cyklus chůze koně (jako /heerzug)
 const CYKLUS_KONE = 40 / 24;
 const params = new URLSearchParams(location.search);
 const VIDEO = params.has("video");   // natáčení videa: /_video/hradba_video.js jen z lokálního natáčecího serveru
+// Martin 2026-12-14: jazyk stránky z ?lang= (en; bez parametru čeština beze změny) – texty přes tr z texty.js, český
+// text je klíčem do slovníku jazyka. Statické texty stránky: obsah prvků s data-t a atributy title a aria-label.
+const JAZYK = jazykZ(params.get("lang")), tr = preklad(JAZYK);
+document.documentElement.lang = JAZYK;
+if (JAZYK !== VYCHOZI_JAZYK) {
+  for (const el of document.querySelectorAll("[data-t]")) el.innerHTML = tr(el.innerHTML);
+  for (const a of ["title", "aria-label"]) for (const el of document.querySelectorAll(`[${a}]`)) el.setAttribute(a, tr(el.getAttribute(a)));
+}
 // Martin 2026-12-14: návštěvníci vidí jen schválené scény (schvalene.json – bere z něj i článek); vývojový režim
 // (?vse, prohlížeč si ho zapamatuje, ?vse=0 ho vypne) ukáže všechny a v nabídce označí schválené ✓ a rozpracované ✎
 const KLIC_VYVOJ = "tyrovsti-animace-vse";
@@ -154,7 +164,7 @@ const schvalena = (pocet) => SCHVALENE.has(String(pocet));
 const smimVidet = (pocet) => VYVOJ || schvalena(pocet);
 const stav = document.getElementById("stav");
 const MOBIL = matchMedia("(pointer: coarse)").matches || Math.min(innerWidth, innerHeight) < 600;
-const fmt = (n) => n.toLocaleString("cs-CZ");
+const fmt = tr.fmt;                                  // čísla podle jazyka („1 000“ / „1,000“)
 
 // --- renderer, scéna, světlo (jako Vlčkův Heerzug) ------------------------------------------------------
 const renderer = new THREE.WebGLRenderer({ antialias: !MOBIL, powerPreference: "high-performance", preserveDrawingBuffer: VIDEO });
@@ -255,7 +265,7 @@ const dalsiSnimek = () => new Promise((ok) => requestAnimationFrame(() => ok()))
 async function pripravit() {
   const metaJ = await Promise.all(JEZDCI.map((j) => meta(j)));
   jezdci = Object.fromEntries(JEZDCI.map((j, i) => [j, metaJ[i]]).filter(([, m]) => m));
-  if (!Object.keys(jezdci).length) throw new Error("Nepodařilo se načíst popisy jezdců.");
+  if (!Object.keys(jezdci).length) throw new Error(tr("Nepodařilo se načíst popisy jezdců."));
   // kotvy otěží po typech (zapečou se s animací): a = kůň, b = jezdec
   const kotvy = new Map();
   const pridejKotvu = (typ, jm) => { if (!kotvy.has(typ)) kotvy.set(typ, new Set()); kotvy.get(typ).add(jm); };
@@ -267,7 +277,7 @@ async function pripravit() {
   const celkem = typy.length * 2;
   const gltfy = await Promise.all(typy.map(async (t) => {
     const g = await nacti(t);
-    postup(`Načítám modely… ${++hotovo} / ${typy.length}`, hotovo / celkem);
+    postup(tr("Načítám modely… {0} / {1}", ++hotovo, typy.length), hotovo / celkem);
     return g;
   }));
   for (let i = 0; i < typy.length; i++) {
@@ -278,7 +288,7 @@ async function pripravit() {
       : { perioda: CYKLUS_KONE, krok: KROK_KONE, prebarvit: !NEPREBARVOVAT.test(t) };
     cfg.kotvy = [...(kotvy.get(t) || [])];
     await dav.pripravTyp(t, g, cfg);
-    postup(`Připravuji ${t.replace(/_/g, " ")}… ${i + 1} / ${typy.length}`, (typy.length + i + 1) / celkem);
+    postup(tr("Připravuji {0}… {1} / {2}", t.replace(/_/g, " "), i + 1, typy.length), (typy.length + i + 1) / celkem);
     await dalsiSnimek();
   }
 }
@@ -293,7 +303,7 @@ async function nactiZaklad() {
     Promise.all(["tym_delovy", "tym_proutenny", "tym_delovy_pesi"].map(async (t) => [t, await meta(t)])),
     Promise.all(["vuz_delovy", "vuz_proutenny"].map(async (t) => [t, await meta(t)])),
   ]);
-  if (!rozvrh) throw new Error("Nepodařilo se načíst rozvrh Heerzugu.");
+  if (!rozvrh) throw new Error(tr("Nepodařilo se načíst rozvrh Heerzugu."));
   zaklad = { rozvrh, sablonyVozu: sablonyVozu.filter(Boolean), tymMeta: Object.fromEntries(tymy), vuzMeta: Object.fromEntries(vozyMeta) };
   return zaklad;
 }
@@ -305,7 +315,7 @@ async function pripravitTypy(st) {
   if (!typy.length) return;
   nacitani.hidden = false;
   nacitani.classList.remove("chyba");
-  postup("Načítám modely…", 0);
+  postup(tr("Načítám modely…"), 0);
   const kotvy = new Map();
   const pridejKotvu = (typ, jm) => { if (!kotvy.has(typ)) kotvy.set(typ, new Set()); kotvy.get(typ).add(jm); };
   for (const j of st.jednotky) {
@@ -320,7 +330,7 @@ async function pripravitTypy(st) {
   const celkem = typy.length * 2;
   const gltfy = await Promise.all(typy.map(async (t) => {
     const g = await nacti(t);
-    postup(`Načítám modely… ${++hotovo} / ${typy.length}`, hotovo / celkem);
+    postup(tr("Načítám modely… {0} / {1}", ++hotovo, typy.length), hotovo / celkem);
     return g;
   }));
   for (let i = 0; i < typy.length; i++) {
@@ -338,7 +348,7 @@ async function pripravitTypy(st) {
     else cfg = { perioda: CYKLUS_KONE, krok: KROK_KONE, prebarvit: !NEPREBARVOVAT.test(t) };
     cfg.kotvy = [...(kotvy.get(t) || [])];
     await dav.pripravTyp(t, g, cfg);
-    postup(`Připravuji ${t.replace(/_/g, " ")}… ${i + 1} / ${typy.length}`, (typy.length + i + 1) / celkem);
+    postup(tr("Připravuji {0}… {1} / {2}", t.replace(/_/g, " "), i + 1, typy.length), (typy.length + i + 1) / celkem);
     await dalsiSnimek();
   }
   nacitani.hidden = true;
@@ -347,8 +357,8 @@ async function pripravitTypy(st) {
 function souhrn(st) {
   const vozu = st.jednotky.filter((j) => j.druh === "vuz").length, jezdcu = st.jednotky.filter((j) => j.druh === "jezdec").length;
   const pesich = st.kusy.filter((k) => k.typ.startsWith("pechota_")).length;
-  return [vozu && `${fmt(vozu)} vozů`, pesich && `${fmt(pesich)} pěších`,
-    jezdcu && `${fmt(jezdcu)} ${vozu || pesich ? "jezdců" : "jezdců na koních"}`].filter(Boolean).join(" · ");
+  return [vozu && tr("{0} vozů", fmt(vozu)), pesich && tr("{0} pěších", fmt(pesich)),
+    jezdcu && (vozu || pesich ? tr("{0} jezdců", fmt(jezdcu)) : tr("{0} jezdců na koních", fmt(jezdcu)))].filter(Boolean).join(" · ");
 }
 
 // --- panel ---------------------------------------------------------------------------------------------
@@ -359,20 +369,20 @@ const pridejVolbu = (sk, text, pocet) => {
   if (!smimVidet(pocet)) return;
   sk.appendChild(new Option(VYVOJ ? `${schvalena(pocet) ? "✓" : "✎"} ${text}` : text, pocet));
 };
-const elPocty = skupina("Počet jezdců");
-for (const s of SIKY) pridejVolbu(elPocty, `${fmt(s.pocet)} jezdců`, s.pocet);
-pridejVolbu(elPocty, "Všechny haufy", VSE);
-const elSituace = skupina("Další situace");
-for (const t of SITUACE) pridejVolbu(elSituace, t.nazev, t.pocet);
+const elPocty = skupina(tr("Počet jezdců"));
+for (const s of SIKY) pridejVolbu(elPocty, textySceny(s, tr).nazev, s.pocet);   // „300 jezdců“
+pridejVolbu(elPocty, textySceny(sikPro(VSE), tr).nazev, VSE);
+const elSituace = skupina(tr("Další situace"));
+for (const s of SITUACE) pridejVolbu(elSituace, textySceny(s, tr).nazev, s.pocet);
 for (const sk of [elPocty, elSituace]) if (!sk.children.length) sk.remove();
 if (VYVOJ) {
   const el = document.getElementById("vyvoj");
-  el.textContent = "Vývojový režim: ✓ schválené (vidí je návštěvníci), ✎ rozpracované (jen ty). Vypnout: ?vse=0";
+  el.textContent = tr("Vývojový režim: ✓ schválené (vidí je návštěvníci), ✎ rozpracované (jen ty). Vypnout: ?vse=0");
   el.hidden = false;
 }
 elVolba.addEventListener("change", () => zvolSik(elVolba.value));
 function vypisSik() {
-  document.getElementById("citat").textContent = sik.citat;
+  document.getElementById("citat").textContent = textySceny(sik, tr).citat;
   elVolba.value = String(sik.pocet);
   // součty situace (sik.celkem) se neukazují – Martin 2026-12-14: v panelu jen citát pasáže z Vlčka
   // poznámky ke scénám (odhady, odchylky od pramene) zůstávají jen v kódu – Martin 2026-12-13: na stránce rušily
@@ -390,19 +400,9 @@ function postavPopisky() {
     elPopisky.appendChild(el);
     return { el, bod: new THREE.Vector3(x, 6, z), patra: !!(sik.vse || sik.popisky) };
   };
-  if (sik.popisky) {                                 // situace: štítky podle situace, případně jedou s kusem
-    popisky = sik.popisky(stavba, fmt).map((q) => Object.assign(popisek(q.html, q.x, q.z), { kus: q.kus }));
-    return;
-  }
-  if (sik.vse) {                                     // celé vojsko: štítek na hauf (nad špicí voje)
-    popisky = stavba.haufy.map((q) => {
-      const v = stavba.oddily.find((o) => o.hauf === q.pocet && (o.jm === "voj" || o.jm === "haufec")), k = KOROUHEV_KRATCE[q.pocet];
-      return popisek(`<b>${fmt(q.pocet)}</b>${k ? ` · ${k}` : ""}`, v.x0 + 1, (v.z0 + v.z1) / 2);
-    });
-    return;
-  }
-  // vybraný šik: štítky jen jeho oddílů
-  popisky = stavba.oddily.filter((o) => o.hauf === sik.pocet).map((o) => popisek(`<b>${o.jm}</b> ${fmt(o.pocet)} · ${o.tvar}`, o.x0 + 1, (o.z0 + o.z1) / 2));
+  // situace: štítky podle situace, případně jedou s kusem; šik: štítky jeho oddílů, celé vojsko: štítek na hauf (rad.js)
+  const stitky = sik.popisky ? sik.popisky(stavba, fmt, tr) : popiskySiku(sik, stavba, fmt, tr);
+  popisky = stitky.map((q) => Object.assign(popisek(q.html, q.x, q.z), { kus: q.kus }));
 }
 const _p = new THREE.Vector3();
 function kresliPopisky() {
@@ -446,7 +446,7 @@ async function zvolSik(pocet) {
       console.error(e);
       nacitani.hidden = false;
       nacitani.classList.add("chyba");
-      postup(`Situaci se nepodařilo načíst: ${e.message}`, 1);
+      postup(tr("Situaci se nepodařilo načíst: {0}", e.message), 1);
       return;
     }
     if (moje !== volba) return;                      // mezitím zvolen jiný šik
@@ -455,7 +455,7 @@ async function zvolSik(pocet) {
   if (!nova && !stavba?.vojsko) {
     nacitani.hidden = false;
     nacitani.classList.remove("chyba");
-    postup("Stavím vojsko…", 1);
+    postup(tr("Stavím vojsko…"), 1);
     await dalsiSnimek();
     await dalsiSnimek();
     if (moje !== volba) return;
@@ -490,8 +490,8 @@ async function zvolSik(pocet) {
   postavPopisky();
   vypisSik();
   nastavPohled(aktualniPohled);
-  history.replaceState(null, "", `${location.pathname}?scena=${sik.pocet}`);
-  document.title = titulekSceny(sik);              // jako og stránka scény (scripts/og-sceny.mjs)
+  history.replaceState(null, "", `${location.pathname}?scena=${sik.pocet}${JAZYK === VYCHOZI_JAZYK ? "" : `&lang=${JAZYK}`}`);
+  document.title = titulekSceny(sik, JAZYK);       // jako og stránka scény (scripts/og-sceny.mjs)
 }
 
 // --- pohledy: podle rozměrů šiku ------------------------------------------------------------------------
@@ -571,12 +571,12 @@ const elPrehrat = document.getElementById("k_prehrat"), elKRychlost = document.g
 const IKONA_PREHRAT = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11L13.5 8z"/></svg>';
 const IKONA_POZASTAVIT = '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="3" width="3" height="10"/><rect x="9.5" y="3" width="3" height="10"/></svg>';
 function ukazPrehravani() {
-  const akce = pauza ? "Přehrát" : "Pozastavit";
+  const akce = pauza ? tr("Přehrát") : tr("Pozastavit");
   elPrehrat.innerHTML = pauza ? IKONA_PREHRAT : IKONA_POZASTAVIT;
   elPrehrat.title = akce;
   elPrehrat.setAttribute("aria-label", akce);
   elKRychlost.querySelector(".nasobek").textContent = `${rychlost}×`;
-  elKRychlost.setAttribute("aria-label", `Rychlost přehrávání ${rychlost}× (1×, 4×, 16×, 64×)`);
+  elKRychlost.setAttribute("aria-label", tr("Rychlost přehrávání {0}× (1×, 4×, 16×, 64×)", rychlost));
   elKRychlost.classList.toggle("aktivni", rychlost > 1);
 }
 const prepniRychlost = () => { rychlost = rychlost >= 64 ? 1 : rychlost * 4; ukazPrehravani(); };
@@ -587,7 +587,7 @@ ukazPrehravani();
 document.getElementById("b_sbalit").addEventListener("click", (e) => {
   const p = document.getElementById("panel");
   const sbaleny = p.classList.toggle("sbaleny");
-  e.target.textContent = sbaleny ? "Ovládání" : "Skrýt ovládání";
+  e.target.textContent = sbaleny ? tr("Ovládání") : tr("Skrýt ovládání");
   e.target.setAttribute("aria-expanded", String(!sbaleny));
   nastavPohled(aktualniPohled);                    // volné místo se změnilo – šik znovu zarámovat
 });
@@ -634,7 +634,7 @@ function snimek() {
     fpsCas = 0; fpsSnimku = 0;
     window.FPS = fps;
     if (stavba) {
-      stav.textContent = `${stavba.souhrn} · ${(dav.trojuhelniku / 1e6).toFixed(1)} mil. troj. · ${fps.toFixed(0)} fps`;
+      stav.textContent = tr("{0} · {1} mil. troj. · {2} fps", stavba.souhrn, (dav.trojuhelniku / 1e6).toFixed(1), fps.toFixed(0));
       window.STAV = { fps, casDavu, troj: dav.trojuhelniku, kreslenych: dav.kreslenych, otezi: dav.otezi, volani: renderer.info.render.calls };
     }
   }
@@ -643,6 +643,7 @@ renderer.setAnimationLoop(snimek);
 const zAdresy = params.get("scena") || params.get("jezdcu") || location.hash.slice(1) || VYCHOZI;   // ?jezdcu= = staré odkazy
 sik = situacePro(zAdresy) || sikPro(zAdresy);
 if (!smimVidet(sik.pocet)) sik = sikPro(VYCHOZI);   // neschválená scéna – návštěvník dostane výchozí
+if (JAZYK !== VYCHOZI_JAZYK) document.title = titulekSceny(sik, JAZYK);   // už při načítání (og stránky mají český)
 Promise.all([pripravit(), krajina.postavit()]).then(() => {
   krajina.nastavStyl(false, scene);                 // obloha z 0 A.D. místo šedého pozadí
   nacitani.hidden = true;
@@ -655,7 +656,7 @@ Promise.all([pripravit(), krajina.postavit()]).then(() => {
 }).catch((e) => {
   console.error(e);
   nacitani.classList.add("chyba");
-  postup(`Jízdu se nepodařilo načíst: ${e.message}`, 1);
+  postup(tr("Jízdu se nepodařilo načíst: {0}", e.message), 1);
 });
 addEventListener("resize", () => {
   camera.aspect = innerWidth / innerHeight;

@@ -5,6 +5,7 @@ import { rng, nahodnaSrst } from "../vlckuv-heerzug/vojsko.js";
 import { sikPro, postavSik } from "./rad.js";
 import { jizda, nepratelsky } from "./jizda.js";
 import { Scenar } from "./scenar.js";
+import { CESKY } from "./texty.js";
 
 const LEZENI = { x: 600, z: 0, delka: 12, sirka: 6, R: 15 };   // ležení nepřítele: vozy po obvodu – odhad
 const PICOVNIKU = 300, RETUJICICH = 300;                         // odhad
@@ -81,13 +82,13 @@ export const PICOVNICI = {
     `<b>Picovníci:</b> ${PICOVNIKU} v hloučcích, <b>z ležení</b> ${RETUJICICH}`,
     `<b>Vaše vojsko:</b> ${st.haufy.map((h) => fmt(h.pocet)).join(" + ")} jezdců`,
   ],
-  popisky: (st) => {
+  popisky: (st, _fmt, tr = CESKY) => {
     const prvni = (jm) => st.kusy.find((k) => k.skupina === jm && /^jezdec_/.test(k.typ));
     return [
-      { html: "<b>ležení</b> nepřítele", x: LEZENI.x, z: 0 },
-      { html: "<b>picovníci</b>", x: 0, z: 0, kus: prvni("picovnici") },
-      { html: "<b>z ležení</b> na pomoc", x: 0, z: 0, kus: prvni("retujici") },
-      { html: "<b>vaše vojsko</b>", x: 0, z: 0, kus: prvni("haufA") },
+      { html: tr("<b>ležení</b> nepřítele"), x: LEZENI.x, z: 0 },
+      { html: tr("<b>picovníci</b>"), x: 0, z: 0, kus: prvni("picovnici") },
+      { html: tr("<b>z ležení</b> na pomoc"), x: 0, z: 0, kus: prvni("retujici") },
+      { html: tr("<b>vaše vojsko</b>"), x: 0, z: 0, kus: prvni("haufA") },
     ];
   },
 };

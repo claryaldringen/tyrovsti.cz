@@ -4,6 +4,7 @@
 import { rng } from "../vlckuv-heerzug/vojsko.js";
 import { postavVse, KOROUHEV_KRATCE } from "./rad.js";
 import { operit } from "./opereni.js";
+import { CESKY } from "./texty.js";
 
 const OPERENE = [7000, 8000];
 // Martin 2026-12-13: zkouška s 9 600 pěšími – hloučky po stovce hlouček vedle hloučku (souvislý pás po bocích; od
@@ -39,10 +40,10 @@ export const BEZ_VOZU = {
     `<b>Bez pěších:</b> haufy ${st.haufy.filter((h) => !OPERENE.includes(h.pocet)).map((h) => fmt(h.pocet)).join(", ")}`,
     `<b>Celkem ${fmt(st.pocty.vHaufech)} jezdců a ${fmt(OPERENE.reduce((a, p) => a + st.pesich[p], 0))} pěších</b>`,
   ],
-  popisky: (st, fmt) => [
+  popisky: (st, fmt, tr = CESKY) => [
     ...st.haufy.map((q) => {
       const v = st.oddily.find((o) => o.hauf === q.pocet && o.jm === "voj");
-      return { html: `<b>${fmt(q.pocet)}</b> · ${KOROUHEV_KRATCE[q.pocet]}${OPERENE.includes(q.pocet) ? " · s pěšími" : ""}`, x: v.x0 + 1, z: (v.z0 + v.z1) / 2 };
+      return { html: `<b>${fmt(q.pocet)}</b> · ${tr(KOROUHEV_KRATCE[q.pocet])}${OPERENE.includes(q.pocet) ? ` · ${tr("s pěšími")}` : ""}`, x: v.x0 + 1, z: (v.z0 + v.z1) / 2 };
     }),
   ],
 };

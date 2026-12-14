@@ -1,6 +1,7 @@
 // Registr dalších situací z Vlčkova Naučení na stránce Vlčkova řádu. Každá situace = tlačítko v řádku „Další situace“
 // a adresa ?scena=<pocet> (staré odkazy ?jezdcu= fungují dál). Položka: { pocet (klíč), nazev, titulek, citat, poznamky, postav(data) → stavba,
-// vypis(stavba, fmt) → řádky panelu (HTML), popisky(stavba, fmt) → [{ html, x, z, kus? }], pohyb?(stavba) → řízení }.
+// vypis(stavba, fmt) → řádky panelu (HTML), popisky(stavba, fmt, tr) → [{ html, x, z, kus? }], pohyb?(stavba) → řízení }.
+// tr = překladač z texty.js (bez něj česky); název, titulek a citát v jiném jazyce jsou ve slovníku jazyka (texty-en.js).
 // data = { rozvrh, sablonyVozu, tymMeta, vuzMeta, jezdci }. Stavba = { kusy, jednotky, obrys?: { x0, x1, z0, z1 }, … }.
 // Řízení pohybu (pohyb) má update(dt), ujeto (posun kamery), vlastni = true a popis (co se právě děje).
 
@@ -17,6 +18,7 @@ import { PICOVNICI } from "./picovnici.js";
 import { HARC } from "./harc.js";
 import { SVYCARI } from "./svycari.js";
 import { VRCH } from "./vrch.js";
+import { CESKY, preklad, textySceny } from "./texty.js";
 
 export const SITUACE = [
   {
@@ -32,9 +34,9 @@ export const SITUACE = [
         `<b>Celkem ${fmt(p.jezdcu)} jezdců, ${fmt(p.pesichOkolo + p.pesichUVozu)} pěších a ${fmt(p.vozu)} vozů</b>`];
     },
     celkem: (st, fmt) => `Celkem ${fmt(st.pocty.jezdcu)} jezdců, ${fmt(st.pocty.vozu)} vozů a ${fmt(st.pocty.pesichOkolo + st.pocty.pesichUVozu)} pěších`,
-    popisky: (st, fmt) => [
-      ...st.haufy.map((q) => ({ html: `<b>${fmt(q.pocet)}</b> · ${KOROUHEV_KRATCE[q.pocet]}`, x: q.x0 + 1, z: (q.z0 + q.z1) / 2 })),
-      ...st.rady.map((r) => ({ html: `<b>${r.jm}</b> řada · ${fmt(r.vozu)} vozů`, x: r.x0 + 12, z: r.z })),
+    popisky: (st, fmt, tr = CESKY) => [
+      ...st.haufy.map((q) => ({ html: `<b>${fmt(q.pocet)}</b> · ${tr(KOROUHEV_KRATCE[q.pocet])}`, x: q.x0 + 1, z: (q.z0 + q.z1) / 2 })),
+      ...st.rady.map((r) => ({ html: tr("<b>{0}</b> řada · {1} vozů", tr(r.jm), fmt(r.vozu)), x: r.x0 + 12, z: r.z })),
     ],
   },
   BEZ_VOZU,
@@ -53,7 +55,9 @@ export const SITUACE = [
 ];
 
 export const situacePro = (pocet) => SITUACE.find((s) => s.pocet === pocet) || null;
-// titulek stránky scény: záložka (index.html při každé změně scény) i og stránky scén (scripts/og-sceny.mjs) –
-// šik jako v nabídce („300 jezdců“), Všechny haufy, situace svým titulkem
-export const titulekSceny = (s) =>
-  `Vlčkův řád – ${SITUACE.includes(s) ? s.titulek : s.vse ? "Všechny haufy" : `${s.pocet.toLocaleString("cs-CZ")} jezdců`}`;
+// titulek stránky scény v jazyce (bez něj česky): záložka (index.html při každé změně scény) i og stránky scén
+// (scripts/og-sceny.mjs) – šik jako v nabídce („300 jezdců“), Všechny haufy, situace svým titulkem
+export const titulekSceny = (s, jazyk) => {
+  const tr = preklad(jazyk), x = textySceny(s, tr);
+  return tr("Vlčkův řád – {0}", SITUACE.includes(s) ? x.titulek : x.nazev);
+};

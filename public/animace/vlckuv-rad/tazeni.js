@@ -4,6 +4,7 @@
 import { rng } from "../vlckuv-heerzug/vojsko.js";
 import { sikPro, postavSik, MEZERA_HAUFU, HONCI, POSILCI } from "./rad.js";
 import { jizda } from "./jizda.js";
+import { CESKY } from "./texty.js";
 
 const KONEBERCU = 12;                    // odhad
 const DVOJICE = [[200, -120], [222, -40], [230, 40], [212, 120], [150, -180], [150, 180]];   // m před čelem, z – odhad
@@ -60,8 +61,8 @@ export const TAZENI = {
     ...st.haufy.map((h) => `<b>${fmt(h.pocet)}</b>${h.jm ? ` ${h.jm}` : ""}${h.pocet === 200 ? ` – z nich ${st.jednotky.filter((j) => j.role === "koneberec").length} koněberců daleko napřed` : ""}`),
     `<b>Celkem ${fmt(st.jednotky.length)} jezdců</b>`,
   ],
-  popisky: (st, fmt) => [
-    ...st.haufy.map((h) => ({ html: `<b>${fmt(h.pocet)}</b>${h.jm ? ` · ${h.jm}` : ""}`, x: h.x0 + 1, z: (h.z0 + h.z1) / 2 })),
-    { html: "<b>koněberci</b>", x: st.haufy[0].x0 + 222, z: -40 },
+  popisky: (st, fmt, tr = CESKY) => [
+    ...st.haufy.map((h) => ({ html: `<b>${fmt(h.pocet)}</b>${h.jm ? ` · ${tr(h.jm)}` : ""}`, x: h.x0 + 1, z: (h.z0 + h.z1) / 2 })),
+    { html: tr("<b>koněberci</b>"), x: st.haufy[0].x0 + 222, z: -40 },
   ],
 };

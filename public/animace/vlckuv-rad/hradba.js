@@ -7,6 +7,7 @@
 // podle Heerlageru v Hausbuchu). Zadek placu zůstane otevřený, dokud jím koně neprojdou. Čistý JS.
 
 import { rng, nahodnaSrst, SESTAVA, RYCHLOST, PALETA_KABAT, PALETA_NOHAVICE, NEPREBARVOVAT, vzoryHoufcu } from "../vlckuv-heerzug/vojsko.js";
+import { CESKY } from "./texty.js";
 
 const R = SESTAVA.rozestup;                               // 15 m na vůz na pochodu (jako Vlčkův Heerzug)
 const LIDI = [16, 22];                                    // lidí u vozu (Martin: jako v Heerzugu)
@@ -775,13 +776,13 @@ export const HRADBA = {
     `<b>Celkem ${fmt(st.kusy.filter((k) => k.typ.startsWith("pechota_")).length)} pěších a ${fmt(st.rady.reduce((a, q) => a + q.vozu, 0))} vozů</b>`,
   ],
   // popisky jedou s kusy (hradba se zavírá)
-  popisky: (st) => {
+  popisky: (st, _fmt, tr = CESKY) => {
     const vuz = (q, i) => st.jednotky.find((j) => j.druh === "vuz" && j.rada === q.jm && j.i === i).kusy.vuz;
     const [kl] = st.rady;
     return [
-      ...st.rady.map((q) => ({ html: `<b>${q.jm}</b> řada · ${q.vozu} vozů`, x: q.x0 + 12, z: q.z, kus: vuz(q, 0) })),
-      { html: "<b>k zavření</b> zadku", x: kl.x0 - 250 * 15, z: kl.z, kus: vuz(kl, 250) },
-      ...[st.jednotky.find((j) => j.druh === "houfnice")].map((j) => ({ html: "<b>houfnice</b>", x: j.kusy.houfnice.x, z: j.kusy.houfnice.z, kus: j.kusy.houfnice })),
+      ...st.rady.map((q) => ({ html: tr("<b>{0}</b> řada · {1} vozů", tr(q.jm), q.vozu), x: q.x0 + 12, z: q.z, kus: vuz(q, 0) })),
+      { html: tr("<b>k zavření</b> zadku"), x: kl.x0 - 250 * 15, z: kl.z, kus: vuz(kl, 250) },
+      ...[st.jednotky.find((j) => j.druh === "houfnice")].map((j) => ({ html: tr("<b>houfnice</b>"), x: j.kusy.houfnice.x, z: j.kusy.houfnice.z, kus: j.kusy.houfnice })),
     ];
   },
 };

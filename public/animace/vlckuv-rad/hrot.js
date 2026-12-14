@@ -15,6 +15,7 @@
 
 import { rng, vzoryHoufcu, PALETA_KABAT, PALETA_NOHAVICE, NEPREBARVOVAT } from "../vlckuv-heerzug/vojsko.js";
 import { stani, PESI_100, PESI_500, PAVEZNIK, SUDLICNIK, RUCNICE, JIZBA, ROZ } from "./pesi.js";
+import { CESKY } from "./texty.js";
 
 // „dříví praporečné“ – kopiník. Martin 2026-12-13: drží kopí jako pikenýr (předloha pikenyr_vzor_vypad.jpg) – výpad,
 // pata kopí v zemi u zadní nohy (0,59 m za ním), kopí 3,78 m pod 37,5° míří hrotem na trup jezdce (2,3 m) a o 1,8°
@@ -201,9 +202,9 @@ const scena = (klic) => {
       return `<b>${v}:</b> ${PREDEK[v[0]](o, x)}; přes jizbu ${o.p2} + ${o.p2}; za sudličníky ${o.p2} kopiníků a valný hauf ${x.vHaufu}; po bocích ${2 * x.naBokHaufu} pavézníků (celkem ${pav})`;
     }).concat([`<b>V každém šiku ${o.n} pěších</b>`]),
     // štítek na straně k divákovi (−z): v celku visí nad variantou, v plánu je pod ní – nezasahuje do sousední
-    popisky: (st) => PORADI.map((v) => {
+    popisky: (st, _fmt, tr = CESKY) => PORADI.map((v) => {
       const ks = st.varianty[v].kusy, xs = ks.map((k) => k.x);
-      return { html: `<b>${v}</b> – ${o.varianty[v].nazev}, ${strac(st.varianty[v])}`, x: (Math.max(...xs) + Math.min(...xs)) / 2, z: Math.min(...ks.map((k) => k.z)) - 2 };
+      return { html: `<b>${v}</b> – ${tr(o.varianty[v].nazev)}, ${strac(st.varianty[v])}`, x: (Math.max(...xs) + Math.min(...xs)) / 2, z: Math.min(...ks.map((k) => k.z)) - 2 };
     }),
   };
 };
