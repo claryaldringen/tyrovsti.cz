@@ -375,7 +375,8 @@ export const VaclavVlceksHandbuch = () => (
           dann zu viert in der Formation. In der zweiten Abteilung hundert
           Reiter - fünf an der Spitze, sechs hinter ihnen, dann zu sechst in der
           Reihe. Im Haupthaufen sollen 250 Reiter sein - 5 an der Spitze, 6
-          hinter ihnen, dann zu acht in den Reihen.
+          hinter ihnen, 7 hinter diesen, dann zu acht in den Reihen. Und jeden
+          Haufen soll einer führen.
         </p>
         <p>
           Fünfhundert Reiter sollen folgendermaßen aufgestellt werden: auf
@@ -391,7 +392,7 @@ export const VaclavVlceksHandbuch = () => (
           7 an der Spitze, 9 hinter ihnen, dann zu elft in den Reihen.
         </p>
         <p>
-          Siebenhundert Reiter sollen folgendermaßen aufgestellt werden: 125
+          Siebenhundert Reiter sollen folgendermaßen aufgestellt werden: je 125
           Reiter in den zwei Flankenabteilungen, 5 an der Spitze, 6 hinter
           ihnen, dann zu siebent in der Reihe. 450 Reiter im Haupthaufen, 7 an
           der Spitze, 9 hinter ihnen, dann zu elft in den Reihen.
@@ -419,12 +420,10 @@ export const VaclavVlceksHandbuch = () => (
           den Haufen führen, je einer jede Flankenabteilung.
         </p>
         <p>
-          Tausend Reiter sollst du folgendermaßen aufstellen: 150 in einer
-          Flankenabteilung und 200 in der anderen und 650 im Haupthaufen. In der
-          einen Flankenabteilung 5 an der Spitze, 6 hinter ihnen, dann zu
-          siebent in den Reihen. In der zweiten Flankenabteilung 7 an der
-          Spitze, dann zu neunt in den Reihen. 650 im Haupthaufen, 10 an der
-          Spitze, 11 hinter ihnen, dann zu vierzehnt in den Reihen. Zwei sollen
+          Fünfzehnhundert Reiter sollen folgendermaßen aufgestellt werden: zwei
+          Flankenabteilungen zu je 250 Reitern, 7 an der Spitze, dann zu neunt
+          in den Reihen dahinter. Im Haupthaufen tausend Reiter, 11 an der
+          Spitze, 13 hinter ihnen, dann zu fünfzehnt in den Reihen. Zwei sollen
           den Haufen führen, je einer jede Flankenabteilung.
         </p>
         <p>
@@ -526,11 +525,11 @@ export const VaclavVlceksHandbuch = () => (
           Fahne, und wo viertausend sind, die Plänklerfahne. Wo dreitausend
           Reiter sind, gebt die Fahne des bosnischen Königs. In den mit
           zweitausend gebt die Fahne eines Fürstentums. Und in den mit
-          fünfzehnhundert Reitern gebt die Fahne des Herrn, der die Schlacht
-          eröffnen soll. Und in den Haufen mit tausend Reitern gebt die Fahne
-          eines Hauptmanns, und er soll direkt hinter den Plänklern reiten. Wem
-          sie anvertraut werden, dem gebt eine erkennbare Fahne für die
-          Plänkler.
+          fünfzehnhundert Reitern gebt die Fahne eines Herrn, der die Schlacht
+          eröffnen soll. Und in den Haufen mit tausend Reitern in der Vorhut
+          gebt die Fahne eines Hauptmanns, und er soll direkt hinter den
+          Plänklern reiten. Wem sie anvertraut werden, dem gebt eine erkennbare
+          Fahne für die Plänkler.
         </p>
         <p>
           Wenn der König in dem Haupthaufen sein will, vor den Fahnen, so stellt

@@ -380,8 +380,8 @@ export const ManualeVaclavVlcek = () => (
           gruppo di 50 cavalieri su un lato - 3 in punta, 4 dietro di essi, e
           poi in file di quattro. Nel secondo settore, cento cavalieri - cinque
           in punta, sei dietro di essi, e sei in fila. Nel corpo principale vi
-          siano 250 cavalieri - 5 in punta, 6 dietro di essi, e poi procedano in
-          file di otto.
+          siano 250 cavalieri - 5 in punta, 6 dietro di essi, 7 dietro a questi,
+          e poi procedano in file di otto. E ciascun corpo sia condotto da uno.
         </p>
         <p>
           Cinquecento cavalieri devono essere disposti in questo modo: su
@@ -398,9 +398,9 @@ export const ManualeVaclavVlcek = () => (
         </p>
         <p>
           Settecento cavalieri devono essere disposti in questo modo: 125
-          cavalieri nei due settori estremi, 5 in punta, 6 dietro di essi, e poi
-          7 in fila. 450 cavalieri nel corpo principale, 7 in punta, 9 dietro di
-          essi, e poi procedano in formazione di 11 in fila.
+          cavalieri in ciascuno dei due settori estremi, 5 in punta, 6 dietro di
+          essi, e poi 7 in fila. 450 cavalieri nel corpo principale, 7 in punta,
+          9 dietro di essi, e poi procedano in formazione di 11 in fila.
         </p>
         <p>
           Ottocento cavalieri devono essere disposti in questo modo: due squadre
@@ -528,11 +528,12 @@ export const ManualeVaclavVlcek = () => (
           ponete lo stendardo degli esploratori. Dove vi sono tremila cavalieri,
           ponete lo stendardo del re di Bosnia. In quello dove ve ne sono
           duemila, ponete lo stendardo di qualche principato. E in quello dove
-          vi sono millecinquecento cavalieri, ponete lo stendardo del signore
-          che darà inizio alla battaglia. E nel corpo che ha mille cavalieri,
-          ponete lo stendardo di qualche hauptmann, e che egli proceda subito
-          dopo gli scaramucciatori. Chi sarà al comando, dovrà avere qualche
-          stendardo riconoscibile dagli scaramucciatori.
+          vi sono millecinquecento cavalieri, ponete lo stendardo di qualche
+          signore che darà inizio alla battaglia. E nel corpo che ha mille
+          cavalieri nell&apos;avanguardia, ponete lo stendardo di qualche
+          hauptmann, e che egli proceda subito dopo gli scaramucciatori. Chi
+          sarà al comando, dovrà avere qualche stendardo riconoscibile dagli
+          scaramucciatori.
         </p>
         <p>
           Se il re desidera trovarsi nel corpo principale, dovrà essere davanti
