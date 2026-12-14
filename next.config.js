@@ -56,34 +56,39 @@ module.exports = {
   },
 
   async rewrites() {
-    return [
-      {
-        source: '/prezentace/cesti-zoldneri-v-risi/:lang(cs|en|de|it)',
-        destination: '/prezentace/cesti-zoldneri-v-risi/:lang/index.html',
-      },
-      // modelové scény (three.js) jsou statické stránky v public/animace
-      {
-        source: '/animace/heerzug',
-        destination: '/animace/heerzug/index.html',
-      },
+    return {
       // scéna Vlčkova řádu (?scena=<klíč>, staré odkazy ?jezdcu=<klíč>): kopie index.html s og tagy té scény,
-      // adresa v prohlížeči zůstává, stránka si scénu vybere sama
-      {
-        source: '/animace/vlckuv-rad',
-        has: [{ type: 'query', key: 'scena', value: hodnotaScen('scena') }],
-        destination: '/animace/vlckuv-rad/sceny/:scena.html',
-      },
-      {
-        source: '/animace/vlckuv-rad',
-        has: [{ type: 'query', key: 'jezdcu', value: hodnotaScen('jezdcu') }],
-        missing: [{ type: 'query', key: 'scena' }],
-        destination: '/animace/vlckuv-rad/sceny/:jezdcu.html',
-      },
-      {
-        source: '/animace/vlckuv-rad',
-        destination: '/animace/vlckuv-rad/index.html',
-      },
-    ]
+      // adresa v prohlížeči zůstává, stránka si scénu vybere sama. Musí být před soubory – Vercel jinak
+      // /animace/vlckuv-rad obslouží rovnou jako adresář s index.html a k pozdějším přepisům se nedostane.
+      beforeFiles: [
+        {
+          source: '/animace/vlckuv-rad',
+          has: [{ type: 'query', key: 'scena', value: hodnotaScen('scena') }],
+          destination: '/animace/vlckuv-rad/sceny/:scena.html',
+        },
+        {
+          source: '/animace/vlckuv-rad',
+          has: [{ type: 'query', key: 'jezdcu', value: hodnotaScen('jezdcu') }],
+          missing: [{ type: 'query', key: 'scena' }],
+          destination: '/animace/vlckuv-rad/sceny/:jezdcu.html',
+        },
+      ],
+      afterFiles: [
+        {
+          source: '/prezentace/cesti-zoldneri-v-risi/:lang(cs|en|de|it)',
+          destination: '/prezentace/cesti-zoldneri-v-risi/:lang/index.html',
+        },
+        // modelové scény (three.js) jsou statické stránky v public/animace
+        {
+          source: '/animace/heerzug',
+          destination: '/animace/heerzug/index.html',
+        },
+        {
+          source: '/animace/vlckuv-rad',
+          destination: '/animace/vlckuv-rad/index.html',
+        },
+      ],
+    }
   },
 
   async redirects() {
