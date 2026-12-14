@@ -77,7 +77,7 @@ export const KRAL_HAUF = {
     "Jezdci s nahými meči jsou zatím jezdec J3 z čela Heerzugu (šavle vzhůru); palcáty ani vlastní model nemají.",
     "Král jede v šiku s korouhví hned vedle ní, za šikem s meči; vlastní model nemá – zatím jezdec J1 z čela Heerzugu (bělouš s dečkou).",
     "Vlastní „haufec“ krále (50 nebo 100 koní) je jen možnost – nepostaven.",
-    "Pěší jdou s obou stran haufů 6000 a 7000 po hloučcích po stovce, seřazení jako šik pro sto pěších čelem do boku, 6 m od haufu (odhad, „jakož psáno stojí“ – jako pěší u haufů u vozů).",
+    "Pěší jdou s obou stran haufů 6000 a 7000 po hloučcích po stovce, seřazení jako šik pro sto pěších ve výkladu 3a (hrot 45°) čelem do boku, 6 m od haufu (odhad, „jakož psáno stojí“ – jako pěší u haufů u vozů).",
     "Střelci vedle špice jsou ve stracencích po krajích předních řad, jak je šik staví i jinde (místo přesně Vlček neurčuje).",
     "Haufy 6000 a 7000 jsou „před královským haufem“ v pořadí jako ve Všech haufech, mezery 30 m (odhad).",
     "Co mají přední haufy udělat, kdyby byli „potiskáni aneb rozraženi“ (ustoupit jen k valnímu haufu a tam se postavit), scéna zatím neukazuje.",

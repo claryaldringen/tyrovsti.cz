@@ -6,7 +6,8 @@ import { postavVse, KOROUHEV_KRATCE } from "./rad.js";
 import { operit } from "./opereni.js";
 
 const OPERENE = [7000, 8000];
-// Martin 2026-12-13: zkouška s 9 600 pěšími – hloučky po stovce hlouček vedle hloučku (souvislý pás po bocích);
+// Martin 2026-12-13: zkouška s 9 600 pěšími – hloučky po stovce hlouček vedle hloučku (souvislý pás po bocích; od
+// 2026-12-14 hlouček jako šik 3a, užší – asi 10 m od sebe);
 // rozdělení mezi oba haufy podle jejich délky
 const PESICH = 9600;
 
@@ -17,7 +18,7 @@ export const BEZ_VOZU = {
   citat: "Kdyžby bez vozuov k bitvě táhl, máš-li pěších dosti, opeř ten hauf jimi, kteří před valním haufem, a valní hauf též, a jiných nie, než ať táhnú vedlé zřízení před se.",
   poznamky: [
     "Hauf „před valním haufem“ je 7000 (česká korouhev), valní hauf je 8000. Ostatní haufy jsou bez pěších („a jiných nie“) a táhnou za sebou jako ve Všech haufech: mezery 30 m.",
-    "Kolika pěšími, Vlček neuvádí („máš-li pěších dosti“) – postaveno 9 600 (odhad). Pěší jdou po bocích haufů po hloučcích po stovce hlouček vedle hloučku, seřazení jako šik pro sto pěších čelem do boku, aby se při útoku z boku hned postavili; 6 m od haufu (odhad).",
+    "Kolika pěšími, Vlček neuvádí („máš-li pěších dosti“) – postaveno 9 600 (odhad). Pěší jdou po bocích haufů po hloučcích po stovce rovnoměrně podél haufu, seřazení jako šik pro sto pěších ve výkladu 3a (hrot 45°) čelem do boku, aby se při útoku z boku hned postavili; 6 m od haufu (odhad).",
     "Hauf 7000: Vlček píše „3000 v haufě“, součet by pak byl 6000. Podle poznámky překladatele (chyba přepisu) postaveno 4000.",
   ],
   postav(data, seed = 1490) {

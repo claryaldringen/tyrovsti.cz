@@ -2,25 +2,27 @@
 // Valní hauf s králem); varianty se zkoušejí tady, aby byly všude stejné. Čistý JS.
 //
 // Martin 2026-12-13: jízda obklopená ze všech stran řadou pěších je špatně. Pěší jdou jen po levém a pravém boku
-// jízdy (jízda může vyrazit dopředu), po hloučcích po stovce. Hlouček jde seřazený jako šik Pěší 100 (pesi.js), jen
-// čelem ven do boku: pavézníci napřed vně, za nimi sudličníci, valný hauf blíž k jízdě, stracence s ručnicemi na
-// předním a zadním konci hloučku. Při útoku z boku se hlouček otočí ven a šik stojí. Vlček: „A když máš pěších při
-// jízdných, tehdy je šikuj s každé strany jízdného haufu týmž během“.
+// jízdy (jízda může vyrazit dopředu), po hloučcích po stovce. Martin 2026-12-14: hlouček je šik pro sto pěších ve
+// výkladu 3a (hrot 45°, hrot.js) – stejný jako ve scéně Pěší 100, jen čelem ven do boku: pavézy hrotu vně, za nimi
+// sudličníci, v každém stracenci pavézníci a za nimi střelci, valný hauf blíž k jízdě. Hlouček táhne s jízdou, všichni
+// jdou dopředu; při útoku z boku se otočí ven a šik stojí. Vlček: „A když máš pěších při jízdných, tehdy je šikuj
+// s každé strany jízdného haufu týmž během“.
 
 import { rng } from "../vlckuv-heerzug/vojsko.js";
-import { postavPesi } from "./pesi.js";
+import { postavSikPesich } from "./hrot.js";
 
 export const OPERENI = {
   sestava: "pesi100",                     // hlouček = šik pěších podle Vlčka (pesi100 / pesi500)
+  vyklad: "3a",                           // výklad šiku jako ve scéně Pěší 100 (hrot.js)
   mezera: 6,                              // m od boku jízdy k hloučku – odhad (jako pěší při jízdných)
   rozestup: 80,                           // m – asi tak daleko od sebe jdou hloučky podél haufu – odhad
   paveznik: "pechota_halapartnik_N_paveza",   // pavézník na pochodu (šik Pěší 100 stojí se štítem před sebou)
 };
 
-// hlouček v šiku: čelo k +x (pavézníci napřed v x = 0, valný hauf vzadu), napříč z kolem 0
-const hloucek = (data, r) => postavPesi(OPERENI.sestava, data, 0, { r, paveznik: OPERENI.paveznik }).kusy;
+// hlouček v šiku na pochodu: čelo k +x (pavézy hrotu v x = 0, valný hauf vzadu), napříč z kolem 0, všichni hledí dopředu
+const hloucek = (data, r) => postavSikPesich(OPERENI.sestava, OPERENI.vyklad, data, { r, pochod: true, paveznik: OPERENI.paveznik }).kusy;
 
-// rozměry hloučku na pochodu: délka podél haufu, hloubka do boku (od valného haufu po pavézníky)
+// rozměry hloučku na pochodu: délka podél haufu, hloubka do boku (od valného haufu po pavézy hrotu)
 export function rozmeryHloucku(data) {
   const ks = hloucek(data, rng(1));
   const xs = ks.map((k) => k.x), zs = ks.map((k) => k.z);

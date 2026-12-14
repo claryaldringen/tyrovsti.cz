@@ -11,7 +11,7 @@
 //       (Martin: jako liniové formace – střílejí všichni současně; dřív A6, ve 3a boky metr za čelem, střelci dopředu).
 // Zrušené: uzavřený lichoběžník B a křídla po třech skoro napříč A (Martin 2026-12-14).
 // Pavéza 0,52 m (Met 29.158.595), pavézník ji drží 0,39 m před sebou a trochu vlevo. Šik pro opeření a pěší při
-// jízdě staví dál postavPesi (pesi.js). Čistý JS.
+// jízdě staví postavSikPesich – Martin 2026-12-14 vybral výklad 3a. Čistý JS.
 
 import { rng, vzoryHoufcu, PALETA_KABAT, PALETA_NOHAVICE, NEPREBARVOVAT } from "../vlckuv-heerzug/vojsko.js";
 import { stani, PESI_100, PESI_500, PAVEZNIK, SUDLICNIK, RUCNICE, JIZBA, ROZ } from "./pesi.js";
@@ -154,6 +154,25 @@ function postavVariantu(o, v, data, r) {
   }
   vysledek.naBokHaufu = naBok; vysledek.vHaufu = vHaufu;
   return vysledek;
+}
+
+// šik na pochodu: chodící postavy místo stojících (pavézník nese pavézu u boku, kopiník kopí vzhůru)
+const NA_POCHODU = { [PAVEZNIK]: "pechota_halapartnik_N_paveza", [SUDLICNIK_STOJ]: SUDLICNIK, [DREVCE]: "pechota_halapartnik_M_kopi" };
+
+// Jeden šik sestavy klic (pesi100 / pesi500) ve výkladu vyklad – opeření jízdy a pěší při jízdě (Martin 2026-12-14:
+// výklad 3a). Postavený jako výklad ve scéně Pěší 100 / 500, jen v počátku: čelo k +x (pavézy čela v x = 0), napříč
+// z kolem 0. moznosti = { r (náhoda), skupina (jméno pro scénář; místo v šiku nese k.cast), dz (posun napříč),
+// paveznik (typ pavézníka místo stojícího), pochod (šik táhne: všichni hledí dopředu a jdou, NA_POCHODU) }
+export function postavSikPesich(klic, vyklad, data, { r = rng(1490 + 333), skupina = null, dz = 0, paveznik = null, pochod = false } = {}) {
+  const o = SESTAVY[klic];
+  const v = postavVariantu({ ...o, varianty: { [vyklad]: { ...o.varianty[vyklad], x: 0, z: dz } } }, vyklad, data, r);
+  for (const k of v.kusy) {
+    if (pochod) { k.typ = NA_POCHODU[k.typ] || k.typ; k.rot = k.prot = 0; }
+    if (paveznik && /_paveza/.test(k.typ)) k.typ = paveznik;
+    if (skupina) k.skupina = skupina;
+  }
+  const xs = v.kusy.map((k) => k.x), zs = v.kusy.map((k) => k.z);
+  return { ...v, jednotky: [], obrys: { x0: Math.max(...xs) + 3, x1: Math.min(...xs) - 3, z0: Math.min(...zs) - 3, z1: Math.max(...zs) + 3 } };
 }
 
 function postavVyklady(o, data, seed = 1490) {

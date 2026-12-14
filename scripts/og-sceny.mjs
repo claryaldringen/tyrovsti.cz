@@ -2,7 +2,7 @@
 //
 // Sítě (Facebook, X, WhatsApp, Slack…) JavaScript nespouštějí, takže u odkazu /animace/vlckuv-rad?scena=300
 // by viděly jen obecný index.html. Tenhle skript vyrobí z public/animace/vlckuv-rad/index.html kopii pro každou
-// scénu – public/animace/vlckuv-rad/sceny/<klíč>.html – s titulkem „Vlčkův řád – <titulek scény>“, popisem
+// scénu – public/animace/vlckuv-rad/sceny/<klíč>.html – s titulkem „Vlčkův řád – <titulek scény>“ (titulekSceny), popisem
 // (začátek Vlčkova citátu) a obrázkem nahledy/<klíč>.jpg. next.config.js na ni přepíše ?scena=<klíč>
 // (i staré ?jezdcu=<klíč>); adresa v prohlížeči zůstává, takže JavaScript stránky funguje beze změny.
 //
@@ -25,21 +25,13 @@ const nacti = (soubor) => import(pathToFileURL(path.join(ADR, soubor)).href)
 const RAD = await nacti('rad.js')
 const S = await nacti('situace.js')
 
-// scény jako v nabídce stránky: šiky (titulek jako v nabídce „300 jezdců“), Všechny haufy, situace (vlastní titulek)
-const fmt = (n) => n.toLocaleString('cs-CZ')
-const sceny = [
-  ...RAD.SIKY.map((s) => ({
-    klic: String(s.pocet),
-    titulek: `${fmt(s.pocet)} jezdců`,
-    citat: s.citat,
-  })),
-  { klic: RAD.VSE, titulek: 'Všechny haufy', citat: RAD.VSECHNY.citat },
-  ...S.SITUACE.map((s) => ({
-    klic: String(s.pocet),
-    titulek: s.titulek,
-    citat: s.citat,
-  })),
-]
+// scény jako v nabídce stránky: šiky, Všechny haufy, situace; titulek „Vlčkův řád – …“ skládá titulekSceny ze
+// situace.js – stejně ho stránka po každé změně scény dá do záložky
+const sceny = [...RAD.SIKY, RAD.VSECHNY, ...S.SITUACE].map((s) => ({
+  klic: String(s.pocet),
+  titulek: S.titulekSceny(s),
+  citat: s.citat,
+}))
 const klice = new Set()
 for (const s of sceny) {
   if (!/^[a-z0-9]+$/.test(s.klic))
@@ -104,7 +96,7 @@ fs.rmSync(VYSTUP, { recursive: true, force: true })
 fs.mkdirSync(VYSTUP, { recursive: true })
 const bezObrazku = []
 for (const s of sceny) {
-  const titulek = `Vlčkův řád – ${s.titulek}`
+  const titulek = s.titulek
   const popis = atribut(zacatek(s.citat))
   let obrazek = `nahledy/${s.klic}.jpg`
   if (!fs.existsSync(path.join(ADR, obrazek))) {

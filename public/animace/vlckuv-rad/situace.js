@@ -27,7 +27,7 @@ export const SITUACE = [
     vypis: (st, fmt) => {
       const p = st.pocty;
       return [...st.haufy.map((h) => `<b>${fmt(h.pocet)}</b> ${h.kde} – ${h.korouhev}`),
-        `<b>Pěší po bocích haufů:</b> ${fmt(p.pesichOkolo)} v hloučcích po stovce – pavézníci, sudličníci, ručničáři`,
+        `<b>Pěší po bocích haufů:</b> ${fmt(p.pesichOkolo)} v hloučcích po stovce, šik 3a (hrot 45°) – pavézníci, sudličníci, kopiníci, ručničáři`,
         `<b>Vozy:</b> ${fmt(p.vozu)} ve čtyřech řadách (${st.rady.map((r) => r.vozu).join(" · ")}), u krajních ${fmt(p.pesichUVozu)} pěších`,
         `<b>Celkem ${fmt(p.jezdcu)} jezdců, ${fmt(p.pesichOkolo + p.pesichUVozu)} pěších a ${fmt(p.vozu)} vozů</b>`];
     },
@@ -53,3 +53,7 @@ export const SITUACE = [
 ];
 
 export const situacePro = (pocet) => SITUACE.find((s) => s.pocet === pocet) || null;
+// titulek stránky scény: záložka (index.html při každé změně scény) i og stránky scén (scripts/og-sceny.mjs) –
+// šik jako v nabídce („300 jezdců“), Všechny haufy, situace svým titulkem
+export const titulekSceny = (s) =>
+  `Vlčkův řád – ${SITUACE.includes(s) ? s.titulek : s.vse ? "Všechny haufy" : `${s.pocet.toLocaleString("cs-CZ")} jezdců`}`;

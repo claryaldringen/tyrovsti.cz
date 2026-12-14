@@ -1,21 +1,24 @@
 // „A když máš pěších při jízdných“: pěší po stranách haufu jízdy, nebo uprostřed mezi dvěma haufy se dvěma šiky
-// střelců na koních před sebou (scénář potkání). Čistý JS.
+// střelců na koních před sebou (scénář potkání). Pěší stojí jako šik pro 500 ve výkladu 3a (hrot 45°) ze scény Pěší 500
+// (Martin 2026-12-14). Čistý JS.
 
 import { rng } from "../vlckuv-heerzug/vojsko.js";
 import { jizda, obrysKusu } from "./jizda.js";
-import { postavPesi, stani } from "./pesi.js";
+import { stani } from "./pesi.js";
+import { postavSikPesich } from "./hrot.js";
 import { Scenar } from "./scenar.js";
 
 export const MEZERA = 6;                // m mezi pěšími a jízdou – odhad
 const HAUF = { pocet: 650, rady: [10, 11], pak: 14 };   // voj u 1000 jezdců – odhad velikosti
-const PESI = "pesi500";
-const PAVEZNIK_POCHOD = "pechota_halapartnik_N_paveza";
+const PESI = "pesi500", VYKLAD = "3a";                  // šik pěších jako 3a ve scéně Pěší 500 (hrot.js)
 const CITAT_A = "A když máš pěších při jízdných, tehdy je šikuj s každé strany jízdného haufu týmž během;";
 const CITAT_B = "pakli chceš, muožeš je prostřed jízdných jmíti, aby jim s každé strany jízdný houf byl a oni u prostředku. A před nimi dva šiky střelcuov na koních, ty kteříš mají býti v stracencích u jízdných, aby jimi pěší zakryl. A když bude ku potkání, aby ti jízdní před pěšími před se tiskli a na nepřátely vystřelili; a pěší tak budú odkryti; a tak at se zatnů jízdní i pěší, kdyžby bylo ku potkání, ať pěší prvé vystúpí před jízdné, a na nepřátely ať trú a střélejí; a ti jízdní s obú stran at také táhnú předse na nepřátely; neb jim pěší šiky zruší, a jízdní na ně tu chvíli doskočte s obú stran.";
-const ODHAD = "Velikost haufu jízdy ani počet pěších Vlček neuvádí – postaven hauf 650 jezdců (jako voj u 1000 jezdců: 10, 11, po 14) a pěší jako šik pro 500 (odhad); mezera mezi nimi 6 m.";
+const ODHAD = "Velikost haufu jízdy ani počet pěších Vlček neuvádí – postaven hauf 650 jezdců (jako voj u 1000 jezdců: 10, 11, po 14) a pěší jako šik pro 500 ve výkladu 3a – hrot 45° (odhad); mezera mezi nimi 6 m.";
 
+// šik pěších: čelo k +x (pavézy hrotu v x = 0), napříč kolem z = 0 (posun dz)
+const sikPesich = (data, moznosti) => postavSikPesich(PESI, VYKLAD, data, moznosti).kusy;
 const pulSirkyPesich = (data) => {
-  const zs = postavPesi(PESI, data, 1490, { r: rng(1) }).kusy.map((k) => k.z);
+  const zs = sikPesich(data, { r: rng(1) }).map((k) => k.z);
   return Math.max(-Math.min(...zs), Math.max(...zs));
 };
 
@@ -25,13 +28,13 @@ function postavStrany(data, seed = 1490) {
   const h = j.oddil({ ...HAUF, x: 0, z: 0, skupina: "jizda" });
   const hp = pulSirkyPesich(data), hc = (h.z1 - h.z0) / 2;
   const kusy = [...j.kusy], dz = hc + MEZERA + hp;
-  for (const [strana, jm] of [[-1, "pesiL"], [1, "pesiP"]]) kusy.push(...postavPesi(PESI, data, seed, { dz: strana * dz, skupina: jm, r }).kusy);
+  for (const [strana, jm] of [[-1, "pesiL"], [1, "pesiP"]]) kusy.push(...sikPesich(data, { dz: strana * dz, skupina: jm, r }));
   return { kusy, jednotky: j.jednotky, obrys: obrysKusu(kusy), hauf: h, dz };
 }
 
 function postavMezi(data, seed = 1490) {
   const r = rng(seed + 652);
-  const pesi = postavPesi(PESI, data, seed, { skupina: "pesi", paveznik: PAVEZNIK_POCHOD, r }).kusy;
+  const pesi = sikPesich(data, { skupina: "pesi", r });
   const hp = pulSirkyPesich(data);
   const j = jizda(data.jezdci, r);
   const hc = ((HAUF.pak - 1) / 2) * 1.7, dz = hp + MEZERA + hc;
@@ -68,11 +71,11 @@ export const PESI_U_JIZDY = {
   titulek: "„Šikuj s každé strany jízdného haufu týmž během“ – pěší po obou stranách haufu",
   citat: CITAT_A,
   poznamky: [ODHAD, "Kde pěší stojí vůči čelu haufu, Vlček neuvádí – čela jsou zarovnaná (odhad).",
-    "Pavézky stracenců a „dříví praporečné“ zatím bez modelu."],
+    "Pěší stojí jako šik 3a ve scéně Pěší 500: střelci stracenců za pavézníky křídel, za sudličníky kopiníci (kopí 3,78 m) místo „dřěví praporcčué“."],
   postav: postavStrany,
   pohyb: stani("Pěší s obou stran haufu jízdy."),
   vypis: (st, fmt) => [`<b>Hauf jízdy:</b> ${fmt(jezdcu(st))} jezdců (10, 11, po 14)`,
-    `<b>Pěší:</b> ${fmt(pesichKusu(st) / 2)} z každé strany, šik jako pro 500`, `<b>Celkem ${fmt(jezdcu(st))} jezdců a ${fmt(pesichKusu(st))} pěších</b>`],
+    `<b>Pěší:</b> ${fmt(pesichKusu(st) / 2)} z každé strany, šik pro 500 ve výkladu 3a (hrot 45°)`, `<b>Celkem ${fmt(jezdcu(st))} jezdců a ${fmt(pesichKusu(st))} pěších</b>`],
   popisky: (st, fmt) => [
     { html: `<b>hauf jízdy</b> ${fmt(jezdcu(st))}`, x: st.hauf.x0 + 1, z: 0 },
     { html: "<b>pěší</b> vlevo", x: 1, z: -st.dz },
@@ -88,11 +91,11 @@ export const PESI_MEZI_JIZDOU = {
   poznamky: [ODHAD,
     "Dva šiky střelců na koních jsou dvě řady přes celou šířku pěších, 9,5 m před nimi (odhad).",
     "Kam střelci po výstřelu odjedou, Vlček neuvádí – rozjedou se do stran za haufy (odhad), aby byli pěší odkryti.",
-    "Nepřítel ve scéně není – Vlček ho tu nepopisuje. Pavézníci jdou s pavézou u boku jako na pochodu."],
+    "Nepřítel ve scéně není – Vlček ho tu nepopisuje. Pěší jsou šik 3a ze scény Pěší 500 – střílejí střelci stracenců za pavézníky křídel."],
   postav: postavMezi,
   pohyb: scenarMezi,
   vypis: (st, fmt) => [`<b>Haufy jízdy:</b> ${st.haufy.map((h) => fmt(h.pocet)).join(" + ")} jezdců, vlevo a vpravo`,
-    `<b>Pěší uprostřed:</b> ${fmt(pesichKusu(st))}, šik jako pro 500`,
+    `<b>Pěší uprostřed:</b> ${fmt(pesichKusu(st))}, šik pro 500 ve výkladu 3a (hrot 45°)`,
     `<b>Střelci na koních:</b> ${fmt(st.strelci.reduce((a, h) => a + h.pocet, 0))} ve dvou šicích před pěšími`],
   popisky: (st, fmt) => {
     const prvni = (jm) => st.kusy.find((k) => k.skupina === jm);
