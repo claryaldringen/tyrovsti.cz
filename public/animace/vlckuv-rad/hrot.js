@@ -4,8 +4,8 @@
 //   1 – stracence napřed po stranách (první výklad v pesi.js); Martin 2026-12-14: pavézníci čela k sobě, sudličníci
 //       hned za nimi, střelci stracenců vedle sebe v jedné řadě, ať mají co největší pokrytí palby;
 //   2 – pavézník před každým střelcem, stracence tvoří šikmé boky od první řady k druhé, volný šik (pesi.js);
-//   3 – pavézy hranou k hraně, hrot otevřený dozadu, boky po 3 pavézách 45°, střelci uvnitř; boky začínají asi metr
-//       za čelem, aby se za čelo vešli tři sudličníci (hrot „odskakuje“);
+//   3 – pavézy hranou k hraně, hrot otevřený dozadu, boky po 3 pavézách 45°; Martin 2026-12-14: pavézníci a střelci
+//       ve stracencích jako v A6 – křídla u čela, střelci hledí ven z křídla (dřív boky metr za čelem, střelci dopředu);
 //   (uzavřený lichoběžník B – Martin 2026-12-14 zrušen);
 //   A – stracence rozvinuté na křídlech, po třech (Martin: jako liniové formace – střílejí všichni současně);
 //   A6 – po šesti na každém křídle, křídla sklopená na 45°.
@@ -37,9 +37,9 @@ const N = 100, P1 = 3, P2 = 7, S1 = 3, S2 = 7;
 const VARIANTY = {
   1: { nazev: "stracence napřed", stracence: "napred", naKridlo: 0, strelcu: 6, x: 0, z: 9 },
   2: { nazev: "pavézník před střelcem", volny: true, stracence: "sikmo", naKridlo: 3, x: -20, z: 9 },
-  3: { nazev: "hrot 45°", naKridlo: 3, alfa: 45, odskok: true, x: -40, z: 9 },
-  A: { nazev: "křídla po třech", naKridlo: 3, alfa: 80, navic: [0, 0], ven: true, x: 0, z: -9 },
-  A6: { nazev: "křídla po šesti", naKridlo: 6, alfa: 45, navic: [0, 0.5], ven: true, x: -20, z: -9 },
+  3: { nazev: "hrot 45°", naKridlo: 3, alfa: 45, navic: [0, 0.5], x: -40, z: 9 },
+  A: { nazev: "křídla po třech", naKridlo: 3, alfa: 80, navic: [0, 0], x: 0, z: -9 },
+  A6: { nazev: "křídla po šesti", naKridlo: 6, alfa: 45, navic: [0, 0.5], x: -20, z: -9 },
 };
 const PORADI = ["1", "2", "3", "A", "A6"];
 const oznaceni = (v) => { const c = PORADI.indexOf(v) + 1; return String(c) === v ? v : `${c} (${v})`; };
@@ -97,16 +97,14 @@ function postavVariantu(v, data, r) {
     // bok začíná od kraje čela, o g do strany a o zpet dozadu
     const stityBoku = (sg, g, zpet) => Array.from({ length: NA_BOK }, (_, j) => { const d = smer(sg), t = W / 2 + j * W; return [-zpet + d[0] * t, sg * (kraj + g) + d[1] * t]; });
     // Martin 2026-12-13: nejmenší rozestupy, při kterých zůstane Vlčkův popis – „tři pavezníky napřed a tři
-    // sudličníky za nimi“ hned za pavézníky čela, střelci za pavézníky boků. 3: boky ustoupí dozadu (hrot
-    // odskakuje); A a A6: křídla v úrovni čela, odsunutá do strany (Martin: hrot nemá odskakovat dopředu)
+    // sudličníky za nimi“ hned za pavézníky čela, střelci za pavézníky boků. Křídla v úrovni čela, odsunutá do
+    // strany (Martin: hrot nemá odskakovat dopředu)
     const celoOs = cela.map((S) => osoba(S, vpred)), sudl = celoOs.map(([x, z]) => [x - ZA, z]);
     const boky = (g, zpet) => [-1, 1].flatMap((sg) => stityBoku(sg, g, zpet).map((S) => ({ S, sg, P: osoba(S, ven(sg)) })));
     const strelci = (b) => b.map(({ P, sg }) => { const n = ven(sg); return [P[0] - ZA * n[0], P[1] - ZA * n[1]]; });
     const daleko = (body) => body.every((p, i) => body.slice(i + 1).every((q) => Math.hypot(p[0] - q[0], p[1] - q[1]) >= ODSTUP));
     let g = 0, zpet = 0;
-    if (V.odskok) {
-      for (; zpet < 2.5; zpet += 0.01) { const b = boky(0, zpet); if (daleko([...celoOs, ...sudl, ...b.map((o) => o.P), ...strelci(b)])) break; }
-    } else if (NA_BOK) {
+    if (NA_BOK) {
       for (; g < 2.5; g += 0.01) { const b = boky(g, 0); if (daleko([...celoOs, ...sudl, ...b.map((o) => o.P), ...strelci(b)])) break; }
       g += V.navic[0]; zpet = V.navic[1];            // a ještě o kus dál do strany a dozadu (navic)
     }
@@ -114,8 +112,8 @@ function postavVariantu(v, data, r) {
     for (const [x, z] of sudl) muz(SUDLICNIK, x, z, vpred, "sudličníci1");
     const b = boky(g, zpet);
     for (const { S, sg } of b) pavez(S, ven(sg), "hrot-bok");
-    // střelci hned za svými pavézníky – na křídlech hledí jako jejich pavézník (A, A6), v hrotu dopředu (3)
-    b.forEach(({ sg }, i) => { const [x, z] = strelci(b)[i]; muz(vyber(RUCNICE), x, z, V.ven ? ven(sg) : vpred, "stracence"); });
+    // střelci hned za svými pavézníky, hledí jako jejich pavézník – ven z křídla, střílejí všichni naráz
+    b.forEach(({ sg }, i) => { const [x, z] = strelci(b)[i]; muz(vyber(RUCNICE), x, z, ven(sg), "stracence"); });
     xP2 = sudl[0][0] - JIZBA;                        // druhá řada přes jizbu za sudličníky
     Object.assign(vysledek, { mezera: g, zpet, alfa });
   }
@@ -173,15 +171,13 @@ function postavHrot(data, seed = 1490) {
 }
 
 const stupne = (a) => Math.round((a * 180) / Math.PI);
-const m = (x) => x.toFixed(1).replace(".", ",");
 const mnozne = (n, dva, pet) => `${n} ${n < 5 ? dva : pet}`;
 const PREDEK = {
   1: () => "3 pavézníci hranou k hraně a hned za nimi 3 sudličníci; stracence 3 + 3 střelců napřed po stranách vedle sebe v řadě, pavézky nesou sami",
   2: (x) => `3 pavézníci a za nimi 3 sudličníci (volně); před každým střelcem pavézník, 3 + 3 dvojice na šikmých bocích (${stupne(x.alfa)}°) k druhé řadě`,
-  3: (x) => `hrot 3 pavézníci a 3 sudličníci; boky po 3 pavéznících ${stupne(x.alfa)}° dozadu, ${m(x.zpet)} m za čelem, střelci uvnitř za nimi`,
   A: (x) => `hrot 3 pavézníci a 3 sudličníci; v každém stracenci ${mnozne(x.naKridlo, "pavézníci", "pavézníků")} a za nimi ${mnozne(x.naKridlo, "střelci", "střelců")} (křídla ${90 - stupne(x.alfa)}° dozadu)`,
 };
-PREDEK.A6 = PREDEK.A;
+PREDEK[3] = PREDEK.A6 = PREDEK.A;
 export const PESI_100_VARIANTY = {
   ...PESI_100,
   titulek: "„Když máš sto pěších zpraviti“ – výklady šiku vedle sebe (1–5)",
