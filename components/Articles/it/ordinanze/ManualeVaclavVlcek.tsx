@@ -378,10 +378,11 @@ export const ManualeVaclavVlcek = () => (
         <p>
           Quattrocento cavalieri devono essere disposti in questo modo: un
           gruppo di 50 cavalieri su un lato - 3 in punta, 4 dietro di essi, e
-          poi in file di quattro. Nel secondo settore, cento cavalieri - cinque
-          in punta, sei dietro di essi, e sei in fila. Nel corpo principale vi
-          siano 250 cavalieri - 5 in punta, 6 dietro di essi, 7 dietro a questi,
-          e poi procedano in file di otto. E ciascun corpo sia condotto da uno.
+          poi in file di quattro. Nel gruppo dell&apos;altro lato, cento
+          cavalieri - cinque in punta, sei dietro di essi, e sei in fila. Nel
+          corpo principale vi siano 250 cavalieri - 5 in punta, 6 dietro di
+          essi, 7 dietro a questi, e poi procedano in file di otto. E ciascun
+          corpo sia condotto da uno.
         </p>
         <p>
           Cinquecento cavalieri devono essere disposti in questo modo: su

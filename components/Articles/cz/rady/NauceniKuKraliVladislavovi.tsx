@@ -413,10 +413,11 @@ export const NauceniKuKraliVladislavovi = () => (
         </p>
         <p>
           Čtyři sta jezdců takto máš šikovati: oddíl 50 jezdců na jedné straně -
-          3 na špici, 4 za nimi a dále po ať jedou v šiku po čtyřech. V druhém
-          oddíle sto jezdců - 5 na špici, 6 za nimi a dále ať jedou v šiku po
-          šesti. Ve voji ať je 250 koní - 5 na špici, 6 za nimi a dále ať jedou
-          v šiku po osmi. <Animace pocet={400} />
+          3 na špici, 4 za nimi a dále ať jedou v šiku po čtyřech. V oddíle na
+          druhé straně sto jezdců - 5 na špici, 6 za nimi a dále ať jedou v šiku
+          po šesti. Ve voji ať je 250 koní - 5 na špici, 6 za nimi, 7 za těmi a
+          dále ať jedou v šiku po osmi. A každý oddíl ať jeden vede.{' '}
+          <Animace pocet={400} />
         </p>
         <p>
           Pět set jezdců takto máš šikovati: Po obou stranách oddíl 80 jezdců -

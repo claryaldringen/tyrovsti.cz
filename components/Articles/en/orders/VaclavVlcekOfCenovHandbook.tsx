@@ -396,10 +396,10 @@ export const VaclavVlcekOfCenovHandbook = () => (
         <p>
           Four hundred horsemen are to be set up in this way: one side squad of
           50 horsemen - 3 at the top, 4 behind them, and then in a formation of
-          four. In the second troop, one hundred horsemen - five at the top, six
-          behind them, and six in a line. Let there be 250 horses in the main
-          army - 5 at the top, 6 behind them, 7 behind those, and then let them
-          go in the lines of eight. And let each troop be led by one.{' '}
+          four. In the other side squad, one hundred horsemen - five at the top,
+          six behind them, and six in a line. Let there be 250 horses in the
+          main army - 5 at the top, 6 behind them, 7 behind those, and then let
+          them go in the lines of eight. And let each troop be led by one.{' '}
           <Demo scena={400} />
         </p>
         <p>

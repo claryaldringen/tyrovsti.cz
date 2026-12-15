@@ -372,11 +372,11 @@ export const VaclavVlceksHandbuch = () => (
         <p>
           Vierhundert Reiter sollen folgendermaßen aufgestellt werden: eine
           Flankenabteilung von 50 Reitern - 3 an der Spitze, 4 hinter ihnen,
-          dann zu viert in der Formation. In der zweiten Abteilung hundert
-          Reiter - fünf an der Spitze, sechs hinter ihnen, dann zu sechst in der
-          Reihe. Im Haupthaufen sollen 250 Reiter sein - 5 an der Spitze, 6
-          hinter ihnen, 7 hinter diesen, dann zu acht in den Reihen. Und jeden
-          Haufen soll einer führen.
+          dann zu viert in der Formation. In der anderen Flankenabteilung
+          hundert Reiter - fünf an der Spitze, sechs hinter ihnen, dann zu
+          sechst in der Reihe. Im Haupthaufen sollen 250 Reiter sein - 5 an der
+          Spitze, 6 hinter ihnen, 7 hinter diesen, dann zu acht in den Reihen.
+          Und jeden Haufen soll einer führen.
         </p>
         <p>
           Fünfhundert Reiter sollen folgendermaßen aufgestellt werden: auf
