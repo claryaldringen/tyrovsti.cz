@@ -48,6 +48,13 @@
   #panel h1 b { color: var(--zvyrazneni); font-weight: normal; }
   #panel .hlava { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
   #panel #b_sbalit { font-size: 13px; padding: 0 8px; }
+  /* přepínač jazyka: malé vlaječky v hlavičce vedle Skrýt ovládání */
+  #panel .vpravo { display: flex; align-items: center; gap: 10px; align-self: center; }
+  #panel .jazyky { display: flex; align-items: center; gap: 5px; }
+  #panel .jazyky a { display: block; line-height: 0; outline: 1px solid var(--okraj); opacity: 0.5; }
+  #panel .jazyky a:hover, #panel .jazyky a:focus-visible { opacity: 1; outline-color: var(--sepie); }
+  #panel .jazyky a[aria-current] { opacity: 1; outline-color: var(--sepie); cursor: default; }
+  #panel .jazyky svg { display: block; height: 13px; }
   #panel.sbaleny > :not(.hlava):not(#stav) { display: none; }
   #panel > * { flex-shrink: 0; }                                  /* při omezené výšce panel roluje, řádky se nesmrskávají */
   @media (max-width: 759px) { #panel { max-height: 55vh; } }   /* na mobilu zůstane spodek obrazu na šik */
@@ -105,7 +112,7 @@
 </head>
 <body>
 <div id="panel">
-  <div class="hlava"><h1 data-t><b>V</b>lčkův řád</h1><button id="b_sbalit" aria-expanded="true" data-t>Skrýt ovládání</button></div>
+  <div class="hlava"><h1 data-t><b>V</b>lčkův řád</h1><span class="vpravo"><span id="jazyky" class="jazyky"></span><button id="b_sbalit" aria-expanded="true" data-t>Skrýt ovládání</button></span></div>
   <div class="radek">
     <select id="volba" aria-label="Počet jezdců nebo situace"></select>
     <button data-pohled="celek" class="aktivni" data-t>Celek</button>
@@ -133,7 +140,7 @@ import { Krajina, PROSTREDI_0AD as P0, vyska, ZVLNENI } from "./krajina.js?v=3";
 import { Dav, MODELY } from "../vlckuv-heerzug/dav.js?v=4";
 import { SIKY, VYCHOZI, VSE, PRED_SPICI, sikPro, postavVojsko, popiskySiku, obarviKorouhve, Pochod, NEPREBARVOVAT, RYCHLOST } from "./rad.js?v=26";
 import { SITUACE, situacePro, titulekSceny } from "./situace.js?v=66";
-import { VYCHOZI_JAZYK, jazykZ, preklad, textySceny } from "./texty.js?v=1";
+import { VYCHOZI_JAZYK, JAZYKY, jazykZ, preklad, textySceny } from "./texty.js?v=1";
 import { Kour } from "./kour.js?v=1";
 import { Korouhve } from "./korouhve.js?v=3";
 import { ustiKusu, sipkaKusu } from "./usti.js?v=2";
@@ -150,6 +157,32 @@ document.documentElement.lang = JAZYK;
 if (JAZYK !== VYCHOZI_JAZYK) {
   for (const el of document.querySelectorAll("[data-t]")) el.innerHTML = tr(el.innerHTML);
   for (const a of ["title", "aria-label"]) for (const el of document.querySelectorAll(`[${a}]`)) el.setAttribute(a, tr(el.getAttribute(a)));
+}
+// Martin 2026-12-15: přepínač jazyka – malé vlaječky v hlavičce panelu. Jazyk z JAZYKY (texty.js) se ukáže, jakmile
+// má vlajku. Odkaz změní ?lang= v aktuální adrese (scéna se mění přes replaceState, proto až při najetí nebo kliknutí)
+// a stránka se načte znovu. Názvy jazyků jsou v jejich vlastním jazyce, proto se nepřekládají.
+const VLAJKY = {
+  cs: { nazev: "Čeština", svg: '<svg viewBox="0 0 6 4" width="20" height="13" aria-hidden="true"><rect width="6" height="4" fill="#d7141a"/><rect width="6" height="2" fill="#fff"/><path d="M0 0 3 2 0 4z" fill="#11457e"/></svg>' },
+  en: { nazev: "English", svg: '<svg viewBox="0 0 60 30" width="26" height="13" aria-hidden="true"><clipPath id="vlajka_uk"><path d="M30 15h30v15zv15H0zH0V0zV0h30z"/></clipPath><path d="M0 0v30h60V0z" fill="#012169"/><path d="M0 0l60 30m0-30L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30m0-30L0 30" clip-path="url(#vlajka_uk)" stroke="#c8102e" stroke-width="4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#c8102e" stroke-width="6"/></svg>' },
+};
+for (const [j, v] of Object.entries(VLAJKY)) {
+  if (!Object.hasOwn(JAZYKY, j)) continue;
+  const a = document.createElement("a");
+  a.innerHTML = v.svg;
+  a.title = v.nazev;
+  a.setAttribute("aria-label", v.nazev);
+  a.lang = j;
+  if (j === JAZYK) a.setAttribute("aria-current", "true");
+  else {
+    const adresa = () => {
+      const url = new URL(location.href);
+      if (j === VYCHOZI_JAZYK) url.searchParams.delete("lang"); else url.searchParams.set("lang", j);
+      a.href = url.href;
+    };
+    adresa();
+    for (const ud of ["pointerenter", "focus", "click"]) a.addEventListener(ud, adresa);
+  }
+  document.getElementById("jazyky").appendChild(a);
 }
 // Martin 2026-12-14: návštěvníci vidí jen schválené scény (schvalene.json – bere z něj i článek); vývojový režim
 // (?vse, prohlížeč si ho zapamatuje, ?vse=0 ho vypne) ukáže všechny a v nabídce označí schválené ✓ a rozpracované ✎
