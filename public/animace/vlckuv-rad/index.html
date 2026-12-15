@@ -392,8 +392,13 @@ function vypisSik() {
 // popisky oddílů: štítek nad špicí oddílu
 const elPopisky = document.getElementById("popisky");
 let popisky = [];
+// Martin 2026-12-15: popisky ve scéně se nezobrazují vůbec (tlačítko Popisky zrušené už 2026-12-14); #popisky
+// zůstává prázdný (video ho skrývá podle id)
+const POPISKY = false;
 function postavPopisky() {
   elPopisky.textContent = "";
+  popisky = [];
+  if (!POPISKY) return;
   const popisek = (html, x, z) => {
     const el = document.createElement("div");
     el.className = "popisek";
