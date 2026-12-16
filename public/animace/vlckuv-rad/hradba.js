@@ -175,21 +175,25 @@ const nahoda = (n) => (((n * 9301 + 49297) % 233280) / 233280);   // stálá „
 const BILA = "#f2efe6", CERNA = "#1f1c1a";
 const KOROUHVE_VOZU = [[300, 0], [200, 0], [300, 299], [300, 250]];   // [vozů v řadě (krajní / prostřední), číslo vozu]
 const ZERD_NA_VOZE = { delovy: [-2.2, 1.035], proutenny: [-1.8, 1.0] };   // m – pata žerdi: od středu vozu, nad zemí
-// „A u desíti vozuov u krajních řaduov má býti jeden desátník, aby dorážeti kázal“: 30 desátníků v každé krajní řadě,
-// velitel na koni jako vůdci haufů. Jede s pátým vozem svého úseku (desítky vozů) na straně jeho lidí o polovinu
+// „A u desíti vozuov u krajních řaduov má býti jeden desátník, aby dorážeti kázal“: 30 desátníků v každé krajní řadě.
+// Martin 2026-12-16: desátníci i hejtmani haufů pěšky (jízdní „s koní ssedali … koni jejich mají na plac“), korouhevníci
+// haufů na koni. Pěší velitel = halapartník s kopím z Heerzugu (posádky vozů ho nemají, kopí je vidět nad lidmi), všichni
+// v jednom tmavě červeném oděvu z palety. Desátník jde krokem s pátým vozem svého úseku na straně jeho lidí o polovinu
 // rozestupu za koňmi; kde vůz zastaví, zůstane – mezi místy, kudy jdou vypřažení koně pátého a šestého vozu (uprostřed
-// úseku), čelem k vozům, zatímco lidé vozy dotlačují: před zastavením poodstoupí od řady (lidé u vozu mají kde čekat)
-// a hned couvne za lidi, v bocích těsně za haufce – kudy jdou koně, tam nestojí.
-const DESATNIK = { vuz: 4, lz: 5, lzStoji: 7, za: 11.2, zaCelo: 9, zaZadek: 10.5, vZpet: 0.6, tOtoc: 1.5, najezd: 8 };
-// vůz úseku; m od řady: za jízdy, při zastavení, za haufci (v čele jen mezi lidi – u rohu tam jdou koně prvního vozu
-// boku; vzadu kousek před cestou koní podél zadku); m/s couvání, s otočení, m odstoupení
+// úseku), zatímco lidé vozy dotlačují; před zastavením poodstoupí od řady (lidé u vozu mají kde čekat), pak odejde
+// za lidi (v bocích těsně za haufce) a postaví se čelem k vozům – kudy jdou koně, tam nestojí. Na vnější straně zadní
+// zatáčky (desátníci zadku jdou vně řady) nejde rychleji než krokem: zaostane a po zastavení vozu dojde.
+const VELITEL_PESKY = "pechota_halapartnik_M_kopi", ODEV_VELITELE = { kabat: [0.5, 0.18, 0.15], nohavice: [0.4, 0.08, 0.07] };
+const DESATNIK = { vuz: 4, lz: 5, lzStoji: 7, za: 11.2, zaCelo: 9, zaZadek: 10.5, tOtoc: 1.5, najezd: 8 };
+// vůz úseku; m od řady: za chůze, při zastavení, za haufci (v čele jen mezi lidi – u rohu tam jdou koně prvního vozu
+// boku; vzadu kousek před cestou koní podél zadku); s otočení, m odstoupení
 // „Pak na pravé ruce i na levé v krajních řadech mají býti haufci zděláni, jako po stu branných, uvedeni za ty řady, aby
 // bránili vozuov jako zdí“ (Martin 2026-12-16): jen boky krajních řad (vozy 49–249 stojí na rovném boku, 46 vozů čela
 // a 3 v oblouku rohu ne, zadek ne); haufec = lidé šesti sousedních vozů bez dvou střelců na každém voze (asi sto),
 // první haufec od rohu ze 8 vozů (49–56), poslední ze 7 (243–249). Jakmile stojí všechny vozy haufce a koně jsou
 // pryč, přejdou lidé krokem za prostřední vozy do sevřeného bloku čelem ven – 4 řady po 1,1 m, první asi 6 m za
 // vozy; mezi sousedními haufci úzká mezera. Bez hejtmana a korouhve (Vlček je neuvádí).
-const HAUFCI = { od: 49, do: 249, vozu: 6, prvni: 8, rad: 4, roz: 1.1, lz: 5.8 };
+const HAUFCI = { od: 49, do: 249, vozu: 6, prvni: 8, rad: 4, roz: 1.1, lz: 5.8, roh: 17 };   // roh: m od zadku volné
 // „Pak máta dva haufce zuostavena … a hauf má každý jmíti svého hajtmana a jeden praporec anebo jednu korúhev a více
 // nic. A ti haufové mají býti uvedeni na ten plac, kdež koně stojí“: lidé od placních vozů (předních sto vozů každé
 // prostřední řady do předního haufu, zadních sto do zadního) přejdou krokem branou v boku placu, jakmile jí prošli
@@ -571,7 +575,9 @@ class Zavirani {
       if (w.cesta === "zadek") {                          // z řady dovnitř; z oblouku rohu napřed mezi poslední vůz boku a souseda
         const zr = W2 - 3.05;
         if (w.houfnice) { /* koně houfnice jsou už za lidmi u zadku */ }
-        else if (Math.abs(b.z) > zr) tr.jdi(b.x, w.sg * zr).jdi(XZ + 7, w.sg * zr);
+        // poslední vůz zadku: koně z rohu podél boku a (Martin 2026-12-16) rovně dovnitř až za lidi u zadku, dřív odtud šli
+        // šikmo přes ně; dál podél zadku (haufec u rohu nechá cestu volnou)
+        else if (Math.abs(b.z) > zr) tr.jdi(b.x, w.sg * zr).jdi(XZ + 7, w.sg * zr).jdi(XRW, w.sg * zr);
         else tr.jdi(XZ + 14, w.sg * Math.min(Math.abs(b.z), W2 - 4.8));   // rovně dovnitř za lidi u zadku
       }
       else {
@@ -666,17 +672,17 @@ class Zavirani {
       zdroje.push({ zdroj: "houfnice", bod: [x + 0.75 * Math.cos(rot), vy(x, z) + 1.2, z - 0.75 * Math.sin(rot)], smer: rot, vuz: g.n, od: g.tU + T_VYPREZ });
     }
 
-    // --- Martin 2026-12-16: desátníci – kde jejich vůz zastaví, couvnou za lidi (v bocích za haufce) ----------------
-    // kudy půjdou koně, tam desátník nestojí: ve vlastních souřadnicích (u podél řady, v od řady) obdélník koně desátníka
-    // (±0,45 × ±1,3) zvětšený o půl šířky spřežení; když tudy po zastavení vozu půjde kterékoli spřežení, couvne méně,
-    // případně se postaví blíž k vozům (u zadního rohu jdou šikmo koně posledního vozu zadku)
-    const trasyKoni = [...V, ...H].map((w) => w.trasa).filter(Boolean);
+    // --- Martin 2026-12-16: desátníci (pěšky) – kde jejich vůz zastaví, odejdou za lidi (v bocích za haufce) ----------
+    // kudy půjdou koně, tam desátník nestojí: ve vlastních souřadnicích (u podél řady, v od řady) člověk zvětšený o půl
+    // šířky spřežení; když tudy po zastavení vozu půjde kterékoli spřežení, odejde méně daleko, případně se postaví blíž
+    // k vozům
+    const trasyKoni = [...V, ...H].map((w) => w.trasa).filter(Boolean), CLOVEK = 0.3, KUN_OKRAJ = 1.2;
     const volno = (q, d, v0, v1, t0, t1 = Infinity) => trasyKoni.every((tr) => {
       const c = Math.cos(q[2]), sn = Math.sin(q[2]), mist = (p) => [(p.x - q[0]) * c - (p.z - q[1]) * sn, d * ((p.x - q[0]) * sn + (p.z - q[1]) * c)];
       for (let j = 1; j < tr.k.length; j++) {
         const a = tr.k[j - 1], b = tr.k[j];
         if (b.t < t0 || a.t > t1) continue;
-        const [au, av] = mist(a), [bu, bv] = mist(b), U = 0.45 + 1.2, v0_ = v0 - 1.3 - 1.2, v1_ = v1 + 1.3 + 1.2;
+        const [au, av] = mist(a), [bu, bv] = mist(b), U = CLOVEK + KUN_OKRAJ, v0_ = v0 - U, v1_ = v1 + U;
         if (Math.max(au, bu) < -U || Math.min(au, bu) > U || Math.max(av, bv) < v0_ || Math.min(av, bv) > v1_) continue;
         let u0 = 0, u1 = 1;
         const orez = (p, r) => { if (Math.abs(p) < 1e-12) return r >= 0; const x = r / p; if (p < 0) { if (x > u1) return false; u0 = Math.max(u0, x); } else { if (x < u0) return false; u1 = Math.min(u1, x); } return true; };
@@ -684,15 +690,30 @@ class Zavirani {
       }
       return true;
     });
+    // desátník jde krokem: na vnější straně zadní zatáčky (desátníci zadku jdou vně řady, o DESATNIK.lz) by šel rychleji,
+    // proto na oblouku zaostává (dráhu vozu po oblouku ujde pomaleji) a po zastavení vozu dojde
+    const r = OBLOUK, lzP = DESATNIK.lz, A = (Math.PI / 2) * r, B = (A * (r + lzP)) / r;
+    const vnejsi = (sd) => (sd <= 0 ? sd : sd <= B ? (sd * r) / (r + lzP) : sd - (A * lzP) / r);
     this.desatnici = st.jednotky.filter((j) => j.desatnik).map((j) => {
-      const w = this.vozy[j.desatnik.w], d = j.desatnik.d, q = this.pozNaDraze(w, w.pre + TELO - w.R / 2);
+      const w = this.vozy[j.desatnik.w], d = j.desatnik.d, LX = TELO - w.R / 2, q = this.pozNaDraze(w, w.pre + LX);
+      const efekt = w.predni ? (sd) => sd : vnejsi, zaost = w.pre + LX - efekt(w.pre + LX);
+      const tC = w.tU + zaost / V_TLAK, tZa = tC + 1;   // dojde na místo, otočí se a jde za lidi
+      const konec = (za) => tZa + Math.abs(za - DESATNIK.lzStoji) / V_TLAK;
       // cestou (od zastavení, než dojde) a pak na místě
-      const lze = (za) => { const t1 = w.tU + Math.abs(za - DESATNIK.lzStoji) / DESATNIK.vZpet + 1; return volno(q, d, Math.min(za, DESATNIK.lzStoji), Math.max(za, DESATNIK.lzStoji), w.tU - 2, t1) && volno(q, d, za, za, t1 - 1); };
+      const lze = (za) => volno(q, d, Math.min(za, DESATNIK.lzStoji), Math.max(za, DESATNIK.lzStoji), w.tU - 2, konec(za) + 1) && volno(q, d, za, za, konec(za));
       let za = w.i < HAUFCI.od ? DESATNIK.zaCelo : w.predni ? DESATNIK.za : DESATNIK.zaZadek;
       while (za > DESATNIK.lzStoji && !lze(za)) za -= 0.25;
       if (za <= DESATNIK.lzStoji) for (za = DESATNIK.lzStoji; za > 4.5 && !lze(za); za -= 0.25);
-      return { kusy: [j.kusy.kun, j.kusy.jezdec], w, d, za, tZa: w.tU, tZaKonec: w.tU + Math.abs(za - DESATNIK.lzStoji) / DESATNIK.vZpet };
+      return { kusy: [j.kusy.pesak], w, d, za, LX, efekt, zaost, tC, tZa, tZaKonec: konec(za) };
     });
+    // na startu stojí tam, kde jeho vůz vyrazí (vozy pochodové sestavy se v t2 srovnají o kousek – desátník neposkočí)
+    const start = this.polohy(this.t2);
+    for (const ds of this.desatnici) {
+      ds.sStart = Math.min(start[ds.w.n][3], ds.w.pre);
+      const q = this.pozNaDraze(ds.w, ds.efekt(ds.sStart + ds.LX)), k = ds.kusy[0];
+      k.x = k.px = q[0] + ds.d * DESATNIK.lz * Math.sin(q[2]);
+      k.z = k.pz = q[1] + ds.d * DESATNIK.lz * Math.cos(q[2]);
+    }
 
     // --- Martin 2026-12-16: haufci po stu za boky krajních řad -----------------------------------------------------
     this.haufci = this.naplanujHaufce(st, V, H);
@@ -777,11 +798,16 @@ class Zavirani {
         const vozy = rada.slice(i, i + n), ks = vozy.flatMap((w) => posadka.get(w.n) || []);
         i += n;
         const d = st.jednotky[vozy[0].n].stranaLidi, Z = vozy[0].F[1], xs = vozy.map((w) => w.F[0]);
-        // čtyři řady; větší haufec stojí v souborech o kus blíž, ať se vejde za své vozy (mezi haufci aspoň 1,6 m)
-        const F = Math.ceil(ks.length / HAUFCI.rad), cx = (Math.max(...xs) + Math.min(...xs)) / 2;
-        const roz = Math.min(HAUFCI.roz, (Math.max(...xs) - Math.min(...xs) + 2 * KORBA.delovy + SPARA - 1.6) / (F - 1)), pul = ((F - 1) / 2) * roz;
+        // blok za vozy svého úseku (mezi haufci aspoň 1,6 m); u zadního rohu až HAUFCI.roh od zadku – tudy jdou koně
+        // posledních vozů zadku rovně dovnitř za lidi. Čtyři řady; větší haufec stojí v souborech o kus blíž, a kdyby
+        // byly soubory natěsno (pod 0,9 m), má řadu navíc (haufec u zadního rohu pět)
+        const pulVozu = KORBA.delovy + SPARA / 2, lo = Math.max(Math.min(...xs) - pulVozu + 0.8, XZ + HAUFCI.roh), hi = Math.max(...xs) + pulVozu - 0.8;
+        let rad = HAUFCI.rad;
+        while ((hi - lo) / (Math.ceil(ks.length / rad) - 1) < 0.9) rad++;
+        const F = Math.ceil(ks.length / rad), cx = (lo + hi) / 2;
+        const roz = Math.min(HAUFCI.roz, (hi - lo) / (F - 1)), pul = ((F - 1) / 2) * roz;
         // obdélník bloku: lidé (0,3 m) a kolem půl spřežení (2,3 m)
-        const zA = Z + d * (HAUFCI.lz - 0.3), zB = Z + d * (HAUFCI.lz + (HAUFCI.rad - 1) * HAUFCI.roz + 0.3), R = 2.6;
+        const zA = Z + d * (HAUFCI.lz - 0.3), zB = Z + d * (HAUFCI.lz + (rad - 1) * HAUFCI.roz + 0.3), R = 2.6;
         const tKone = posledniPruchod(cx - pul - 0.3 - R, cx + pul + 0.3 + R, Math.min(zA, zB) - R, Math.max(zA, zB) + R);
         const tDes = Math.max(-Infinity, ...desX.filter((q) => q.ds.w.q === vozy[0].q && Math.abs(q.x - cx) < pul + 2).map((q) => q.ds.tZaKonec));
         const t0 = Math.max(...vozy.map((w) => w.tKlid + T_LIDE + T_OTOC_VEN + 0.5),
@@ -790,7 +816,7 @@ class Zavirani {
         // řady); ve voze jdou do přednější řady, kdo stojí blíž vozu, a v řadě podle toho, kde stojí podél řady – každý
         // jen kousek, cesty se skoro nekříží
         const smer = Math.sign(xs[xs.length - 1] - xs[0]) || 1;   // podél řady od prvního vozu úseku
-        const mista = ks.map((_, n) => ({ x: cx - smer * pul + smer * Math.floor(n / HAUFCI.rad) * roz, r: n % HAUFCI.rad }));
+        const mista = ks.map((_, n) => ({ x: cx - smer * pul + smer * Math.floor(n / rad) * roz, r: n % rad }));
         let konec = 0, n0 = 0;
         for (const w of vozy) {
           const lid = ks.filter((k) => k.lide === w.n).map((k) => { const [x, z] = svetVozu(w.F, k.klid.lx, k.klid.lz); return { k, x, z, lz: Math.abs(k.klid.lz) }; });
@@ -798,7 +824,7 @@ class Zavirani {
           n0 += lid.length;
           lid.sort((a, b) => a.lz - b.lz);
           let i = 0;
-          for (let r = 0; r < HAUFCI.rad; r++) {
+          for (let r = 0; r < rad; r++) {
             const mr = m.filter((q) => q.r === r).sort((a, b) => a.x - b.x), lr = lid.slice(i, i + mr.length).sort((a, b) => a.x - b.x);
             i += mr.length;
             lr.forEach((q, j) => {
@@ -809,7 +835,7 @@ class Zavirani {
             });
           }
         }
-        haufci.push({ rada: vozy[0].q.jm, sg: vozy[0].sg, vozy: [vozy[0].i, vozy[vozy.length - 1].i], lidi: ks.length, t0, konec, x0: cx - pul, x1: cx + pul, z: [zA, zB] });
+        haufci.push({ rada: vozy[0].q.jm, sg: vozy[0].sg, vozy: [vozy[0].i, vozy[vozy.length - 1].i], lidi: ks.length, rad, t0, konec, x0: cx - pul, x1: cx + pul, z: [zA, zB] });
       }
     }
     return haufci;
@@ -1058,17 +1084,16 @@ class Zavirani {
       this.posun(k, x, z, rot);
       if (nad > 0) k.py = (this.vyska ? this.vyska(w.kusy.vuz.px, w.kusy.vuz.pz) : 0) + nad;
     }
-    // Martin 2026-12-16: desátník jede s pátým vozem úseku (o půl rozestupu za jeho koňmi, na straně jeho lidí); kde
-    // vůz zastaví, zůstane a otočí se čelem k vozům; až jsou koně úseku pryč, couvne za lidi
+    // Martin 2026-12-16: desátník (pěšky) jde s pátým vozem úseku (o půl rozestupu za jeho koňmi, na straně jeho lidí);
+    // kde vůz zastaví, zůstane (vně zadní zatáčky zaostal – dojde), otočí se a odejde za lidi, tam se postaví čelem k vozům
     for (const ds of this.desatnici) {
-      const w = ds.w, s = Math.min(poz[w.n][3], w.pre), q = this.pozNaDraze(w, s + TELO - w.R / 2);
-      const lz = ds.d * (t > ds.tZa ? DESATNIK.lzStoji + Math.sign(ds.za - DESATNIK.lzStoji) * Math.min(Math.abs(ds.za - DESATNIK.lzStoji), DESATNIK.vZpet * (t - ds.tZa))
+      const w = ds.w, s = t < this.t2 ? ds.sStart : Math.min(poz[w.n][3], w.pre);
+      const se = t > w.tU ? w.pre + ds.LX - Math.max(0, ds.zaost - V_TLAK * (t - w.tU)) : ds.efekt(s + ds.LX), q = this.pozNaDraze(w, se);
+      const lz = ds.d * (t > ds.tZa ? DESATNIK.lzStoji + Math.sign(ds.za - DESATNIK.lzStoji) * Math.min(Math.abs(ds.za - DESATNIK.lzStoji), V_TLAK * (t - ds.tZa))
         : DESATNIK.lz + (DESATNIK.lzStoji - DESATNIK.lz) * plynule((s - w.pre + DESATNIK.najezd) / DESATNIK.najezd));
-      const rot = otoc(q[2], q[2] + (ds.d * Math.PI) / 2, (t - w.tU + DESATNIK.tOtoc) / DESATNIK.tOtoc);
-      for (const k of ds.kusy) {
-        k.vzad = t > ds.tZa && t < ds.tZaKonec && ds.za > DESATNIK.lzStoji;   // couvá – nohy pozpátku
-        this.posun(k, q[0] + lz * Math.sin(q[2]), q[1] + lz * Math.cos(q[2]), rot);
-      }
+      const kVozum = q[2] + (ds.d * Math.PI) / 2, chuze = ds.za > DESATNIK.lzStoji ? kVozum + Math.PI : kVozum;
+      const rot = t < ds.tC ? q[2] : t < ds.tZaKonec ? otoc(q[2], chuze, t - ds.tC) : otoc(chuze, kVozum, (t - ds.tZaKonec) / DESATNIK.tOtoc);
+      for (const k of ds.kusy) this.posun(k, q[0] + lz * Math.sin(q[2]), q[1] + lz * Math.cos(q[2]), rot);
     }
     this.utok.update(t, this.vystrely);
     let a = 0;
@@ -1155,25 +1180,26 @@ function postavHradbu({ rozvrh, sablonyVozu, jezdci }, seed = 1490) {
     jednotky.push({ druh: "korouhev", role: "korouhev", rada: q.jm, i, barva: q.z > 0 ? BILA : CERNA,
       naVoze: { lx, ly, lz: 0 }, kusy: { vuz: jednotky[w].kusy.vuz } });
   }
-  // desátníci (velitel na koni jako vůdci haufů – jezdec J z čela Heerzugu) a hejtmani haufů na placu s korouhví;
-  // vlastní náhoda, ať zbytek scény vypadá jako dřív
-  const v = vyrobce(jezdci, rng(seed + 1612));
-  const pridej = (role, typRole, x, z, rot, navic) => {
-    v.jezdec(typRole, role, 0, x, z, 0);
-    const j = v.jednotky[v.jednotky.length - 1];
-    for (const k of Object.values(j.kusy)) { k.rot = k.prot = rot; }
-    return Object.assign(j, { role }, navic);
+  // desátníci a hejtmani haufů na placu pěšky, korouhevníci haufů na koni (jako korouhve haufů); vlastní náhoda, ať zbytek
+  // scény vypadá jako dřív
+  const rV = rng(seed + 1612), v = vyrobce(jezdci, rng(seed + 1613));
+  const pesky = (role, x, z, rot, navic) => {
+    const j = { druh: "pesak", role, kusy: { pesak: kus(VELITEL_PESKY, x, z, rot, 0.98 + 0.04 * rV(), rV(), ODEV_VELITELE) }, ...navic };
+    jednotky.push(j);
+    return j;
   };
   for (const q of rady.filter((q) => q.vozu === 300)) for (let usek = 0; usek < q.vozu / 10; usek++) {
     const i = 10 * usek + DESATNIK.vuz, w = vozIndex.get(`${q.jm}|${i}`), vz = jednotky[w].kusy.vuz, d = jednotky[w].stranaLidi;
-    pridej("desatnik", "vudce", vz.x + TELO - KRUH.krajni.R / 2, q.z + d * DESATNIK.lz, 0, { desatnik: { w, d, usek: [10 * usek, 10 * usek + 9] } });
+    pesky("desatnik", vz.x + TELO - KRUH.krajni.R / 2, q.z + d * DESATNIK.lz, 0, { desatnik: { w, d, usek: [10 * usek, 10 * usek + 9] } });
   }
   for (const h of HAUFY) {
-    const x = (h.smer > 0 ? XRP - HAUF_OD_KONCE[h.jm] : XZP + HAUF_OD_KONCE[h.jm]) + h.smer * VELITELE_PRED;
-    pridej("hejtman", "vudce", x, -2.5, h.smer > 0 ? 0 : Math.PI, { hauf: h.jm });
-    pridej("korouhev", "korouhev", x, 2.5, h.smer > 0 ? 0 : Math.PI, { hauf: h.jm, barva: MODRA });
+    const x = (h.smer > 0 ? XRP - HAUF_OD_KONCE[h.jm] : XZP + HAUF_OD_KONCE[h.jm]) + h.smer * VELITELE_PRED, rot = h.smer > 0 ? 0 : Math.PI;
+    pesky("hejtman", x, -2.5, rot, { hauf: h.jm });
+    v.jezdec("korouhev", "korouhev", 0, x, 2.5, 0);
+    const j = v.jednotky[v.jednotky.length - 1];
+    for (const k of Object.values(j.kusy)) { k.rot = k.prot = rot; k.px = k.x; k.pz = k.z; }
+    Object.assign(j, { hauf: h.jm, barva: MODRA });
   }
-  for (const k of v.kusy) { k.px = k.x; k.pz = k.z; }
   kusy.push(...v.kusy);
   jednotky.push(...v.jednotky);
 
