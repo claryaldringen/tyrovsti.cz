@@ -528,9 +528,14 @@ export const PianoMobilitazioneElettoreAlbrecht1477 = () => (
         </p>
         <p>
           Chiedere al re di Boemia di mandarci per la campagna 2000 trabanti e
-          di dare loro come capitano quel signore Peter Töllnitz con duecento
-          cavalli, così che a cavallo e a piedi siano in tutto 2000; questi li
-          pagherà egli stesso secondo la sua consuetudine.
+          di dare loro come capitano quel signore Petr Kdulinec [di Ostroměř]
+          <Qt
+            publication={PUBLICATIONS.PRIEBATSCH2}
+            href="https://archive.org/details/politischecorres02albr/page/341/mode/1up"
+            note="p. 341, nota 1"
+          />{' '}
+          con duecento cavalli, così che a cavallo e a piedi siano in tutto
+          2000; questi li pagherà egli stesso secondo la sua consuetudine.
         </p>
         <p>Il duca Guglielmo [di Sassonia] 200 cavalli e 800 trabanti.</p>
         <p>

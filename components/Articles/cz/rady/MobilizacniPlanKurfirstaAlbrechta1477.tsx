@@ -207,17 +207,17 @@ export const MobilizacniPlanKurfirstaAlbrechta1477 = () => (
       </Col>
       <Col md={6}>
         <p>
-          Náš syn markrabě Jan k nám předtím poslal a dal nám oznámit, že svolal
-          své preláty, pány, many a města na zemský sněm do Berlína a ptal se
-          jich na radu, jak se má zachovat ve věci naší dcery. Ti mu poradili,
-          aby svou sestru neopouštěl. Když je pak požádal o pomoc a radu,
-          slíbili mu pomoc a radili, že je lepší, aby oni uvazovali své koně k
-          cizím plotům, než aby cizí lidé uvazovali své koně k jejich plotům. A
-          když se ptali na radu nás, odpověděli jsme, že naši dceru nelze
-          opustit, když už to došlo tak daleko, a že se má poslat ke královské
-          Milosti do Čech a požádat ji, aby se věci ujala a nabídla pomoc, aby
-          břemeno leželo na králi jako na hejtmanovi, a ne na nás, leda jako na
-          pomocníkovi.
+          Item náš syn markrabě Jan k nám předtím poslal a dal nám oznámit, že
+          svolal své preláty, pány, many a města na zemský sněm do Berlína a
+          ptal se jich na radu, jak se má zachovat ve věci naší dcery. Ti mu
+          poradili, aby svou sestru neopouštěl. Když je pak požádal o pomoc a
+          radu, slíbili mu pomoc a radili, že je lepší, aby oni uvazovali své
+          koně k cizím plotům, než aby cizí lidé uvazovali své koně k jejich
+          plotům. A když se ptali na radu nás, odpověděli jsme, že naši dceru
+          nelze opustit, když už to došlo tak daleko, a že se má poslat ke
+          královské Milosti do Čech a požádat ji, aby se věci ujala a nabídla
+          pomoc, aby břemeno leželo na králi jako na hejtmanovi, a ne na nás,
+          leda jako na pomocníkovi.
         </p>
       </Col>
     </Row>
@@ -403,7 +403,7 @@ export const MobilizacniPlanKurfirstaAlbrechta1477 = () => (
       <Col md={6}>
         <h5>Opatření zásob a válečných potřeb</h5>
         <p>
-          Opatřit nejméně za 30 000 zlatých zásob a válečných potřeb, 300
+          Item opatřit nejméně za 30 000 zlatých zásob a válečných potřeb, 300
           centnéřů prachu a tolik kamenných koulí, kolik je třeba pro velká
           děla.
         </p>
@@ -476,34 +476,40 @@ export const MobilizacniPlanKurfirstaAlbrechta1477 = () => (
       <Col md={6}>
         <h5>Rozvrh tažení</h5>
         <p>
-          K síle vojenského tažení je třeba mít tam tisíc vozů a ke každému vozu
-          X mužů, kteří mají být vypraveni, jak bude ukázáno dále.
+          Item k síle vojenského tažení je třeba mít tam tisíc vozů a ke každému
+          vozu X mužů, kteří mají být vypraveni, jak bude ukázáno dále.
         </p>
         <p>
-          Dále 2000 koní tam, mimo přátele a mimo ty, které přivedeme my, jak
+          Item 2000 koní tam, mimo přátele a mimo ty, které přivedeme my, jak
           také následuje.
         </p>
         <p>
-          Požádat krále českého, aby nám na tažení poslal 2000 trabantů a aby
-          jim dal za hejtmana onoho pana Petra Töllnitze s dvěma sty koňmi,
-          takže by jich na koni i pěšky bylo dohromady 2000; ty zaplatí sám
-          podle svého zvyku.
+          Item požádat krále českého, aby nám na tažení poslal 2000 trabantů a
+          aby jim dal za hejtmana onoho pana Petra Kdulince [z Ostroměře]
+          <Qt
+            publication={PUBLICATIONS.PRIEBATSCH2}
+            href="https://archive.org/details/politischecorres02albr/page/341/mode/1up"
+            note="Str. 341, pozn. 1"
+          />{' '}
+          s dvěma sty koňmi, takže by jich na koni i pěšky bylo dohromady 2000;
+          ty zaplatí sám podle svého zvyku.
         </p>
-        <p>Vévoda Vilém [saský] 200 koní a 800 trabantů.</p>
+        <p>Item vévoda Vilém [saský] 200 koní a 800 trabantů.</p>
         <p>
-          Můj pán chce mít 1000 na koni i pěšky, z nich větší část jízdních, a k
-          tomu vozů, kolik jich bude jeho Milost potřebovat.
+          Item můj pán chce mít 1000 na koni i pěšky, z nich větší část
+          jízdních, a k tomu vozů, kolik jich bude jeho Milost potřebovat.
         </p>
-        <p>Vévoda Bogislav Štětínský osobně se třemi sty koňmi.</p>
+        <p>Item vévoda Bogislav Štětínský osobně se třemi sty koňmi.</p>
         <p>
-          Vévoda Magnus Meklenburský osobně za sebe a za svého bratra 300 koní.
-        </p>
-        <p>
-          Vévoda Fridrich Brunšvický osobně za sebe a za ostatní Brunšvické 300
+          Item vévoda Magnus Meklenburský osobně za sebe a za svého bratra 300
           koní.
         </p>
-        <p>Vévoda Jan Lauenburský osobně se stem koní.</p>
-        <p>Magdeburský postulát [arcibiskup] 200 koní.</p>
+        <p>
+          Item vévoda Fridrich Brunšvický osobně za sebe a za ostatní Brunšvické
+          300 koní.
+        </p>
+        <p>Item vévoda Jan Lauenburský osobně se stem koní.</p>
+        <p>Item magdeburský postulát [arcibiskup] 200 koní.</p>
       </Col>
     </Row>
     <Row>
@@ -547,33 +553,33 @@ export const MobilizacniPlanKurfirstaAlbrechta1477 = () => (
       <Col md={6}>
         <h5>Řád trabantů</h5>
         <p>
-          Trabanti se mají rozdělit do tří houfů: čtvrtina mají být střelci z
-          pušek, čtvrtina střelci z kuší a polovina mají mít válečné sekery nebo
-          halapartny. Ti s válečnými sekerami a halapartnami mají mít ze zbroje
-          železný klobouk, pancíř, obojek, prsní plát nebo šos a k válečné
-          sekeře nebo halapartně dobrý bojový tesák nebo meč.
+          Item trabanti se mají rozdělit do tří houfů: čtvrtina mají být střelci
+          z pušek, čtvrtina střelci z kuší a polovina mají mít válečné sekery
+          nebo halapartny. Ti s válečnými sekerami a halapartnami mají mít ze
+          zbroje železný klobouk, pancíř, obojek, prsní plát nebo šos a k
+          válečné sekeře nebo halapartně dobrý bojový tesák nebo meč.
         </p>
         <p>
-          Střelci z pušek a z kuší, každý má mít dobrou pavézu, železný klobouk
-          a dobrý, způsobilý tesák nebo meč.
+          Item střelci z pušek a z kuší, každý má mít dobrou pavézu, železný
+          klobouk a dobrý, způsobilý tesák nebo meč.
         </p>
         <p>
-          Pavézy mají být tak dlouhé, že přes ně člověk v železném klobouku
+          Item pavézy mají být tak dlouhé, že přes ně člověk v železném klobouku
           sotva vidí, mají sahat pod kolena nejméně na šířku dlaně a být tak
           široké, aby se za nimi muž mohl krýt. Kdyby k nim střelci mohli mít i
           pancíř, bylo by to pro ně zbroje dost.
         </p>
         <p>
-          Je třeba mít mnoho stavěcích pavéz, které kuše neprostřelí, a mohlo by
-          jich být sto, o píď vyšších než muž, aby se za nimi dva muži vedle
-          sebe dobře ukryli.
+          Item je třeba mít mnoho stavěcích pavéz, které kuše neprostřelí, a
+          mohlo by jich být sto, o píď vyšších než muž, aby se za nimi dva muži
+          vedle sebe dobře ukryli.
         </p>
         <p>
-          K tisícům vozů musí být ke každému vozu přiřazeno X mužů, tj. X tisíc
-          mužů, tedy tisíc vozových pacholků, tisíc kopáčů, kteří kopají zeminu
-          pro opevnění a potřebu vojska a dobytí zámku a 8000 dobře vyzbrojených
-          trabantů; to je rozdělení do desítek, které patří ke každému vozu a ti
-          zůstanou z poloviny u vozů a z poloviny na placu.
+          Item k tisícům vozů musí být ke každému vozu přiřazeno X mužů, tj. X
+          tisíc mužů, tedy tisíc vozových pacholků, tisíc kopáčů, kteří kopají
+          zeminu pro opevnění a potřebu vojska a dobytí zámku a 8000 dobře
+          vyzbrojených trabantů; to je rozdělení do desítek, které patří ke
+          každému vozu a ti zůstanou z poloviny u vozů a z poloviny na placu.
         </p>
       </Col>
     </Row>
@@ -615,15 +621,15 @@ export const MobilizacniPlanKurfirstaAlbrechta1477 = () => (
       <Col md={6}>
         <h5>Příslušenství vozů</h5>
         <p>
-          Každý vůz musí mít dvě lopaty, jeden krumpáč, jednu sekeru a jednu
-          motyku.
+          Item každý vůz musí mít dvě lopaty, jeden krumpáč, jednu sekeru a
+          jednu motyku.
         </p>
         <p>
-          Dva ploty proti sobě a nad tím víko překryté nejméně jedním hrubým
-          plátnem.
+          Item dva ploty proti sobě a nad tím víko překryté nejméně jedním
+          hrubým plátnem.
         </p>
         <p>
-          Mezi tisíci vozy musí být 400 vozů, které slouží pro nejkrajnější
+          Item mezi tisíci vozy musí být 400 vozů, které slouží pro nejkrajnější
           řadu, kterou je třeba uzavřít; každý musí mít jedno prkno, které v
           případě nutnosti zavěsí na vnější stranu vozové hradby, které se
           zavěsí úplně nahoru na štafle a musí sahat dolů až do poloviny kola a
@@ -635,11 +641,11 @@ export const MobilizacniPlanKurfirstaAlbrechta1477 = () => (
           ve vozové hradbě.
         </p>
         <p>
-          Dále sto hákovnic, které jsou také potřeba k použití ve vojsku a před
+          Item sto hákovnic, které jsou také potřeba k použití ve vojsku a před
           hrady.
         </p>
         <p>
-          Sto žebříků ke šturmu, z nich polovina dvojitých a druhá polovina
+          Item sto žebříků ke šturmu, z nich polovina dvojitých a druhá polovina
           jednoduchých; lepší jsou příliš dlouhé než příliš krátké, neboť kdyby
           byly příliš dlouhé, rychle se zkrátí.
         </p>
@@ -671,8 +677,8 @@ export const MobilizacniPlanKurfirstaAlbrechta1477 = () => (
       </Col>
       <Col md={6}>
         <p>
-          Přijde-li a bude-li tu lid a válečné potřeby, jak je výše psáno, mohlo
-          by se, jak doufáme, dobře táhnout se dvěma vozovými hradbami,
+          Item přijde-li a bude-li tu lid a válečné potřeby, jak je výše psáno,
+          mohlo by se, jak doufáme, dobře táhnout se dvěma vozovými hradbami,
           rozdělí-li se, jak jste slyšeli. Tak by se s boží pomocí brzy dosáhlo
           čestného vítězství a narovnání a bylo by se dobře vyzbrojeno k boji
           nebo ke šturmu, bude-li třeba, podle zvyku země, a dalo by se dobře a
@@ -683,7 +689,7 @@ export const MobilizacniPlanKurfirstaAlbrechta1477 = () => (
           trabanty.
         </p>
         <p>
-          Dále nařídit, aby k nám bylo přiděleno šest prelátů, dvanáct pánů a
+          Item nařídit, aby k nám bylo přiděleno šest prelátů, dvanáct pánů a
           rytířstva a šest z měst. Vezmeme k sobě také naše franské a
           braniborské rady v přiměřeném počtu, kteří budou stále v poli i jinak
           u nás, a co projednáme k dobru panství a země, aby se tím řídilo a
@@ -744,19 +750,19 @@ export const MobilizacniPlanKurfirstaAlbrechta1477 = () => (
       </Col>
       <Col md={6}>
         <h5>Rada, jak mezitím vést a udržovat každodenní válku</h5>
-        <p>Náš syn markrabě Jan ať je s 200 koňmi ve Frankfurtu.</p>
+        <p>Item náš syn markrabě Jan ať je s 200 koňmi ve Frankfurtu.</p>
         <p>
-          V Krosnu ať je 200 koní a naše města tam k tomu ať položí 400
+          Item v Krosnu ať je 200 koní a naše města tam k tomu ať položí 400
           trabantů.
         </p>
-        <p>V Chotěbuzi 100 koní.</p>
+        <p>Item v Chotěbuzi 100 koní.</p>
         <p>
-          100 koní v zemích Sternberské a Lubušské; to výše psané by bylo 1000
-          mužů na koni i pěšky.
+          Item 100 koní v zemích Sternberské a Lubušské; to výše psané by bylo
+          1000 mužů na koni i pěšky.
         </p>
         <p>
-          K tomu je potřeba 100 vozů. Věříme, že země Chotěbuzská, Lubušská a
-          Sternberská spolu s Frankfurtskými a dalšími městy okolo, které to
+          Item k tomu je potřeba 100 vozů. Věříme, že země Chotěbuzská, Lubušská
+          a Sternberská spolu s Frankfurtskými a dalšími městy okolo, které to
           mohou stihnout za den, mají přivést také dobrých 2000 na koni i pěšky.
           Do vozů by to bylo po deseti na vůz, to dělá 1000; ostatních 2000 na
           koni i pěšky by bylo na placu mezi řadami. Celkem by to tedy bylo 3000
@@ -770,7 +776,7 @@ export const MobilizacniPlanKurfirstaAlbrechta1477 = () => (
           doma, aby se tím spolehlivěji dalo sehnat těch tři tisíce mužů.
         </p>
         <p>
-          Kdyby se pak chtělo podniknout i malé tažení, které by začalo v
+          Item kdyby se pak chtělo podniknout i malé tažení, které by začalo v
           pondělí a s boží pomocí skončilo v sobotu, bylo by se, jak soudíme,
           dost silný s 1000 koní, 3000 trabantů a 200 vozy. Kdyby u každého vozu
           ve vnější řadě zůstalo šest a ve vnitřní čtyři a táhlo by se ve dvou
@@ -804,7 +810,7 @@ export const MobilizacniPlanKurfirstaAlbrechta1477 = () => (
       </Col>
       <Col md={6}>
         <p>
-          Dále aby se hned svolal sněm pánů a dali nám odpověď před Vánoci,
+          Item aby se hned svolal sněm pánů a dali nám odpověď před Vánoci,
           abychom se podle toho mohli zařídit. Neboť bez takového přislíbení a
           provedení ze strany našeho syna a také prelátů, pánů, manů a měst
           nepřijdeme ani nepošleme, ani nic nedáme ani nepůjčíme, neboť Bůh od
@@ -839,12 +845,12 @@ export const MobilizacniPlanKurfirstaAlbrechta1477 = () => (
       <Col md={6}>
         <h5>Zpráva o zásobách</h5>
         <p>
-          Co se zásob objedná nebo co si země chce zásob opatřit sama, ať se
-          dopraví do Frankfurtu, odkud se tím lze v poli zásobit, a ať to tam
+          Item co se zásob objedná nebo co si země chce zásob opatřit sama, ať
+          se dopraví do Frankfurtu, odkud se tím lze v poli zásobit, a ať to tam
           dorazí ještě před Velikonocemi a nic se z toho nebere.
         </p>
         <p>
-          Také se rádi dohodneme o stravě, jak ji dávat těm, jimž se dávat má.
+          Item se rádi dohodneme o stravě, jak ji dávat těm, jimž se dávat má.
         </p>
       </Col>
     </Row>
@@ -883,26 +889,26 @@ export const MobilizacniPlanKurfirstaAlbrechta1477 = () => (
       <Col md={6}>
         <h5>Přibližný rozpočet stravy</h5>
         <p>
-          Na 1000 mužů je třeba mít na den 1½ fuder nápoje a 3000 chlebů,
+          Item na 1000 mužů je třeba mít na den 1½ fuder nápoje a 3000 chlebů,
           kterých se 600 upeče z jednoho norimberského Simeru; počítáno na
           wißpel dělá pět norimberských Simerů dva wißpely.
         </p>
-        <p>Pivo musí být uloženo jako slad, jinak by se zkazilo.</p>
+        <p>Item pivo musí být uloženo jako slad, jinak by se zkazilo.</p>
         <p>
-          Maso a píci se bere v poli, je však třeba mít i přídavek; o tom se
-          může poradit.
+          Item maso a píci se bere v poli, je však třeba mít i přídavek; o tom
+          se může poradit.
         </p>
-        <p>Másla a soli je třeba mít dost, neboť je laciné.</p>
+        <p>Item másla a soli je třeba mít dost, neboť je laciné.</p>
         <p>
-          Sušených ryb se objedná hodně za 1000 zlatých, stejně tak ovesné
+          Item sušených ryb se objedná hodně za 1000 zlatých, stejně tak ovesné
           mouky.
         </p>
         <p>
-          Prach je uveden výše, ten lze dostat u vévody Viléma a u pána z
+          Item prach je uveden výše, ten lze dostat u vévody Viléma a u pána z
           Mansfeldu.
         </p>
-        <p>Dále 30 000 šípů.</p>
-        <p>30 000 podkov a k tomu dost hřebíků do podkov.</p>
+        <p>Item 30 000 šípů.</p>
+        <p>Item 30 000 podkov a k tomu dost hřebíků do podkov.</p>
       </Col>
     </Row>
     <Row>
@@ -948,16 +954,16 @@ export const MobilizacniPlanKurfirstaAlbrechta1477 = () => (
       <Col md={6}>
         <h5>Praporce střelců</h5>
         <p>
-          Střelce rozdělit na dva nebo tři stejné houfy podle toho, kolik jich
-          je, a každému houfu dát za hejtmana zkušeného tovaryše, který už byl
-          před nepřítelem a umí poznat výhodu; ti však nesmějí zaútočit, dokud
-          jim to nepřikáže nejvyšší hejtman. Každý houf střelců má mít praporec
-          své zvláštní barvy; po každé straně má být 60 kopiníků, aby dávali na
-          střelce pozor a když vystřílejí, ochránili je. Střelci však nemají
-          všichni najednou vyrazit na nepřítele a vystřílet, nýbrž nechat to
-          obcházet jako v kolečku: když jedna část vystřílí, aby druhý houf zase
-          nastoupil a byl připraven ke střelbě. Jeden houf střelců má mít ohnivě
-          rudou korouhev.
+          Item střelce rozdělit na dva nebo tři stejné houfy podle toho, kolik
+          jich je, a každému houfu dát za hejtmana zkušeného tovaryše, který už
+          byl před nepřítelem a umí poznat výhodu; ti však nesmějí zaútočit,
+          dokud jim to nepřikáže nejvyšší hejtman. Každý houf střelců má mít
+          praporec své zvláštní barvy; po každé straně má být 60 kopiníků, aby
+          dávali na střelce pozor a když vystřílejí, ochránili je. Střelci však
+          nemají všichni najednou vyrazit na nepřítele a vystřílet, nýbrž nechat
+          to obcházet jako v kolečku: když jedna část vystřílí, aby druhý houf
+          zase nastoupil a byl připraven ke střelbě. Jeden houf střelců má mít
+          ohnivě rudou korouhev.
         </p>
       </Col>
     </Row>
@@ -1007,7 +1013,7 @@ export const MobilizacniPlanKurfirstaAlbrechta1477 = () => (
       <Col md={6}>
         <h5>Praporec sv. Adriána</h5>
         <p>
-          Dále 200 koní s praporcem sv. Adriána má jet na otevřené straně vedle
+          Item 200 koní s praporcem sv. Adriána má jet na otevřené straně vedle
           korouhve předvoje daleko v poli ve svém šikovaném řádu a se svými
           vůdci a hejtmanem, jak je uvedeno u ostatních houfů. A když se
           korouhev předvoje střetne s nepřítelem tváří v tvář, má tento praporec
@@ -1155,13 +1161,13 @@ export const MobilizacniPlanKurfirstaAlbrechta1477 = () => (
       <Col md={6}>
         <h5>Pěší a děla</h5>
         <p>
-          Má-li Vaše Milost 10 nebo 12 000 pěších, ať se rozvrhnou do prvního
-          houfu 700, potom 1000, do třetího 1500, do čtvrtého 3000, do pátého a
-          hlavního houfu 4000 a potom ostatní vedle všech houfů jako křídla a k
-          dělům, která jdou vedle šikovaných a postavených houfů, jak se to při
-          polní bitvě mimo vozovou hradbu patří, vedle každého houfu několik
-          děl; vedle toho 200 nebo 300 pěších s motykami, lopatami, rýči a
-          sekerami, aby všechny příkopy a lesy, přes které se má táhnout,
+          Item má-li Vaše Milost 10 nebo 12 000 pěších, ať se rozvrhnou do
+          prvního houfu 700, potom 1000, do třetího 1500, do čtvrtého 3000, do
+          pátého a hlavního houfu 4000 a potom ostatní vedle všech houfů jako
+          křídla a k dělům, která jdou vedle šikovaných a postavených houfů, jak
+          se to při polní bitvě mimo vozovou hradbu patří, vedle každého houfu
+          několik děl; vedle toho 200 nebo 300 pěších s motykami, lopatami, rýči
+          a sekerami, aby všechny příkopy a lesy, přes které se má táhnout,
           srovnali a urovnali.
         </p>
       </Col>
@@ -1179,9 +1185,9 @@ export const MobilizacniPlanKurfirstaAlbrechta1477 = () => (
       <Col md={6}>
         <h5>Hejtmané a puškaři</h5>
         <p>
-          Především by bylo milé mít dobré hejtmany a puškaře; na mnoha dobře
-          postavených houfech stojí vítězství. A až lidé přijdou k boji a k
-          bitvě, ať na všechno vyrazí s pokřikem, ať se s nepřáteli střetnou z
+          Item především by bylo milé mít dobré hejtmany a puškaře; na mnoha
+          dobře postavených houfech stojí vítězství. A až lidé přijdou k boji a
+          k bitvě, ať na všechno vyrazí s pokřikem, ať se s nepřáteli střetnou z
           boku, zpředu nebo zezadu.
         </p>
       </Col>
@@ -1206,7 +1212,7 @@ export const MobilizacniPlanKurfirstaAlbrechta1477 = () => (
       <Col md={6}>
         <h5>Vozová hradba</h5>
         <p>
-          E.G. táhne s velkou vozovou hradbou a postaví stráž velmi dobře
+          Item E.G. táhne s velkou vozovou hradbou a postaví stráž velmi dobře
           vpředu, vzadu i před vozovou hradbou a zůstane s veškerým lidem
           uprostřed vedle vozové hradby, aby mohli přijít na pomoc, když budou
           napadeni zepředu nebo zezadu, neboť jsem z toho už dříve viděl škodu a
@@ -1243,12 +1249,12 @@ export const MobilizacniPlanKurfirstaAlbrechta1477 = () => (
       <Col md={6}>
         <h5>Výpalné</h5>
         <p>
-          Vaší knížecí Milosti především: výpalné je lepší než vypálit. Bylo by
-          velmi dobré zřídit v nepřátelské zemi na mnoha místech opevnění a
-          posádky a zamezit přívozu do hlavních hradů a měst, neboť šancemi,
-          střelbou, podkopy a kopáním se tak rychle dobýt nedají a stojí to
-          mnoho lidí. Na kterém místě by však Vaší knížecí Milosti mnoho
-          záleželo, tam se nesmí šetřit pílí a prací a pěší je třeba za to
+          Item Vaší knížecí Milosti především: výpalné je lepší než vypálit.
+          Bylo by velmi dobré zřídit v nepřátelské zemi na mnoha místech
+          opevnění a posádky a zamezit přívozu do hlavních hradů a měst, neboť
+          šancemi, střelbou, podkopy a kopáním se tak rychle dobýt nedají a
+          stojí to mnoho lidí. Na kterém místě by však Vaší knížecí Milosti
+          mnoho záleželo, tam se nesmí šetřit pílí a prací a pěší je třeba za to
           zaplatit.
         </p>
       </Col>
@@ -1332,32 +1338,32 @@ export const MobilizacniPlanKurfirstaAlbrechta1477 = () => (
       <Col md={6}>
         <h5>Dávat pozor na terén</h5>
         <p>
-          Hejtmanům Vaší Milosti náleží dávat velký pozor na povahu terénu,
+          Item hejtmanům Vaší Milosti náleží dávat velký pozor na povahu terénu,
           obsazovat výšiny a strážní místa, aby vojsko Vaší Milosti na pochodu
           nerozdělily hory, lesy, vody a údolí; z toho jsem už dříve viděl
           velkou škodu a zdržení atd.
         </p>
         <p>
-          Při dobývání měst a v polních bitvách co nejpřísněji zakázat plenění,
-          dokud není bitva zcela vyhrána.
+          Item při dobývání měst a v polních bitvách co nejpřísněji zakázat
+          plenění, dokud není bitva zcela vyhrána.
         </p>
         <p>
-          Noční stráž stavět každou noc s novým heslem obezřetně daleko kolem
-          vojska, a leží-li se před velkými městy, stavět noční stráž těsně před
-          brány.
+          Item noční stráž stavět každou noc s novým heslem obezřetně daleko
+          kolem vojska, a leží-li se před velkými městy, stavět noční stráž
+          těsně před brány.
         </p>
         <p>
-          Dohlížet na pícování a s dobrou obezřetností držet vozy s pící
+          Item dohlížet na pícování a s dobrou obezřetností držet vozy s pící
           pohromadě, a když se vozy s pící rozdělí, mít u nich vždy a všude
           trubače, aby je mohli v nouzi svolat dohromady.
         </p>
         <p>
-          Ve vojsku být obezřetný, aby se tvrdými tresty zabránilo srocením a
-          aby se noční stráž v ležení na placu stavěla dost silná, každou noc s
-          novým veřejným heslem a také se zvláštním tajným heslem.
+          Item ve vojsku být obezřetný, aby se tvrdými tresty zabránilo srocením
+          a aby se noční stráž v ležení na placu stavěla dost silná, každou noc
+          s novým veřejným heslem a také se zvláštním tajným heslem.
         </p>
         <p>
-          Přívoz pokojně chránit a brány ve vozové hradbě dnem i nocí dobře
+          Item přívoz pokojně chránit a brány ve vozové hradbě dnem i nocí dobře
           obsazovat. Tímto se poroučím Vaší Milosti. Bude-li chtít Vaše knížecí
           Milost poznat rozličné válečné kusy, nezůstanou Vaší knížecí Milosti
           ode mne utajeny, ať jde o dělání rozličných ohňostrojů, o výstupy,

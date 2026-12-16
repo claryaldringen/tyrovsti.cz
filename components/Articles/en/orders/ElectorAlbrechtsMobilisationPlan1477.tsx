@@ -506,9 +506,15 @@ export const ElectorAlbrechtsMobilisationPlan1477 = () => (
         </p>
         <p>
           To ask the King of Bohemia to send us 2,000 trabants for the campaign
-          and to give them that lord Peter Töllnitz with two hundred horses as
-          captain, so that altogether they would come to 2,000 on horse and on
-          foot; these he will pay himself according to his custom.
+          and to give them that lord Petr Kdulinec [of Ostroměř]
+          <Qt
+            publication={PUBLICATIONS.PRIEBATSCH2}
+            href="https://archive.org/details/politischecorres02albr/page/341/mode/1up"
+            note="p. 341, note 1"
+          />{' '}
+          with two hundred horses as captain, so that altogether they would come
+          to 2,000 on horse and on foot; these he will pay himself according to
+          his custom.
         </p>
         <p>Duke William [of Saxony] 200 horses and 800 trabants.</p>
         <p>

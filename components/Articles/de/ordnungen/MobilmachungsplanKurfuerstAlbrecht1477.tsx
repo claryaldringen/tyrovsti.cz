@@ -508,9 +508,14 @@ export const MobilmachungsplanKurfuerstAlbrecht1477 = () => (
         <p>
           Man muß den König von Böhmen bitten, Uns 2000 Trabanten zum Heerzuge
           zu schicken, und diese nebst den hierin begriffenen 200 Pferden dem
-          Herrn Peter Töllnitz als Hauptmann zu untergeben; also Alles in Allem
-          zu Pferde und zu Fuß 2000 Mann, die er selbst nach dortiger Gewohnheit
-          besolden wird.
+          Herrn Petr Kdulinec [von Ostroměř]
+          <Qt
+            publication={PUBLICATIONS.PRIEBATSCH2}
+            href="https://archive.org/details/politischecorres02albr/page/341/mode/1up"
+            note="S. 341, Anm. 1"
+          />{' '}
+          als Hauptmann zu untergeben; also Alles in Allem zu Pferde und zu Fuß
+          2000 Mann, die er selbst nach dortiger Gewohnheit besolden wird.
         </p>
         <p>
           (Ferner soll stellen) Herzog Wilhelm 200 Pferde und 800 Trabanten.
