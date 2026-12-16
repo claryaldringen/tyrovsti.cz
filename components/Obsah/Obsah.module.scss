@@ -1,0 +1,12 @@
+.obsah {
+  margin-bottom: 32px;
+
+  ul {
+    padding-left: 1.25rem;
+  }
+
+  // na mobilu ať se odkazy nemačkají pod sebou
+  li + li {
+    margin-top: 4px;
+  }
+}

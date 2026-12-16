@@ -1,6 +1,7 @@
 import React from 'react'
 import { Col, Container, Row } from 'reactstrap'
 import { HeadExtended } from '../components/HeadExtended'
+import { Obsah } from '../components/Obsah'
 import { LANG_EN } from '../shared/constants'
 import { ImageWithTitle } from '../components/ImageWithTitle/ImageWithTitle'
 import { Payment } from '../components/Payment'
@@ -45,6 +46,7 @@ const Page = () => {
               <ImageWithTitle src="husite.jpg" width={1920} height={1404} />
             </Row>
             <GermanMilitaryOrdersIntro />
+            <Obsah />
             <GrottkauAgreement />
             <ElectorsProposals1426 />
             <FrankfurtResolution1427 />

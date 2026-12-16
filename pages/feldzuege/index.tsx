@@ -1,6 +1,7 @@
 import { Col, Container, Row } from 'reactstrap'
 import React from 'react'
 import { HeadExtended } from '../../components/HeadExtended'
+import { Obsah } from '../../components/Obsah'
 import { Sources } from '../../components/Quote/Sources'
 import { Payment } from '../../components/Payment'
 import { BayerischerKrieg } from '../../components/Articles/de/feldzuege/BayerischerKrieg'
@@ -19,6 +20,7 @@ const Page = () => {
         <Row>
           <Col className="text">
             <h1>Übersicht der Feldzüge 1434–1525</h1>
+            <Obsah />
             <BayerischerKrieg />
             <Waldshuterkrieg />
             <Sources />

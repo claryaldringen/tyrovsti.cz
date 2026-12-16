@@ -1,6 +1,7 @@
 import { Col, Container, Row } from 'reactstrap'
 import React, { useMemo, useState } from 'react'
 import { HeadExtended } from '../../components/HeadExtended'
+import { Obsah } from '../../components/Obsah'
 import { Sources } from '../../components/Quote/Sources'
 import { Payment } from '../../components/Payment'
 import { Waldshuterkrieg } from '../../components/Articles/cz/akce/Waldshuterkrieg'
@@ -526,6 +527,7 @@ const Page = () => {
               onToggleRegion={onToggleRegion}
               onToggleMerc={onToggleMerc}
             />
+            <Obsah />
             {visibleArticles.map((entry) => (
               <entry.Component key={entry.conflictIds[0]} />
             ))}

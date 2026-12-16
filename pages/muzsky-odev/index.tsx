@@ -1,6 +1,7 @@
 import { Col, Container, Row } from 'reactstrap'
 import React from 'react'
 import { HeadExtended } from '../../components/HeadExtended'
+import { Obsah } from '../../components/Obsah'
 import { LANG_CS } from '../../shared/constants'
 import { SpodniOdev } from '../../components/Articles/cz/odev/SpodniOdev'
 import { Obuv } from '../../components/Articles/cz/odev/Obuv'
@@ -23,6 +24,7 @@ const Page = () => {
         <Row>
           <Col className="text">
             <h1>Mužský oděv</h1>
+            <Obsah />
             <SpodniOdev />
             <Row>
               <Col>

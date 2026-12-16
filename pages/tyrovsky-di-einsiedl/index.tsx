@@ -1,6 +1,7 @@
 import React from 'react'
 import { Col, Container, Row } from 'reactstrap'
 import { HeadExtended } from '../../components/HeadExtended'
+import { Obsah } from '../../components/Obsah'
 import { Sources } from '../../components/Quote/Sources'
 import { LANG_IT } from '../../shared/constants'
 import { JobstDiEinsiedl } from '../../components/Articles/it/casaTyrovsky/JobstDiEinsiedl'
@@ -27,6 +28,7 @@ const Page = () => (
       <Row>
         <Col className="text">
           <IntroduzioneTyrovsky />
+          <Obsah />
           <JobstDiEinsiedl />
           <EnricoDiEinsiedl />
           <FigliDiEnrico />

@@ -4,6 +4,7 @@ import { VaclavVlcekOfCenovHandbook } from '../components/Articles/en/orders/Vac
 import { YeWhoAreWarriorsOfGod } from '../components/Articles/en/orders/YeWhoAreWarriorsOfGod'
 import { TheBohemianDietsProtocol } from '../components/Articles/en/orders/TheBohemianDietsProtocol'
 import { HeadExtended } from '../components/HeadExtended'
+import { Obsah } from '../components/Obsah'
 import { LANG_EN } from '../shared/constants'
 import { HodetinsOrder } from '../components/Articles/en/orders/HodetinsOrder'
 import { ZizkasOrder } from '../components/Articles/en/orders/ZizkasOrder'
@@ -24,6 +25,7 @@ const Page = () => {
         <Row>
           <Col className="text">
             <CzechMilitaryOrdersIntro />
+            <Obsah />
             <YeWhoAreWarriorsOfGod />
             <ZizkasOrder />
             <HodetinsOrder />

@@ -4,6 +4,7 @@ import { ManualeVaclavVlcek } from '../components/Articles/it/ordinanze/ManualeV
 import { VoiCheSieteGuerrieriDiDio } from '../components/Articles/it/ordinanze/VoiCheSieteGuerrieriDiDio'
 import { ProtocolloDellaDietaBoema } from '../components/Articles/it/ordinanze/ProtocolloDellaDietaBoema'
 import { HeadExtended } from '../components/HeadExtended'
+import { Obsah } from '../components/Obsah'
 import { LANG_IT } from '../shared/constants'
 import { OrdinanzaDiHodetin } from '../components/Articles/it/ordinanze/OrdinanzaDiHodetin'
 import { OrdinanzaDiZizka } from '../components/Articles/it/ordinanze/OrdinanzaDiZizka'
@@ -24,6 +25,7 @@ const Page = () => {
         <Row>
           <Col className="text">
             <IntroduzioneOrdinanzeCeche />
+            <Obsah />
             <VoiCheSieteGuerrieriDiDio />
             <OrdinanzaDiZizka />
             <OrdinanzaDiHodetin />

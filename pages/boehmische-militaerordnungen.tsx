@@ -4,6 +4,7 @@ import { VaclavVlceksHandbuch } from '../components/Articles/de/ordnungen/Vaclav
 import { IhrDieIhrGottesKriegerSeid } from '../components/Articles/de/ordnungen/IhrDieIhrGottesKriegerSeid'
 import { BoehmischerLandtagsbeschluss } from '../components/Articles/de/ordnungen/BoehmischerLandtagsbeschluss'
 import { HeadExtended } from '../components/HeadExtended'
+import { Obsah } from '../components/Obsah'
 import { LANG_DE } from '../shared/constants'
 import { HodetinsOrdnung } from '../components/Articles/de/ordnungen/HodetinsOrdnung'
 import { ZizkasOrdnung } from '../components/Articles/de/ordnungen/ZizkasOrdnung'
@@ -24,6 +25,7 @@ const Page = () => {
         <Row>
           <Col className="text">
             <BoehmischeMilitaerordnungenEinfuehrung />
+            <Obsah />
             <IhrDieIhrGottesKriegerSeid />
             <ZizkasOrdnung />
             <HodetinsOrdnung />

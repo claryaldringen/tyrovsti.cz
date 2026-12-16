@@ -7,6 +7,7 @@ import { HodetinuvRad } from '../components/Articles/cz/rady/HodetinuvRad'
 import { ZizkuvVojenskyRad } from '../components/Articles/cz/rady/ZizkuvVojenskyRad'
 import { ZizkovoTazeniDoUher } from '../components/Articles/cz/rady/ZizkovoTazeniDoUher'
 import { HeadExtended } from '../components/HeadExtended'
+import { Obsah } from '../components/Obsah'
 import { LANG_CS } from '../shared/constants'
 import { Payment } from '../components/Payment'
 import { Sources } from '../components/Quote/Sources'
@@ -24,6 +25,7 @@ const Page = () => {
         <Row>
           <Col className="text">
             <CeskeVojenskeRadyUvod />
+            <Obsah />
             <KtozJsuBoziBojovnici />
             <ZizkuvVojenskyRad />
             <HodetinuvRad />

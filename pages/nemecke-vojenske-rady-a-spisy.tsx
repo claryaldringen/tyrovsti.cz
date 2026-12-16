@@ -20,6 +20,7 @@ import { FilipaSeldeneckaRadVozovy } from '../components/Articles/cz/rady/Filipa
 import { RadAPrisahySvycarskychSprisezencu } from '../components/Articles/cz/rady/RadAPrisahySvycarskychSprisezencu'
 import { FilipaSeldeneckaSpisyOSikovaniVojsk } from '../components/Articles/cz/rady/FilipaSeldeneckaSpisyOSikovaniVojsk'
 import { HeadExtended } from '../components/HeadExtended'
+import { Obsah } from '../components/Obsah'
 import { ImageWithTitle } from '../components/ImageWithTitle/ImageWithTitle'
 import { Payment } from '../components/Payment'
 import { Sources } from '../components/Quote/Sources'
@@ -45,6 +46,7 @@ const Page = () => {
               <ImageWithTitle src="husite.jpg" width={1920} height={1404} />
             </Row>
             <NemeckeVojenskeRadyUvod />
+            <Obsah />
             <UmluvaVGrotkove />
             <NavrhyKurfirstu1426 />
             <UsneseniFrankfurtske1427 />
