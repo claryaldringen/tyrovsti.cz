@@ -90,8 +90,8 @@ export default {
     },
     vrch: {
       nazev: "Positioned by a hill",
-      titulek: "“The side wagons on the top and then the rest of the army downhill” – and when they want to go around, move around the hill",
-      citat: "If the enemies will march against you, and armies will be set against each other, this way, God give, you'll fool them: always find a better place, a hill or at least a slope, so you can put your army so you have the side wagons on the top and then the rest of the army downhill. If they are marching against you, feed them properly from your cannons. So then you can strike against them, but they against you can not. And the same in a flat valley. If they are more numerous, and want to go around you, you can march with your army around the hill, same as the first, just on the other side, with the side wagons on the top again. Again, you'll be able to strike at them, but they won't be able to strike you. Do this as many times as necessary.",
+      titulek: "“The side wagons on the top and then the rest of the army downhill” – 200 wagons on the hill against 250 from below, and when they want to go around, move around the hill",
+      citat: "If the enemies will march against you, and armies will be set against each other, this way, God give, you'll fool them: always find a better place, a hill or at least a slope, so you can put your army so you have the side wagons on the top and then the rest of the army downhill. If they are marching against you, feed them properly from your cannons. So then you can strike against them, but they against you can not. And the same in a flat valley. If they are more numerous, and want to go around you, you can march with your army around the hill, same as the first, just on the other side, with the side wagons on the top again. Again, you'll be able to strike at them, but they won't be able to strike you. Do this as many times as necessary. … But always see that you have one row of wagons at the top, and as many times as necessary, and the rest behind the hill.",
     },
   },
 
@@ -202,6 +202,26 @@ export default {
     "<b>vojsko</b> při stráni": "<b>army</b> downhill",
 
     // popisy kroků scén (na stránce se neukazují)
+    "Naše vojsko táhne ve čtyřech řadách na vrch, nepřítel stojí asi kilometr na východě.":
+      "Our army marches up the hill in four rows, the enemy stands about a kilometre to the east.",
+    "„Aby krajné vozy nahoře na vrchu byly a vojsko při strani doluov“ – čelo naší hradby se zavírá na vrcholu, zbytek za vrchem po stráni dolů. Vozy zavírají jako ve Vozech k boji: vůz dojede se zápřahem, koně jdou na plac a vůz dotlačí jeho lidé.":
+      "“So you have the side wagons on the top and then the rest of the army downhill” – the front of our wagon fort closes on the summit, the rest lies behind the hill down the slope. The wagons close as in Wagons for battle: a wagon drives up with its team, the horses go to the square and its people push the wagon into place.",
+    "Naše čelo stojí na vrcholu. Nepřítel vyráží a táhne zdola proti vrchu.":
+      "Our front stands on the summit. The enemy sets off and marches up towards the hill from below.",
+    "„Jest-li žeby proti vám táhli, poživete jich dobře z děl; vy budete moci k nim bíti, ale oni k vám nic.“ Naše houfnice z vrchu dostřelí asi 112 m, nepřátelské zdola jen 86 m.":
+      "“If they march against you, feed them well from cannons; you'll be able to strike at them, but they won't at you.” From the hill our howitzers reach about 112 m, the enemy's from below only 86 m.",
+    "Nepřítel se položil čelem asi 100 m pod naším čelem – jeho koule padají do stráně pod naše vozy, naše do jeho hradby.":
+      "The enemy has set up its front about 100 m below ours – its balls fall into the slope below our wagons, ours into its wagon fort.",
+    "Nepřítel otevírá hradbu: lidé vytlačí zadek placu za roh, koně jdou zadkem placu k vozům, jedno zadní okřídlí odtlačí zpátky a vozy vyjíždějí mezerou v zadku – boky od zadku, čelo poslední.":
+      "The enemy opens its wagon fort: the people push the rear of the square back round the corner, the horses go out through the rear of the square to the wagons, one rear wing is pushed back and the wagons drive out through the gap in the rear – the sides from the rear, the front last.",
+    "„Pakli by byli vám silní, a chtěli okolo k vám, tehdy muožte hned odtáhnúti okolo toho vrchu“ – i naše hradba se otevírá a vozy se za ní řadí k odtahu.":
+      "“If they are more numerous and want to go around you, you can withdraw around the hill right away” – our wagon fort opens too and the wagons line up behind it to move off.",
+    "Nepřítel táhne kolem vrchu severem, my jihem – stejným směrem, kolony se nepotkají.":
+      "The enemy marches around the hill by the north, we by the south – in the same direction, so the columns never meet.",
+    "„A též se opet položiti jako prvé okolo vrchu a krajné vozy na vrch“ – naše čelo je zase na vrcholu, zbytek na druhé, východní stráni.":
+      "“And set up again as before, by the hill, with the side wagons on the top” – our front is on the summit again, the rest on the other, eastern slope.",
+    "Nepřítel došel na západě dole do dosahu: „a vy k nim budete opět moci bíti, ale oni k vám nic. Tak vždy, kolikkrát by vám potřebí bylo.“":
+      "The enemy has come within range below on the west: “again, you'll be able to strike at them, but they won't be able to strike you. Do this as many times as necessary.”",
     "Velké vojsko táhne: dvě stě napřed s koněberci, za nimi 250 v honcích, 500 v posilcích, tisíc a 16 šiků pěších se 40 děly. Proti nim táhnou Švýcaři ve třech šicích, vedle předvoje jejich jízdní.":
       "A large army on the march: 200 in front with outriders, behind them 250 in the vanguard, 500 as reinforcements, a thousand and 16 infantry ranks with 40 cannons. The Swiss march against them in three ranks, their riders next to the vanguard.",
     "Koněberci Švýcary našli – Švýcaři se zastaví a „zavrú … v své šiky“.":

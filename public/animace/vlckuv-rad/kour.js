@@ -29,7 +29,8 @@ function textura() {
 }
 
 export class Kour {
-  constructor(scene, kapacita = 6000) {
+  // barva: dým výstřelů (výchozí) nebo prach dopadů (Položení u vrchu – koule dopadne do stráně)
+  constructor(scene, kapacita = 6000, barva = [0.9, 0.89, 0.86]) {
     this.kap = kapacita;
     this.cast = [];                                   // { p: [x,y,z], v: [x,y,z], t, zivot, r0, r1, rot }
     this.dalsi = 0;
@@ -42,7 +43,7 @@ export class Kour {
     g.setAttribute("iVel", this.aVel);
     this.g = g;
     const m = new THREE.ShaderMaterial({
-      uniforms: { mapa: { value: textura() }, barva: { value: new THREE.Color(0.9, 0.89, 0.86) } },
+      uniforms: { mapa: { value: textura() }, barva: { value: new THREE.Color(...barva) } },
       vertexShader: `
         attribute vec3 iPos; attribute vec3 iVel; varying vec2 vUv; varying float vA;
         void main() {
@@ -78,6 +79,17 @@ export class Kour {
       else { this.cast[this.dalsi] = c; this.dalsi = (this.dalsi + 1) % this.kap; }
     }
   }
+  // dopad koule do země (p na terénu): obláček prachu vyletí nahoru a do stran, pak sedá a rozplyne se
+  dopad(p) {
+    for (let i = 0; i < 12; i++) {
+      const a = Math.random() * 6.28, v = 1.5 + 2.5 * Math.random();
+      const c = { p: [p[0] + (Math.random() - 0.5) * 0.6, p[1] + 0.2, p[2] + (Math.random() - 0.5) * 0.6],
+        v: [Math.cos(a) * v, 2.5 + 3 * Math.random(), Math.sin(a) * v],
+        t: 0, zivot: 5 * (0.7 + 0.5 * Math.random()), r0: 0.6, r1: 3 + 3 * Math.random(), rot: Math.random() * 6.28, prach: true };
+      if (this.cast.length < this.kap) this.cast.push(c);
+      else { this.cast[this.dalsi] = c; this.dalsi = (this.dalsi + 1) % this.kap; }
+    }
+  }
   update(dt) {
     if (!this.cast.length) return;
     const zive = [];
@@ -86,7 +98,8 @@ export class Kour {
       if (c.t >= c.zivot) continue;
       const brzda = Math.exp(-2.5 * dt);                // dým rychle ztratí rychlost výstřelu
       for (let k = 0; k < 3; k++) { c.v[k] = c.v[k] * brzda + VITR[k] * (1 - brzda); c.p[k] += c.v[k] * dt; }
-      c.v[1] = Math.max(c.v[1], 0.15);                  // teplý dým stoupá
+      if (c.prach) c.v[1] -= 1.2 * dt;                  // prach sedá
+      else c.v[1] = Math.max(c.v[1], 0.15);             // teplý dým stoupá
       zive.push(c);
     }
     this.cast = zive;

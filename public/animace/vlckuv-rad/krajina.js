@@ -70,21 +70,26 @@ const krok01 = (a, b, x) => hladce(Math.min(1, Math.max(0, (x - a) / (b - a))));
 // rovný pás pochodu do ZVLNENI (vozy, koně a houfy do ±19 m), pak hned mírné vlny (Martin: zvlnění má být vidět už
 // v pohledu Celek); daleká strana (+z): kopce stoupají hned za loukou; strana diváka (−z): kopce až za kamerou
 export const ZVLNENI = 130;
-// volitelný kopec pro situaci (Vlčkův řád – položení u vrchu): { x, z, h, sigma }; periodicky v x jako celý díl
+// volitelný kopec pro situaci (Vlčkův řád – položení u vrchu): { x, z, h, sigma, volno? }. Martin 2026-12-16: jen jeden
+// (dřív se opakoval s dílem po L) – díl terénu, na který kopec sahá, má vlastní síť; volno: m od vrcholu bez keřů a kamenů
 let kopec = null;
+const DOSAH_KOPCE = 5;                                             // σ – dál je kopec pod milimetr
 function vyskaKopce(x, z) {
   if (!kopec) return 0;
-  const dx = x - kopec.x - L * Math.round((x - kopec.x) / L), dz = z - kopec.z;
+  const dx = x - kopec.x, dz = z - kopec.z;
   return kopec.h * Math.exp(-(dx * dx + dz * dz) / (2 * kopec.sigma * kopec.sigma));
 }
 export function vyska(x, z) {
-  if (!kopec && Math.abs(z) <= ZVLNENI) return 0;                  // rovný pás kolem osy (zrychlí hromadné dotazy)
+  return vyskaZaklad(x, z) + vyskaKopce(x, z);
+}
+function vyskaZaklad(x, z) {
+  if (Math.abs(z) <= ZVLNENI) return 0;                            // rovný pás kolem osy (zrychlí hromadné dotazy)
   const daleko = krok01(200, 2400, z), blizko = krok01(320, 1700, -z);
   const vlny = (fbm(x, z, 150, L, 11, 3) - 0.45) * 2;              // vlny kolem ±6 m, rozteč ~130 m
   let h = krok01(ZVLNENI, ZVLNENI + 70, Math.abs(z)) * 10 * vlny;  // naplno ~100 m od osy
   h += daleko * (Math.pow(daleko, 0.6) * 300 * (0.55 + 0.6 * fbm(x, z, 800, L, 3)) + 90 * (fbm(x, z, 320, L, 7) - 0.4));
   h += blizko * 110 * (0.3 + fbm(x, z, 500, L, 5));
-  return h + vyskaKopce(x, z);
+  return h;
 }
 
 // --- textury -----------------------------------------------------------------------------------------
@@ -192,7 +197,9 @@ function radkyZ() {
   for (let v = 1400; v <= Z_DO; v += 40) z.push(v);
   return z;
 }
-function sitTerenu() {
+// síť jednoho dílu (x od 0 do L); posunX: kde díl leží – s kopcem (jen díl, na který kopec sahá), bez něj periodická
+function sitTerenu(posunX = null) {
+  const vyska = posunX === null ? vyskaZaklad : (x, z) => vyskaZaklad(x, z) + vyskaKopce(x + posunX, z);
   const KX = 8, nx = L / KX + 1, zs = radkyZ(), nz = zs.length;
   const pos = new Float32Array(nx * nz * 3), nor = new Float32Array(nx * nz * 3);
   const les = new Float32Array(nx * nz), skala = new Float32Array(nx * nz);
@@ -348,18 +355,20 @@ function nactiDruh(gltf) {        // {varianty: [[{g, klic}]], materialy: klic �
 }
 const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _s = new THREE.Vector3(), _p = new THREE.Vector3();
 const _osa = new THREE.Vector3(0, 1, 0);
-function prepocitatVysky(group, posunX) {        // záplata trávy se přesunula – trsy na terén v novém místě
+function prepocitatVysky(group, posunX, volno = false) {   // záplata trávy se přesunula – trsy na terén v novém místě
+  // volno: kolem kopce bez keřů a kamenů (vozy tudy táhnou kolem vrchu)
+  const pryc = volno && kopec?.volno ? (x, z) => Math.hypot(x + posunX - kopec.x, z - kopec.z) < kopec.volno : null;
   group.traverse((o) => {
     if (!o.isBatchedMesh) return;
-    o.userData.polozky.forEach((p, k) => o.setMatrixAt(k, matice(p, (x, z) => vyska(x + posunX, z))));
+    o.userData.polozky.forEach((p, k) => o.setMatrixAt(k, matice(p, (x, z) => vyska(x + posunX, z), pryc?.(p[0], p[1]))));
     o.computeBoundingSphere();
   });
 }
 const varianta = (p, n) => (p[4] ?? Math.floor(hash2(Math.floor(p[0] * 7), Math.floor(p[1] * 7), 3) * n)) % n;
-function matice([x, z, rot, s], vyskaFn) {
+function matice([x, z, rot, s], vyskaFn, skryt = false) {
   _p.set(x, vyskaFn(x, z) - 0.15 * s, z);
   _q.setFromAxisAngle(_osa, rot);
-  _s.setScalar(s);
+  _s.setScalar(skryt ? 0 : s);
   return _m.compose(_p, _q, _s);
 }
 // druh + položky [[x, z, rot, s, varianta]] → BatchedMesh pro každý materiál druhu (všechny varianty v jedné dávce,
@@ -402,7 +411,7 @@ export class Krajina {
   }
 
   async postavit() {
-    const sit = sitTerenu(), mat = materialTerenu(this.kresba);
+    const sit = (this.sitZakl = sitTerenu()), mat = materialTerenu(this.kresba);
     this.hory = new THREE.Mesh(sitHor(), materialHor(this.kresba));
     this.hory.userData.krajina = true;
     this.koren.add(this.hory);
@@ -430,7 +439,7 @@ export class Krajina {
     this.pocty = Object.fromEntries(Object.entries(polozky).map(([k, v]) => [k, v.length]));
     for (let i = 0; i < DILU; i++) {                 // pět kopií dílu (pochod je 2,7 km dlouhý)
       const dil = new THREE.Group();
-      const teren = new THREE.Mesh(sit, mat);
+      const teren = (dil.userData.teren = new THREE.Mesh(sit, mat));
       teren.receiveShadow = true;
       teren.userData.krajina = true;
       dil.add(teren);
@@ -460,7 +469,7 @@ export class Krajina {
   // zpoza okraje terénu), jinak jedou s kamerou
   update(cil, pevneX = null) {
     const [x0, x1] = rozsahX(pevneX ?? cil.x);
-    this.dily.forEach((d, i) => { d.position.x = x0 + i * L; });
+    this.dily.forEach((d, i) => { d.position.x = x0 + i * L; this.terenDilu(d); });
     const t = Math.floor(cil.x / TRAVA_P);
     this.travy.forEach((d, i) => {
       const x = (t + i - 2) * TRAVA_P;
@@ -481,13 +490,21 @@ export class Krajina {
     if (JSON.stringify(k) === JSON.stringify(kopec)) return;
     kopec = k ? { ...k } : null;
     if (!this.dily.length) return;
-    const sit = sitTerenu(), stara = new Set();
-    for (const dil of this.dily) {
-      for (const o of dil.children) if (o.isMesh && !o.isBatchedMesh && o.userData.krajina) { stara.add(o.geometry); o.geometry = sit; }
-      prepocitatVysky(dil, 0);
-    }
-    for (const g of stara) g.dispose();
+    for (const dil of this.dily) this.terenDilu(dil);
     for (const z of this.travy) prepocitatVysky(z, z.userData.posun || 0);
+  }
+  // síť a keře dílu podle toho, kde leží: díl, na který sahá kopec, má vlastní síť (jinak společná periodická) a kolem
+  // kopce nemá keře ani kameny; přepočítá se, jen když se změní kopec nebo poloha dílu s kopcem
+  terenDilu(dil) {
+    const x = dil.position.x, sKopcem = !!kopec && kopec.x + DOSAH_KOPCE * kopec.sigma > x && kopec.x - DOSAH_KOPCE * kopec.sigma < x + L;
+    const klic = kopec ? `${JSON.stringify(kopec)}|${x}` : "";
+    if (dil.userData.klic === klic) return;
+    dil.userData.klic = klic;
+    const teren = dil.userData.teren, stara = teren.geometry;
+    teren.geometry = sKopcem ? sitTerenu(x) : this.sitZakl;
+    if (stara !== this.sitZakl && stara !== teren.geometry) stara.dispose();
+    for (const o of dil.children) if (o !== teren && o.isMesh && !o.isBatchedMesh && o.userData.krajina) o.geometry = teren.geometry;
+    prepocitatVysky(dil, kopec ? x : 0, true);
   }
 
   nastavSlunce(smerSlunce) {                         // směr ke slunci (světové souřadnice) – natočení oblohy

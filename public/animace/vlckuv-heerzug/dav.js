@@ -584,6 +584,11 @@ export class Dav {
     if (!d) return false;
     const fz = (((k.ujeto / t.krok + k.faze0) % 1) + 1) % 1 * t.n, f0 = Math.floor(fz), w = fz - f0, f1 = (f0 + 1) % t.n;
     out.set(d[f0 * 3] * (1 - w) + d[f1 * 3] * w, d[f0 * 3 + 1] * (1 - w) + d[f1 * 3 + 1] * w, d[f0 * 3 + 2] * (1 - w) + d[f1 * 3 + 2] * w);
+    if (k.svah) {                                    // náklon podle svahu (Vlčkův řád – vrch): kotva natočená s kusem
+      out.multiplyScalar(k.s).applyQuaternion(_q.setFromEuler(_e.set(k.naklon || 0, k.prot, k.sklon || 0, "YXZ")));
+      out.set(k.px + out.x, k.py + out.y, k.pz + out.z);
+      return true;
+    }
     const co = Math.cos(k.prot), si = Math.sin(k.prot), x = out.x * k.s, z = out.z * k.s;
     out.set(k.px + x * co + z * si, k.py + out.y * k.s, k.pz - x * si + z * co);
     return true;
@@ -593,7 +598,7 @@ export class Dav {
     const blizke = [];
     for (const j of this.jednotky) {
       const k = j.druh === "vuz" ? j.kusy.tym : j.kusy.kun;
-      if (k.skryt || k.naklon || k.sklon) continue;  // schovaný nebo padlý (otěže by visely ve vzduchu)
+      if (k.skryt || ((k.naklon || k.sklon) && !k.svah)) continue;   // schovaný nebo padlý (otěže by visely ve vzduchu); na svahu ano
       const d2 = (k.px + 3 - cx) ** 2 + (k.pz - cz) ** 2 + (k.py + 1.5 - cy) ** 2;
       if (d2 < D_OTEZE * D_OTEZE) blizke.push([d2, j]);
     }

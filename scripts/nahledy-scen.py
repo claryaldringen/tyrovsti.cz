@@ -150,8 +150,8 @@ POHLEDY = {
     "picovnici": {"cas": 46, "rychlost": 16, "azimut": 30, "vyska": 32, "zaber": 1.15},
     # vozy a haufy potiskají za harcovníky
     "harc": {"cas": 30, "rychlost": 16, "azimut": 45, "vyska": 30, "zaber": 1.2},
-    # nepřítel táhne proti vrchu
-    "vrch": {"cas": 20, "rychlost": 16, "azimut": 35, "vyska": 28, "zaber": 1.05},
+    # obě hradby položené: naše na vrchu, nepřítel 100 m pod ní (palba)
+    "vrch": {"cas": 2330, "rychlost": 64, "kusy": "k.px > 560 && k.px < 1180 && Math.abs(k.pz) < 80", "azimut": 75, "vyska": 14, "zaber": 1.05},
     # pěší (šik 3a) po stranách haufu
     "pesijizda": {"azimut": 35, "vyska": 30},
     # na začátku: pěší mezi haufy, před nimi střelci na koních

@@ -47,7 +47,7 @@ const T_VZEP = 0.45, T_PAD = 0.8, VZEP = 0.4, PATA = -0.65, BOK_KONE = 0.32, ZAD
 const plynule = (u) => (u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u));
 
 // --- cesta: lomená čára se zaoblenými rohy; poz(s) → [x, z, tx, tz] (bod a jednotková tečna), mimo cestu rovně dál ---
-class Cesta {
+export class Cesta {
   constructor(body, polomery) {
     this.u = [];
     let d = 0, p = body[0];

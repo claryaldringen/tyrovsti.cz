@@ -139,7 +139,7 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { Krajina, PROSTREDI_0AD as P0, vyska, ZVLNENI } from "./krajina.js?v=3";
 import { Dav, MODELY } from "../vlckuv-heerzug/dav.js?v=4";
 import { SIKY, VYCHOZI, VSE, PRED_SPICI, sikPro, postavVojsko, popiskySiku, obarviKorouhve, Pochod, NEPREBARVOVAT, RYCHLOST } from "./rad.js?v=26";
-import { SITUACE, situacePro, titulekSceny } from "./situace.js?v=73";
+import { SITUACE, situacePro, titulekSceny } from "./situace.js?v=74";
 import { VYCHOZI_JAZYK, JAZYKY, jazykZ, preklad, textySceny } from "./texty.js?v=1";
 import { Kour } from "./kour.js?v=1";
 import { Korouhve } from "./korouhve.js?v=4";
@@ -282,6 +282,7 @@ const JEZDCI = ["J1", "J2", "J3", "J4", "J5", "J6a", "J6b", "Z4", "Z6", "Z7", "Z
   .map((j) => "jezdec_" + j);                        // jízdní střelci jen s kušemi (jezdci s píšťalou se nepoužívají)
 const dav = new Dav(scene);
 const kour = new Kour(scene);                        // dým výstřelů pěších
+const prach = new Kour(scene, 2000, [0.56, 0.48, 0.38]);   // prach dopadů koulí (Položení u vrchu)
 const korouhve = new Korouhve(scene, renderer);      // korouhve 3 × 3 m se znaky
 const sipky = new Sipky(scene, vyska);               // šipky z kuší jízdních střelců
 if (MOBIL) { dav.lodNasobek = 0.6; dav.stiny = false; }
@@ -513,6 +514,7 @@ async function zvolSik(pocet) {
     obarviKorouhve(stavba.jednotky);
     korouhve.postav(stavba.jednotky);
     kour.vycisti();
+    prach.vycisti();
     sipky.vycisti();
     if (sik.pohyb) pochod = sik.pohyb(stavba);     // vlastní pohyb situace (pochod.vlastni = true)
     else {
@@ -653,6 +655,7 @@ function snimek() {
       const dx = pochod.ujeto - u0;
       if (pochod.vystrely?.length) {                 // výstřely pěších: obláček u ústí hlavně
         for (const k of pochod.vystrely.splice(0)) {
+          if (k.dopad) { prach.dopad(k.bod); continue; }   // koule dopadla do země: obláček prachu
           if (k.bod) {                               // výstřel z místa (střílny vozů, houfnice): obláček, u houfnice větší
             for (let i = k.zdroj === "houfnice" ? 3 : 1; i > 0; i--) kour.vystrel(k.bod, k.smer);
             continue;
@@ -664,6 +667,7 @@ function snimek() {
         }
       }
       kour.update(dtr);
+      prach.update(dtr);
       sipky.update(dtr);
       korouhve.update();
       camera.position.x += dx;                     // kamera jede se šikem
