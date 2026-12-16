@@ -59,9 +59,9 @@ export default {
       citat: "If you want, you can have them in the middle of the cavalry so that they have a cavalry troop on each side and they themselves are in the middle. And in front of them are two lines of shooters on horseback, those that are to be in the side squads of the horsemen to be covered by them on foot. And when the clash is at hand, let the horsemen gather in front of the infantry and shoot at the enemy. Infantry will be exposed so. And so the cavalry and the infantry will stop and when it looks like there will be a clash, let the infantry get out in the front of the cavalry and hit the foes and shoot at them. And those mounted shooters from both sides should also move on the enemy because they will disrupt their infantry lines and at that moment let them be attacked by heavy cavalry from both sides.",
     },
     tazeni: {
-      nazev: "When a large army marches",
-      titulek: "“When a large army is on the march” – 200 in front with outriders, 250 in the vanguard, 500 as reinforcements, 1000, 2000",
-      citat: "When a large army is on the march, let 200 riders loose in the front, so they send outriders from among themselves, guard and look for the enemy. Behind them let 250 riders go in the vanguard, and then 500 riders as reinforcements, behind them a thousand, and after that two thousand, and so let them ride one after another, as written above. If your army is larger, make your troops larger, and if smaller, make the troops smaller.",
+      nazev: "A large army against the Swiss",
+      titulek: "“When a large army is on the march” and the Swiss “form their infantry ranks” – drive their riders away from the infantry, drive the cannons upon the ranks",
+      citat: "When a large army is on the march, let 200 riders loose in the front, so they send outriders from among themselves, guard and look for the enemy. Behind them let 250 riders go in the vanguard, and then 500 riders as reinforcements, behind them a thousand, … And if the Swiss or Germans form their infantry ranks, let them stand - they won't hurt anyone, when standing in one place. Always attack the riders first, if you are stronger, and you'll see, you'll drive them away from the infantry, and God give, even slay them. And then drive your cannons upon the infantry, and deal with them, as you like.",
     },
     kral: {
       nazev: "Main troop with the king",
@@ -87,11 +87,6 @@ export default {
       nazev: "Skirmish",
       titulek: "“Send them all to skirmish” – at the horn they press on, at the drum they stop, wagons and troops behind them",
       citat: "And if you had some Serbians and Wallachians in your army, the rabble not suitable for formations, send them all to skirmish, and have someone reasonable to command them, so he can press against the enemy with them, and be also able to withdraw again, and to do so, signal with a horn for the attack, and with a drum for the withdrawal. And command them, to listen carefully, and if they hear the horn, they attack vigorously, and if they hear the drums, they should stop and not pursue the enemy any further. And behind them, advance with the wagons and even other troops, and God will give, that you'll prevail over even the most numerous foes.",
-    },
-    svycari: {
-      nazev: "The Swiss in ranks",
-      titulek: "“If the Swiss or Germans form their infantry ranks” – let them stand, drive their riders away",
-      citat: "And if the Swiss or Germans form their infantry ranks, let them stand - they won't hurt anyone, when standing in one place. Always attack the riders first, if you are stronger, and you'll see, you'll drive them away from the infantry, and God give, even slay them. And then drive your cannons upon the infantry, and deal with them, as you like.",
     },
     vrch: {
       nazev: "Positioned by a hill",
@@ -179,7 +174,6 @@ export default {
     "<b>střelci</b> na koních": "<b>shooters</b> on horseback",
     "napřed": "in front",
     "v honcích, rozptýleně": "in the vanguard, scattered",
-    "v posilcích, v chumlu": "as reinforcements, in a cluster",
     "<b>koněberci</b>": "<b>outriders</b>",
     "<b>král</b> u korouhve": "<b>king</b> at the banner",
     "<b>kopiníci a střelci</b>": "<b>spearmen and shooters</b>",
@@ -197,11 +191,30 @@ export default {
     "<b>vaše vojsko</b>": "<b>your army</b>",
     "<b>harcovníci</b>": "<b>skirmishers</b>",
     "<b>vozy</b> a haufy": "<b>wagons</b> and troops",
-    "<b>pěší šiky</b> nepřítele": "<b>enemy</b> infantry ranks",
-    "<b>jízdní</b> nepřítele": "<b>enemy</b> riders",
-    "<b>hauf</b> na jízdné": "<b>troop</b> against the riders",
-    "<b>hauf</b> na pěší": "<b>troop</b> against the infantry",
+    "v posilcích": "as reinforcements",
+    "<b>pěší</b> a děla": "<b>infantry</b> and cannons",
+    "<b>Švýcaři</b> – {0}": "<b>the Swiss</b> – {0}",
+    "předvoj": "vanguard",
+    "hlavní voj": "main army",
+    "zadní voj": "rearguard",
+    "<b>jízdní</b> Švýcarů": "<b>Swiss</b> riders",
     "<b>krajní vozy</b> na vrchu": "<b>side wagons</b> on the top",
     "<b>vojsko</b> při stráni": "<b>army</b> downhill",
+
+    // popisy kroků scén (na stránce se neukazují)
+    "Velké vojsko táhne: dvě stě napřed s koněberci, za nimi 250 v honcích, 500 v posilcích, tisíc a 16 šiků pěších se 40 děly. Proti nim táhnou Švýcaři ve třech šicích, vedle předvoje jejich jízdní.":
+      "A large army on the march: 200 in front with outriders, behind them 250 in the vanguard, 500 as reinforcements, a thousand and 16 infantry ranks with 40 cannons. The Swiss march against them in three ranks, their riders next to the vanguard.",
+    "Koněberci Švýcary našli – Švýcaři se zastaví a „zavrú … v své šiky“.":
+      "The outriders have found the Swiss – the Swiss halt and “form their infantry ranks”.",
+    "Střelci ze stracenců vyjedou před pěší a seřadí se do dvou šiků, tisíc a posilci jdou na kraje, pěší se mezi nimi rozvinou do linie a děla zajedou do mezer mezi šiky.":
+      "The shooters of the side squads ride out in front of the infantry and form two ranks, the thousand and the reinforcements move to the wings, the infantry deploys into a line between them and the cannons drive into the gaps between the ranks.",
+    "„A vy třete jedno vždy před se na jízdné, když jste již nad nimi silní“ – pěší šiky stojí, „takéť žádného neztepú“.":
+      "“Always attack the riders first, if you are stronger” – the infantry ranks stand, “they won't hurt anyone”.",
+    "„Uzříte, že je od pěších odtržete a bohdá ztepete i polámete.“":
+      "“You'll see, you'll drive them away from the infantry, and God give, even slay them.”",
+    "Střelci se „před se tiskli“ šikmo do stran – „a pěší tak budú odkryti“.":
+      "The shooters “gather in front” obliquely to the sides – “infantry will be exposed so”.",
+    "„A potom s pěšími naložíte, jakž sami chcete, svezúce děla na ně.“":
+      "“And then drive your cannons upon the infantry, and deal with them, as you like.”",
   },
 };

@@ -4,6 +4,7 @@
 // tr = překladač z texty.js (bez něj česky); název, titulek a citát v jiném jazyce jsou ve slovníku jazyka (texty-en.js).
 // data = { rozvrh, sablonyVozu, tymMeta, vuzMeta, jezdci }. Stavba = { kusy, jednotky, obrys?: { x0, x1, z0, z1 }, … }.
 // Řízení pohybu (pohyb) má update(dt), ujeto (posun kamery), vlastni = true a popis (co se právě děje).
+// aliasy = dřívější klíče scény, které vedou na ni (?scena=svycari → tazeni; Martin 2026-12-16 spojil dvě scény).
 
 import { NAPRAVENI, KOROUHEV_KRATCE } from "./rad.js";
 import { postavNapraveni } from "./napraveni.js";
@@ -16,7 +17,6 @@ import { HRADBA } from "./hradba.js";
 import { LEST } from "./lest.js";
 import { PICOVNICI } from "./picovnici.js";
 import { HARC } from "./harc.js";
-import { SVYCARI } from "./svycari.js";
 import { VRCH } from "./vrch.js";
 import { CESKY, preklad, textySceny } from "./texty.js";
 
@@ -50,11 +50,10 @@ export const SITUACE = [
   LEST,
   PICOVNICI,
   HARC,
-  SVYCARI,
   VRCH,
 ];
 
-export const situacePro = (pocet) => SITUACE.find((s) => s.pocet === pocet) || null;
+export const situacePro = (pocet) => SITUACE.find((s) => s.pocet === pocet || s.aliasy?.includes(pocet)) || null;
 // titulek stránky scény v jazyce (bez něj česky): záložka (index.html při každé změně scény) i og stránky scén
 // (scripts/og-sceny.mjs) – šik jako v nabídce („300 jezdců“), Všechny haufy, situace svým titulkem
 export const titulekSceny = (s, jazyk) => {

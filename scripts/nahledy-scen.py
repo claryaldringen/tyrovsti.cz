@@ -140,8 +140,8 @@ POHLEDY = {
     "bezvozu": {"kusy": "k.x > -2900 && k.x < -2140", "azimut": 35, "vyska": 25, "zaber": 1.3},
     # voj šiku 8000 pod tureckou korouhví u čela zavřené hradby, z vozů se střílí (dým)
     "hradba": {"cas": 3936, "rychlost": 64, "kusy": "!k.skryt && k.px > -160 && k.px < 260 && Math.abs(k.pz) < 330", "azimut": 35, "vyska": 28, "zaber": 1.25},
-    # bez koněberců daleko napřed
-    "tazeni": {"kusy": "k.x < 5", "azimut": 22, "vyska": 24, "zaber": 1.1},
+    # tisíc dotřel na švýcarské jízdné, padají koně; za nimi sevřené čtverce
+    "tazeni": {"cas": 1240, "rychlost": 16, "kusy": "!k.skryt && k.px > st.plan.XS - 170 && k.px < st.plan.XS + 140 && k.pz > -200 && k.pz < 40", "azimut": 35, "vyska": 26, "zaber": 1.25},
     # hauf 7000 s pěšími a za ním valný hauf s králem
     "kral": {"kusy": "k.x > -1120 && k.x < -370", "azimut": 35, "vyska": 25, "zaber": 1.2},
     # haufek vskočí nepříteli ve hřbet, haufy za ním
@@ -150,8 +150,6 @@ POHLEDY = {
     "picovnici": {"cas": 46, "rychlost": 16, "azimut": 30, "vyska": 32, "zaber": 1.15},
     # vozy a haufy potiskají za harcovníky
     "harc": {"cas": 30, "rychlost": 16, "azimut": 45, "vyska": 30, "zaber": 1.2},
-    # hauf tře na jízdné, pěší šiky stojí
-    "svycari": {"cas": 26, "rychlost": 16, "azimut": 35, "vyska": 30, "zaber": 1.1},
     # nepřítel táhne proti vrchu
     "vrch": {"cas": 20, "rychlost": 16, "azimut": 35, "vyska": 28, "zaber": 1.05},
     # pěší (šik 3a) po stranách haufu

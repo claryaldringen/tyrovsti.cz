@@ -373,7 +373,7 @@ export const NauceniKuKraliVladislavovi = () => (
           neztepú, stojíc v jednom mistě. A vy třete jedno vždy před se na
           jízdné, když jste již nad nimi silní, a uzříte, že je od pěších
           odtržete a bohdá ztepete i polámete; a potom s pěšími naložíte, jakž
-          sami chcete, svezúce děla na ně. <Animace pocet="svycari" /> A jest-li
+          sami chcete, svezúce děla na ně. <Animace pocet="tazeni" /> A jest-li
           žeť vás dočekají v zákopách, nestřelte na ně; uhlédajíc sobě zištné
           místo, položte se podle nich nevelmi blízko, ať vám z děl neuškodí. A
           když na picování potáhnú, aneb když se z toho místa hýbati budú, buďte
@@ -691,8 +691,8 @@ export const NauceniKuKraliVladislavovi = () => (
           pěších šiků, nech je tak stát, nikomu neublíží, když stojí na jednom
           místě. Vždy napřed napadněte jízdní, pokud jste silnější, a uvidíte,
           že je od pěších odeženete a dá-li bůh tak i pobijete. A potom na pěší
-          svezte děla a naložte s nimi, jak chcete. <Animace pocet="svycari" />{' '}
-          A jestliže na vás čekají v zákopech, položte se vedle nich, nepříliš
+          svezte děla a naložte s nimi, jak chcete. <Animace pocet="tazeni" /> A
+          jestliže na vás čekají v zákopech, položte se vedle nich, nepříliš
           blízko, ať vám z děl neuškodí. A když potáhnou na spížování nebo jinak
           se z toho místa pohnou, napadněte je a dá-li bůh uvidíte že bude dobře
           a vyhrajete a rozeženete je. Amen, tak dá-li bůh se stane.

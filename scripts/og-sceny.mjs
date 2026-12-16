@@ -4,7 +4,8 @@
 // by viděly jen obecný index.html. Tenhle skript vyrobí z public/animace/vlckuv-rad/index.html kopii pro každou
 // scénu – public/animace/vlckuv-rad/sceny/<klíč>.html – s titulkem „Vlčkův řád – <titulek scény>“ (titulekSceny), popisem
 // (začátek Vlčkova citátu) a obrázkem nahledy/<klíč>.jpg. next.config.js na ni přepíše ?scena=<klíč>
-// (i staré ?jezdcu=<klíč>); adresa v prohlížeči zůstává, takže JavaScript stránky funguje beze změny.
+// (i staré ?jezdcu=<klíč>); adresa v prohlížeči zůstává, takže JavaScript stránky funguje beze změny. Dřívější klíče
+// spojených scén (situace.aliasy, např. svycari → tazeni) dostanou stejnou stránku jako scéna, na kterou vedou.
 //
 // Jiné jazyky (?lang=en): stejně sceny/<jazyk>/<klíč>.html s titulkem, popisem a obrázkem nahledy/<jazyk>/<klíč>.jpg
 // v tom jazyce (texty.js), og:locale a <html lang> jazyka, og:url s &lang=; sceny/<jazyk>/index.html je obecná stránka
@@ -40,6 +41,7 @@ const scenyJazyka = (jazyk) => {
   const tr = T.preklad(jazyk)
   const sc = vsechnySceny.map((s) => ({
     klic: String(s.pocet),
+    aliasy: (s.aliasy || []).map(String),
     titulek: S.titulekSceny(s, jazyk),
     citat: T.textySceny(s, tr).citat,
   }))
@@ -59,6 +61,13 @@ for (const s of sceny) {
     throw new Error(`og-sceny: scéna „${s.klic}“ nemá titulek nebo citát`)
   klice.add(s.klic)
 }
+for (const s of sceny)
+  for (const a of s.aliasy) {
+    if (!/^[a-z0-9]+$/.test(a) || klice.has(a))
+      throw new Error(
+        `og-sceny: alias „${a}“ scény „${s.klic}“ je divný nebo je to klíč jiné scény`
+      )
+  }
 
 if (process.argv.includes('--klice')) {
   console.log(JSON.stringify([...klice]))
@@ -144,13 +153,15 @@ for (const jazyk of [T.VYCHOZI_JAZYK, ...JINE]) {
   const lang = cizi ? `&lang=${jazyk}` : ''
   const sc = cizi ? scenyJazyka(jazyk) : sceny
   for (const s of sc) {
-    stranka(path.join(adr, `${s.klic}.html`), {
-      jazyk,
-      titulek: s.titulek,
-      popis: zacatek(s.citat),
-      klic: s.klic,
-      dotaz: `?scena=${s.klic}${lang}`,
-    })
+    for (const soubor of [s.klic, ...s.aliasy]) {
+      stranka(path.join(adr, `${soubor}.html`), {
+        jazyk,
+        titulek: s.titulek,
+        popis: zacatek(s.citat),
+        klic: s.klic,
+        dotaz: `?scena=${s.klic}${lang}`,
+      })
+    }
   }
   if (cizi) {
     // obecná stránka jazyka (?lang=<jazyk> bez scény): titulek a popis z index.html přeložené slovníkem
