@@ -1,15 +1,17 @@
 // Vozy k boji – útok na zavřenou hradbu (Martin 2026-12-14). Nepřítel je šik 8000 jezdců, jak ho stavějí scény šiků
 // (rad.js, sikPro(8000): voj 5000 a dvoje stracence po 1500 – tři tělesa) pod tureckou korouhví. Vyjede zpoza okraje
 // terénu před hradbou (okraj.js) ještě během zavírání – na čele a bocích už vozy stojí a stracence dorazí k zadku těsně
-// po jeho zavření. Voj táhne na čelo hradby, stracence se oddělí a objíždějí hradbu po bocích k zadku („vskočit
-// v zadek“). Jakmile je kterýkoli hauf u vozů blíž než 50 m, střílí se po něm z hradby na té straně: střelci na
+// po jeho zavření. Martin 2026-12-16: šik táhne sevřeně rovnou na čelo hradby, dokud na něj nevypálí houfnice čela
+// (první salva, 100 m); teprve po ní se stracence oddělí a objíždějí hradbu po bocích k zadku („vskočit v zadek“)
+// a voj se zarazí a rozdělí na dvě půlky, které pak táhnou na čelo. Jakmile je kterýkoli hauf u vozů blíž než 50 m,
+// střílí se po něm z hradby na té straně: střelci na
 // krajních vozech (střílny ve stěně vozu) a hákovnice (střílny boudy); houfnice v mezerách střílejí už na 100 m. Střílí
 // se jen ze stojících vozů a z houfnic na místě. Zasažený kůň padne na bok, jezdec vedle něj na záda, ležící zůstanou.
 // Palba šik rozvolňuje – čím déle je hauf pod palbou, tím větší rozestupy a neuspořádanější pohyb. Voj pod palbou od
 // čela upustí a objíždí hradbu také; když všichni zjistí, že je zavřený i zadek, odjedou zpátky za okraj terénu.
 // Čistý JS.
 //
-// Pohyb: každý hauf (dvě půlky voje – na příjezdu vedle sebe jako jeden voj –, dvoje stracence) jede po své cestě jako kolona – jezdec drží své místo v šiku
+// Pohyb: každý hauf (dvě půlky voje – do salvy vedle sebe jako jeden voj –, dvoje stracence) jede po své cestě jako kolona – jezdec drží své místo v šiku
 // (hloubka d za čelem, stranou l) vůči bodu cesty, kde je čelo zmenšené o jeho hloubku, takže zatáčí, kde zatočilo
 // čelo. Palba, ztráty a rozvolnění se počítají v pevném kroku (KROK), takže při každé rychlosti přehrávání dopadnou
 // stejně; polohy živých jezdců se mezi kroky počítají přímo z cesty.
@@ -26,6 +28,9 @@ const KROK = 0.5;                              // s – pevný krok palby a rozv
 const V_KLUS = 4, V_OBJEZD = 5, V_ODTAH = 7;   // m/s – příjezd, objíždění, odtah (odhad)
 const V_MAX = 25;                              // m/s – víc jezdec neujede (čelo, rozestupování, kličky, vnější strana oblouku)
 export const REZERVA_ZADKU = 20;               // s – stracence dorazí k zadku tolik po jeho zavření
+const REAKCE = 2;                              // s – za tak dlouho po první salvě se šik začne dělit (odhad)
+const ODDELENI = 150;                          // m – za rohem dělení se půlky voje přestanou rozestupovat od středu voje
+const ODSTUP = 60;                             // s – voj objíždí hradbu tolik za stracenci (do té doby se po salvě zarazí)
 // palba: dosah (m), přebití (s, od–do) a pravděpodobnost zásahu jezdce (odhad); Martin 2026-12-14: houfnice už na 100 m
 export const ZBRANE = {
   "ručnice": { dosah: DOSAH, prebiti: [35, 60], zasah: 0.1 },
@@ -131,66 +136,120 @@ export class Utok {
     this.okraj = okraj;
     this.vyska = vyska;
     this.skupiny = this.postavSkupiny();
-    this.tA = tZadek + REZERVA_ZADKU - this.kdyKZadku();
+    // Martin 2026-12-16: „ať se začnou rozdělovat a drolit až poté, co dostanou první salvu“ – šik jede sevřeně rovnou
+    // na čelo, dokud na něj nevystřelí houfnice čela (100 m); teprve REAKCE s po salvě se dělí. Salva závisí na tA
+    // (zdroj střílí, až stojí) a tA na cestách po salvě – dopočítá se to znovu, ustálí se hned na druhý pokus
+    let tA = -Infinity;
+    this.tSalva = null;
+    for (let i = 0; i < 6; i++) {
+      const tS = this.prvniSalva(tA);
+      if (tS === this.tSalva) break;
+      this.tSalva = tS;
+      this.postavCesty(tS + REAKCE);
+      tA = tZadek + REZERVA_ZADKU - this.kdyKZadku();
+    }
+    this.tA = tA;
     this.delka = Math.max(...this.skupiny.map((g) => g.plan.t)) + 10;
     this.kroky = this.popisKroku();
     this.blizko = [];                          // { skupina, od, trvani } – kdy byl hauf u vozů blíž než DOSAH (testy)
     this.restart();
   }
-  // kdy (s od začátku útoku) je první jezdec stracenců za zadkem hradby (x < zadek) – před palbou, šik je ještě sevřený
+  // kdy (s od začátku útoku) je první jezdec stracenců za zadkem hradby (x < zadek) – bez rozvolnění (odhad)
   kdyKZadku() {
     for (let T = 0; T < 3000; T += KROK) {
       for (const g of this.skupiny) if (g.oddil !== "voj") for (const q of g.okraj) if (this.misto(g, q, T)[0] < this.H.x1) return T;
     }
     return 0;
   }
+  // první krok palby (s od začátku útoku), ve kterém by z hradby někdo vystřelil, když tA je začátek útoku – podle
+  // stejných pravidel jako krok(). Do té doby jede šik sevřeně (f = 1) klusem rovně k čelu, čelo šiku vyjíždí z okraje.
+  prvniSalva(tA) {
+    const XE = this.okraj, XF = this.H.x0, poz = (q, T) => [XE - V_KLUS * T + q.d, -q.j.z0];
+    const blizko = (q, T) => this.kHradbe(...poz(q, T)) < DOSAH_MAX;
+    // dřív nikdo nemůže být v dosahu: ani vůdci před čelem (d < 0)
+    const dMin = Math.min(...this.skupiny.map((g) => Math.min(...g.okraj.map((q) => q.d))));
+    for (let T = Math.max(KROK, Math.floor((XE - XF - DOSAH_MAX + dMin) / V_KLUS / KROK - 1) * KROK); XE - V_KLUS * T > XF; T += KROK) {
+      const kand = [];
+      for (const g of this.skupiny) {
+        if (!g.okraj.some((q) => blizko(q, T))) continue;
+        for (const q of g.jezdci) if (q.j.role !== "korouhev" && blizko(q, T)) kand.push(poz(q, T));
+      }
+      if (!kand.length) continue;
+      for (const zd of this.zdroje) if (zd.od - tA <= T && kand.some(([x, z]) => Math.hypot(x - zd.bod[0], z - zd.bod[2]) < ZBRANE[zd.zdroj].dosah)) return T;
+    }
+    return (XE - XF - DOSAH) / V_KLUS;         // nestřílí-li nikdo, dělí se 50 m před čelem
+  }
 
   // skupiny: dvě půlky voje a dvoje stracence; jezdec drží místo v šiku – hloubka d za čelem skupiny, stranou l
   // (vpravo od směru jízdy), poloha v šiku z postavSik (čelo k +x, vpravo +z). Čelo šiku vyjíždí z okraje terénu.
   postavSkupiny() {
-    const H = this.H, XF = H.x0, XB = H.x1, Z = H.z, XE = this.okraj;
     const voj = this.nep.jednotky.filter((j) => j.oddil === "voj");
     const zStred = (js) => js.reduce((a, j) => a + j.z0, 0) / js.length;
     const xCela = (js) => Math.max(...js.filter((j) => j.role !== "vudce").map((j) => j.x0));
     const skupiny = [];
-    // stracence: v šiku vlevo (z < 0) jsou po otočení vpravo (+z). Kolem zadku a po zkoušce zadku ven, otočit
-    // a čekat za bokem (+x), pak zpátky za okraj
+    // stracence: v šiku vlevo (z < 0) jsou po otočení vpravo (+z)
     for (const [oddil, sg] of [["levé stracence", 1], ["pravé stracence", -1]]) {
-      const js = this.nep.jednotky.filter((j) => j.oddil === oddil), zc = zStred(js), xc = xCela(js);
-      const body = [[XE, -zc], [XF + 330, sg * 140], [XF + 110, sg * (Z + 100)], [XB + 20, sg * (Z + 100)], [XB - 130, sg * (Z - 10)],
-        [XB - 80, sg * 150], [XB - 100, sg * 40], [XB - 330, sg * 150], [XB - 420, sg * (Z + 80)], [XB - 230, sg * (Z + 260)],
-        [XF + 300, sg * (Z + 280)]];
-      skupiny.push({ jm: sg > 0 ? "strP" : "strL", oddil, sg, js, zc, xc, body, polomery: [70, 80, 90, 70, 45, 70, 70, 80, 90] });
+      const js = this.nep.jednotky.filter((j) => j.oddil === oddil);
+      skupiny.push({ jm: sg > 0 ? "strP" : "strL", oddil, sg, js, zc: zStred(js), xc: xCela(js) });
     }
     // voj ve dvou půlkách podle strany (po otočení), korouhevník a středový zástup střídavě. Martin 2026-12-14: na
-    // příjezdu je to jeden voj (tři tělesa, ne čtyři) – půlky jedou rovnoběžně vedle sebe, rozdělí se až 200 m před čelem
+    // příjezdu je to jeden voj (tři tělesa, ne čtyři) – půlky jedou vedle sebe a rozdělí se až po salvě
     const pul = [[], []];
     voj.forEach((j, i) => { const z = -j.z0; (z > 1e-6 || (Math.abs(z) <= 1e-6 && i % 2)) ? pul[1].push(j) : pul[0].push(j); });
-    for (const [js, sg] of [[pul[1], 1], [pul[0], -1]]) {
-      const zc = zStred(js), xc = xCela(voj), z0 = -zc;
-      const body = [[XE, z0], [XF + 200, z0], [XF + 55, sg * 95], [XF + 70, sg * (Z - 40)], [XF + 30, sg * (Z + 110)], [XB + 20, sg * (Z + 110)],
-        [XB - 140, sg * (Z - 15)], [XB - 80, sg * 140], [XB - 105, sg * 40], [XB - 330, sg * 100], [XB - 430, sg * (Z - 10)],
-        [XB - 250, sg * (Z + 150)], [XF + 300, sg * (Z + 160)]];
-      skupiny.push({ jm: sg > 0 ? "vojP" : "vojL", oddil: "voj", sg, js, zc, xc, body, polomery: [60, 40, 45, 70, 90, 70, 45, 70, 70, 80, 90] });
-    }
-    // místa v koloně; cesta končí za okrajem terénu, až je za ním celá kolona (i rozestoupená)
+    for (const [js, sg] of [[pul[1], 1], [pul[0], -1]]) skupiny.push({ jm: sg > 0 ? "vojP" : "vojL", oddil: "voj", sg, js, zc: zStred(js), xc: xCela(voj) });
+    // místa v koloně
     for (const g of skupiny) {
       g.E = 0; g.f = 1;
+      g.l0 = g.oddil === "voj" ? -g.zc : 0;    // střed voje (šev mezi půlkami) vůči středu půlky
       g.jezdci = g.js.map((j, i) => {
         const h = (i * 2654435761) >>> 0, n = (q) => (((h >>> q) & 1023) / 1023);
         return { j, kun: j.kusy.kun, jezdec: j.kusy.jezdec, d: g.xc - j.x0, l: j.z0 - g.zc,
           w1: 0.05 + 0.1 * n(0), w2: 0.04 + 0.09 * n(10), f1: 6.28 * n(5), f2: 6.28 * n(15), f3: 6.28 * n(20) };
       });
       g.hloubka = Math.max(...g.jezdci.map((q) => q.d));
-      const posledni = g.body[g.body.length - 1];
-      g.body.push([XE + (1 + 0.8 * ROZ) * g.hloubka + NAHODA_MAX + 40, posledni[1] + g.sg * 10]);
-      g.cesta = new Cesta(g.body, g.polomery);
       // obvod šiku (stačí na vzdálenost od hradby): první a poslední řady a krajní jezdec v každé řadě
       const rady = new Map();
       for (const q of g.jezdci) { const k = Math.round(q.d * 2); if (!rady.has(k)) rady.set(k, []); rady.get(k).push(q); }
       const okraj = new Set(g.jezdci.filter((q) => q.d < 1 || q.d > g.hloubka - 4));
       for (const r of rady.values()) { r.sort((a, b) => a.l - b.l); okraj.add(r[0]); okraj.add(r[r.length - 1]); }
       g.okraj = [...okraj];
+    }
+    return skupiny;
+  }
+
+  // cesty a jízdní plány: do tDel (s od začátku útoku) jede celý šik sevřeně klusem rovně z okraje terénu na čelo,
+  // pak se stracence oddělí ven a objíždějí hradbu k zadku, půlky voje táhnou na čelo, podél něj a také kolem hradby.
+  // Roh dělení leží tak, aby oblouk začínal přesně tam, kde je čelo v tDel. Cesta končí za okrajem terénu, až je za ním
+  // celá kolona (i rozestoupená).
+  postavCesty(tDel) {
+    const H = this.H, XF = H.x0, XB = H.x1, Z = H.z, XE = this.okraj, sDel = V_KLUS * tDel;
+    for (const g of this.skupiny) {
+      const sg = g.sg, z0 = -g.zc, voj = g.oddil === "voj";
+      // za rohem dělení – stracence: stočí se ven a napříč před čelem (od něj pryč) k rohu, podél boku k zadku, zkusí
+      // zadek, ven, otočit a čekat za bokem (+x), pak zpátky za okraj; voj: na čelo, podél čela pod palbou, kolem
+      // hradby, zkusí zadek a čeká za bokem
+      const dal = voj
+        ? [[XF + 45, sg * 30], [XF + 60, sg * (Z - 40)], [XF + 30, sg * (Z + 110)], [XB + 20, sg * (Z + 110)],
+          [XB - 140, sg * (Z - 15)], [XB - 80, sg * 140], [XB - 105, sg * 40], [XB - 330, sg * 100], [XB - 430, sg * (Z - 10)],
+          [XB - 250, sg * (Z + 150)], [XF + 300, sg * (Z + 160)]]
+        : [[XF + 140, sg * (Z + 130)], [XB + 20, sg * (Z + 130)], [XB - 130, sg * (Z - 10)],
+          [XB - 80, sg * 150], [XB - 100, sg * 40], [XB - 330, sg * 150], [XB - 420, sg * (Z + 80)], [XB - 230, sg * (Z + 260)],
+          [XF + 300, sg * (Z + 280)]];
+      g.polomery = voj ? [40, 40, 45, 70, 90, 70, 45, 70, 70, 80, 90] : [35, 80, 90, 70, 45, 70, 70, 80, 90];
+      const sestav = (xc) => {
+        const b = [[XE, z0], [xc, z0], ...dal], posledni = b[b.length - 1];
+        b.push([XE + (1 + 0.8 * ROZ) * g.hloubka + NAHODA_MAX + 40, posledni[1] + sg * 10]);
+        return b;
+      };
+      let xc = XE - sDel - 30;
+      for (let i = 0; i < 60; i++) {
+        const e = sDel - new Cesta(sestav(xc), g.polomery).u[0].l;
+        if (Math.abs(e) < 1e-9) break;
+        xc -= e;
+      }
+      g.body = sestav(xc);
+      g.cesta = new Cesta(g.body, g.polomery);
+      g.sDel = sDel;
       // dráha čela u lomových bodů cesty (nejbližší bod cesty po 2 m)
       g.s = g.body.map(([bx, bz]) => {
         let nej = 0, d = Infinity;
@@ -198,26 +257,30 @@ export class Utok {
         return nej;
       });
     }
-    // stracence: klusem k oddělení, objíždějí, zkusí zadek a čekají za bokem; voj: klusem na čelo, podél čela pod
-    // palbou, kolem hradby, zkusí zadek a čeká za bokem
-    const str = skupiny.filter((g) => g.oddil !== "voj"), voj2 = skupiny.filter((g) => g.oddil === "voj");
-    for (const g of str) g.plan = new Plan().jed(g.s[1], V_KLUS).jed(g.s[9], V_OBJEZD);
-    for (const g of voj2) g.plan = new Plan().jed(g.s[1], V_KLUS).jed(g.s[2], V_KLUS).jed(g.s[11], V_OBJEZD);
+    const str = this.skupiny.filter((g) => g.oddil !== "voj"), voj2 = this.skupiny.filter((g) => g.oddil === "voj");
+    for (const g of str) g.plan = new Plan().jed(sDel, V_KLUS).jed(g.s[9], V_OBJEZD);
+    // voj se po salvě zarazí, než stracence odjedou – kolem hradby jede ODSTUP s za nimi (stejnou cestou)
+    const zaRohem = (g) => { for (let s = g.sDel; s < g.cesta.delka; s += 1) { const [x, z] = g.cesta.poz(s); if (x < XF && Math.abs(z) > Z) return s; } return g.cesta.delka; };
+    const tStr = Math.max(...str.map((g) => g.plan.kdy(zaRohem(g))));
+    for (const g of voj2) {
+      const bez = new Plan().jed(sDel, V_KLUS).jed(g.s[2], V_KLUS).jed(g.s[11], V_OBJEZD);
+      g.zaraz = Math.max(0, tStr + ODSTUP - bez.kdy(zaRohem(g)));
+      g.plan = new Plan().jed(sDel, V_KLUS).stuj(tDel + g.zaraz).jed(g.s[2], V_KLUS).jed(g.s[11], V_OBJEZD);
+    }
+    this.tVoj = tDel + Math.min(...voj2.map((g) => g.zaraz));   // voj se po salvě znovu pohne
     // odtah: až voj zkusí zadek a je za bokem (všichni zjistili, že je zavřený i vzadu) – zpátky za okraj terénu
     const tOdtah = Math.max(...voj2.map((g) => g.plan.t)) + 15;
-    for (const g of skupiny) g.plan.stuj(tOdtah).jed(g.cesta.delka, V_ODTAH);
+    for (const g of this.skupiny) g.plan.stuj(tOdtah).jed(g.cesta.delka, V_ODTAH);
     this.tOdtah = tOdtah;
-    this.tCelo = Math.min(...voj2.map((g) => g.plan.kdy(g.s[2] - 60)));
+    this.tDeleni = tDel;
     this.tObjezd = Math.max(...voj2.map((g) => g.plan.kdy(g.s[3])));
-    this.tRozdeleni = Math.min(...str.map((g) => g.plan.kdy(g.s[1])));
-    return skupiny;
   }
 
   popisKroku() {
     return [
-      { trvani: this.tRozdeleni, popis: "Zatímco se zavírá zadek, zpoza okraje krajiny vyjede nepřítel – šik 8000 jezdců pod tureckou korouhví (voj 5000, dvoje stracence po 1500)." },
-      { trvani: this.tCelo - this.tRozdeleni, popis: "Stracence se oddělí a objíždějí hradbu po bocích k zadku, voj táhne na čelo." },
-      { trvani: this.tObjezd - this.tCelo, popis: "Voj je u vozů blíž než 50 m – z hradby na té straně střílejí střelci na vozech, hákovnice a houfnice. Zasažení koně padají, šik se pod palbou rozvolňuje a voj od čela upustí." },
+      { trvani: this.tSalva, popis: "Zatímco se zavírá zadek, zpoza okraje krajiny vyjede nepřítel – šik 8000 jezdců pod tureckou korouhví (voj 5000, dvoje stracence po 1500) – a táhne sevřeně rovnou na čelo hradby." },
+      { trvani: this.tVoj - this.tSalva, popis: "Na 100 m na šik vypálí houfnice z čela hradby. Teprve po této salvě se stracence oddělí a objíždějí hradbu po bocích k zadku – kdo je pod palbou, rozvolňuje se. Voj se zarazí a rozdělí na dvě půlky." },
+      { trvani: this.tObjezd - this.tVoj, popis: "Půlky voje táhnou na čelo. Jsou u vozů blíž než 50 m – z hradby na té straně střílejí střelci na vozech, hákovnice a houfnice. Zasažení koně padají, šik se pod palbou rozvolňuje a voj od čela upustí." },
       { trvani: this.tOdtah - this.tObjezd, popis: "Voj objíždí hradbu také; stracence a pak i voj zkoušejí vskočit v zadek, i tam se po nich střílí." },
       { trvani: this.delka - this.tOdtah, popis: "Hradba je zavřená i vzadu – rozvolnění nepřátelé odtáhnou zpátky za okraj krajiny." },
     ];
@@ -248,7 +311,10 @@ export class Utok {
   misto(g, q, t) {
     const f = g.f, fd = 1 + (f - 1) * 0.8, fl = 1 + (f - 1) * 0.6, a = ((f - 1) / ROZ) * NAHODA_MAX;
     const sf = g.plan.s_(t), s = sf - q.d * fd - a * Math.sin(q.w1 * t + q.f1);
-    const [x, z, tx, tz] = g.cesta.poz(s), l = q.l * fl + a * Math.sin(q.w2 * t + q.f2);
+    // do šířky se rozestupuje od středu svého tělesa – půlky voje, dokud jedou vedle sebe, od středu voje (ne do sebe),
+    // za rohem dělení pozvolna (ODDELENI m) od svého
+    const l0 = g.l0 * plynule((g.sDel + ODDELENI - s) / ODDELENI);
+    const [x, z, tx, tz] = g.cesta.poz(s), l = l0 + (q.l - l0) * fl + a * Math.sin(q.w2 * t + q.f2);
     return [x - tz * l, z + tx * l, Math.atan2(-tz, tx) + ((f - 1) / ROZ) * 0.35 * Math.sin(q.w1 * 1.7 * t + q.f3)];
   }
   // vzdálenost bodu od vnějšího líce hradby (obdélník vozů)
