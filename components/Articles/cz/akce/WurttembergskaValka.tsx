@@ -2,13 +2,17 @@ import { Col, Row } from 'reactstrap'
 import React from 'react'
 import { Qt } from '../../../Quote/Qt'
 import { PUBLICATIONS } from '../../../../shared/constants'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const WurttembergskaValka = () => (
   <>
     <Row>
       <Col>
         <div className="anchor" id="wurttemberska-valka" />
-        <h4>Württemberská válka (1519)</h4>
+        <h4>
+          Württemberská válka (1519)
+          <OdkazNaClanek id="wurttemberska-valka" />
+        </h4>
         <p>
           Württemberská válka (něm. <i>Württembergischer Krieg</i>) byla
           vojenská exekuce Švábského spolku (něm. <i>Schwäbischer Bund</i>)

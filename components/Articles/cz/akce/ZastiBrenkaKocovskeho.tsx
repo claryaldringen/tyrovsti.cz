@@ -2,6 +2,7 @@ import { Col, Row } from 'reactstrap'
 import React from 'react'
 import { Qt } from '../../../Quote/Qt'
 import { PUBLICATIONS } from '../../../../shared/constants'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const ZastiBrenkaKocovskeho = () => (
   <>
@@ -14,6 +15,7 @@ export const ZastiBrenkaKocovskeho = () => (
         <h4>
           Záští Břeňka z&nbsp;Ronšperka a&nbsp;Racka Kocovského s&nbsp;pasovským
           biskupem (1475–1476)
+          <OdkazNaClanek id="zasti-bronska-kocovskeho-s-wittelsbachy-1475-1476" />
         </h4>
         <p>
           Záští dvou českých pánů – <b>Břeňka z&nbsp;Ronšperka</b> a&nbsp;

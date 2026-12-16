@@ -3,13 +3,17 @@ import React from 'react'
 import { ImageWithTitle } from '../../../ImageWithTitle'
 import { Qt } from '../../../Quote/Qt'
 import { PUBLICATIONS } from '../../../../shared/constants'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const YeWhoAreWarriorsOfGod = () => (
   <>
     <Row>
       <Col>
         <div className="anchor" id="ye-who-are-warriors-of-god" />
-        <h4>Ye Who Are Warriors of God</h4>
+        <h4>
+          Ye Who Are Warriors of God
+          <OdkazNaClanek id="ye-who-are-warriors-of-god" />
+        </h4>
         <p>
           Transcription from Hymnal of Jistebnice was done by Ing. Roman
           Vaverka, proofreading by Mgr. Markéta Poskočilová

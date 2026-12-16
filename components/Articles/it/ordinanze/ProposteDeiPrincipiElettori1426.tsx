@@ -3,13 +3,17 @@ import React from 'react'
 import { Cit } from '../../../Citation'
 import { Qt } from '../../../Quote/Qt'
 import { PUBLICATIONS } from '../../../../shared/constants'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const ProposteDeiPrincipiElettori1426 = () => (
   <>
     <Row>
       <Col>
         <div className="anchor" id="proposte-dei-principi-elettori-1426" />
-        <h4>Proposte dei principi elettori a Norimberga del giugno 1426</h4>
+        <h4>
+          Proposte dei principi elettori a Norimberga del giugno 1426
+          <OdkazNaClanek id="proposte-dei-principi-elettori-1426" />
+        </h4>
         <p>
           Le proposte furono redatte dai principi elettori durante la loro
           riunione a Norimberga tra il 7 e il 10&nbsp;giugno 1426. Vi si tratta

@@ -4,13 +4,17 @@ import { ImageWithTitle } from '../../../ImageWithTitle/ImageWithTitle'
 import { PUBLICATIONS } from '../../../../shared/constants'
 import { Qt } from '../../../Quote/Qt'
 import { Cit } from '../../../Citation'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const Headwear = () => (
   <>
     <Row>
       <Col>
         <div className="anchor" id="headwear" />
-        <h3>Headwear</h3>
+        <h3>
+          Headwear
+          <OdkazNaClanek id="headwear" />
+        </h3>
       </Col>
     </Row>
     <Row>

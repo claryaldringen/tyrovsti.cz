@@ -2,13 +2,17 @@ import { Col, Row } from 'reactstrap'
 import React from 'react'
 import { Qt } from '../../../Quote/Qt'
 import { PUBLICATIONS } from '../../../../shared/constants'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const FrankfurterWagenordnung = () => (
   <>
     <Row>
       <Col>
         <div className="anchor" id="frankfurt-wagon-order" />
-        <h4>Die sogenannte Frankfurter Wagenordnung von 1444</h4>
+        <h4>
+          Die sogenannte Frankfurter Wagenordnung von 1444
+          <OdkazNaClanek id="frankfurt-wagon-order" />
+        </h4>
         <p>
           Übersetzt von PhDr. Zdeňka Kopková, Korrekturen von Daniel Burger.
         </p>

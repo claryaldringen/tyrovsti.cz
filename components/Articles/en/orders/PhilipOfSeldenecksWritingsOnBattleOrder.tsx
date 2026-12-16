@@ -5,6 +5,7 @@ import { Cit } from '../../../Citation'
 import { Qt } from '../../../Quote/Qt'
 import { ImageWithTitle } from '../../../ImageWithTitle/ImageWithTitle'
 import { PUBLICATIONS } from '../../../../shared/constants'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const PhilipOfSeldenecksWritingsOnBattleOrder = () => (
   <>
@@ -16,6 +17,7 @@ export const PhilipOfSeldenecksWritingsOnBattleOrder = () => (
         />
         <h4>
           Philip of Seldeneck’s Writings on Battle Order, Late 15th Century
+          <OdkazNaClanek id="philip-of-seldenecks-writings-on-battle-order" />
         </h4>
         <p>
           After Seldeneck’s wagon order, further military texts were entered in

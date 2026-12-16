@@ -3,6 +3,7 @@ import React from 'react'
 import { Cit } from '../../../Citation'
 import { Qt } from '../../../Quote/Qt'
 import { PUBLICATIONS } from '../../../../shared/constants'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const OrdinanzaDucaAlbertoAustria = () => (
   <>
@@ -15,6 +16,7 @@ export const OrdinanzaDucaAlbertoAustria = () => (
         <h4>
           Ordinanza militare del duca Albrecht d&apos;Austria, probabilmente del
           28 aprile 1431
+          <OdkazNaClanek id="ordinanza-militare-del-duca-albrecht-d-austria" />
         </h4>
         <p>
           L&apos;ordinanza registra quanto il duca Albrecht d&apos;Austria,

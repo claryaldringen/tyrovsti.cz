@@ -4,13 +4,17 @@ import React from 'react'
 import { Qt } from '../../../Quote/Qt'
 import { Cit } from '../../../Citation'
 import { PUBLICATIONS } from '../../../../shared/constants'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const Footwear = () => (
   <>
     <Row>
       <Col>
         <div className="anchor" id="footwear" />
-        <h3>Footwear</h3>
+        <h3>
+          Footwear
+          <OdkazNaClanek id="footwear" />
+        </h3>
         <p>
           Footwear in Bohemia in the second half of the 15th century can be
           divided into low, mid-height and tall. Shoes were most commonly made

@@ -3,6 +3,7 @@ import React from 'react'
 import Link from 'next/link'
 import { Qt } from '../../../Quote/Qt'
 import { PUBLICATIONS } from '../../../../shared/constants'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const PhilippVonSeldeneckWagenordnung = () => (
   <>
@@ -12,6 +13,7 @@ export const PhilippVonSeldeneckWagenordnung = () => (
         <h4>
           Die sogenannte Wagenordnung Philipps von Seldeneck, Ende des 15.
           Jahrhunderts
+          <OdkazNaClanek id="philip-of-seldenecks-wagon-order" />
         </h4>
         <p>
           Diese Wagenordnung ist in einem Kodex überliefert, den der fränkische

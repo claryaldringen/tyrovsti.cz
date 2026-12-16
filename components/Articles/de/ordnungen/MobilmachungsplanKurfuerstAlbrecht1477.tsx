@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { Qt } from '../../../Quote/Qt'
 import { Cit } from '../../../Citation'
 import { PUBLICATIONS } from '../../../../shared/constants'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const MobilmachungsplanKurfuerstAlbrecht1477 = () => (
   <>
@@ -14,7 +15,10 @@ export const MobilmachungsplanKurfuerstAlbrecht1477 = () => (
           id="mobilmachungsplan-des-kurfuersten-albrecht-1477"
         />
         <div className="anchor" id="margraves-instruction-on-wagon-formation" />
-        <h4>Mobilmachungsplan des Kurfürsten Albrecht von 1477</h4>
+        <h4>
+          Mobilmachungsplan des Kurfürsten Albrecht von 1477
+          <OdkazNaClanek id="mobilmachungsplan-des-kurfuersten-albrecht-1477" />
+        </h4>
         <p>
           Das Schriftstück ist die schriftliche Antwort des Kurfürsten Albrecht
           Achilles von Brandenburg an eine Gesandtschaft, die Ende 1477 aus der

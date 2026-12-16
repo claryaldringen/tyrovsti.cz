@@ -1,0 +1,19 @@
+// Ikonka za nadpisem článku – malá a nenápadná, barvu dědí z odkazů (globals.css).
+.odkaz {
+  display: inline-block;
+  margin-left: 0.4em;
+  font-size: 0.6em;
+  line-height: 1;
+  vertical-align: 0.15em;
+  opacity: 0.55;
+  transition: opacity 0.15s;
+
+  &:hover,
+  &:focus-visible {
+    opacity: 1;
+  }
+
+  svg {
+    display: block;
+  }
+}

@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { Cit } from '../../../Citation'
 import { Qt } from '../../../Quote/Qt'
 import { PUBLICATIONS } from '../../../../shared/constants'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const OrdnungUndEideDerEidgenossen = () => (
   <>
@@ -13,6 +14,7 @@ export const OrdnungUndEideDerEidgenossen = () => (
         <h4>
           Ordnung und Eide der Eidgenossen und der Eid der Knechte aus
           Seldenecks Kodex
+          <OdkazNaClanek id="ordnung-und-eide-der-eidgenossen" />
         </h4>
         <p>
           Im Kodex Cod. Durlach 18 folgen auf Seldenecks Wagenburgordnung zwei

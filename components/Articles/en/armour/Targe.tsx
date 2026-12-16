@@ -4,13 +4,17 @@ import { ImageWithTitle } from '../../../ImageWithTitle'
 import { Cit } from '../../../Citation'
 import { PUBLICATIONS } from '../../../../shared/constants'
 import { Qt } from '../../../Quote/Qt'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const Targe = () => (
   <>
     <Row>
       <Col>
         <div className="anchor" id="targe" />
-        <h3>The targe</h3>
+        <h3>
+          The targe
+          <OdkazNaClanek id="targe" />
+        </h3>
       </Col>
     </Row>
     <Row>

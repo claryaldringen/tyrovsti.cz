@@ -3,6 +3,7 @@ import React from 'react'
 import { Cit } from '../../../Citation'
 import { Qt } from '../../../Quote/Qt'
 import { PUBLICATIONS } from '../../../../shared/constants'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const NurembergOrderForTheBohemianCampaign1431 = () => (
   <>
@@ -15,6 +16,7 @@ export const NurembergOrderForTheBohemianCampaign1431 = () => (
         <h4>
           Nuremberg Resolution of 9–10 March 1431 on the Order for the Campaign
           into Bohemia
+          <OdkazNaClanek id="nuremberg-resolution-on-the-order-for-the-campaign-into-bohemia" />
         </h4>
         <p>
           Both texts came out of the negotiations of the Imperial Diet in

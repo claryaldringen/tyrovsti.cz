@@ -4,13 +4,17 @@ import React from 'react'
 import { Qt } from '../../../Quote/Qt'
 import { Cit } from '../../../Citation'
 import { PUBLICATIONS } from '../../../../shared/constants'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const Calzature = () => (
   <>
     <Row>
       <Col>
         <div className="anchor" id="calzature" />
-        <h3>Calzature</h3>
+        <h3>
+          Calzature
+          <OdkazNaClanek id="calzature" />
+        </h3>
         <p>
           Le calzature in Boemia nella seconda metà del XV secolo si possono
           suddividere in basse, di media altezza e alte. Le scarpe erano

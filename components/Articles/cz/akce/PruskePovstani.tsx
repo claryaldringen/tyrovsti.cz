@@ -2,13 +2,17 @@ import { Col, Row } from 'reactstrap'
 import React from 'react'
 import { Qt } from '../../../Quote/Qt'
 import { PUBLICATIONS } from '../../../../shared/constants'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const PruskePovstani = () => (
   <>
     <Row>
       <Col>
         <div className="anchor" id="pruske-povstani" />
-        <h4>Pruské povstání proti řádu (1454–)</h4>
+        <h4>
+          Pruské povstání proti řádu (1454–)
+          <OdkazNaClanek id="pruske-povstani" />
+        </h4>
         <p>
           Pruské povstání bylo vystoupením Pruského spolku (pol.{' '}
           <i>Związek Pruski</i>, něm. <i>Preußischer Bund</i>) proti vládě řádu

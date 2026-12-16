@@ -63,6 +63,42 @@ export const otherCs: MenuItem[] = [
   { href: '/vyzbroj-a-vystroj/tarce' },
   { href: '/vyzbroj-a-vystroj/valecne-kladivo' },
   { href: '/vyzbroj-a-vystroj/zbroj' },
+  { href: '/ceske-vojenske-rady-a-spisy/ktoz-jsu-bozi-bojovnici' },
+  { href: '/ceske-vojenske-rady-a-spisy/zizkuv-vojensky-rad' },
+  { href: '/ceske-vojenske-rady-a-spisy/jana-hajka-z-hodetina-rad-vojensky' },
+  { href: '/ceske-vojenske-rady-a-spisy/snemovni-zapis-o-hotovosti' },
+  { href: '/ceske-vojenske-rady-a-spisy/zizkovo-tazeni-do-uher' },
+  { href: '/ceske-vojenske-rady-a-spisy/nauceni-vaclava-vlcka-z-cenova' },
+  { href: '/nemecke-vojenske-rady-a-spisy/umluva-v-grotkove' },
+  { href: '/nemecke-vojenske-rady-a-spisy/navrhy-kurfirstu-1426' },
+  { href: '/nemecke-vojenske-rady-a-spisy/usneseni-frankfurtske-1427' },
+  { href: '/nemecke-vojenske-rady-a-spisy/usneseni-norimberske' },
+  { href: '/nemecke-vojenske-rady-a-spisy/usneseni-slezske-1429' },
+  { href: '/nemecke-vojenske-rady-a-spisy/norimberske-navrhy-1430' },
+  {
+    href: '/nemecke-vojenske-rady-a-spisy/usneseni-norimberske-o-radu-pro-tazeni-do-cech',
+  },
+  {
+    href: '/nemecke-vojenske-rady-a-spisy/rad-vojensky-vevody-albrechta-rakouskeho',
+  },
+  { href: '/nemecke-vojenske-rady-a-spisy/rad-vozovy-rytiru-nemeckych' },
+  { href: '/nemecke-vojenske-rady-a-spisy/vozovy-rad-frankfurtsky' },
+  { href: '/nemecke-vojenske-rady-a-spisy/norimbersky-rad-vozovy' },
+  {
+    href: '/nemecke-vojenske-rady-a-spisy/instrukce-markrabi-albrechta-o-hajeni-vozoveho-siku',
+  },
+  {
+    href: '/nemecke-vojenske-rady-a-spisy/mobilizacni-plan-kurfirsta-albrechta-1477',
+  },
+  { href: '/nemecke-vojenske-rady-a-spisy/rad-vojensky-markrabi-albrechta' },
+  { href: '/nemecke-vojenske-rady-a-spisy/filipa-seldenecka-rad-vozovy' },
+  {
+    href: '/nemecke-vojenske-rady-a-spisy/rad-a-prisahy-svycarskych-sprisezencu',
+  },
+  {
+    href: '/nemecke-vojenske-rady-a-spisy/filipa-seldenecka-spisy-o-sikovani-vojsk',
+  },
+  { href: '/nemecke-vojenske-rady-a-spisy/vegetius-o-vozove-hradbe-cgm-356' },
   { href: '/prehled-vojenskych-akci/bavorska-valka' },
   { href: '/prehled-vojenskych-akci/cerne-vojsko' },
   { href: '/prehled-vojenskych-akci/waldshuterkrieg' },
@@ -117,6 +153,58 @@ export const otherEn: MenuItem[] = [
   { href: '/arms-and-armour/estoc' },
   { href: '/arms-and-armour/war-hammer' },
   { href: '/arms-and-armour/armour' },
+  { href: '/czech-military-orders-and-writings/ye-who-are-warriors-of-god' },
+  {
+    href: '/czech-military-orders-and-writings/the-so-called-zizkas-military-order',
+  },
+  {
+    href: '/czech-military-orders-and-writings/the-so-called-military-order-of-jan-hajek-of-hodetin',
+  },
+  { href: '/czech-military-orders-and-writings/bohemian-diets-protocol-1470' },
+  {
+    href: '/czech-military-orders-and-writings/zizkas-military-campaign-to-hungary',
+  },
+  {
+    href: '/czech-military-orders-and-writings/handbook-of-vaclav-vlcek-of-cenov',
+  },
+  { href: '/german-military-orders-and-writings/grottkau-agreement' },
+  { href: '/german-military-orders-and-writings/electors-proposals-1426' },
+  { href: '/german-military-orders-and-writings/frankfurt-resolution-1427' },
+  { href: '/german-military-orders-and-writings/nuremberg-resolution' },
+  { href: '/german-military-orders-and-writings/silesian-resolution-1429' },
+  { href: '/german-military-orders-and-writings/nuremberg-proposals-1430' },
+  {
+    href: '/german-military-orders-and-writings/nuremberg-order-for-the-bohemian-campaign-1431',
+  },
+  {
+    href: '/german-military-orders-and-writings/duke-albrecht-of-austrias-military-order',
+  },
+  {
+    href: '/german-military-orders-and-writings/wagon-order-of-german-knights',
+  },
+  { href: '/german-military-orders-and-writings/frankfurt-wagon-order' },
+  { href: '/german-military-orders-and-writings/nuremberg-wagon-order' },
+  {
+    href: '/german-military-orders-and-writings/margraves-instruction-on-defending-the-wagon-fort',
+  },
+  {
+    href: '/german-military-orders-and-writings/elector-albrechts-mobilisation-plan-1477',
+  },
+  {
+    href: '/german-military-orders-and-writings/margrave-albrechts-military-order',
+  },
+  {
+    href: '/german-military-orders-and-writings/philip-of-seldenecks-wagon-order',
+  },
+  {
+    href: '/german-military-orders-and-writings/order-and-oaths-of-the-swiss-confederates',
+  },
+  {
+    href: '/german-military-orders-and-writings/philip-of-seldenecks-writings-on-battle-order',
+  },
+  {
+    href: '/german-military-orders-and-writings/vegetius-on-the-wagon-fort-cgm-356',
+  },
   { href: '/military-campaigns/bavarian-war' },
   { href: '/military-campaigns/black-army' },
   { href: '/military-campaigns/waldshut-war' },
@@ -153,6 +241,42 @@ export const otherDe: MenuItem[] = [
   { href: '/waffen-und-ruestung/tartsche' },
   { href: '/waffen-und-ruestung/streithammer' },
   { href: '/waffen-und-ruestung/ruestung' },
+  { href: '/boehmische-militaerordnungen/ihr-die-ihr-gottes-krieger-seid' },
+  { href: '/boehmische-militaerordnungen/zizka-militaerordnung' },
+  {
+    href: '/boehmische-militaerordnungen/militaerordnung-des-jan-hajek-von-hodetin',
+  },
+  { href: '/boehmische-militaerordnungen/landtagsbeschluss-1470' },
+  { href: '/boehmische-militaerordnungen/zizkas-feldzug-nach-ungarn' },
+  { href: '/boehmische-militaerordnungen/handbuch-des-vaclav-vlcek-von-cenov' },
+  { href: '/deutsche-militaerordnungen/einung-zu-grottkau' },
+  { href: '/deutsche-militaerordnungen/vorschlaege-der-kurfuersten-1426' },
+  { href: '/deutsche-militaerordnungen/frankfurter-beschluss-1427' },
+  { href: '/deutsche-militaerordnungen/nuernberger-beschluss' },
+  { href: '/deutsche-militaerordnungen/schlesischer-beschluss-1429' },
+  { href: '/deutsche-militaerordnungen/nuernberger-vorschlaege-1430' },
+  { href: '/deutsche-militaerordnungen/nuernberger-ordnung-boehmenzug-1431' },
+  {
+    href: '/deutsche-militaerordnungen/militaerordnung-herzog-albrechts-von-oesterreich',
+  },
+  { href: '/deutsche-militaerordnungen/wagenordnung-des-deutschen-ordens' },
+  { href: '/deutsche-militaerordnungen/frankfurter-wagenordnung' },
+  { href: '/deutsche-militaerordnungen/nuernberger-wagenordnung' },
+  {
+    href: '/deutsche-militaerordnungen/instruktion-zur-verteidigung-der-wagenburg',
+  },
+  {
+    href: '/deutsche-militaerordnungen/mobilmachungsplan-des-kurfuersten-albrecht-1477',
+  },
+  {
+    href: '/deutsche-militaerordnungen/militaerordnung-des-markgrafen-albrecht',
+  },
+  { href: '/deutsche-militaerordnungen/wagenordnung-philipps-von-seldeneck' },
+  { href: '/deutsche-militaerordnungen/ordnung-und-eide-der-eidgenossen' },
+  {
+    href: '/deutsche-militaerordnungen/philipp-von-seldenecks-schriften-ueber-die-schlachtordnung',
+  },
+  { href: '/deutsche-militaerordnungen/vegetius-ueber-die-wagenburg-cgm-356' },
   { href: '/feldzuege/bayerischer-krieg' },
   { href: '/feldzuege/waldshuterkrieg' },
   { href: '/taktik' },
@@ -201,6 +325,48 @@ export const otherIt: MenuItem[] = [
   { href: '/armi-e-armature/targa' },
   { href: '/armi-e-armature/martello-da-guerra' },
   { href: '/armi-e-armature/armatura' },
+  { href: '/ordinanze-militari-ceche/voi-che-siete-guerrieri-di-dio' },
+  { href: '/ordinanze-militari-ceche/ordinanza-militare-di-zizka' },
+  {
+    href: '/ordinanze-militari-ceche/la-cosiddetta-ordinanza-militare-di-jan-hajek-di-hodetin',
+  },
+  { href: '/ordinanze-militari-ceche/protocollo-della-dieta-boema-1470' },
+  { href: '/ordinanze-militari-ceche/campagna-di-zizka-in-ungheria' },
+  { href: '/ordinanze-militari-ceche/manuale-di-vaclav-vlcek-di-cenov' },
+  { href: '/ordinanze-militari-tedesche/accordo-di-grottkau' },
+  { href: '/ordinanze-militari-tedesche/proposte-dei-principi-elettori-1426' },
+  { href: '/ordinanze-militari-tedesche/risoluzione-di-francoforte-1427' },
+  { href: '/ordinanze-militari-tedesche/risoluzione-di-norimberga' },
+  { href: '/ordinanze-militari-tedesche/risoluzione-slesiana-1429' },
+  { href: '/ordinanze-militari-tedesche/proposte-di-norimberga-1430' },
+  {
+    href: '/ordinanze-militari-tedesche/ordinanza-per-la-campagna-in-boemia-1431',
+  },
+  {
+    href: '/ordinanze-militari-tedesche/ordinanza-militare-del-duca-albrecht-d-austria',
+  },
+  {
+    href: '/ordinanze-militari-tedesche/ordinanza-dei-carri-dei-cavalieri-teutonici',
+  },
+  { href: '/ordinanze-militari-tedesche/ordinanza-dei-carri-di-francoforte' },
+  { href: '/ordinanze-militari-tedesche/ordinanza-dei-carri-di-norimberga' },
+  {
+    href: '/ordinanze-militari-tedesche/istruzione-del-margravio-sulla-difesa-del-forte-dei-carri',
+  },
+  {
+    href: '/ordinanze-militari-tedesche/piano-di-mobilitazione-dell-elettore-albrecht-1477',
+  },
+  {
+    href: '/ordinanze-militari-tedesche/ordinanza-militare-del-margravio-albrecht',
+  },
+  { href: '/ordinanze-militari-tedesche/ordinanza-dei-carri-di-seldeneck' },
+  {
+    href: '/ordinanze-militari-tedesche/ordinanza-e-giuramenti-dei-confederati-svizzeri',
+  },
+  {
+    href: '/ordinanze-militari-tedesche/scritti-di-seldeneck-sull-ordinamento-delle-truppe',
+  },
+  { href: '/ordinanze-militari-tedesche/vegezio-sul-forte-dei-carri-cgm-356' },
   { href: '/campagne-militari/guerra-bavarese' },
   { href: '/campagne-militari/guerra-di-waldshut' },
   { href: '/tattica' },

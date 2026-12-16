@@ -3,6 +3,7 @@ import React from 'react'
 import { Cit } from '../../../Citation'
 import { Qt } from '../../../Quote/Qt'
 import { PUBLICATIONS } from '../../../../shared/constants'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const UsneseniFrankfurtske1427 = () => (
   <>
@@ -12,6 +13,7 @@ export const UsneseniFrankfurtske1427 = () => (
         <h4>
           Usnesení říšských stavů ve Frankfurtu z&nbsp;doby krátce před
           4.&nbsp;květnem 1427
+          <OdkazNaClanek id="usneseni-frankfurtske-1427" />
         </h4>
         <p>
           Usnesení přijali říšští stavové na sněmu ve Frankfurtu krátce před

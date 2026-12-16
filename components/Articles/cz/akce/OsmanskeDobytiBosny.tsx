@@ -2,13 +2,17 @@ import { Col, Row } from 'reactstrap'
 import React from 'react'
 import { Qt } from '../../../Quote/Qt'
 import { PUBLICATIONS } from '../../../../shared/constants'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const OsmanskeDobytiBosny = () => (
   <>
     <Row>
       <Col>
         <div className="anchor" id="osmanske-dobyti-bosny" />
-        <h4>Osmanské dobytí Bosny (1463)</h4>
+        <h4>
+          Osmanské dobytí Bosny (1463)
+          <OdkazNaClanek id="osmanske-dobyti-bosny" />
+        </h4>
         <p>
           Osmanské dobytí Bosenského království (něm.{' '}
           <i>Osmanische Eroberung Bosniens</i>, maď.{' '}

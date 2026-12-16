@@ -3,6 +3,7 @@ import React from 'react'
 import { Cit } from '../../../Citation'
 import { Qt } from '../../../Quote/Qt'
 import { PUBLICATIONS } from '../../../../shared/constants'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const IstruzioneDifesaCarri = () => (
   <>
@@ -15,6 +16,7 @@ export const IstruzioneDifesaCarri = () => (
         <h4>
           Istruzione del margravio Albrecht del 1475 sulla difesa del forte dei
           carri
+          <OdkazNaClanek id="istruzione-del-margravio-sulla-difesa-del-forte-dei-carri" />
         </h4>
         <p>La traduzione si basa su quella di PhDr. Zdeňka Kopková.</p>
         <p>

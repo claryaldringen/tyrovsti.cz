@@ -3,13 +3,17 @@ import React from 'react'
 import { PUBLICATIONS } from '../../../../shared/constants'
 import { Qt } from '../../../Quote/Qt'
 import { Cit } from '../../../Citation'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const SynoveJindrichovi = () => (
   <>
     <Row>
       <Col>
         <div className="anchor" id="synove-jindrichovi" />
-        <h4>Jindřichovi synové a rozdělení rodu (1556–1578)</h4>
+        <h4>
+          Jindřichovi synové a rozdělení rodu (1556–1578)
+          <OdkazNaClanek id="synove-jindrichovi" />
+        </h4>
         <p>
           Ještě za otcova života se bratří dozvěděli o úkladu, který se chystal
           v jejich sousedství. Jiřík z Entenšlanku, důchodní písař na

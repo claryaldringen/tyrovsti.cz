@@ -7,13 +7,17 @@ import { PUBLICATIONS } from '../../../../shared/constants'
 import styles from './BavorskaValka.module.scss'
 import Link from 'next/link'
 import Image from 'next/image'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const BavorskaValka = () => (
   <>
     <Row>
       <Col>
         <div className="anchor" id="bavorska-valka" />
-        <h4>Bavorská válka</h4>
+        <h4>
+          Bavorská válka
+          <OdkazNaClanek id="bavorska-valka" />
+        </h4>
       </Col>
     </Row>
     <Row>

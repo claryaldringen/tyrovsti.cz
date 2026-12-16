@@ -3,13 +3,17 @@ import React from 'react'
 import { PUBLICATIONS } from '../../../../shared/constants'
 import { Qt } from '../../../Quote/Qt'
 import { Cit } from '../../../Citation'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const KonecRodu = () => (
   <>
     <Row>
       <Col>
         <div className="anchor" id="konec-rodu" />
-        <h4>Poslední Týřovští (1701–1771)</h4>
+        <h4>
+          Poslední Týřovští (1701–1771)
+          <OdkazNaClanek id="konec-rodu" />
+        </h4>
         <p>
           Kočkův rodokmen končí prodejem Chříče a smrtí Michala Antonína roku
           1705. Osudy poslední generace rodu sledoval August Sedláček v hesle

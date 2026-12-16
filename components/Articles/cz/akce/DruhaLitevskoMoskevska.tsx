@@ -2,13 +2,17 @@ import { Col, Row } from 'reactstrap'
 import React from 'react'
 import { Qt } from '../../../Quote/Qt'
 import { PUBLICATIONS } from '../../../../shared/constants'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const DruhaLitevskoMoskevska = () => (
   <>
     <Row>
       <Col>
         <div className="anchor" id="druha-litevsko-moskevska" />
-        <h4>Druhá litevsko-moskevská válka o Severii (1500–1503)</h4>
+        <h4>
+          Druhá litevsko-moskevská válka o Severii (1500–1503)
+          <OdkazNaClanek id="druha-litevsko-moskevska" />
+        </h4>
         <p>
           Druhá litevsko-moskevská válka v letech 1500–1503 byla pokračováním
           mocenského zápasu mezi Velkoknížectvím litevským a Moskvou Ivana III.

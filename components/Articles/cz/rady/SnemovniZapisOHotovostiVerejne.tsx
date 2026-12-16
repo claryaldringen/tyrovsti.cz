@@ -3,6 +3,7 @@ import React from 'react'
 import { ImageWithTitle } from '../../../ImageWithTitle/ImageWithTitle'
 import { Qt } from '../../../Quote/Qt'
 import { PUBLICATIONS } from '../../../../shared/constants'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const SnemovniZapisOHotovostiVerejne = () => (
   <>
@@ -11,6 +12,7 @@ export const SnemovniZapisOHotovostiVerejne = () => (
         <div className="anchor" id="snemovni-zapis-o-hotovosti" />
         <h4>
           Sněmovní zápis o hotovosti veřejné v krajích ze dne 14. března 1470
+          <OdkazNaClanek id="snemovni-zapis-o-hotovosti" />
         </h4>
         <p>
           Rozvrh na jednotlivé kraje u výtahu: Hradecko. Na Hradecký kraj jest

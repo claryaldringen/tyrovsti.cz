@@ -3,6 +3,7 @@ import React from 'react'
 import { Cit } from '../../../Citation'
 import { Qt } from '../../../Quote/Qt'
 import { PUBLICATIONS } from '../../../../shared/constants'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const OrdinanzaCarriCavalieriTedeschi = () => (
   <>
@@ -12,7 +13,10 @@ export const OrdinanzaCarriCavalieriTedeschi = () => (
           className="anchor"
           id="ordinanza-dei-carri-dei-cavalieri-teutonici"
         />
-        <h4>Ordinanza dei carri dei Cavalieri Teutonici del 19 aprile 1433</h4>
+        <h4>
+          Ordinanza dei carri dei Cavalieri Teutonici del 19 aprile 1433
+          <OdkazNaClanek id="ordinanza-dei-carri-dei-cavalieri-teutonici" />
+        </h4>
         <p>
           L&apos;ordinanza era un allegato alla lettera che il Gran Maestro
           dell&apos;Ordine Teutonico inviò il 19 aprile 1433 da Marienburg

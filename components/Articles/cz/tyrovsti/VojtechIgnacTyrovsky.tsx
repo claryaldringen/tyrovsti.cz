@@ -3,6 +3,7 @@ import React from 'react'
 import { PUBLICATIONS } from '../../../../shared/constants'
 import { Qt } from '../../../Quote/Qt'
 import { Cit } from '../../../Citation'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const VojtechIgnacTyrovsky = () => (
   <>
@@ -12,6 +13,7 @@ export const VojtechIgnacTyrovsky = () => (
         <h4>
           Vojtěch Ignác Týřovský z Einsiedlu (zemřel 1695) a konec rodu na
           Chříči
+          <OdkazNaClanek id="vojtech-ignac-tyrovsky-z-einsiedlu" />
         </h4>
         <p>
           Vojtěch Ignác zdědil značnými dluhy zatížené panství chříčské s

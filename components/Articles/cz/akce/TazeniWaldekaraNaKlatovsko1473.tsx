@@ -2,13 +2,17 @@ import { Col, Row } from 'reactstrap'
 import React from 'react'
 import { Qt } from '../../../Quote/Qt'
 import { PUBLICATIONS } from '../../../../shared/constants'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const TazeniWaldekaraNaKlatovsko1473 = () => (
   <>
     <Row>
       <Col>
         <div className="anchor" id="tazeni-waldekara-na-klatovsko-1473" />
-        <h4>Tažení Wolfganga Waldekara na Klatovsko (1473)</h4>
+        <h4>
+          Tažení Wolfganga Waldekara na Klatovsko (1473)
+          <OdkazNaClanek id="tazeni-waldekara-na-klatovsko-1473" />
+        </h4>
         <p>
           V&nbsp;průběhu roku <b>1473</b> podnikl bavorský pán{' '}
           <b>Wolfgang Waldekar</b> (psáno též <i>Waldecker</i>) odvetné tažení

@@ -3,13 +3,17 @@ import React from 'react'
 import { Cit } from '../../../Citation'
 import { Qt } from '../../../Quote/Qt'
 import { PUBLICATIONS } from '../../../../shared/constants'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const VorschlaegeDerKurfuersten1426 = () => (
   <>
     <Row>
       <Col>
         <div className="anchor" id="vorschlaege-der-kurfuersten-1426" />
-        <h4>Vorschläge der Kurfürsten zu Nürnberg vom Juni 1426</h4>
+        <h4>
+          Vorschläge der Kurfürsten zu Nürnberg vom Juni 1426
+          <OdkazNaClanek id="vorschlaege-der-kurfuersten-1426" />
+        </h4>
         <p>
           Die Vorschläge verfassten die Kurfürsten auf ihrer Zusammenkunft in
           Nürnberg zwischen dem 7. und 10.&nbsp;Juni 1426. Sie behandeln, wie

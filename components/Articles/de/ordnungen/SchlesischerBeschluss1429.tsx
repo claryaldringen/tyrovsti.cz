@@ -3,6 +3,7 @@ import React from 'react'
 import { Cit } from '../../../Citation'
 import { Qt } from '../../../Quote/Qt'
 import { PUBLICATIONS } from '../../../../shared/constants'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const SchlesischerBeschluss1429 = () => (
   <>
@@ -11,6 +12,7 @@ export const SchlesischerBeschluss1429 = () => (
         <div className="anchor" id="silesian-resolution-1429" />
         <h4>
           Schlesischer Beschluss über die Aufstellung der Wagen vom Mai 1429
+          <OdkazNaClanek id="silesian-resolution-1429" />
         </h4>
         <p>
           Nach Toman vereinbarte König Sigmund mit den schlesischen Fürsten eine

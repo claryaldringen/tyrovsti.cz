@@ -4,13 +4,17 @@ import { ImageWithTitle } from '../../../ImageWithTitle'
 import { Cit } from '../../../Citation'
 import { PUBLICATIONS } from '../../../../shared/constants'
 import { Qt } from '../../../Quote/Qt'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const Stemma = () => (
   <>
     <Row>
       <Col>
         <div className="anchor" id="stemma" />
-        <h4>Stemma</h4>
+        <h4>
+          Stemma
+          <OdkazNaClanek id="stemma" />
+        </h4>
       </Col>
     </Row>
     <Row>

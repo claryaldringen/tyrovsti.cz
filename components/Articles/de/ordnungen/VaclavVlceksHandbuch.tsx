@@ -4,6 +4,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { Qt } from '../../../Quote/Qt'
 import { PUBLICATIONS } from '../../../../shared/constants'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const VaclavVlceksHandbuch = () => (
   <>
@@ -16,6 +17,7 @@ export const VaclavVlceksHandbuch = () => (
         <h4>
           Václav Vlčeks von Čenov Handbuch für König Vladislav, wie man
           Formationen von Reiterei, Fußvolk und Wagen aufstellt
+          <OdkazNaClanek id="vaclav-vlcek-of-cenov-handbook-to-king-vladislaus-how-to-make-formations-of-cavalry-infantry-and-wagons" />
         </h4>
         <p>
           Transkription ins moderne Tschechisch: Martin &ldquo;Clary

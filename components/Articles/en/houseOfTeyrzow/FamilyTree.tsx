@@ -2,6 +2,7 @@ import { Col, Row } from 'reactstrap'
 import React, { ReactNode } from 'react'
 import Link from 'next/link'
 import styles from '../../cz/tyrovsti/Rozrod.module.scss'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 interface Person {
   name: ReactNode
@@ -176,7 +177,10 @@ export const FamilyTree = () => (
     <Row>
       <Col>
         <div className="anchor" id="family-tree" />
-        <h4>Family Tree of the Týřovský Family</h4>
+        <h4>
+          Family Tree of the Týřovský Family
+          <OdkazNaClanek id="family-tree" />
+        </h4>
       </Col>
     </Row>
     <Row>

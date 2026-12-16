@@ -3,13 +3,17 @@ import React from 'react'
 import { Cit } from '../../../Citation'
 import { Qt } from '../../../Quote/Qt'
 import { PUBLICATIONS } from '../../../../shared/constants'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const NuernbergerVorschlaege1430 = () => (
   <>
     <Row>
       <Col>
         <div className="anchor" id="nuernberger-vorschlaege-1430" />
-        <h4>Nürnberger Vorschläge zur Wagenburg, um 1430</h4>
+        <h4>
+          Nürnberger Vorschläge zur Wagenburg, um 1430
+          <OdkazNaClanek id="nuernberger-vorschlaege-1430" />
+        </h4>
         <p>
           Es handelt sich um zwei Schriftstücke aus dem Nürnberger Archiv,
           Entwurf und Reinschrift eines Vorschlags, wie für einen geplanten Zug

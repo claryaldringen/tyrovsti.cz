@@ -3,6 +3,7 @@ import React from 'react'
 import Link from 'next/link'
 import { Qt } from '../../../Quote/Qt'
 import { PUBLICATIONS } from '../../../../shared/constants'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const PhilipOfSeldenecksWagonOrder = () => (
   <>
@@ -11,6 +12,7 @@ export const PhilipOfSeldenecksWagonOrder = () => (
         <div className="anchor" id="philip-of-seldenecks-wagon-order" />
         <h4>
           The So-Called Wagon Order of Philip of Seldeneck, Late 15th Century
+          <OdkazNaClanek id="philip-of-seldenecks-wagon-order" />
         </h4>
         <p>
           This wagon order has survived in a codex commissioned by the

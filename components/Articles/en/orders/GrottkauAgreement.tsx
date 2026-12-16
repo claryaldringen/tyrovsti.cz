@@ -3,6 +3,7 @@ import React from 'react'
 import { Cit } from '../../../Citation'
 import { Qt } from '../../../Quote/Qt'
 import { PUBLICATIONS } from '../../../../shared/constants'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const GrottkauAgreement = () => (
   <>
@@ -12,6 +13,7 @@ export const GrottkauAgreement = () => (
         <h4>
           Agreement of the Silesian Princes, Vassals and Towns at Grottkau (1421
           or 1427)
+          <OdkazNaClanek id="grottkau-agreement" />
         </h4>
         <p>
           The agreement against the Hussites was concluded by the Silesian

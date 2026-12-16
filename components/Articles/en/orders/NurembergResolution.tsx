@@ -3,13 +3,17 @@ import React from 'react'
 import { Cit } from '../../../Citation'
 import { Qt } from '../../../Quote/Qt'
 import { PUBLICATIONS } from '../../../../shared/constants'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const NurembergResolution = () => (
   <>
     <Row>
       <Col>
         <div className="anchor" id="nuremberg-resolution" />
-        <h4>Nuremberg Resolution of around 23 April 1428</h4>
+        <h4>
+          Nuremberg Resolution of around 23 April 1428
+          <OdkazNaClanek id="nuremberg-resolution" />
+        </h4>
         <p>Article 7 translated by PhDr. Zdeňka Kopková.</p>
         <p>
           The resolution came out of the assembly of princes and towns in

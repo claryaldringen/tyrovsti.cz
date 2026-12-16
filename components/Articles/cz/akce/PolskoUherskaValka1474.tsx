@@ -2,6 +2,7 @@ import { Col, Row } from 'reactstrap'
 import React from 'react'
 import { Qt } from '../../../Quote/Qt'
 import { PUBLICATIONS } from '../../../../shared/constants'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const PolskoUherskaValka1474 = () => (
   <>
@@ -10,6 +11,7 @@ export const PolskoUherskaValka1474 = () => (
         <div className="anchor" id="polsko-uherska-valka-1474" />
         <h4>
           Vpád Kazimíra Jagellonského do Uher a obležení Vratislavi (1474)
+          <OdkazNaClanek id="polsko-uherska-valka-1474" />
         </h4>
         <p>
           Společné polsko-jagellonské tažení proti Matyáši Korvínovi roku 1474

@@ -2,6 +2,7 @@ import { Col, Row } from 'reactstrap'
 import React, { ReactNode } from 'react'
 import Link from 'next/link'
 import styles from './Rozrod.module.scss'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 interface Person {
   name: ReactNode
@@ -180,7 +181,10 @@ export const Rozrod = () => (
     <Row>
       <Col>
         <div className="anchor" id="rozrod" />
-        <h4>Rozrod Týřovských</h4>
+        <h4>
+          Rozrod Týřovských
+          <OdkazNaClanek id="rozrod" />
+        </h4>
       </Col>
     </Row>
     <Row>

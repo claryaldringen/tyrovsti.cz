@@ -2,6 +2,7 @@ import { Col, Row } from 'reactstrap'
 import React from 'react'
 import { Qt } from '../../../Quote/Qt'
 import { PUBLICATIONS } from '../../../../shared/constants'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const SpiknutiVitezJanusPannonius = () => (
   <>
@@ -10,6 +11,7 @@ export const SpiknutiVitezJanusPannonius = () => (
         <div className="anchor" id="spiknuti-vitez-janus-pannonius" />
         <h4>
           Spiknutí Jana Vitéze a Januse Pannonia proti Matyášovi (1471–1472)
+          <OdkazNaClanek id="spiknuti-vitez-janus-pannonius" />
         </h4>
         <p>
           Spiknutí ostřihomského arcibiskupa Jana Vitéze ze Sredny (maď.{' '}

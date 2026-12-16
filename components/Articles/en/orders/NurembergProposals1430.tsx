@@ -3,13 +3,17 @@ import React from 'react'
 import { Cit } from '../../../Citation'
 import { Qt } from '../../../Quote/Qt'
 import { PUBLICATIONS } from '../../../../shared/constants'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const NurembergProposals1430 = () => (
   <>
     <Row>
       <Col>
         <div className="anchor" id="nuremberg-proposals-1430" />
-        <h4>Nuremberg Proposals for the Wagon Fort, c. 1430</h4>
+        <h4>
+          Nuremberg Proposals for the Wagon Fort, c. 1430
+          <OdkazNaClanek id="nuremberg-proposals-1430" />
+        </h4>
         <p>
           These are two documents from the Nuremberg archive, a draft and a fair
           copy of a proposal on how to set up a wagon fort for a planned

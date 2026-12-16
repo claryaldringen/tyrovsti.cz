@@ -2,6 +2,7 @@ import { Col, Row } from 'reactstrap'
 import React from 'react'
 import { Qt } from '../../../Quote/Qt'
 import { PUBLICATIONS } from '../../../../shared/constants'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const OblehaniSionu = () => (
   <>
@@ -11,6 +12,7 @@ export const OblehaniSionu = () => (
         <h4>
           Obležení hradu Sion a&nbsp;poslední odboj Jana Roháče z&nbsp;Dubé
           (1437)
+          <OdkazNaClanek id="oblehani-sionu" />
         </h4>
         <p>
           Obležení hradu Sion v&nbsp;létě roku 1437 představuje symbolický konec

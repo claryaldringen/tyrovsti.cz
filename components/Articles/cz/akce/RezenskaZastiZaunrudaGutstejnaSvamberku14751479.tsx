@@ -2,6 +2,7 @@ import { Col, Row } from 'reactstrap'
 import React from 'react'
 import { Qt } from '../../../Quote/Qt'
 import { PUBLICATIONS } from '../../../../shared/constants'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const RezenskaZastiZaunrudaGutstejnaSvamberku14751479 = () => (
   <>
@@ -14,6 +15,7 @@ export const RezenskaZastiZaunrudaGutstejnaSvamberku14751479 = () => (
         <h4>
           Řezenská záští Žeberka, Zaunruda, Gutštejna a&nbsp;Švamberků
           (1475–1479)
+          <OdkazNaClanek id="rezenska-zasti-zaunruda-gutstejna-svamberku-1475-1479" />
         </h4>
         <p>
           Vedle vlastní řezenské války (<i>Regensburger Krieg</i>) se

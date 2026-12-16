@@ -2,13 +2,17 @@ import { Col, Row } from 'reactstrap'
 import React from 'react'
 import { Qt } from '../../../Quote/Qt'
 import { PUBLICATIONS } from '../../../../shared/constants'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const OrdnungDesMarkgrafenAlbrecht = () => (
   <>
     <Row>
       <Col>
         <div className="anchor" id="margrave-albrechts-military-order" />
-        <h4>Militärordnung des Markgrafen Albrecht von 1478</h4>
+        <h4>
+          Militärordnung des Markgrafen Albrecht von 1478
+          <OdkazNaClanek id="margrave-albrechts-military-order" />
+        </h4>
         <p>
           Die Ordnung ist in einem Kodex des kurmärkischen Lehnsarchivs
           überliefert, der Aufzeichnungen aus dem Krieg enthält, den Kurfürst

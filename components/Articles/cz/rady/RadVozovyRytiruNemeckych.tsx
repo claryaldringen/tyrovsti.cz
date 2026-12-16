@@ -3,13 +3,17 @@ import React from 'react'
 import { Cit } from '../../../Citation'
 import { Qt } from '../../../Quote/Qt'
 import { PUBLICATIONS } from '../../../../shared/constants'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const RadVozovyRytiruNemeckych = () => (
   <>
     <Row>
       <Col>
         <div className="anchor" id="rad-vozovy-rytiru-nemeckych" />
-        <h4>Řád vozový rytířů Německých ze dne 19. dubna 1433</h4>
+        <h4>
+          Řád vozový rytířů Německých ze dne 19. dubna 1433
+          <OdkazNaClanek id="rad-vozovy-rytiru-nemeckych" />
+        </h4>
         <p>
           Řád byl přílohou listu, který velmistr Řádu německých rytířů poslal
           19.&nbsp;dubna 1433 z Malborku gdaňské městské radě. Žádal v něm, aby

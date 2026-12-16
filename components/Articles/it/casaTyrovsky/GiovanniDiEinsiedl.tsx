@@ -3,13 +3,17 @@ import React from 'react'
 import { PUBLICATIONS } from '../../../../shared/constants'
 import { Qt } from '../../../Quote/Qt'
 import { Cit } from '../../../Citation'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const GiovanniDiEinsiedl = () => (
   <>
     <Row>
       <Col>
         <div className="anchor" id="giovanni-di-einsiedl" />
-        <h4>Jan (Giovanni) Týřovský di Einsiedl (morto nel 1609)</h4>
+        <h4>
+          Jan (Giovanni) Týřovský di Einsiedl (morto nel 1609)
+          <OdkazNaClanek id="giovanni-di-einsiedl" />
+        </h4>
         <p>
           Jan era figlio di Jobst, che nella divisione del 1558 aveva ricevuto
           Skryje e Tytry. Dopo la morte del padre nel 1574 risiedette a Skryje e

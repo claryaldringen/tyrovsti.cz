@@ -3,13 +3,17 @@ import React from 'react'
 import { Qt } from '../../../Quote/Qt'
 import { PUBLICATIONS } from '../../../../shared/constants'
 import { Cit } from '../../../Citation'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const Zbroj = () => (
   <>
     <Row>
       <Col>
         <div className="anchor" id="uvod" />
-        <h3>Zbroj</h3>
+        <h3>
+          Zbroj
+          <OdkazNaClanek id="uvod" />
+        </h3>
       </Col>
     </Row>
     <Row>

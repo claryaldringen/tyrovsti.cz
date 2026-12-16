@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { Cit } from '../../../Citation'
 import { Qt } from '../../../Quote/Qt'
 import { PUBLICATIONS } from '../../../../shared/constants'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const OrdinanzaEGiuramentiDeiConfederatiSvizzeri = () => (
   <>
@@ -16,6 +17,7 @@ export const OrdinanzaEGiuramentiDeiConfederatiSvizzeri = () => (
         <h4>
           L’ordinanza e i giuramenti dei Confederati svizzeri e il giuramento
           dei fanti dal codice di Seldeneck
+          <OdkazNaClanek id="ordinanza-e-giuramenti-dei-confederati-svizzeri" />
         </h4>
         <p>
           Nel codice Cod. Durlach 18 l’ordinanza dei carri di Seldeneck è

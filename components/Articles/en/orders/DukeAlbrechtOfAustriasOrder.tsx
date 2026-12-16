@@ -3,6 +3,7 @@ import React from 'react'
 import { Cit } from '../../../Citation'
 import { Qt } from '../../../Quote/Qt'
 import { PUBLICATIONS } from '../../../../shared/constants'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const DukeAlbrechtOfAustriasOrder = () => (
   <>
@@ -11,6 +12,7 @@ export const DukeAlbrechtOfAustriasOrder = () => (
         <div className="anchor" id="duke-albrecht-of-austrias-military-order" />
         <h4>
           Military Order of Duke Albrecht of Austria, Probably of 28 April 1431
+          <OdkazNaClanek id="duke-albrecht-of-austrias-military-order" />
         </h4>
         <p>
           The order records what Duke Albrecht of Austria, Margrave of Moravia,

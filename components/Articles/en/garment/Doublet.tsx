@@ -5,13 +5,17 @@ import { Cit } from '../../../Citation'
 import { Qt } from '../../../Quote/Qt'
 import { PUBLICATIONS } from '../../../../shared/constants'
 import Link from 'next/link'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const Doublet = () => (
   <>
     <Row>
       <Col>
         <div className="anchor" id="doublet" />
-        <h4>Doublet</h4>
+        <h4>
+          Doublet
+          <OdkazNaClanek id="doublet" />
+        </h4>
       </Col>
     </Row>
     <Row>

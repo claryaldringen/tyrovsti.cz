@@ -3,6 +3,7 @@ import React from 'react'
 import { PUBLICATIONS } from '../../../../shared/constants'
 import { Qt } from '../../../Quote/Qt'
 import { Cit } from '../../../Citation'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const AdamoEnricoDiEinsiedl = () => (
   <>
@@ -11,6 +12,7 @@ export const AdamoEnricoDiEinsiedl = () => (
         <div className="anchor" id="adamo-enrico-di-einsiedl" />
         <h4>
           Adam Jindřich (Adamo Enrico) Týřovský di Einsiedl (morto nel 1652)
+          <OdkazNaClanek id="adamo-enrico-di-einsiedl" />
         </h4>
         <p>
           Alla morte del padre nel 1618 Adam Jindřich era minorenne, il che

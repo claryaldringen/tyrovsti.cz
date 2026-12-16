@@ -3,13 +3,17 @@ import React from 'react'
 import { Cit } from '../../../Citation'
 import { Qt } from '../../../Quote/Qt'
 import { PUBLICATIONS } from '../../../../shared/constants'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const RisoluzioneNorimberga = () => (
   <>
     <Row>
       <Col>
         <div className="anchor" id="risoluzione-di-norimberga" />
-        <h4>Risoluzione di Norimberga del 23 aprile 1428 circa</h4>
+        <h4>
+          Risoluzione di Norimberga del 23 aprile 1428 circa
+          <OdkazNaClanek id="risoluzione-di-norimberga" />
+        </h4>
         <p>Traduzione dell&apos;articolo 7 di PhDr. Zdeňka Kopková.</p>
         <p>
           La risoluzione scaturì dalla dieta dei principi e delle città tenuta a

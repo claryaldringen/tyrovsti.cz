@@ -3,13 +3,17 @@ import React from 'react'
 import { Cit } from '../../../Citation'
 import { Qt } from '../../../Quote/Qt'
 import { PUBLICATIONS } from '../../../../shared/constants'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const RadVevodyAlbrechtaRakouskeho = () => (
   <>
     <Row>
       <Col>
         <div className="anchor" id="rad-vojensky-vevody-albrechta-rakouskeho" />
-        <h4>Řád vojenský vévody Albrechta Rakouského, snad z 28. dubna 1431</h4>
+        <h4>
+          Řád vojenský vévody Albrechta Rakouského, snad z 28. dubna 1431
+          <OdkazNaClanek id="rad-vojensky-vevody-albrechta-rakouskeho" />
+        </h4>
         <p>
           Řád zachycuje, na čem se vévoda Albrecht Rakouský, markrabě moravský,
           dohodl se stavy své země proti husitům. Dochoval se v současném opisu

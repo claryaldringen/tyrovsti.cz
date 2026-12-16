@@ -3,13 +3,17 @@ import React from 'react'
 import { Cit } from '../../../Citation'
 import { Qt } from '../../../Quote/Qt'
 import { PUBLICATIONS } from '../../../../shared/constants'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const NavrhyKurfirstu1426 = () => (
   <>
     <Row>
       <Col>
         <div className="anchor" id="navrhy-kurfirstu-1426" />
-        <h4>Návrhy kurfiřtů z Norimberku z června 1426</h4>
+        <h4>
+          Návrhy kurfiřtů z Norimberku z června 1426
+          <OdkazNaClanek id="navrhy-kurfirstu-1426" />
+        </h4>
         <p>
           Návrhy sepsali kurfiřti na sjezdu v Norimberku mezi 7. a
           10.&nbsp;červnem 1426. Řeší v nich, jak připravit a vést tažení proti

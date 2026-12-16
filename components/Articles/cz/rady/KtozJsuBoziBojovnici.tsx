@@ -3,13 +3,17 @@ import React from 'react'
 import { ImageWithTitle } from '../../../ImageWithTitle'
 import { Qt } from '../../../Quote/Qt'
 import { PUBLICATIONS } from '../../../../shared/constants'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const KtozJsuBoziBojovnici = () => (
   <>
     <Row>
       <Col>
         <div className="anchor" id="ktoz-jsu-bozi-bojovnici" />
-        <h4>Ktož jsú boží bojovníci</h4>
+        <h4>
+          Ktož jsú boží bojovníci
+          <OdkazNaClanek id="ktoz-jsu-bozi-bojovnici" />
+        </h4>
         <p>
           Přepis z Jistebnického kancionálu pořídil Ing. Roman Vaverka,
           korekturu provedla Mgr. Markéta Poskočilová

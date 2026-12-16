@@ -3,6 +3,7 @@ import React from 'react'
 import { PUBLICATIONS } from '../../../../shared/constants'
 import { Qt } from '../../../Quote/Qt'
 import { Cit } from '../../../Citation'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const AdalbertoIgnazioDiEinsiedl = () => (
   <>
@@ -12,6 +13,7 @@ export const AdalbertoIgnazioDiEinsiedl = () => (
         <h4>
           Vojtěch Ignác (Adalberto Ignazio) Týřovský di Einsiedl (morto nel
           1695) e la fine della famiglia a Chříč
+          <OdkazNaClanek id="adalberto-ignazio-di-einsiedl" />
         </h4>
         <p>
           Vojtěch Ignác ereditò da minorenne la tenuta di Chříč con la città di

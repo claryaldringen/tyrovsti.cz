@@ -3,13 +3,17 @@ import { Qt } from '../../../Quote/Qt'
 import { PUBLICATIONS } from '../../../../shared/constants'
 import React from 'react'
 import { ImageWithTitle } from '../../../ImageWithTitle/ImageWithTitle'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const Mantello = () => (
   <>
     <Row>
       <Col>
         <div className="anchor" id="mantello" />
-        <h4>Mantello</h4>
+        <h4>
+          Mantello
+          <OdkazNaClanek id="mantello" />
+        </h4>
       </Col>
     </Row>
     <Row>

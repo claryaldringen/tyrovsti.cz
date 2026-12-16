@@ -3,6 +3,7 @@ import React from 'react'
 import { Cit } from '../../../Citation'
 import { Qt } from '../../../Quote/Qt'
 import { PUBLICATIONS } from '../../../../shared/constants'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const UmluvaVGrotkove = () => (
   <>
@@ -11,6 +12,7 @@ export const UmluvaVGrotkove = () => (
         <div className="anchor" id="umluva-v-grotkove" />
         <h4>
           Úmluva slezských knížat, manů a měst v Grotkově (1421, nebo 1427)
+          <OdkazNaClanek id="umluva-v-grotkove" />
         </h4>
         <p>
           Úmluvu proti husitům uzavřela slezská knížata spolu s vratislavskou a

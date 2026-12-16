@@ -5,6 +5,7 @@ import Image from 'next/image'
 import { Qt } from '../../../Quote/Qt'
 import { PUBLICATIONS } from '../../../../shared/constants'
 import { UkazkaSceny } from '../../../Animace/UkazkaSceny'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 // odkaz „demo“ na 3D scénu Vlčkova řádu v angličtině na konci odstavce, který ukazuje (jako „ukázka“ v českém
 // článku); návštěvníci vidí jen schválené scény
@@ -23,6 +24,7 @@ export const VaclavVlcekOfCenovHandbook = () => (
         <h4>
           Václav Vlček of Čenov&apos;s handbook to king Vladislaus, how to make
           formations of cavalry, infantry and wagons
+          <OdkazNaClanek id="vaclav-vlcek-of-cenov-handbook-to-king-vladislaus-how-to-make-formations-of-cavalry-infantry-and-wagons" />
         </h4>
         <p>
           Credits for the transcription to modern Czech: Martin &ldquo;Clary

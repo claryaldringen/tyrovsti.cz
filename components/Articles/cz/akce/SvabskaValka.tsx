@@ -2,13 +2,17 @@ import { Col, Row } from 'reactstrap'
 import React from 'react'
 import { Qt } from '../../../Quote/Qt'
 import { PUBLICATIONS } from '../../../../shared/constants'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const SvabskaValka = () => (
   <>
     <Row>
       <Col>
         <div className="anchor" id="svabska-valka" />
-        <h4>Švábská válka (1499)</h4>
+        <h4>
+          Švábská válka (1499)
+          <OdkazNaClanek id="svabska-valka" />
+        </h4>
         <p>
           Švábská válka byla posledním velkým konfliktem mezi Habsburky
           v&nbsp;čele s&nbsp;římským králem Maxmiliánem I. a&nbsp;Starou

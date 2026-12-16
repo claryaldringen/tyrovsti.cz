@@ -2,13 +2,17 @@ import { Col, Row } from 'reactstrap'
 import React from 'react'
 import { Qt } from '../../../Quote/Qt'
 import { PUBLICATIONS } from '../../../../shared/constants'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const NuernbergerWagenordnung = () => (
   <>
     <Row>
       <Col>
         <div className="anchor" id="nuremberg-wagon-order" />
-        <h4>Nürnberger Wagenordnung von 1450</h4>
+        <h4>
+          Nürnberger Wagenordnung von 1450
+          <OdkazNaClanek id="nuremberg-wagon-order" />
+        </h4>
         <p>Übersetzt von PhDr. Zdeňka Kopková.</p>
         <p>
           Sie wurde in den <i>Chroniken der deutschen Städte</i>, Nürnberg, II,

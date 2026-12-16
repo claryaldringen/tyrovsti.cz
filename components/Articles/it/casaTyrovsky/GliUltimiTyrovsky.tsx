@@ -3,13 +3,17 @@ import React from 'react'
 import { PUBLICATIONS } from '../../../../shared/constants'
 import { Qt } from '../../../Quote/Qt'
 import { Cit } from '../../../Citation'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const GliUltimiTyrovsky = () => (
   <>
     <Row>
       <Col>
         <div className="anchor" id="gli-ultimi-tyrovsky" />
-        <h4>Gli ultimi Týřovský (1701–1771)</h4>
+        <h4>
+          Gli ultimi Týřovský (1701–1771)
+          <OdkazNaClanek id="gli-ultimi-tyrovsky" />
+        </h4>
         <p>
           L&apos;albero genealogico di Kočka termina con la vendita di Chříč e
           la morte di Michal Antonín nel 1705. Le vicende dell&apos;ultima

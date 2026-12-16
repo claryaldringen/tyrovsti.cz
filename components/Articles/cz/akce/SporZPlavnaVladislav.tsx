@@ -2,6 +2,7 @@ import { Col, Row } from 'reactstrap'
 import React from 'react'
 import { Qt } from '../../../Quote/Qt'
 import { PUBLICATIONS } from '../../../../shared/constants'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const SporZPlavnaVladislav = () => (
   <>
@@ -10,6 +11,7 @@ export const SporZPlavnaVladislav = () => (
         <div className="anchor" id="spor-z-plavna-vladislav" />
         <h4>
           Spory pánů z&nbsp;Plavna o&nbsp;Plavno, Bečov a&nbsp;Kynžvart (1481+)
+          <OdkazNaClanek id="spor-z-plavna-vladislav" />
         </h4>
         <p>
           Plavenští z&nbsp;Plavna (něm. <i>Reuß von Plauen</i>) patřili

@@ -3,6 +3,7 @@ import React from 'react'
 import Image from 'next/image'
 import { Qt } from '../../../Quote/Qt'
 import { PUBLICATIONS } from '../../../../shared/constants'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const ProtocolloDellaDietaBoema = () => (
   <>
@@ -15,6 +16,7 @@ export const ProtocolloDellaDietaBoema = () => (
         <h4>
           Protocollo della Dieta boema sui contingenti di soldati nelle regioni
           del 14 marzo 1470
+          <OdkazNaClanek id="the-bohemian-diets-protocol-about-soldiers-contingents-in-regions" />
         </h4>
         <p>
           Sommario per le singole regioni nella tabella: Regione di Hradec

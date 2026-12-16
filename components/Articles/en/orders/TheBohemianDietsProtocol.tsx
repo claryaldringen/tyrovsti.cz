@@ -3,6 +3,7 @@ import React from 'react'
 import Image from 'next/image'
 import { Qt } from '../../../Quote/Qt'
 import { PUBLICATIONS } from '../../../../shared/constants'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const TheBohemianDietsProtocol = () => (
   <>
@@ -15,6 +16,7 @@ export const TheBohemianDietsProtocol = () => (
         <h4>
           The Bohemian Diet’s protocol about soldier’s contingents in regions
           from 14th of March 1470
+          <OdkazNaClanek id="the-bohemian-diets-protocol-about-soldiers-contingents-in-regions" />
         </h4>
         <p>
           Overview for individual regions at the table: Hradec Králové Region.

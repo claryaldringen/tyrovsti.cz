@@ -2,6 +2,7 @@ import { Col, Row } from 'reactstrap'
 import React from 'react'
 import { Qt } from '../../../Quote/Qt'
 import { PUBLICATIONS } from '../../../../shared/constants'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const UtokKolovratskoVolfstejnskehoKlanuNaChebsko1471 = () => (
   <>
@@ -14,6 +15,7 @@ export const UtokKolovratskoVolfstejnskehoKlanuNaChebsko1471 = () => (
         <h4>
           Útok kolovratsko-volfštejnského klanu na Chebsko a&nbsp;chebská odveta
           (1471)
+          <OdkazNaClanek id="utok-kolovratsko-volfstejnskeho-klanu-na-chebsko-1471" />
         </h4>
         <p>
           V&nbsp;průběhu roku <b>1471</b> – zejména v&nbsp;napjaté době mezi

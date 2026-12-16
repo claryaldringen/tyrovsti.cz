@@ -3,13 +3,17 @@ import React from 'react'
 import { PUBLICATIONS } from '../../../../shared/constants'
 import { Qt } from '../../../Quote/Qt'
 import { Cit } from '../../../Citation'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const FigliDiEnrico = () => (
   <>
     <Row>
       <Col>
         <div className="anchor" id="figli-di-enrico" />
-        <h4>I figli di Enrico e la divisione della famiglia (1556–1578)</h4>
+        <h4>
+          I figli di Enrico e la divisione della famiglia (1556–1578)
+          <OdkazNaClanek id="figli-di-enrico" />
+        </h4>
         <p>
           Ancora vivente il padre, i fratelli vennero a sapere di un complotto
           che si preparava nelle loro immediate vicinanze. Jiřík di Entenšlank,

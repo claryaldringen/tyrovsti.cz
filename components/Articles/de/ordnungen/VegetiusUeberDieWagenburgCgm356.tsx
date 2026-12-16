@@ -3,6 +3,7 @@ import React from 'react'
 import { Cit } from '../../../Citation'
 import { Qt } from '../../../Quote/Qt'
 import { PUBLICATIONS } from '../../../../shared/constants'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const VegetiusUeberDieWagenburgCgm356 = () => (
   <>
@@ -12,6 +13,7 @@ export const VegetiusUeberDieWagenburgCgm356 = () => (
         <h4>
           Vegetius über die Wagenburg aus der Handschrift Cgm 356, Ende des 15.
           Jahrhunderts
+          <OdkazNaClanek id="vegetius-ueber-die-wagenburg-cgm-356" />
         </h4>
         <p>
           Der Text steht in der Handschrift Cgm 356 der Bayerischen

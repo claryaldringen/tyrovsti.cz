@@ -3,6 +3,7 @@ import React from 'react'
 import { Cit } from '../../../Citation'
 import { Qt } from '../../../Quote/Qt'
 import { PUBLICATIONS } from '../../../../shared/constants'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const RadNorimberskyProTazeniDoCech1431 = () => (
   <>
@@ -15,6 +16,7 @@ export const RadNorimberskyProTazeniDoCech1431 = () => (
         <h4>
           Usnesení norimberské ze dne 9.–10. března 1431 o řádu pro tažení do
           Čech
+          <OdkazNaClanek id="usneseni-norimberske-o-radu-pro-tazeni-do-cech" />
         </h4>
         <p>
           Oba texty vzešly z jednání říšského sněmu v Norimberku v únoru a

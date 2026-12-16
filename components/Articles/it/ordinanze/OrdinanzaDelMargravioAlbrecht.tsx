@@ -2,6 +2,7 @@ import { Col, Row } from 'reactstrap'
 import React from 'react'
 import { Qt } from '../../../Quote/Qt'
 import { PUBLICATIONS } from '../../../../shared/constants'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const OrdinanzaDelMargravioAlbrecht = () => (
   <>
@@ -11,7 +12,10 @@ export const OrdinanzaDelMargravioAlbrecht = () => (
           className="anchor"
           id="ordinanza-militare-del-margravio-albrecht"
         />
-        <h4>Ordinanza militare del margravio Albrecht del 1478</h4>
+        <h4>
+          Ordinanza militare del margravio Albrecht del 1478
+          <OdkazNaClanek id="ordinanza-militare-del-margravio-albrecht" />
+        </h4>
         <p>
           L&apos;ordinanza si è conservata in un codice dell&apos;archivio
           feudale della Marca elettorale di Brandeburgo contenente documenti

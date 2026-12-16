@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { Qt } from '../../../Quote/Qt'
 import { Cit } from '../../../Citation'
 import { PUBLICATIONS } from '../../../../shared/constants'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const PianoMobilitazioneElettoreAlbrecht1477 = () => (
   <>
@@ -17,7 +18,10 @@ export const PianoMobilitazioneElettoreAlbrecht1477 = () => (
           className="anchor"
           id="istruzione-del-margravio-sulla-formazione-dei-carri"
         />
-        <h4>Piano di mobilitazione dell&apos;elettore Albrecht del 1477</h4>
+        <h4>
+          Piano di mobilitazione dell&apos;elettore Albrecht del 1477
+          <OdkazNaClanek id="piano-di-mobilitazione-dell-elettore-albrecht-1477" />
+        </h4>
         <p>
           Il documento è la risposta scritta dell&apos;elettore Albrecht Achille
           di Brandeburgo all&apos;ambasceria che alla fine del 1477 lo raggiunse

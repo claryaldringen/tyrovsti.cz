@@ -3,13 +3,17 @@ import React from 'react'
 import { Cit } from '../../../Citation'
 import { Qt } from '../../../Quote/Qt'
 import { PUBLICATIONS } from '../../../../shared/constants'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const ElectorsProposals1426 = () => (
   <>
     <Row>
       <Col>
         <div className="anchor" id="electors-proposals-1426" />
-        <h4>Proposals of the Electors at Nuremberg, June 1426</h4>
+        <h4>
+          Proposals of the Electors at Nuremberg, June 1426
+          <OdkazNaClanek id="electors-proposals-1426" />
+        </h4>
         <p>
           The proposals were drawn up by the electors at their meeting in
           Nuremberg between 7 and 10&nbsp;June 1426. They deal with how to

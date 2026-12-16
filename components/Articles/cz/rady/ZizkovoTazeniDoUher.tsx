@@ -2,13 +2,17 @@ import { Col, Row } from 'reactstrap'
 import React from 'react'
 import { Qt } from '../../../Quote/Qt'
 import { PUBLICATIONS } from '../../../../shared/constants'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const ZizkovoTazeniDoUher = () => (
   <>
     <Row>
       <Col>
         <div className="anchor" id="zizkovo-tazeni-do-uher" />
-        <h4>Žižkovo vojenské tažení do Uher l. 1423</h4>
+        <h4>
+          Žižkovo vojenské tažení do Uher l. 1423
+          <OdkazNaClanek id="zizkovo-tazeni-do-uher" />
+        </h4>
         <p>
           Vyprávění o Žižkově tažení do Uher je obsaženo v rukopisu M{' '}
           <i>Starých letopisů českých</i>. Tato pasáž se z charakteru Starých

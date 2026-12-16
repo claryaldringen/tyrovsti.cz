@@ -4,13 +4,17 @@ import React from 'react'
 import { PUBLICATIONS } from '../../../../shared/constants'
 import { Qt } from '../../../Quote/Qt'
 import { Cit } from '../../../Citation'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const EnricoDiEinsiedl = () => (
   <>
     <Row>
       <Col>
         <div className="anchor" id="enrico-di-einsiedl" />
-        <h4>Jindřich (Enrico) Týřovský di Einsiedl (c. 1466–1556)</h4>
+        <h4>
+          Jindřich (Enrico) Týřovský di Einsiedl (c. 1466–1556)
+          <OdkazNaClanek id="enrico-di-einsiedl" />
+        </h4>
         <p>
           Jobst morì nel 1474, ma il suo ultimo testamento non poté essere
           iscritto nelle tavole del paese perché fu sigillato solo dopo la sua

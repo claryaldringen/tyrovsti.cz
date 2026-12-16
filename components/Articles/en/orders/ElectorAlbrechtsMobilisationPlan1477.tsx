@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { Qt } from '../../../Quote/Qt'
 import { Cit } from '../../../Citation'
 import { PUBLICATIONS } from '../../../../shared/constants'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const ElectorAlbrechtsMobilisationPlan1477 = () => (
   <>
@@ -11,7 +12,10 @@ export const ElectorAlbrechtsMobilisationPlan1477 = () => (
       <Col>
         <div className="anchor" id="elector-albrechts-mobilisation-plan-1477" />
         <div className="anchor" id="margraves-instruction-on-wagon-formation" />
-        <h4>Mobilisation Plan of Elector Albrecht of 1477</h4>
+        <h4>
+          Mobilisation Plan of Elector Albrecht of 1477
+          <OdkazNaClanek id="elector-albrechts-mobilisation-plan-1477" />
+        </h4>
         <p>
           The document is the written answer of Elector Albrecht Achilles of
           Brandenburg to an embassy that came to him in Franconia from

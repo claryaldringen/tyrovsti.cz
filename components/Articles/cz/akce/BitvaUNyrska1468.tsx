@@ -2,6 +2,7 @@ import { Col, Row } from 'reactstrap'
 import React from 'react'
 import { Qt } from '../../../Quote/Qt'
 import { PUBLICATIONS } from '../../../../shared/constants'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const BitvaUNyrska1468 = () => (
   <>
@@ -11,6 +12,7 @@ export const BitvaUNyrska1468 = () => (
         <h4>
           Bitva u&nbsp;Nýrska — porážka křižáků a&nbsp;smrt Albrechta Nothafta
           (1468)
+          <OdkazNaClanek id="bitva-u-nyrska-1468" />
         </h4>
         <p>
           V&nbsp;<b>roce 1468</b> proběhlo u&nbsp;Nýrska další pohraniční

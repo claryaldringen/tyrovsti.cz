@@ -3,6 +3,7 @@ import React from 'react'
 import { Cit } from '../../../Citation'
 import { Qt } from '../../../Quote/Qt'
 import { PUBLICATIONS } from '../../../../shared/constants'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const RisoluzioneFrancoforte1427 = () => (
   <>
@@ -12,6 +13,7 @@ export const RisoluzioneFrancoforte1427 = () => (
         <h4>
           Risoluzione degli stati imperiali a Francoforte, poco prima del
           4&nbsp;maggio 1427
+          <OdkazNaClanek id="risoluzione-di-francoforte-1427" />
         </h4>
         <p>
           La risoluzione fu adottata dagli stati imperiali alla dieta di

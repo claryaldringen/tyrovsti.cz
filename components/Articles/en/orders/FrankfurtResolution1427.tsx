@@ -3,6 +3,7 @@ import React from 'react'
 import { Cit } from '../../../Citation'
 import { Qt } from '../../../Quote/Qt'
 import { PUBLICATIONS } from '../../../../shared/constants'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const FrankfurtResolution1427 = () => (
   <>
@@ -12,6 +13,7 @@ export const FrankfurtResolution1427 = () => (
         <h4>
           Resolution of the Imperial Estates at Frankfurt, Shortly before
           4&nbsp;May 1427
+          <OdkazNaClanek id="frankfurt-resolution-1427" />
         </h4>
         <p>
           The resolution was adopted by the imperial estates at the diet in

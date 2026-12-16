@@ -4,13 +4,17 @@ import React from 'react'
 import { Qt } from '../../../Quote/Qt'
 import { Cit } from '../../../Citation'
 import { PUBLICATIONS } from '../../../../shared/constants'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const Schuhwerk = () => (
   <>
     <Row>
       <Col>
         <div className="anchor" id="footwear" />
-        <h3>Schuhwerk</h3>
+        <h3>
+          Schuhwerk
+          <OdkazNaClanek id="footwear" />
+        </h3>
         <p>
           Das Schuhwerk in Böhmen in der zweiten Hälfte des 15. Jahrhunderts
           lässt sich in niedrige, halbhohe und hohe Schuhe unterteilen. Schuhe

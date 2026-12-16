@@ -3,13 +3,17 @@ import React from 'react'
 import { Cit } from '../../../Citation'
 import { Qt } from '../../../Quote/Qt'
 import { PUBLICATIONS } from '../../../../shared/constants'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const UsneseniSlezske1429 = () => (
   <>
     <Row>
       <Col>
         <div className="anchor" id="usneseni-slezske-1429" />
-        <h4>Slezské usnesení o šikování vozů z května 1429</h4>
+        <h4>
+          Slezské usnesení o šikování vozů z května 1429
+          <OdkazNaClanek id="usneseni-slezske-1429" />
+        </h4>
         <p>
           Podle Tomana se král Zikmund dohodl se slezskými knížaty na řádu
           šikování vozů a v německém překladu ho dal rozeslat říšským knížatům a

@@ -2,13 +2,17 @@ import { Col, Row } from 'reactstrap'
 import React from 'react'
 import { Qt } from '../../../Quote/Qt'
 import { PUBLICATIONS } from '../../../../shared/constants'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const ZizkasOrdnung = () => (
   <>
     <Row>
       <Col>
         <div className="anchor" id="the-so-called-zizkas-military-order" />
-        <h4>Die sogenannte Žižka-Militärordnung</h4>
+        <h4>
+          Die sogenannte Žižka-Militärordnung
+          <OdkazNaClanek id="the-so-called-zizkas-military-order" />
+        </h4>
         <p>
           Die Transkription wurde von der Schulwebseite Digladior übernommen.
         </p>

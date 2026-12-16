@@ -3,6 +3,7 @@ import React from 'react'
 import { Cit } from '../../../Citation'
 import { Qt } from '../../../Quote/Qt'
 import { PUBLICATIONS } from '../../../../shared/constants'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const OrdnungHerzogAlbrechtsVonOesterreich = () => (
   <>
@@ -12,6 +13,7 @@ export const OrdnungHerzogAlbrechtsVonOesterreich = () => (
         <h4>
           Militärordnung Herzog Albrechts von Österreich, wohl vom 28. April
           1431
+          <OdkazNaClanek id="duke-albrecht-of-austrias-military-order" />
         </h4>
         <p>
           Die Ordnung hält fest, worauf sich Herzog Albrecht von Österreich,

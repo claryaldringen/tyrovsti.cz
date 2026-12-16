@@ -2,13 +2,17 @@ import { Col, Row } from 'reactstrap'
 import React from 'react'
 import { Qt } from '../../../Quote/Qt'
 import { PUBLICATIONS } from '../../../../shared/constants'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const ZizkuvVojenskyRad = () => (
   <>
     <Row>
       <Col>
         <div className="anchor" id="zizkuv-vojensky-rad" />
-        <h4>Tzv. Žižkův vojenský řád</h4>
+        <h4>
+          Tzv. Žižkův vojenský řád
+          <OdkazNaClanek id="zizkuv-vojensky-rad" />
+        </h4>
         <p>Přepis byl převzat ze stránek školy Digladior</p>
         <p>
           Takzvaný Žižkův vojenský řád, který se dochoval v krasopisném opisu z

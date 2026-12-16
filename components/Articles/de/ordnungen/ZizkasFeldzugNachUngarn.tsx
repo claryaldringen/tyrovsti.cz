@@ -2,13 +2,17 @@ import { Col, Row } from 'reactstrap'
 import React from 'react'
 import { Qt } from '../../../Quote/Qt'
 import { PUBLICATIONS } from '../../../../shared/constants'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const ZizkasFeldzugNachUngarn = () => (
   <>
     <Row>
       <Col>
         <div className="anchor" id="zizkas-military-campaign-to-hungary" />
-        <h4>Žižkas Feldzug nach Ungarn im Jahre 1423</h4>
+        <h4>
+          Žižkas Feldzug nach Ungarn im Jahre 1423
+          <OdkazNaClanek id="zizkas-military-campaign-to-hungary" />
+        </h4>
         <p>
           Der Bericht über Žižkas Feldzug nach Ungarn ist in der Handschrift M
           der <i>Alten Böhmischen Chroniken</i> enthalten. Diese Passage hebt

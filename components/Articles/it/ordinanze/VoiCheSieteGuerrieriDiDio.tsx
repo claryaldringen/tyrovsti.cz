@@ -3,13 +3,17 @@ import React from 'react'
 import { ImageWithTitle } from '../../../ImageWithTitle'
 import { Qt } from '../../../Quote/Qt'
 import { PUBLICATIONS } from '../../../../shared/constants'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const VoiCheSieteGuerrieriDiDio = () => (
   <>
     <Row>
       <Col>
         <div className="anchor" id="voi-che-siete-guerrieri-di-dio" />
-        <h4>Voi che siete guerrieri di Dio</h4>
+        <h4>
+          Voi che siete guerrieri di Dio
+          <OdkazNaClanek id="voi-che-siete-guerrieri-di-dio" />
+        </h4>
         <p>
           Trascrizione dall&apos;Innario di Jistebnice eseguita dall&apos;Ing.
           Roman Vaverka, revisione a cura della Mgr. Markéta Poskočilová

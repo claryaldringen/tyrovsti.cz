@@ -5,6 +5,7 @@ import { Cit } from '../../../Citation'
 import { Qt } from '../../../Quote/Qt'
 import { ImageWithTitle } from '../../../ImageWithTitle/ImageWithTitle'
 import { PUBLICATIONS } from '../../../../shared/constants'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const ScrittiDiSeldeneckSullOrdinamentoDelleTruppe = () => (
   <>
@@ -17,6 +18,7 @@ export const ScrittiDiSeldeneckSullOrdinamentoDelleTruppe = () => (
         <h4>
           Gli scritti di Filippo di Seldeneck sull’ordinamento delle truppe,
           fine del XV secolo
+          <OdkazNaClanek id="scritti-di-seldeneck-sull-ordinamento-delle-truppe" />
         </h4>
         <p>
           Dopo l’ordinanza dei carri di Seldeneck, nel codice Cod. Durlach 18

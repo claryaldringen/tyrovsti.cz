@@ -3,13 +3,17 @@ import React from 'react'
 import { PUBLICATIONS } from '../../../../shared/constants'
 import { Qt } from '../../../Quote/Qt'
 import { Cit } from '../../../Citation'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const JindrichJakubTyrovsky = () => (
   <>
     <Row>
       <Col>
         <div className="anchor" id="jindrich-jakub-tyrovsky-z-einsiedlu" />
-        <h4>Jindřich Jakub Týřovský z Einsiedlu (zemřel 1618)</h4>
+        <h4>
+          Jindřich Jakub Týřovský z Einsiedlu (zemřel 1618)
+          <OdkazNaClanek id="jindrich-jakub-tyrovsky-z-einsiedlu" />
+        </h4>
         <p>
           Jindřich Jakub, syn Jiříka sedícího na Hřebečníkách, vyrůstal po
           otcově smrti u strýce Jana, který za něj Hřebečníky spravoval, a roku

@@ -3,6 +3,7 @@ import React from 'react'
 import { Cit } from '../../../Citation'
 import { Qt } from '../../../Quote/Qt'
 import { PUBLICATIONS } from '../../../../shared/constants'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const VegezioSulForteDeiCarriCgm356 = () => (
   <>
@@ -12,6 +13,7 @@ export const VegezioSulForteDeiCarriCgm356 = () => (
         <h4>
           Vegezio sul forte dei carri dal manoscritto Cgm 356, fine del XV
           secolo
+          <OdkazNaClanek id="vegezio-sul-forte-dei-carri-cgm-356" />
         </h4>
         <p>
           Il testo si trova nel manoscritto Cgm 356 della Biblioteca di Stato

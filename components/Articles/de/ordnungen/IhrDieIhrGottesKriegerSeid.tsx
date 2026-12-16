@@ -3,13 +3,17 @@ import React from 'react'
 import { ImageWithTitle } from '../../../ImageWithTitle'
 import { Qt } from '../../../Quote/Qt'
 import { PUBLICATIONS } from '../../../../shared/constants'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const IhrDieIhrGottesKriegerSeid = () => (
   <>
     <Row>
       <Col>
         <div className="anchor" id="ye-who-are-warriors-of-god" />
-        <h4>Ihr, die ihr Gottes Krieger seid</h4>
+        <h4>
+          Ihr, die ihr Gottes Krieger seid
+          <OdkazNaClanek id="ye-who-are-warriors-of-god" />
+        </h4>
         <p>
           Die Transkription aus dem Jistebnicer Gesangbuch wurde von Ing. Roman
           Vaverka angefertigt, das Korrekturlesen übernahm Mgr. Markéta

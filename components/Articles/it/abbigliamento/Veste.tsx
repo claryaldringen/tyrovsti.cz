@@ -3,13 +3,17 @@ import { Cit } from '../../../Citation'
 import { PUBLICATIONS } from '../../../../shared/constants'
 import { Qt } from '../../../Quote/Qt'
 import { ImageWithTitle } from '../../../ImageWithTitle'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const Veste = () => (
   <>
     <Row>
       <Col>
         <div className="anchor" id="veste" />
-        <h4>Veste</h4>
+        <h4>
+          Veste
+          <OdkazNaClanek id="veste" />
+        </h4>
       </Col>
     </Row>
     <Row>

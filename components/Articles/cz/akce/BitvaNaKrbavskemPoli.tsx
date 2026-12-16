@@ -2,13 +2,17 @@ import { Col, Row } from 'reactstrap'
 import React from 'react'
 import { Qt } from '../../../Quote/Qt'
 import { PUBLICATIONS } from '../../../../shared/constants'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const BitvaNaKrbavskemPoli = () => (
   <>
     <Row>
       <Col>
         <div className="anchor" id="bitva-na-krbavskem-poli" />
-        <h4>Bitva na Krbavském poli (1493)</h4>
+        <h4>
+          Bitva na Krbavském poli (1493)
+          <OdkazNaClanek id="bitva-na-krbavskem-poli" />
+        </h4>
         <p>
           Bitva na Krbavském poli, svedená <b>9. září 1493</b> v Lice (dnešní
           Chorvatsko), byla zničující porážkou chorvatské bánské armády vedené

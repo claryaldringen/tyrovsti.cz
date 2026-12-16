@@ -3,6 +3,7 @@ import React from 'react'
 import { PUBLICATIONS } from '../../../../shared/constants'
 import { Qt } from '../../../Quote/Qt'
 import { Cit } from '../../../Citation'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const AdamHeinrichVonEinsiedl = () => (
   <>
@@ -11,6 +12,7 @@ export const AdamHeinrichVonEinsiedl = () => (
         <div className="anchor" id="adam-heinrich-von-einsiedl" />
         <h4>
           Adam Jindřich (Adam Heinrich) Týřovský von Einsiedl (gestorben 1652)
+          <OdkazNaClanek id="adam-heinrich-von-einsiedl" />
         </h4>
         <p>
           Adam Jindřich war beim Tod seines Vaters 1618 minderjährig, was ihn

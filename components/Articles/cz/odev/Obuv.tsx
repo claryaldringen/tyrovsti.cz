@@ -4,13 +4,17 @@ import React from 'react'
 import { Qt } from '../../../Quote/Qt'
 import { Cit } from '../../../Citation'
 import { PUBLICATIONS } from '../../../../shared/constants'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const Obuv = () => (
   <>
     <Row>
       <Col>
         <div className="anchor" id="obuv" />
-        <h3>Obuv</h3>
+        <h3>
+          Obuv
+          <OdkazNaClanek id="obuv" />
+        </h3>
         <p>
           Obuv v Čechách ve 2. polovině 15. století můžeme rozdělit na nízkou,
           polovysokou a vysokou. Obuv byla nejčastěji zhotovena z kůže tak, že

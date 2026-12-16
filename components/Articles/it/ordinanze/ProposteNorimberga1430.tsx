@@ -3,13 +3,17 @@ import React from 'react'
 import { Cit } from '../../../Citation'
 import { Qt } from '../../../Quote/Qt'
 import { PUBLICATIONS } from '../../../../shared/constants'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const ProposteNorimberga1430 = () => (
   <>
     <Row>
       <Col>
         <div className="anchor" id="proposte-di-norimberga-1430" />
-        <h4>Proposte di Norimberga per il forte dei carri, 1430 circa</h4>
+        <h4>
+          Proposte di Norimberga per il forte dei carri, 1430 circa
+          <OdkazNaClanek id="proposte-di-norimberga-1430" />
+        </h4>
         <p>
           Si tratta di due documenti dell&apos;archivio di Norimberga, la minuta
           e la bella copia di una proposta su come allestire un forte dei carri

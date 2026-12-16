@@ -4,6 +4,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { Qt } from '../../../Quote/Qt'
 import { PUBLICATIONS } from '../../../../shared/constants'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const ManualeVaclavVlcek = () => (
   <>
@@ -16,6 +17,7 @@ export const ManualeVaclavVlcek = () => (
         <h4>
           Manuale di Václav Vlček di Čenov per il re Vladislao, su come disporre
           le formazioni di cavalleria, fanteria e carri
+          <OdkazNaClanek id="manuale-di-vaclav-vlcek-di-cenov-per-il-re-vladislao-come-disporre-formazioni-di-cavalleria-fanteria-e-carri" />
         </h4>
         <p>
           Trascrizione in ceco moderno a cura di: Martin &ldquo;Clary

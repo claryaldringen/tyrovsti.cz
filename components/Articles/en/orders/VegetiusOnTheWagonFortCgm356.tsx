@@ -3,6 +3,7 @@ import React from 'react'
 import { Cit } from '../../../Citation'
 import { Qt } from '../../../Quote/Qt'
 import { PUBLICATIONS } from '../../../../shared/constants'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const VegetiusOnTheWagonFortCgm356 = () => (
   <>
@@ -11,6 +12,7 @@ export const VegetiusOnTheWagonFortCgm356 = () => (
         <div className="anchor" id="vegetius-on-the-wagon-fort-cgm-356" />
         <h4>
           Vegetius on the Wagon Fort from Manuscript Cgm 356, Late 15th Century
+          <OdkazNaClanek id="vegetius-on-the-wagon-fort-cgm-356" />
         </h4>
         <p>
           The text is written in manuscript Cgm 356 of the Bavarian State

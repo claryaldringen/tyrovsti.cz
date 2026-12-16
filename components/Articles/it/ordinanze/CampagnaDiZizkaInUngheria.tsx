@@ -2,13 +2,17 @@ import { Col, Row } from 'reactstrap'
 import React from 'react'
 import { Qt } from '../../../Quote/Qt'
 import { PUBLICATIONS } from '../../../../shared/constants'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const CampagnaDiZizkaInUngheria = () => (
   <>
     <Row>
       <Col>
         <div className="anchor" id="zizkas-military-campaign-to-hungary" />
-        <h4>La campagna militare di Žižka in Ungheria nel 1423</h4>
+        <h4>
+          La campagna militare di Žižka in Ungheria nel 1423
+          <OdkazNaClanek id="zizkas-military-campaign-to-hungary" />
+        </h4>
         <p>
           Il resoconto della campagna di Žižka in Ungheria è contenuto nel
           manoscritto M delle <i>Antiche Cronache Ceche</i>. Questo brano si

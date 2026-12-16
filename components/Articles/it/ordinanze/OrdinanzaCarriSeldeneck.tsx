@@ -3,6 +3,7 @@ import React from 'react'
 import Link from 'next/link'
 import { Qt } from '../../../Quote/Qt'
 import { PUBLICATIONS } from '../../../../shared/constants'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const OrdinanzaCarriSeldeneck = () => (
   <>
@@ -12,6 +13,7 @@ export const OrdinanzaCarriSeldeneck = () => (
         <h4>
           La cosiddetta ordinanza dei carri di Filippo di Seldeneck, fine del XV
           secolo
+          <OdkazNaClanek id="ordinanza-dei-carri-di-seldeneck" />
         </h4>
         <p>
           Questa ordinanza dei carri si è conservata in un codice fatto

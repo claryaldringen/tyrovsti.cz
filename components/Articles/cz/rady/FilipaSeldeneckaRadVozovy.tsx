@@ -3,13 +3,17 @@ import React from 'react'
 import Link from 'next/link'
 import { Qt } from '../../../Quote/Qt'
 import { PUBLICATIONS } from '../../../../shared/constants'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const FilipaSeldeneckaRadVozovy = () => (
   <>
     <Row>
       <Col>
         <div className="anchor" id="filipa-seldenecka-rad-vozovy" />
-        <h4>Tzv. Filipa Seldenecka řád vozový z konce 15. století</h4>
+        <h4>
+          Tzv. Filipa Seldenecka řád vozový z konce 15. století
+          <OdkazNaClanek id="filipa-seldenecka-rad-vozovy" />
+        </h4>
         <p>
           Tento vozový řád se dochoval v kodexu, který si nechal pořídit franský
           šlechtic Filip Seldeneck. Rukopis je dnes uložen v Badische

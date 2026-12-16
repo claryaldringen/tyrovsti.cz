@@ -3,13 +3,17 @@ import React from 'react'
 import { Cit } from '../../../Citation'
 import { Qt } from '../../../Quote/Qt'
 import { PUBLICATIONS } from '../../../../shared/constants'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const NuernbergerBeschluss = () => (
   <>
     <Row>
       <Col>
         <div className="anchor" id="nuremberg-resolution" />
-        <h4>Nürnberger Beschluss um den 23. April 1428</h4>
+        <h4>
+          Nürnberger Beschluss um den 23. April 1428
+          <OdkazNaClanek id="nuremberg-resolution" />
+        </h4>
         <p>Artikel 7 übersetzte PhDr. Zdeňka Kopková.</p>
         <p>
           Der Beschluss ging aus dem Fürsten- und Städtetag in Nürnberg um den

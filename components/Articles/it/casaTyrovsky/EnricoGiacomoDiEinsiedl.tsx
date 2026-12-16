@@ -3,6 +3,7 @@ import React from 'react'
 import { PUBLICATIONS } from '../../../../shared/constants'
 import { Qt } from '../../../Quote/Qt'
 import { Cit } from '../../../Citation'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const EnricoGiacomoDiEinsiedl = () => (
   <>
@@ -11,6 +12,7 @@ export const EnricoGiacomoDiEinsiedl = () => (
         <div className="anchor" id="enrico-giacomo-di-einsiedl" />
         <h4>
           Jindřich Jakub (Enrico Giacomo) Týřovský di Einsiedl (morto nel 1618)
+          <OdkazNaClanek id="enrico-giacomo-di-einsiedl" />
         </h4>
         <p>
           Jindřich Jakub, figlio di Jiřík che risiedeva a Hřebečníky, crebbe

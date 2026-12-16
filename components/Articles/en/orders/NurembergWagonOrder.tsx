@@ -2,13 +2,17 @@ import { Col, Row } from 'reactstrap'
 import React from 'react'
 import { Qt } from '../../../Quote/Qt'
 import { PUBLICATIONS } from '../../../../shared/constants'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const NurembergWagonOrder = () => (
   <>
     <Row>
       <Col>
         <div className="anchor" id="nuremberg-wagon-order" />
-        <h4>Nuremberg Wagon Order of 1450</h4>
+        <h4>
+          Nuremberg Wagon Order of 1450
+          <OdkazNaClanek id="nuremberg-wagon-order" />
+        </h4>
         <p>Translated by PhDr. Zdeňka Kopková.</p>
         <p>
           It was printed in <i>Chroniken der deutschen Städte</i>, Nürnberg, II,

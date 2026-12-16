@@ -3,13 +3,17 @@ import React from 'react'
 import { PUBLICATIONS } from '../../../../shared/constants'
 import { Qt } from '../../../Quote/Qt'
 import { Cit } from '../../../Citation'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const SoehneHeinrichs = () => (
   <>
     <Row>
       <Col>
         <div className="anchor" id="soehne-heinrichs" />
-        <h4>Heinrichs Söhne und die Teilung des Geschlechts (1556–1578)</h4>
+        <h4>
+          Heinrichs Söhne und die Teilung des Geschlechts (1556–1578)
+          <OdkazNaClanek id="soehne-heinrichs" />
+        </h4>
         <p>
           Noch zu Lebzeiten des Vaters erfuhren die Brüder von einem Anschlag,
           der sich in ihrer Nachbarschaft anbahnte. Jiřík von Entenšlank,

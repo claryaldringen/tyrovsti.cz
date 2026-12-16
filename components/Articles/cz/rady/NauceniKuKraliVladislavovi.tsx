@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { Qt } from '../../../Quote/Qt'
 import { PUBLICATIONS } from '../../../../shared/constants'
 import SCHVALENE from '../../../../public/animace/vlckuv-rad/schvalene.json'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 // vývojový režim scén (?vse na stránce scén, zapamatovaný v prohlížeči) – ukáže i rozpracované scény
 const KLIC_VYVOJ = 'tyrovsti-animace-vse'
@@ -38,6 +39,7 @@ export const NauceniKuKraliVladislavovi = () => (
         <h4>
           Václava Vlčka z Čenova naučení ku králi Vladislavovi, kterak se mají
           šikovati jízdní, pěší i vozy
+          <OdkazNaClanek id="vaclava-vlcka-z-cenova-nauceni-ku-krali-vladislavi-kterak-se-maji-sikovati-jizdni-pesi-i-vozy" />
         </h4>
         <p>
           Václav Vlček, původně z Minic, byl významný český kondotiér a

@@ -3,13 +3,17 @@ import React from 'react'
 import { PUBLICATIONS } from '../../../../shared/constants'
 import { Qt } from '../../../Quote/Qt'
 import { Cit } from '../../../Citation'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const DieLetztenTyrovsky = () => (
   <>
     <Row>
       <Col>
         <div className="anchor" id="die-letzten-tyrovsky" />
-        <h4>Die letzten Týřovský (1701–1771)</h4>
+        <h4>
+          Die letzten Týřovský (1701–1771)
+          <OdkazNaClanek id="die-letzten-tyrovsky" />
+        </h4>
         <p>
           Kočkas Stammtafel endet mit dem Verkauf von Chříč und dem Tod Michal
           Antoníns im Jahr 1705. Die Schicksale der letzten Generation des

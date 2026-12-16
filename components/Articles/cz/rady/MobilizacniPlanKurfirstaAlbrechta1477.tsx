@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { Qt } from '../../../Quote/Qt'
 import { Cit } from '../../../Citation'
 import { PUBLICATIONS } from '../../../../shared/constants'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const MobilizacniPlanKurfirstaAlbrechta1477 = () => (
   <>
@@ -17,7 +18,10 @@ export const MobilizacniPlanKurfirstaAlbrechta1477 = () => (
           className="anchor"
           id="instrukce-markrabi-albrechta-o-sikovani-vozu"
         />
-        <h4>Mobilizační plán kurfiřta Albrechta z roku 1477</h4>
+        <h4>
+          Mobilizační plán kurfiřta Albrechta z roku 1477
+          <OdkazNaClanek id="mobilizacni-plan-kurfirsta-albrechta-1477" />
+        </h4>
         <p>
           Dokument je písemná odpověď kurfiřta Albrechta Achilla Braniborského
           poselstvu, které za ním koncem roku 1477 přišlo z Braniborska do

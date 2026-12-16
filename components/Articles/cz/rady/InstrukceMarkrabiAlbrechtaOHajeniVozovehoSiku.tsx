@@ -3,6 +3,7 @@ import React from 'react'
 import { Cit } from '../../../Citation'
 import { Qt } from '../../../Quote/Qt'
 import { PUBLICATIONS } from '../../../../shared/constants'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const InstrukceMarkrabiAlbrechtaOHajeniVozovehoSiku = () => (
   <>
@@ -12,7 +13,10 @@ export const InstrukceMarkrabiAlbrechtaOHajeniVozovehoSiku = () => (
           className="anchor"
           id="instrukce-markrabi-albrechta-o-hajeni-vozoveho-siku"
         />
-        <h4>Instrukce markrabí Albrechta z roku 1475 o hájení vozového šiku</h4>
+        <h4>
+          Instrukce markrabí Albrechta z roku 1475 o hájení vozového šiku
+          <OdkazNaClanek id="instrukce-markrabi-albrechta-o-hajeni-vozoveho-siku" />
+        </h4>
         <p>Překlad vychází z překladu PhDr. Zdeňky Kopkové.</p>
         <p>
           Instrukce pochází z doby, kdy říšské vojsko táhlo na pomoc Neussu

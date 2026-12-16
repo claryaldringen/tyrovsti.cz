@@ -3,13 +3,17 @@ import React from 'react'
 import { PUBLICATIONS } from '../../../../shared/constants'
 import { Qt } from '../../../Quote/Qt'
 import { Cit } from '../../../Citation'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const AdamJindrichTyrovsky = () => (
   <>
     <Row>
       <Col>
         <div className="anchor" id="adam-jindrich-tyrovsky-z-einsiedlu" />
-        <h4>Adam Jindřich Týřovský z Einsiedlu (zemřel 1652)</h4>
+        <h4>
+          Adam Jindřich Týřovský z Einsiedlu (zemřel 1652)
+          <OdkazNaClanek id="adam-jindrich-tyrovsky-z-einsiedlu" />
+        </h4>
         <p>
           Adam Jindřich byl při otcově smrti roku 1618 nezletilý, což ho
           pravděpodobně zachránilo. Roku 1621 byl sice obeslán před konfiskační

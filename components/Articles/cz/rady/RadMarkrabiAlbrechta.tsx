@@ -2,13 +2,17 @@ import { Col, Row } from 'reactstrap'
 import React from 'react'
 import { Qt } from '../../../Quote/Qt'
 import { PUBLICATIONS } from '../../../../shared/constants'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const RadMarkrabiAlbrechta = () => (
   <>
     <Row>
       <Col>
         <div className="anchor" id="rad-vojensky-markrabi-albrechta" />
-        <h4>Řád vojenský markrabí Albrechta z roku 1478</h4>
+        <h4>
+          Řád vojenský markrabí Albrechta z roku 1478
+          <OdkazNaClanek id="rad-vojensky-markrabi-albrechta" />
+        </h4>
         <p>
           Řád se dochoval v kodexu kurmarského lenního archivu se záznamy z
           války, kterou kurfiřt Albrecht Achilles Braniborský vedl v letech

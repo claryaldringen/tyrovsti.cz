@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { Cit } from '../../../Citation'
 import { Qt } from '../../../Quote/Qt'
 import { PUBLICATIONS } from '../../../../shared/constants'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const RadAPrisahySvycarskychSprisezencu = () => (
   <>
@@ -13,6 +14,7 @@ export const RadAPrisahySvycarskychSprisezencu = () => (
         <h4>
           Řád a přísahy švýcarských spříseženců a přísaha pacholků ze
           Seldeneckova kodexu
+          <OdkazNaClanek id="rad-a-prisahy-svycarskych-sprisezencu" />
         </h4>
         <p>
           V kodexu Cod. Durlach 18 následují za Seldeneckovým řádem vozovým dva

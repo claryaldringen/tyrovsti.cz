@@ -3,13 +3,17 @@ import React from 'react'
 import { PUBLICATIONS } from '../../../../shared/constants'
 import { Qt } from '../../../Quote/Qt'
 import { Cit } from '../../../Citation'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const SonsOfHenry = () => (
   <>
     <Row>
       <Col>
         <div className="anchor" id="sons-of-henry" />
-        <h4>Henry&apos;s sons and the division of the family (1556–1578)</h4>
+        <h4>
+          Henry&apos;s sons and the division of the family (1556–1578)
+          <OdkazNaClanek id="sons-of-henry" />
+        </h4>
         <p>
           While their father was still alive, the brothers learned of a plot
           being prepared in their neighbourhood. Jiřík of Entenšlank, the

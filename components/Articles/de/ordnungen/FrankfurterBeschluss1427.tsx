@@ -3,6 +3,7 @@ import React from 'react'
 import { Cit } from '../../../Citation'
 import { Qt } from '../../../Quote/Qt'
 import { PUBLICATIONS } from '../../../../shared/constants'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const FrankfurterBeschluss1427 = () => (
   <>
@@ -11,6 +12,7 @@ export const FrankfurterBeschluss1427 = () => (
         <div className="anchor" id="frankfurt-resolution-1427" />
         <h4>
           Beschluss der Reichsstände zu Frankfurt, kurz vor dem 4.&nbsp;Mai 1427
+          <OdkazNaClanek id="frankfurt-resolution-1427" />
         </h4>
         <p>
           Den Beschluss fassten die Reichsstände auf dem Reichstag zu Frankfurt

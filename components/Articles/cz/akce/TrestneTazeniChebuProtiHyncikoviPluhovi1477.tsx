@@ -2,6 +2,7 @@ import { Col, Row } from 'reactstrap'
 import React from 'react'
 import { Qt } from '../../../Quote/Qt'
 import { PUBLICATIONS } from '../../../../shared/constants'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const TrestneTazeniChebuProtiHyncikoviPluhovi1477 = () => (
   <>
@@ -11,7 +12,10 @@ export const TrestneTazeniChebuProtiHyncikoviPluhovi1477 = () => (
           className="anchor"
           id="trestne-tazeni-chebu-proti-hyncikovi-pluhovi-1477"
         />
-        <h4>Trestné tažení Chebu proti Hynčíkovi Pluhovi (1477)</h4>
+        <h4>
+          Trestné tažení Chebu proti Hynčíkovi Pluhovi (1477)
+          <OdkazNaClanek id="trestne-tazeni-chebu-proti-hyncikovi-pluhovi-1477" />
+        </h4>
         <p>
           Trestná výprava říšského města Chebu (něm. <i>Eger</i>) proti{' '}
           <b>Hynčíkovi Pluhovi z&nbsp;Rabštejna</b> v&nbsp;roce <b>1477</b>{' '}

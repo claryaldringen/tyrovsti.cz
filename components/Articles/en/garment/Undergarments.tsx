@@ -4,13 +4,17 @@ import { ImageWithTitle } from '../../../ImageWithTitle'
 import { Cit } from '../../../Citation'
 import { Qt } from '../../../Quote/Qt'
 import { PUBLICATIONS } from '../../../../shared/constants'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const Undergarments = () => (
   <>
     <Row>
       <Col>
         <div className="anchor" id="undergarments" />
-        <h3>Undergarments</h3>
+        <h3>
+          Undergarments
+          <OdkazNaClanek id="undergarments" />
+        </h3>
         <p>
           Undergarments served several functions. Given that the vast majority
           of outer garments were made from woolen materials, they prevented the

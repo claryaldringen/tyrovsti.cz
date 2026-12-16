@@ -3,6 +3,7 @@ import React from 'react'
 import { Cit } from '../../../Citation'
 import { Qt } from '../../../Quote/Qt'
 import { PUBLICATIONS } from '../../../../shared/constants'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const EinungZuGrottkau = () => (
   <>
@@ -12,6 +13,7 @@ export const EinungZuGrottkau = () => (
         <h4>
           Einung der schlesischen Fürsten, Mannen und Städte zu Grottkau (1421
           oder 1427)
+          <OdkazNaClanek id="einung-zu-grottkau" />
         </h4>
         <p>
           Die Einung gegen die Hussiten schlossen die schlesischen Fürsten

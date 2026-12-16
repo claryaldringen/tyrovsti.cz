@@ -3,13 +3,17 @@ import React from 'react'
 import { Cit } from '../../../Citation'
 import { Qt } from '../../../Quote/Qt'
 import { PUBLICATIONS } from '../../../../shared/constants'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const UsneseniNorimberske = () => (
   <>
     <Row>
       <Col>
         <div className="anchor" id="usneseni-norimberske" />
-        <h4>Usnesení norimberské z doby kolem 23. dubna 1428</h4>
+        <h4>
+          Usnesení norimberské z doby kolem 23. dubna 1428
+          <OdkazNaClanek id="usneseni-norimberske" />
+        </h4>
         <p>Sedmý článek přeložila PhDr. Zdeňka Kopková.</p>
         <p>
           Usnesení vzešlo ze sjezdu knížat a měst v Norimberku kolem

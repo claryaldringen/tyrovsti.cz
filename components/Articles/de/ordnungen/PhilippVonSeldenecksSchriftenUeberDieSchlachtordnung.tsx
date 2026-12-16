@@ -5,6 +5,7 @@ import { Cit } from '../../../Citation'
 import { Qt } from '../../../Quote/Qt'
 import { ImageWithTitle } from '../../../ImageWithTitle/ImageWithTitle'
 import { PUBLICATIONS } from '../../../../shared/constants'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const PhilippVonSeldenecksSchriftenUeberDieSchlachtordnung = () => (
   <>
@@ -17,6 +18,7 @@ export const PhilippVonSeldenecksSchriftenUeberDieSchlachtordnung = () => (
         <h4>
           Philipp von Seldenecks Schriften über die Schlachtordnung, Ende des
           15. Jahrhunderts
+          <OdkazNaClanek id="philipp-von-seldenecks-schriften-ueber-die-schlachtordnung" />
         </h4>
         <p>
           Nach Seldenecks Wagenburgordnung wurden in den Kodex Cod. Durlach 18

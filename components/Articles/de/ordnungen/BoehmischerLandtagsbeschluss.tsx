@@ -3,6 +3,7 @@ import React from 'react'
 import Image from 'next/image'
 import { Qt } from '../../../Quote/Qt'
 import { PUBLICATIONS } from '../../../../shared/constants'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const BoehmischerLandtagsbeschluss = () => (
   <>
@@ -15,6 +16,7 @@ export const BoehmischerLandtagsbeschluss = () => (
         <h4>
           Landtagsbeschluss über die Truppenkontingente in den Regionen vom 14.
           März 1470
+          <OdkazNaClanek id="the-bohemian-diets-protocol-about-soldiers-contingents-in-regions" />
         </h4>
         <p>
           Übersicht für die einzelnen Regionen in der Tabelle: Region Hradec

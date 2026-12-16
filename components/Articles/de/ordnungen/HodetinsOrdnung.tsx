@@ -3,6 +3,7 @@ import React from 'react'
 import { Cit } from '../../../Citation'
 import { Qt } from '../../../Quote/Qt'
 import { PUBLICATIONS } from '../../../../shared/constants'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const HodetinsOrdnung = () => (
   <>
@@ -12,7 +13,10 @@ export const HodetinsOrdnung = () => (
           className="anchor"
           id="the-so-called-military-order-of-jan-hajek-of-hodetin"
         />
-        <h4>Die sogenannte Militärordnung des Jan Hájek von Hodětín</h4>
+        <h4>
+          Die sogenannte Militärordnung des Jan Hájek von Hodětín
+          <OdkazNaClanek id="the-so-called-military-order-of-jan-hajek-of-hodetin" />
+        </h4>
         <p>
           Die Transkription wurde von der Schulwebseite Digladior übernommen.
         </p>

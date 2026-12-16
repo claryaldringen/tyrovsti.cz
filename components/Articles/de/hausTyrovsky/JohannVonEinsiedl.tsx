@@ -3,13 +3,17 @@ import React from 'react'
 import { PUBLICATIONS } from '../../../../shared/constants'
 import { Qt } from '../../../Quote/Qt'
 import { Cit } from '../../../Citation'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const JohannVonEinsiedl = () => (
   <>
     <Row>
       <Col>
         <div className="anchor" id="johann-von-einsiedl" />
-        <h4>Jan (Johann) Týřovský von Einsiedl (gestorben 1609)</h4>
+        <h4>
+          Jan (Johann) Týřovský von Einsiedl (gestorben 1609)
+          <OdkazNaClanek id="johann-von-einsiedl" />
+        </h4>
         <p>
           Jan war der Sohn Jobsts, der bei der Teilung von 1558 Skryje und Tytry
           erhalten hatte. Nach dem Tod des Vaters 1574 saß er auf Skryje und

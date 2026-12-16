@@ -3,13 +3,17 @@ import React from 'react'
 import { PUBLICATIONS } from '../../../../shared/constants'
 import { Qt } from '../../../Quote/Qt'
 import { Cit } from '../../../Citation'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const JanTyrovsky = () => (
   <>
     <Row>
       <Col>
         <div className="anchor" id="jan-tyrovsky-z-einsiedlu" />
-        <h4>Jan Týřovský z Einsiedlu (zemřel 1609)</h4>
+        <h4>
+          Jan Týřovský z Einsiedlu (zemřel 1609)
+          <OdkazNaClanek id="jan-tyrovsky-z-einsiedlu" />
+        </h4>
         <p>
           Jan byl synem Jošta, který při dělení roku 1558 dostal Skryje a Tytry.
           Po otcově smrti roku 1574 seděl na Skryjích a smlouvami se strýcem

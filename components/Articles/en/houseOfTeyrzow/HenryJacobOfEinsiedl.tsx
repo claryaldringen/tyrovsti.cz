@@ -3,13 +3,17 @@ import React from 'react'
 import { PUBLICATIONS } from '../../../../shared/constants'
 import { Qt } from '../../../Quote/Qt'
 import { Cit } from '../../../Citation'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const HenryJacobOfEinsiedl = () => (
   <>
     <Row>
       <Col>
         <div className="anchor" id="henry-jacob-of-einsiedl" />
-        <h4>Jindřich Jakub (Henry Jacob) Týřovský of Einsiedl (died 1618)</h4>
+        <h4>
+          Jindřich Jakub (Henry Jacob) Týřovský of Einsiedl (died 1618)
+          <OdkazNaClanek id="henry-jacob-of-einsiedl" />
+        </h4>
         <p>
           Jindřich Jakub, the son of Jiřík who resided at Hřebečníky, grew up
           after his father&apos;s death with his uncle Jan, who administered

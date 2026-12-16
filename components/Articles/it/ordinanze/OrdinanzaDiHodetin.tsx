@@ -3,6 +3,7 @@ import React from 'react'
 import { Cit } from '../../../Citation'
 import { Qt } from '../../../Quote/Qt'
 import { PUBLICATIONS } from '../../../../shared/constants'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const OrdinanzaDiHodetin = () => (
   <>
@@ -12,7 +13,10 @@ export const OrdinanzaDiHodetin = () => (
           className="anchor"
           id="la-cosiddetta-ordinanza-militare-di-jan-hajek-di-hodetin"
         />
-        <h4>La cosiddetta ordinanza militare di Jan Hájek di Hodětín</h4>
+        <h4>
+          La cosiddetta ordinanza militare di Jan Hájek di Hodětín
+          <OdkazNaClanek id="la-cosiddetta-ordinanza-militare-di-jan-hajek-di-hodetin" />
+        </h4>
         <p>La trascrizione è stata tratta dal sito scolastico Digladior</p>
         <p>
           La datazione e la paternità di quest&apos;opera sono difficili da

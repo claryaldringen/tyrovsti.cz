@@ -3,13 +3,17 @@ import React from 'react'
 import { PUBLICATIONS } from '../../../../shared/constants'
 import { Qt } from '../../../Quote/Qt'
 import { Cit } from '../../../Citation'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const AdamHenryOfEinsiedl = () => (
   <>
     <Row>
       <Col>
         <div className="anchor" id="adam-henry-of-einsiedl" />
-        <h4>Adam Jindřich (Adam Henry) Týřovský of Einsiedl (died 1652)</h4>
+        <h4>
+          Adam Jindřich (Adam Henry) Týřovský of Einsiedl (died 1652)
+          <OdkazNaClanek id="adam-henry-of-einsiedl" />
+        </h4>
         <p>
           Adam Jindřich was a minor at his father&apos;s death in 1618, which
           probably saved him. In 1621 he was indeed summoned before the

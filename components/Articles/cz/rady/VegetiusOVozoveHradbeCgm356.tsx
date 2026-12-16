@@ -3,6 +3,7 @@ import React from 'react'
 import { Cit } from '../../../Citation'
 import { Qt } from '../../../Quote/Qt'
 import { PUBLICATIONS } from '../../../../shared/constants'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const VegetiusOVozoveHradbeCgm356 = () => (
   <>
@@ -11,6 +12,7 @@ export const VegetiusOVozoveHradbeCgm356 = () => (
         <div className="anchor" id="vegetius-o-vozove-hradbe-cgm-356" />
         <h4>
           Vegetiovo učení o vozové hradbě z rukopisu Cgm 356, konec 15. století
+          <OdkazNaClanek id="vegetius-o-vozove-hradbe-cgm-356" />
         </h4>
         <p>
           Text je zapsán v rukopisu Cgm 356 Bavorské státní knihovny v Mnichově,

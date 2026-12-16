@@ -3,6 +3,7 @@ import React from 'react'
 import { PUBLICATIONS } from '../../../../shared/constants'
 import { Qt } from '../../../Quote/Qt'
 import { Cit } from '../../../Citation'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const AdalbertIgnatiusOfEinsiedl = () => (
   <>
@@ -12,6 +13,7 @@ export const AdalbertIgnatiusOfEinsiedl = () => (
         <h4>
           Vojtěch Ignác (Adalbert Ignatius) Týřovský of Einsiedl (died 1695) and
           the end of the family at Chříč
+          <OdkazNaClanek id="adalbert-ignatius-of-einsiedl" />
         </h4>
         <p>
           Vojtěch Ignác inherited the Chříč estate with the town of Kožlany,

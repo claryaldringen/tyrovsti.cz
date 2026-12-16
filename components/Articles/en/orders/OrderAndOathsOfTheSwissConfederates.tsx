@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { Cit } from '../../../Citation'
 import { Qt } from '../../../Quote/Qt'
 import { PUBLICATIONS } from '../../../../shared/constants'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const OrderAndOathsOfTheSwissConfederates = () => (
   <>
@@ -16,6 +17,7 @@ export const OrderAndOathsOfTheSwissConfederates = () => (
         <h4>
           The Order and Oaths of the Swiss Confederates and the Soldiers’ Oath
           from Seldeneck’s Codex
+          <OdkazNaClanek id="order-and-oaths-of-the-swiss-confederates" />
         </h4>
         <p>
           In the codex Cod. Durlach 18, Seldeneck’s wagon order is followed by

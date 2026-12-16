@@ -2,6 +2,7 @@ import { Col, Row } from 'reactstrap'
 import React from 'react'
 import { Qt } from '../../../Quote/Qt'
 import { PUBLICATIONS } from '../../../../shared/constants'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const KaplirovoZastiPasov = () => (
   <>
@@ -10,6 +11,7 @@ export const KaplirovoZastiPasov = () => (
         <div className="anchor" id="kaplirovo-zasti-pasov" />
         <h4>
           Záští Mikuláše Kaplíře z Vimperka s pasovským biskupem (1458–1460)
+          <OdkazNaClanek id="kaplirovo-zasti-pasov" />
         </h4>
         <p>
           Mikuláš Kaplíř ze Sulevic, pán na Vimperku a jeden z nejvýznamnějších

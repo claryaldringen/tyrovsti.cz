@@ -5,13 +5,17 @@ import { Cit } from '../../../Citation'
 import { Qt } from '../../../Quote/Qt'
 import { ImageWithTitle } from '../../../ImageWithTitle/ImageWithTitle'
 import { PUBLICATIONS } from '../../../../shared/constants'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const FilipaSeldeneckaSpisyOSikovaniVojsk = () => (
   <>
     <Row>
       <Col>
         <div className="anchor" id="filipa-seldenecka-spisy-o-sikovani-vojsk" />
-        <h4>Filipa Seldenecka spisy o šikování vojsk z konce 15. století</h4>
+        <h4>
+          Filipa Seldenecka spisy o šikování vojsk z konce 15. století
+          <OdkazNaClanek id="filipa-seldenecka-spisy-o-sikovani-vojsk" />
+        </h4>
         <p>
           Za Seldeneckovým řádem vozovým jsou v kodexu Cod. Durlach 18 zapsány
           další vojenské texty. Na listech 87v–91r je řád a přísahy švýcarských

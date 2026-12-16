@@ -3,13 +3,17 @@ import React from 'react'
 import { Cit } from '../../../Citation'
 import { Qt } from '../../../Quote/Qt'
 import { PUBLICATIONS } from '../../../../shared/constants'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const NavrhyNorimberske1430 = () => (
   <>
     <Row>
       <Col>
         <div className="anchor" id="norimberske-navrhy-1430" />
-        <h4>Norimberské návrhy pro šikování vozů z doby kolem roku 1430</h4>
+        <h4>
+          Norimberské návrhy pro šikování vozů z doby kolem roku 1430
+          <OdkazNaClanek id="norimberske-navrhy-1430" />
+        </h4>
         <p>
           Jde o dva spisy z norimberského archivu, koncept a čistopis návrhu,
           jak zřídit vozovou hradbu pro chystané tažení do Čech. Oba jsou psány

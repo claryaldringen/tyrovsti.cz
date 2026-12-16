@@ -3,6 +3,7 @@ import React from 'react'
 import { Cit } from '../../../Citation'
 import { Qt } from '../../../Quote/Qt'
 import { PUBLICATIONS } from '../../../../shared/constants'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const NuernbergerOrdnungBoehmenzug1431 = () => (
   <>
@@ -15,6 +16,7 @@ export const NuernbergerOrdnungBoehmenzug1431 = () => (
         <h4>
           Nürnberger Beschluss vom 9./10. März 1431 über die Ordnung für den Zug
           nach Böhmen
+          <OdkazNaClanek id="nuremberg-resolution-on-the-order-for-the-campaign-into-bohemia" />
         </h4>
         <p>
           Beide Texte gingen aus den Verhandlungen des Nürnberger Reichstags im

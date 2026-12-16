@@ -2,6 +2,7 @@ import { Col, Row } from 'reactstrap'
 import React from 'react'
 import { Qt } from '../../../Quote/Qt'
 import { PUBLICATIONS } from '../../../../shared/constants'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const DobytiTepelskehoKlastera1467 = () => (
   <>
@@ -10,6 +11,7 @@ export const DobytiTepelskehoKlastera1467 = () => (
         <div className="anchor" id="dobyti-tepelskeho-klastera-1467" />
         <h4>
           Dobytí a&nbsp;vyloupení tepelského kláštera katolickými pány (1467)
+          <OdkazNaClanek id="dobyti-tepelskeho-klastera-1467" />
         </h4>
         <p>
           Tepelský premonstrátský klášter — jeden z&nbsp;nejstarších

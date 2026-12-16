@@ -4,13 +4,17 @@ import { ImageWithTitle } from '../../../ImageWithTitle'
 import { Cit } from '../../../Citation'
 import { Qt } from '../../../Quote/Qt'
 import { PUBLICATIONS } from '../../../../shared/constants'
+import { OdkazNaClanek } from '../../../OdkazNaClanek'
 
 export const Waldshuterkrieg = () => (
   <>
     <Row>
       <Col>
         <div className="anchor" id="waldshut-war" />
-        <h4>Der Waldshuterkrieg</h4>
+        <h4>
+          Der Waldshuterkrieg
+          <OdkazNaClanek id="waldshut-war" />
+        </h4>
       </Col>
     </Row>
     <Row>
