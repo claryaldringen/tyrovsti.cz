@@ -139,10 +139,10 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { Krajina, PROSTREDI_0AD as P0, vyska, ZVLNENI } from "./krajina.js?v=3";
 import { Dav, MODELY } from "../vlckuv-heerzug/dav.js?v=4";
 import { SIKY, VYCHOZI, VSE, PRED_SPICI, sikPro, postavVojsko, popiskySiku, obarviKorouhve, Pochod, NEPREBARVOVAT, RYCHLOST } from "./rad.js?v=26";
-import { SITUACE, situacePro, titulekSceny } from "./situace.js?v=66";
+import { SITUACE, situacePro, titulekSceny } from "./situace.js?v=67";
 import { VYCHOZI_JAZYK, JAZYKY, jazykZ, preklad, textySceny } from "./texty.js?v=1";
 import { Kour } from "./kour.js?v=1";
-import { Korouhve } from "./korouhve.js?v=3";
+import { Korouhve } from "./korouhve.js?v=4";
 import { ustiKusu, sipkaKusu } from "./usti.js?v=2";
 import { Sipky } from "./sipky.js?v=2";
 
@@ -638,7 +638,16 @@ function snimek() {
   const dt = Math.min(clock.getDelta(), 0.1);
   if (pochod) {
     if (!pauza) {
-      const u0 = pochod.ujeto, dtr = dt * rychlost;
+      const u0 = pochod.ujeto;
+      let dtr = dt * rychlost;
+      // Martin 2026-12-16: jakmile začne nepřítel vyjíždět zpoza okraje terénu (pochod.tZpomalit, čas scénáře),
+      // přehrávání se vrátí na 1× – jednou za průchod (scéna se dojede přesně do toho okamžiku); když divák pak zase
+      // zrychlí, nechá se ho. Po přetočení na začátek nebo v dalším průchodu znovu. Natáčení videa čas řídí samo.
+      const tz = pochod.tZpomalit;
+      if (tz !== undefined && !VIDEO && pochod.t < tz && pochod.t + dtr >= tz) {
+        dtr = tz - pochod.t;
+        if (rychlost !== 1) { rychlost = 1; ukazPrehravani(); }
+      }
       pochod.update(dtr);
       if (!pochod.vlastni) for (const k of stavba.naTerenu) k.py = vyska(k.px, k.pz);
       const dx = pochod.ujeto - u0;

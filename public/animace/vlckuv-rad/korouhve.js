@@ -49,6 +49,9 @@ export class Korouhve {
     prapor.rotateY(Math.PI);
     prapor.translate(xZerdi - STRANA / 2 - 0.03, yStred, zZerdi);
     this.prapor = prapor;
+    // Martin 2026-12-16: korouhev na voze („Jiné šikování vuzuov“) – stejná žerď a prapor, svisle od paty (0, 0, 0)
+    this.zerdSvisle = new THREE.CylinderGeometry(0.03, 0.035, delka, 8).translate(0, delka / 2, 0);
+    this.praporSvisle = new THREE.PlaneGeometry(STRANA, STRANA).rotateY(Math.PI).translate(-STRANA / 2 - 0.03, delka - 0.1 - STRANA / 2, 0);
   }
 
   material(znak, barva = "#d8cfb9") {
@@ -67,18 +70,21 @@ export class Korouhve {
     return this.textury.get(klic);
   }
 
-  // jednotky stavby: korouhev mají ty s rolí „korouhev“
+  // jednotky stavby: korouhev mají ty s rolí „korouhev“ – jezdec, nebo vůz (j.naVoze = { lx, ly, lz }: pata žerdi
+  // v souřadnicích vozu, žerď svisle)
   postav(jednotky) {
     this.skupina.clear();
     this.kusy = [];
     for (const j of jednotky) {
-      if (j.role !== "korouhev" || !j.kusy?.jezdec) continue;
-      const obj = new THREE.Group();
-      const z = new THREE.Mesh(this.zerd, this.matZerdi), p = new THREE.Mesh(this.prapor, this.material(j.znak, j.barva));
+      const kus = j.role === "korouhev" && (j.naVoze ? j.kusy?.vuz : j.kusy?.jezdec);
+      if (!kus) continue;
+      const obj = new THREE.Group(), nv = j.naVoze;
+      const z = new THREE.Mesh(nv ? this.zerdSvisle : this.zerd, this.matZerdi), p = new THREE.Mesh(nv ? this.praporSvisle : this.prapor, this.material(j.znak, j.barva));
       z.castShadow = p.castShadow = true;
+      if (nv) for (const m of [z, p]) m.position.set(nv.lx, nv.ly, nv.lz);
       obj.add(z, p);
       this.skupina.add(obj);
-      this.kusy.push({ obj, kus: j.kusy.jezdec });
+      this.kusy.push({ obj, kus });
     }
     this.update();
   }

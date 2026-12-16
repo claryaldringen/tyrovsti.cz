@@ -68,13 +68,15 @@ DO_CASU_RAD = """async ({ cas, rychlost }) => {
   """ + HRAJE + """
   const L = window.LADENI, prehrat = document.getElementById("k_prehrat");
   const zrychlit = document.getElementById("k_rychlost");
-  for (let i = 0; i < 4 && zrychlit.querySelector(".nasobek").textContent !== `${rychlost}×`; i++) zrychlit.click();
+  // rychlost hlídat pořád – scéna ji umí sama vrátit na 1× (Vozy k boji: výjezd Turků)
+  const zrychli = () => { for (let i = 0; i < 4 && zrychlit.querySelector(".nasobek").textContent !== `${rychlost}×`; i++) zrychlit.click(); };
+  zrychli();
   const cekej = (hotovo) => new Promise((ok) => {
     const dal = () => (hotovo() ? ok() : requestAnimationFrame(dal));
     dal();
   });
   await cekej(() => L.pochod.t < cas);                  // už je dál – počkat, až animace začne znovu
-  await cekej(() => L.pochod.t >= cas);
+  await cekej(() => { zrychli(); return L.pochod.t >= cas; });
   if (hraje(prehrat)) prehrat.click();
   return L.pochod.t;
 }"""
