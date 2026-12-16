@@ -61,6 +61,7 @@ const T_STOJI = 6, T_HOTOVO = 10;
 // vuz_delovy.glb).
 const VUZ = { podlaha: 1.035, strilna: [1.35, 1.27, 0.12], bouda: [0.43, 0.825, 0.6], strelec: 0.6, kraj: 0.96 };
 const T_OTOC_VEN = 1.5, T_VYLEZ = 1.6;
+const UHNI = { a: 2.3, b: 1.25, nabeh: 1 };              // m – kolem spřežení (půl délky + člověk, půl šířky + člověk), náběh
 const TLAK_VZAD = 1.4;                                   // m – o kolik dozadu od středu vozu stojí lidé, kteří ho tlačí                    // s – otočení čelem ven, výstup na vůz
 // Martin 2026-12-14: Turci vyjedou zpoza okraje terénu a zase za něj odjedou – krajina scény se proto s kamerou
 // neposouvá (díly terénu kolem KRAJINA_X: x od −6400 do 1600, pochod i hradba na nich); okraj před hradbou je OKRAJ
@@ -1068,6 +1069,14 @@ class Zavirani {
         x = ax + (bx - ax) * e; z = az + (bz - az) * e; if (e > 0.5) rot = ven;
         // Martin 2026-12-14: vůz stojí na místě – lidé se otočí čelem ven z hradby (brání ji)
         if (t > w.tKlid + T_LIDE) rot = otoc(ven, w.rotVen + (k.venOdchylka || 0), (t - w.tKlid - T_LIDE) / T_OTOC_VEN);
+      }
+      // Martin 2026-12-16: kde by je jejich spřežení přejelo (zatáčky, vypřahání v rohu), lidé krokem popojdou stranou
+      // mimo tělo spřežení a pak pokračují po své dráze (plynule – čím blíž spřežení, tím dál stranou)
+      {
+        const tm = w.kusy.tym, c = Math.cos(tm.prot), sn = Math.sin(tm.prot), bx = tm.px + TELO * c, bz = tm.pz - TELO * sn;
+        const du = (x - bx) * c - (z - bz) * sn, dv = (x - bx) * sn + (z - bz) * c;
+        const kam = UHNI.b * plynule((UHNI.a + UHNI.nabeh - Math.abs(du)) / UHNI.nabeh);
+        if (Math.abs(dv) < kam) { const o = (dv < 0 ? -kam : kam) - dv; x += o * sn; z += o * c; }
       }
       let nad = 0;                                         // výška nad zemí (střelec na voze)
       const nv = k.naVoze;
