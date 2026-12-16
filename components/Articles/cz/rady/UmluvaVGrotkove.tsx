@@ -155,44 +155,44 @@ export const UmluvaVGrotkove = () => (
           psáno:
         </p>
         <p>
-          Předně obsadit pevnosti na hranicích k zemské obraně, a to takto:
-          Vévoda Jan Minstrberský a země a města Vratislav, Svídnice a Javor
+          Předně obsadit pevnosti na hranicích k zemské obraně, a to takto: Item
+          vévoda Jan Minstrberský a země a města Vratislav, Svídnice a Javor
           mají položit 230 koní do Kowar (Schmiedeberg), na Žacléř, do Czarného
-          Boru (Schwarzwaldau) a do Konradswaldau u Křesoboru. Dále biskup 70
+          Boru (Schwarzwaldau) a do Konradswaldau u Křesoboru. Item biskup 70
           koní. Vévoda Ruprecht Lubinský a Ludvík, jeho bratr, 35 koní, vévoda
           Ludvík Břežský 60 koní a vévoda Konrád Kantner 60 koní mají položit do
-          Broumova. Dále ti z Ratiboře mají sami obsadit Krnov 50 koni. Dále
+          Broumova. Item ti z Ratiboře mají sami obsadit Krnov 50 koni. Item
           vévoda Bolek Těšínský 30 koní a mladý vévoda Bolek 25 koní mají
           položit do Ostravy. Vévoda Bernard s 30 koni, vévoda Kaske s 20 koni a
           bílý vévoda Konrád s 20 koni mají pomáhat vévodovi Přemkovi, kde bude
-          pomoci nejvíce potřebovat, na čtvrt roku. Dále ke kterému z obsazených
+          pomoci nejvíce potřebovat, na čtvrt roku. Item ke kterému z obsazených
           hradů by kacíři táhli, tomu mají ostatní z obsazených hradů přijít na
-          pomoc. Dále kdyby byli slabí a obrátili se o pomoc na knížata, má
+          pomoc. Item kdyby byli slabí a obrátili se o pomoc na knížata, má
           každý kníže vytáhnout s celou mocí, kterou může sebrat od mladých i
           starých, a postavit se kacířům v poli; totéž mají učinit i manové a
-          města. Dále k tomu má každý kníže přispět tak, aby se u něho nic
+          města. Item k tomu má každý kníže přispět tak, aby se u něho nic
           nedostávalo, podle znění svazu, a také země a města.
         </p>
         <p>
-          Dále kdyby se stalo, že by některý kníže nebo země nebo město chtěli
+          Item kdyby se stalo, že by některý kníže nebo země nebo město chtěli
           ostatním odepřít svou moc a porušit svaz, toho chtějí ostatní
           obžalovat u papeže, u kardinála a u římského krále a poradí se, jak by
           ho mohli přimět, aby jim pomáhal a zachoval svaz v jeho platnosti.
         </p>
         <p>
-          Dále kdyby kacíři táhli do Slezska, má každý kníže, země a města,
+          Item kdyby kacíři táhli do Slezska, má každý kníže, země a města,
           kteří jsou v zemi, vytáhnout s celou mocí, jak je kdo usedlý, táhnout
-          jim vstříc a postavit se jim v poli, jak ze zemí, tak z měst atd. Dále
+          jim vstříc a postavit se jim v poli, jak ze zemí, tak z měst atd. Item
           má každý kníže ve svých zemích a městech zařídit, aby 10 sedláků mělo
           jeden vůz se svými zbraněmi a jídlem na tři měsíce. Totiž každý vůz má
           mít řetěz, kterému se říká landzocht, dvě prkna, dva rýče, jednu
           lopatu, dvoje vidle, jednu motyku nebo dvě. A každý si má vzít s sebou
           svou nejlepší zbraň, totiž kopí, kuše a jinak, co nejlépe může. Totéž
-          mají učinit výše jmenované země a města. Dále má každý kníže svým
+          mají učinit výše jmenované země a města. Item má každý kníže svým
           městům nařídit, aby vzala zbraně, jak nejlépe mohou, a také venkov.
-          Dále má každý kníže vzít s sebou pušky podle toho, jak je mu to
-          rozvrženo. Dále Svídnická země a města mají vzít s sebou jednu velkou
-          pušku, 15 tarasnic a 100 píšťal. Dále ostatní knížata a země a města
+          Item má každý kníže vzít s sebou pušky podle toho, jak je mu to
+          rozvrženo. Item Svídnická země a města mají vzít s sebou jednu velkou
+          pušku, 15 tarasnic a 100 píšťal. Item ostatní knížata a země a města
           vezmou také každý podle svého rozvrhu. Úhrnem pušek: 20 velkých pušek,
           kterými lze bořit zdi, 300 tarasnic, 2000 píšťal.
         </p>

@@ -103,30 +103,31 @@ export const RadVozovyRytiruNemeckych = () => (
             koně, pět nebo šest.
           </li>
           <li>
-            K vozu deset mužů a čtyři nebo pět dobrých kuší a k nim šipky v
+            Item k vozu deset mužů a čtyři nebo pět dobrých kuší a k nim šipky v
             toulci a každý s dobrým štítem.
           </li>
-          <li>K vozu čtyři dobré dlouhé tarasnice.</li>
+          <li>Item k vozu čtyři dobré dlouhé tarasnice.</li>
           <li>
-            Ke každé tarasnici čtyři libry prachu a dvě kopy olověných kulí.
+            Item ke každé tarasnici čtyři libry prachu a dvě kopy olověných
+            kulí.
           </li>
-          <li>K vozu dvě kopy šipek.</li>
-          <li>K vozu dvě kopí.</li>
-          <li>Dva silné řetězy, jaké vozí vozatajové.</li>
+          <li>Item k vozu dvě kopy šipek.</li>
+          <li>Item k vozu dvě kopí.</li>
+          <li>Item dva silné řetězy, jaké vozí vozatajové.</li>
           <li>
-            Ke dvaceti vozům jedno dělo, které střílí kámen velký jako dobrá
-            hlava.
+            Item ke dvaceti vozům jedno dělo, které střílí kámen velký jako
+            dobrá hlava.
           </li>
-          <li>K vozu jedna motyka, jeden rýč a jedna lopata.</li>
+          <li>Item k vozu jedna motyka, jeden rýč a jedna lopata.</li>
           <li>
-            K vozu dole jedna deska, tlustá dobře na dva prsty, aby dostačovala
-            na šířku jedné pídě od země.
+            Item k vozu dole jedna deska, tlustá dobře na dva prsty, aby
+            dostačovala na šířku jedné pídě od země.
           </li>
           <li>
-            Každý hejtman musí nařídit svými lidem a poddaným, aby byl každý
-            takový válečný vůz vybaven dvěma nebo třemi vozy s proviantem nebo
-            vojenským materiálem a aby lidé společně zapřahali a k tomu použili
-            čtyři dobré koně.
+            Item každý hejtman musí nařídit svými lidem a poddaným, aby byl
+            každý takový válečný vůz vybaven dvěma nebo třemi vozy s proviantem
+            nebo vojenským materiálem a aby lidé společně zapřahali a k tomu
+            použili čtyři dobré koně.
           </li>
         </ol>
       </Col>

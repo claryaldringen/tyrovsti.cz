@@ -547,11 +547,11 @@ export const RadNorimberskyProTazeniDoCech1431 = () => (
         </p>
         <ol>
           <li>
-            Všichni, kdo přijdou do vojska, se mají předem vyzpovídat, přijmout
-            tělo Boží a chovat se bohabojně.
+            Item všichni, kdo přijdou do vojska, se mají předem vyzpovídat,
+            přijmout tělo Boží a chovat se bohabojně.
           </li>
           <li>
-            Biskup mohučský, biskup kolínský, biskup trevírský a falckrabě
+            Item biskup mohučský, biskup kolínský, biskup trevírský a falckrabě
             rýnský mají mít jedno vojsko a jednu vozovou hradbu a zřídit svůj
             šik.
           </li>
@@ -560,27 +560,28 @@ export const RadNorimberskyProTazeniDoCech1431 = () => (
             také mít jedno vojsko a jednu vozovou hradbu a zřídit svůj šik.
           </li>
           <li>
-            Markrabě braniborský, biskup würzburský, biskup bamberský, hrabata a
-            rytířstvo ze Švábska a co přijde z Franků, ti mají také mít jedno
-            vojsko a jednu vozovou hradbu a zřídit svůj šik.
+            Item markrabě braniborský, biskup würzburský, biskup bamberský,
+            hrabata a rytířstvo ze Švábska a co přijde z Franků, ti mají také
+            mít jedno vojsko a jednu vozovou hradbu a zřídit svůj šik.
           </li>
           <li>
-            Biskup magdeburský, biskup hildesheimský, biskup halberstadtský,
-            vévodkyně brunšvická a markrabě braniborský za Marku, ti mají zřídit
-            jedno vojsko a jednu vozovou hradbu se svým šikem.
+            Item biskup magdeburský, biskup hildesheimský, biskup
+            halberstadtský, vévodkyně brunšvická a markrabě braniborský za
+            Marku, ti mají zřídit jedno vojsko a jednu vozovou hradbu se svým
+            šikem.
           </li>
           <li>
-            Říšská města mají mít jedno vojsko a jednu vozovou hradbu, zřídit
-            svůj šik a se svým lidem se připojit ke knížeti, ke kterému budou
-            chtít, a učinit to tak, aby to bylo dobře zařízeno.
+            Item říšská města mají mít jedno vojsko a jednu vozovou hradbu,
+            zřídit svůj šik a se svým lidem se připojit ke knížeti, ke kterému
+            budou chtít, a učinit to tak, aby to bylo dobře zařízeno.
           </li>
           <li>
-            Knížata a páni ze Slezska a z Lužice, šest měst a německý mistr z
-            Prus mají mít jedno vojsko a jednu vozovou hradbu a zřídit šik.
+            Item knížata a páni ze Slezska a z Lužice, šest měst a německý mistr
+            z Prus mají mít jedno vojsko a jednu vozovou hradbu a zřídit šik.
           </li>
           <li>
-            Všichni vévodové rakouští mají mít jedno vojsko a vozovou hradbu a
-            zřídit svůj šik.
+            Item všichni vévodové rakouští mají mít jedno vojsko a vozovou
+            hradbu a zřídit svůj šik.
           </li>
           <li>
             A když se knížata, páni a města se svými vojsky sejdou v zemi České,
@@ -588,9 +589,9 @@ export const RadNorimberskyProTazeniDoCech1431 = () => (
             na tom shodnou.
           </li>
           <li>
-            Pěší nebo ozbrojence, které přivede kterýkoli kníže, pán nebo město,
-            ti mají mít stejným dílem napůl pušky a napůl kuše, se šípy, olovem,
-            prachem a vším, co k tomu patří.
+            Item pěší nebo ozbrojence, které přivede kterýkoli kníže, pán nebo
+            město, ti mají mít stejným dílem napůl pušky a napůl kuše, se šípy,
+            olovem, prachem a vším, co k tomu patří.
           </li>
           <li>
             Nad deset pěších se má ustanovit jeden hejtman, nad sto jeden
@@ -637,23 +638,24 @@ export const RadNorimberskyProTazeniDoCech1431 = () => (
             korouhve.
           </li>
           <li>
-            Nikdo nemá ve vojsku hrát. Kdo by to učinil, tomu se má useknout
-            ruka.
+            Item nikdo nemá ve vojsku hrát. Kdo by to učinil, tomu se má
+            useknout ruka.
           </li>
           <li>
-            Nikdo nemá ve vojsku mít nevěstku. Kdo to učiní, toho mají upálit
-            (?).
+            Item nikdo nemá ve vojsku mít nevěstku. Kdo to učiní, toho mají
+            upálit (?).
           </li>
           <li>
-            Kdo tasí nůž a někoho zraní, tomu se má useknout ruka. Je-li to však
-            nebezpečná rána nebo někoho zabije, má se to soudit podle práva.
+            Item kdo tasí nůž a někoho zraní, tomu se má useknout ruka. Je-li to
+            však nebezpečná rána nebo někoho zabije, má se to soudit podle
+            práva.
           </li>
           <li>
             Také se ve vojsku nemá troubit. Až se však zatroubí, má se každý
             připravit a přijít na místo, kam bude poslán.
           </li>
           <li>
-            Kdo krade nebo někomu bere, co je jeho, ať ve vojsku, nebo před
+            Item kdo krade nebo někomu bere, co je jeho, ať ve vojsku, nebo před
             vojskem, kdekoli se to stane, ať je to zbroj, kůň nebo cokoli
             jiného, toho mají oběsit a žádná milost mu nemá pomoci.
           </li>
@@ -676,16 +678,16 @@ export const RadNorimberskyProTazeniDoCech1431 = () => (
             zabránili.
           </li>
           <li>
-            Také má mít každé vojsko čtyři nebo pět dobře učených kněží, kteří
+            Item má mít každé vojsko čtyři nebo pět dobře učených kněží, kteří
             budou lidu kázat a učit ho, jak se má chovat a bojovat za svatou
             křesťanskou víru, jak nejlépe to dokážou.
           </li>
           <li>
-            Také se žádné vojsko nemá bez vůle a vědomí nejvyššího hejtmana
+            Item také se žádné vojsko nemá bez vůle a vědomí nejvyššího hejtmana
             odvažovat v žádné věci něco provádět, zabírat nebo činit.
           </li>
           <li>
-            [Také se žádný kníže, pán nebo město ani nikdo jiný nemá ujímat
+            [Item také se žádný kníže, pán nebo město ani nikdo jiný nemá ujímat
             žádných měst, městeček, vsí ani čehokoli jiného, aby je zastával
             nebo hájil, leda s vědomím a vůlí hejtmanů.
           </li>
@@ -701,11 +703,11 @@ export const RadNorimberskyProTazeniDoCech1431 = () => (
         </p>
         <ol>
           <li>
-            Vévoda saský má mít 14 kamenných pušek do boje, jednu velkou pušku a
-            k tomu 12&nbsp;000 šípů.
+            Item vévoda saský má mít 14 kamenných pušek do boje, jednu velkou
+            pušku a k tomu 12&nbsp;000 šípů.
           </li>
           <li>
-            Lantkrabě durynský 8 pušek (a jednu velkou pušku) a 6000
+            Item lantkrabě durynský 8 pušek (a jednu velkou pušku) a 6000
             [10&nbsp;000] šípů.
           </li>
           <li>
@@ -774,8 +776,8 @@ export const RadNorimberskyProTazeniDoCech1431 = () => (
             komorové pušky a 6000 šípů.
           </li>
           <li>
-            [Řezenští 2 pušky, které střílejí jako hlava, 4 komorové pušky a
-            šest tisíc šípů.]
+            [Item Řezenští 2 pušky, které střílejí jako hlava, 4 komorové pušky
+            a šest tisíc šípů.]
           </li>
           <li>
             Rothenburští 2 velké pušky [kamenné pušky], 2 komorové pušky, 3000
@@ -846,19 +848,20 @@ export const RadNorimberskyProTazeniDoCech1431 = () => (
             <br />
             Schlettstadt 3000 šípů.
           </li>
-          <li>[Biskup magdeburský 4 kamenné pušky, 4000 šípů.</li>
+          <li>[Item biskup magdeburský 4 kamenné pušky, 4000 šípů.</li>
           <li>
-            Biskup naumburský 2 kamenné pušky, dvě tarasnice a tři tisíce šípů.
+            Item biskup naumburský 2 kamenné pušky, dvě tarasnice a tři tisíce
+            šípů.
           </li>
-          <li>Biskup merseburský 2 kamenné pušky, 3000 šípů.</li>
+          <li>Item biskup merseburský 2 kamenné pušky, 3000 šípů.</li>
           <li>
-            Každý kníže a město, kteří jsou výše zapsáni, mají ke svým puškám
-            vézt kamení a jiné potřeby, které k nim patří, a opatřit je také
-            puškaři, jak bude třeba. A mají také svým střelcům dát dostatek šípů
-            navíc k počtu šípů, který je každému zvlášť výše zapsán.
+            Item každý kníže a město, kteří jsou výše zapsáni, mají ke svým
+            puškám vézt kamení a jiné potřeby, které k nim patří, a opatřit je
+            také puškaři, jak bude třeba. A mají také svým střelcům dát dostatek
+            šípů navíc k počtu šípů, který je každému zvlášť výše zapsán.
           </li>
           <li>
-            Každý kníže a město, kterým je takto zapsáno mít šípy, mají ke
+            Item každý kníže a město, kterým je takto zapsáno mít šípy, mají ke
             každému tisíci vézt také zápalné šípy.
           </li>
           <li>

@@ -220,8 +220,8 @@ export const InstrukceMarkrabiAlbrechtaOHajeniVozovehoSiku = () => (
       <Col md={6}>
         <ol>
           <li>
-            Aby Lübečtí ihned vyrazili, položili se na vrchu a zakopali a aby se
-            jim půjčila děla a výstroj.
+            Item aby Lübečtí ihned vyrazili, položili se na vrchu a zakopali a
+            aby se jim půjčila děla a výstroj.
           </li>
           <li>
             Aby se ten z Münsteru se svým vojskem také položil na jednom konci

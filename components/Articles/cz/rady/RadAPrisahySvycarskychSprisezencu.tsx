@@ -483,7 +483,7 @@ export const RadAPrisahySvycarskychSprisezencu = () => (
           </i>
         </p>
         <p>
-          Hejtman musí nejprve přísahat, že bude podporovat užitek a čest
+          Item hejtman musí nejprve přísahat, že bude podporovat užitek a čest
           obecného lidu pod sebou a odvracet jeho škodu, že lid nikam nezavede
           ani nepodnikne žádné tažení sám za sebe bez vědomí a vůle rádců, kteří
           mu mají být dáni, a že v tom učiní to nejlepší, vše věrně a bez lsti.
@@ -492,18 +492,18 @@ export const RadAPrisahySvycarskychSprisezencu = () => (
           <i>Praporečník musí přísahat</i>
         </p>
         <p>
-          Že bude jak s korouhví, tak s praporcem zacházet věrně a pravdivě, bez
-          vědomí a vůle hejtmana nikam netáhne, u korouhve i u praporce zemře i
-          přežije a učiní v tom to nejlepší a nejprospěšnější, dokud mu tělo a
-          život stačí, věrně a bez lsti.
+          Item že bude jak s korouhví, tak s praporcem zacházet věrně a
+          pravdivě, bez vědomí a vůle hejtmana nikam netáhne, u korouhve i u
+          praporce zemře i přežije a učiní v tom to nejlepší a nejprospěšnější,
+          dokud mu tělo a život stačí, věrně a bez lsti.
         </p>
         <p>
           <i>Tak musí přísahat také podpraporečník</i>
         </p>
         <p>
-          Že bude s korouhví a praporcem zacházet věrně a pravdivě, dokud mu
-          tělo a život stačí, bez vědomí hejtmana a praporečníka s korouhví a s
-          praporcem nikam netáhne a učiní v tom to nejlepší a nejprospěšnější,
+          Item že bude s korouhví a praporcem zacházet věrně a pravdivě, dokud
+          mu tělo a život stačí, bez vědomí hejtmana a praporečníka s korouhví a
+          s praporcem nikam netáhne a učiní v tom to nejlepší a nejprospěšnější,
           věrně a bez lsti.
         </p>
         <p>
@@ -512,7 +512,7 @@ export const RadAPrisahySvycarskychSprisezencu = () => (
           </i>
         </p>
         <p>
-          Že budou obě, korouhev i praporec, doprovázet a také na ně dávat
+          Item že budou obě, korouhev i praporec, doprovázet a také na ně dávat
           pozor, a kdyby praporečník onemocněl nebo jinak nemohl konat nebo
           utrpěl škodu, že se pak chopí korouhve nebo praporce a budou je držet
           vztyčené, také že je jeden druhému podá, a u nich zemřou i přežijí,
@@ -522,7 +522,7 @@ export const RadAPrisahySvycarskychSprisezencu = () => (
           <i>Hejtman střelců musí přísahat takto</i>
         </p>
         <p>
-          Že bude podporovat užitek a čest obecného lidu, varovat před jeho
+          Item že bude podporovat užitek a čest obecného lidu, varovat před jeho
           škodou a odvracet ji a činit v tom to nejlepší, střelce pod sebou
           nezavede ani s nimi nepodnikne a nevykoná žádné zvláštní tažení bez
           vědomí a vůle hejtmana, vše věrně a bez lsti.
@@ -531,9 +531,9 @@ export const RadAPrisahySvycarskychSprisezencu = () => (
           <i>Stejně tak musí přísahat i všichni ostatní, kdo mají velení</i>
         </p>
         <p>
-          Praporečník střelců přísahá stejně jako vlastní praporečník a k tomu
-          ještě, že bude hejtmanovi střelců poslušný v jeho tažení a také bez
-          jeho vědomí a vůle s praporcem nikam netáhne atd.
+          Item praporečník střelců přísahá stejně jako vlastní praporečník a k
+          tomu ještě, že bude hejtmanovi střelců poslušný v jeho tažení a také
+          bez jeho vědomí a vůle s praporcem nikam netáhne atd.
         </p>
         <p>
           <i>
@@ -542,124 +542,126 @@ export const RadAPrisahySvycarskychSprisezencu = () => (
           </i>
         </p>
         <p>
-          Že zůstanou před korouhví a praporcem a za nimi, jak je kdo postaven,
-          a pomohou je chránit, dokud jim tělo a život stačí.
+          Item že zůstanou před korouhví a praporcem a za nimi, jak je kdo
+          postaven, a pomohou je chránit, dokud jim tělo a život stačí.
         </p>
         <p>
-          Střelci přísahají, že nikam neodběhnou bez vědomí a vůle svého
+          Item střelci přísahají, že nikam neodběhnou bez vědomí a vůle svého
           hejtmana.
         </p>
         <p>
-          Vozoví mistři přísahají, že každou noc, kdy se stojí u nepřátel,
+          Item vozoví mistři přísahají, že každou noc, kdy se stojí u nepřátel,
           obhlédnou stráž a dohlédnou na to, aby byla dobře obsazená a opatřená,
           a učiní v tom to nejlepší, věrně a bez lsti.
         </p>
         <p>
-          Dále ke chvále a cti Boha všemohoucího a jeho důstojné matky a panny
-          ustanovují a nařizují, a to musí také každý přísahat, že nikdo z nich
-          nemá svévolně vbíhat a vcházet do žádného kostela, aby jej znesvětil;
-          a zvláště co ke kostelu patří a je kostelním statkem, to z kostela
-          neodnášet ani odtamtud nezcizovat; také důstojné kněžstvo, k tomu ženy
-          a děti nehanět ani na ně svévolně nevztahovat ruku, také je
+          Item dále ke chvále a cti Boha všemohoucího a jeho důstojné matky a
+          panny ustanovují a nařizují, a to musí také každý přísahat, že nikdo z
+          nich nemá svévolně vbíhat a vcházet do žádného kostela, aby jej
+          znesvětil; a zvláště co ke kostelu patří a je kostelním statkem, to z
+          kostela neodnášet ani odtamtud nezcizovat; také důstojné kněžstvo, k
+          tomu ženy a děti nehanět ani na ně svévolně nevztahovat ruku, také je
           nezneuctívat ani jim nečinit nic zlého.
         </p>
         <p>
-          Říkají k tomu také toto: Kdo by to přestoupil, toho mají potrestat na
-          těle i na statku.
+          Item říkají k tomu také toto: Kdo by to přestoupil, toho mají
+          potrestat na těle i na statku.
         </p>
         <p>
-          Také ať nikdo neutíká ani se nedá na útěk; a kdo by to přestoupil, ať
-          ho ten, kdo je nejblíž a kdo to zpozoruje, pokud může, jako uprchlíka
-          připraví o život; za to nemá být ani právem, ani žádnou pokutou nebo
-          obtížením potrestán, ani tím propadnout soudu.
+          Item také ať nikdo neutíká ani se nedá na útěk; a kdo by to
+          přestoupil, ať ho ten, kdo je nejblíž a kdo to zpozoruje, pokud může,
+          jako uprchlíka připraví o život; za to nemá být ani právem, ani žádnou
+          pokutou nebo obtížením potrestán, ani tím propadnout soudu.
         </p>
         <p>
-          A kdyby takový uprchlík unikl a byl pak později zajat, má se nad ním
-          soudit jako nad křivopřísežným šelmou a ničemou.
+          Item a kdyby takový uprchlík unikl a byl pak později zajat, má se nad
+          ním soudit jako nad křivopřísežným šelmou a ničemou.
         </p>
         <p>
-          Dá-li Bůh to štěstí, že bitvu vyhrajeme, ať pak nikdo druhého nesvléká
-          ani neplení, dokud bitva zcela neskončí a dokud zcela nezvítězíme a
-          neudržíme pole. Potom mají být padlí po poradě svlečeni, a až bude i
-          to dokončeno, má se to všechno snést dohromady a pak to rovným dílem a
-          věrně rozdělit každému podle počtu.
+          Item dá-li Bůh to štěstí, že bitvu vyhrajeme, ať pak nikdo druhého
+          nesvléká ani neplení, dokud bitva zcela neskončí a dokud zcela
+          nezvítězíme a neudržíme pole. Potom mají být padlí po poradě svlečeni,
+          a až bude i to dokončeno, má se to všechno snést dohromady a pak to
+          rovným dílem a věrně rozdělit každému podle počtu.
         </p>
         <p>
-          Říkají k tomuto bodu toto: Neboť z takového svlékání a plenění,
+          Item říkají k tomuto bodu toto: Neboť z takového svlékání a plenění,
           děje-li se během boje, by často vznikla v té věci velká škoda a hanba.
         </p>
         <p>
-          Každý má zůstat ve svém šiku, jak mu bylo přikázáno táhnout, a nerušit
-          jej ani z něj bez dovolení neutíkat; zůstat před korouhví a praporcem
-          a za nimi, jak to který šik ukazuje.
+          Item každý má zůstat ve svém šiku, jak mu bylo přikázáno táhnout, a
+          nerušit jej ani z něj bez dovolení neutíkat; zůstat před korouhví a
+          praporcem a za nimi, jak to který šik ukazuje.
         </p>
         <p>
-          A když se také vezme nebo získá lup, ať je to dobytek nebo něco
+          Item a když se také vezme nebo získá lup, ať je to dobytek nebo něco
           jiného, nemá jej nikdo bez dovolení svého hejtmana a rádců vyvážet z
           pole, a to proto, aby se z toho obec tím lépe nasytila, a také aby se
           to obci dávalo za rovnou, slušnou cenu, ne předraženě.
         </p>
         <p>
-          Také nikdo nemá pálit bez dovolení hejtmana a rádců, a ani pak se to
-          nemá dělat, nýbrž tomu bránit a čekat tak dlouho, až lid projde napřed
-          nebo skrz, aby zadní voj a zásoby nebyly zdrženy.
+          Item také nikdo nemá pálit bez dovolení hejtmana a rádců, a ani pak se
+          to nemá dělat, nýbrž tomu bránit a čekat tak dlouho, až lid projde
+          napřed nebo skrz, aby zadní voj a zásoby nebyly zdrženy.
         </p>
         <p>
-          Také nikdo nemá hrát žádnou hru, ať se jmenuje či nazývá jakkoli,
+          Item také nikdo nemá hrát žádnou hru, ať se jmenuje či nazývá jakkoli,
           docela žádnou nevyjímaje ani nevynechávaje, bez vůle a dovolení
           hejtmana.
         </p>
         <p>
-          Říkají k tomu také tuto řeč: Neboť ze hry může vzejít mnoho
+          Item říkají k tomu také tuto řeč: Neboť ze hry může vzejít mnoho
           nepřátelství a rozbrojů.
         </p>
-        <p>Také nikdo nemá zle přísahat.</p>
+        <p>Item také nikdo nemá zle přísahat.</p>
         <p>
-          Také má každý v nepřátelské zemi v poli mít na sobě svou zbroj a nosit
-          u sebe svou zbraň, ve dne i v noci, ať jde do kostela nebo na cestu.
+          Item také má každý v nepřátelské zemi v poli mít na sobě svou zbroj a
+          nosit u sebe svou zbraň, ve dne i v noci, ať jde do kostela nebo na
+          cestu.
         </p>
         <p>
-          Také nikdo nemá odejít z pole nebo jinak od korouhve nebo od praporce
-          bez vědomí a dovolení hejtmana, ani ven, ani domů; kdo by to však
-          udělal, ten ztratil žold, který si na tom tažení vysloužil.
+          Item také nikdo nemá odejít z pole nebo jinak od korouhve nebo od
+          praporce bez vědomí a dovolení hejtmana, ani ven, ani domů; kdo by to
+          však udělal, ten ztratil žold, který si na tom tažení vysloužil.
         </p>
         <p>
-          Dojde-li k bitvě, nemá nikdo dělat žádný křik ani povyk, nýbrž vzývat
-          Boha a jeho důstojnou matku Marii, mít je před očima a s tím mužně a
-          rytířsky bojovat a také si dobře vést, jak naši předkové vždy a
-          odjakživa dobře činili.
+          Item dojde-li k bitvě, nemá nikdo dělat žádný křik ani povyk, nýbrž
+          vzývat Boha a jeho důstojnou matku Marii, mít je před očima a s tím
+          mužně a rytířsky bojovat a také si dobře vést, jak naši předkové vždy
+          a odjakživa dobře činili.
         </p>
         <p>
-          Kdyby se také tovaryši mezi sebou pohádali, jeden nebo více, má tomu
-          každý zabránit a rozdělit je a nestranit, nepostrkovat jednu stranu
-          kupředu ani jí nepřispívat nebo nepomáhat a druhé zlovolně nedávat
-          rány ani ji nesekat, nýbrž má se bez lsti přijmout mír a má být dán
-          mír i celá věc (?) a nikdo nemá druhému mír odepřít, nýbrž mír dávat
-          slovem i skutkem. A kdo poruší mír kletbou nebo nadávkou, toho mají
-          hejtmani při svých přísahách potrestat na cti nebo na těle a statku.
+          Item kdyby se také tovaryši mezi sebou pohádali, jeden nebo více, má
+          tomu každý zabránit a rozdělit je a nestranit, nepostrkovat jednu
+          stranu kupředu ani jí nepřispívat nebo nepomáhat a druhé zlovolně
+          nedávat rány ani ji nesekat, nýbrž má se bez lsti přijmout mír a má
+          být dán mír i celá věc (?) a nikdo nemá druhému mír odepřít, nýbrž mír
+          dávat slovem i skutkem. A kdo poruší mír kletbou nebo nadávkou, toho
+          mají hejtmani při svých přísahách potrestat na cti nebo na těle a
+          statku.
         </p>
-        <p>Kdo však poruší mír skutky, tomu se utne hlava.</p>
+        <p>Item kdo však poruší mír skutky, tomu se utne hlava.</p>
         <p>
-          Zabije-li však někdo druhého v míru, je vrah a má být bez milosti dán
-          na kolo, při přísaze.
-        </p>
-        <p>
-          Nikdo nemá na druhém mstít smrtelné nepřátelství po dobu, co se je v
-          poli; a kdo to přestoupí, nad jeho tělem a statkem se má soudit podle
-          práva.
+          Item zabije-li však někdo druhého v míru, je vrah a má být bez milosti
+          dán na kolo, při přísaze.
         </p>
         <p>
-          Především se má každý vystříhat, aby nedělal žádné pozdvižení ani
+          Item nikdo nemá na druhém mstít smrtelné nepřátelství po dobu, co se
+          je v poli; a kdo to přestoupí, nad jeho tělem a statkem se má soudit
+          podle práva.
+        </p>
+        <p>
+          Item především se má každý vystříhat, aby nedělal žádné pozdvižení ani
           nevytrhl, a zvláště když by byli přítomni nepřátelé, leda by se to
           stalo s dovolením hejtmanů a v pořádku, jak to také užívali a zavedli
           naši předchůdci.
         </p>
         <p>
-          Také nikdo nemá rozbíjet žádný mlýn ani odnášet žádné nářadí, které k
-          mlýnu patří, bez vědomí a vůle hejtmana.
+          Item také nikdo nemá rozbíjet žádný mlýn ani odnášet žádné nářadí,
+          které k mlýnu patří, bez vědomí a vůle hejtmana.
         </p>
         <p>
-          Každý má přísahat, že bude škodit našim nepřátelům na těle i na
+          Item každý má přísahat, že bude škodit našim nepřátelům na těle i na
           statku, pokud tělo a statek nás všech i každého jednotlivého stačí, že
           bude poslušen hejtmana a jeho rozkazů, také nepodnikne žádné tažení
           ani přepad bez vědomí a vůle hejtmana a rádců a přitom nebude škodit
@@ -975,8 +977,8 @@ export const RadAPrisahySvycarskychSprisezencu = () => (
           odsloužili, jak se ukáže, nebo jak by to přibližně vyšlo přes měsíc.
         </p>
         <p>
-          K osmi kopím patří jedna puška a jedna halapartna. Dvě bitevní pušky a
-          deset hákovnic. Na sto osob určen jeden vůz.
+          Item k osmi kopím patří jedna puška a jedna halapartna. Item dvě
+          bitevní pušky a deset hákovnic. Item na sto osob určen jeden vůz.
         </p>
         <p>
           Také nikdo nemá svévolně přísahat při Božím utrpení nebo jeho božských

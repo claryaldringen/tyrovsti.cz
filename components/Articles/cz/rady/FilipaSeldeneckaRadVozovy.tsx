@@ -688,7 +688,7 @@ export const FilipaSeldeneckaRadVozovy = () => (
             <br />
             <i>Nyní si zapamatuj označení jmenovaných předmětů u šibenice</i>
           </li>
-          <li>Za prvé, kdo loupí, bude popraven mečem.</li>
+          <li>Item za prvé, kdo loupí, bude popraven mečem.</li>
           <li>Kdo krade ve vojsku, musí viset na oprátce.</li>
           <li>
             Kdo násilím vyvolá vzpouru ve vojsku nebo jedná proti vůli maršálka
@@ -944,7 +944,7 @@ export const FilipaSeldeneckaRadVozovy = () => (
             </i>
           </li>
           <li>
-            V&nbsp;čase, kdy se poprvé ve vojsku zatroubí, má každý napojit
+            Item v&nbsp;čase, kdy se poprvé ve vojsku zatroubí, má každý napojit
             a&nbsp;nakrmit svého koně; a když se zatroubí podruhé, má každý
             zapřáhnout; a když se zatroubí potřetí, má každý být na koních
             a&nbsp;čekat, kdy se jim přikáže vyrazit nebo táhnout.
@@ -1110,29 +1110,29 @@ export const FilipaSeldeneckaRadVozovy = () => (
         </ol>
         <ol>
           <li>
-            Jak máš s&nbsp;málo vozy zřídit vozovou hradbu, abys se podle toho
-            mohl řídit i s&nbsp;větším počtem.
+            Item jak máš s&nbsp;málo vozy zřídit vozovou hradbu, abys se podle
+            toho mohl řídit i s&nbsp;větším počtem.
           </li>
           <li>
-            Když má někdo tři sta vozů a chce z&nbsp;nich udělat vozovou hradbu,
-            má uspořádat:
+            Item když má někdo tři sta vozů a chce z&nbsp;nich udělat vozovou
+            hradbu, má uspořádat:
           </li>
           <li>
-            XLV vozů do první řady, XXV vozů do druhé řady, XV vozů do třetí
-            řady, XV vozů do čtvrté řady, XXV vozů do páté řady.
+            Item XLV vozů do první řady, XXV vozů do druhé řady, XV vozů do
+            třetí řady, XV vozů do čtvrté řady, XXV vozů do páté řady.
           </li>
-          <li>XLV vozů pak do vnější řady.</li>
+          <li>Item XLV vozů pak do vnější řady.</li>
           <li>
-            Poté má udělat dvě uzavírací křídla, z&nbsp;nichž každé jedno křídlo
-            má mít XV nebo XIIII vozů.
-          </li>
-          <li>
-            Má také mít dvě dlouhá přední křídla, z&nbsp;nichž každé jedno má
-            mít, jak následuje, XXXXX nebo o něco méně vozů.
+            Item poté má udělat dvě uzavírací křídla, z&nbsp;nichž každé jedno
+            křídlo má mít XV nebo XIIII vozů.
           </li>
           <li>
-            Tato mají být na každé straně jedno zcela na vnějšku, a kde to je
-            třeba, mají zasáhnout a přijít na pomoc, to vše může rozumný
+            Item má také mít dvě dlouhá přední křídla, z&nbsp;nichž každé jedno
+            má mít, jak následuje, XXXXX nebo o něco méně vozů.
+          </li>
+          <li>
+            Item tato mají být na každé straně jedno zcela na vnějšku, a kde to
+            je třeba, mají zasáhnout a přijít na pomoc, to vše může rozumný
             a&nbsp;zkušený hejtman dobře vylepšit.
           </li>
         </ol>

@@ -124,85 +124,88 @@ export const NorimberskyRadVozovy = () => (
         <b>O smyslu vozové hradby.</b>
         <ol>
           <li>
-            Poté stojí psáno, jaké jsme vzali s&nbsp;sebou vozy a káry, které
-            náleží k vozové hradbě, když jsme vyrazili.
+            Item poté stojí psáno, jaké jsme vzali s&nbsp;sebou vozy a káry,
+            které náleží k vozové hradbě, když jsme vyrazili.
           </li>
           <li>
-            Jako první jsme vzali s sebou 2 vozy s děly, zvané{' '}
+            Item jako první jsme vzali s sebou 2 vozy s děly, zvané{' '}
             <i>Widersteinin</i>, k tomu 50 kamenů, které se naložily na tři
             vozy, a k tomu provaz ze střev; a u obou vozů s děly 16 koní a u
             jednoho vozu s kameny čtyři koně.
           </li>
           <li>
-            Navíc jsme vzali s sebou tři vozy, na kterých tam ležely tři děla
-            s&nbsp;křížem, a na každém voze 15 kamenů; u každého vozu 4 koně.
+            Item navíc jsme vzali s sebou tři vozy, na kterých tam ležely tři
+            děla s&nbsp;křížem, a na každém voze 15 kamenů; u každého vozu 4
+            koně.
           </li>
           <li>
-            Navíc jsme vzali dvě komorové pušky (rychlice) se dvěma kříži, u
-            jedné káry 3 koně, a ke každé houfnici 25 kamenů, jež je třeba
+            Item navíc jsme vzali dvě komorové pušky (rychlice) se dvěma kříži,
+            u jedné káry 3 koně, a ke každé houfnici 25 kamenů, jež je třeba
             položit jednotlivě na jeden vůz, a k&nbsp;tomu tři koně.
           </li>
           <li>
-            Navíc jsme vzali sedm komorových pušek s&nbsp;jedním křížem a u
+            Item navíc jsme vzali sedm komorových pušek s&nbsp;jedním křížem a u
             každé káry kůň a ke každému dělu 25 kamenů, jež je třeba položit
             jednotlivě na jeden vůz, a k&nbsp;tomu 4 koně.
           </li>
           <li>
-            Navíc jsme vzali s&nbsp;sebou dvě děla s&nbsp;dřevěným záklopem na
-            vůz, ke každému vozu 20 olověných kulí, označených dvěma šípy; koule
-            ve své truhličce; u každého vozu tři koně.
+            Item navíc jsme vzali s&nbsp;sebou dvě děla s&nbsp;dřevěným záklopem
+            na vůz, ke každému vozu 20 olověných kulí, označených dvěma šípy;
+            koule ve své truhličce; u každého vozu tři koně.
           </li>
           <li>
-            Navíc 4 vozy s&nbsp;děly, které střílí olověné kule jako holubí
+            Item navíc 4 vozy s&nbsp;děly, které střílí olověné kule jako holubí
             vejce; u každého vozu dva koně.
           </li>
           <li>
-            Kdo ale chce jet sem, aby zapálil nebo vyrazil do pole, nevezme si
-            tolik věcí jako předtím; nýbrž o to méně děl musí vzít s&nbsp;sebou,
-            ať se jedná o sraz jako před Spaltem, ale kamenů stačí polovina.
+            Item kdo ale chce jet sem, aby zapálil nebo vyrazil do pole, nevezme
+            si tolik věcí jako předtím; nýbrž o to méně děl musí vzít
+            s&nbsp;sebou, ať se jedná o sraz jako před Spaltem, ale kamenů stačí
+            polovina.
           </li>
           <li>
-            Jako první jsme vzali s&nbsp;sebou dva vozy s&nbsp;prachem, lehkými
-            šipkami, zápalnými šípy a zápalnými kulemi, u&nbsp;jednoho vozu
+            Item jako první jsme vzali s&nbsp;sebou dva vozy s&nbsp;prachem,
+            lehkými šipkami, zápalnými šípy a zápalnými kulemi, u&nbsp;jednoho
+            vozu čtyři koně.
+          </li>
+          <li>Item jeden vůz s&nbsp;pavézami a k&nbsp;tomu čtyři koně.</li>
+          <li>
+            Item dva vozy s&nbsp;žebříky, dlouhým a krátkým, u 7, a u jednoho
+            vozu čtyři koně.
+          </li>
+          <li>
+            Item dva vozy s&nbsp;plnými dřevěnými bočnicemi, u jednoho vozu
             čtyři koně.
           </li>
-          <li>Jeden vůz s&nbsp;pavézami a k&nbsp;tomu čtyři koně.</li>
           <li>
-            Dva vozy s&nbsp;žebříky, dlouhým a krátkým, u 7, a u jednoho vozu
-            čtyři koně.
-          </li>
-          <li>
-            Dva vozy s&nbsp;plnými dřevěnými bočnicemi, u jednoho vozu čtyři
-            koně.
-          </li>
-          <li>
-            Ke každému uvedenému vozu se také přidal jeden řetěz u 1½ sáhu (asi
-            2.6 m) dlouhý; kdyby jeden chtěl uzavřít vozovou hradbu, a jeden
-            tyto řetězy eviduje, že kdyby je půjčil, tak ať ví, u koho je
+            Item ke každému uvedenému vozu se také přidal jeden řetěz u 1½ sáhu
+            (asi 2.6 m) dlouhý; kdyby jeden chtěl uzavřít vozovou hradbu, a
+            jeden tyto řetězy eviduje, že kdyby je půjčil, tak ať ví, u koho je
             požadovat zpět.
           </li>
           <li>
-            Každému správci čtvrti se zde poslalo z&nbsp;města 25 kopí a 25
+            Item každému správci čtvrti se zde poslalo z&nbsp;města 25 kopí a 25
             halaparten, které předají nebo půjčí svým hejtmanům, když vyrazí do
             pole, a jeden druhému půjčí zbraň, kterou nemá nebo by chtěl mít,
             jak je předem psáno.
           </li>
           <li>
-            Navíc se ke každému vozu objedná jedna velká plachta, která se vezme
-            s&nbsp;sebou, když se vyrazí do pole, aby se v&nbsp;případě nouze do
-            ní zabalili.
+            Item navíc se ke každému vozu objedná jedna velká plachta, která se
+            vezme s&nbsp;sebou, když se vyrazí do pole, aby se v&nbsp;případě
+            nouze do ní zabalili.
           </li>
           <li>
-            Navíc se objednal ke každému vozu velký sud; a když se vyrazilo,
-            musel ho velitel vozu naplnit vodou a naložit na vůz, neboť víno
-            bylo příliš drahé; také byla u každého vozu motyka a lopata.
+            Item navíc se objednal ke každému vozu velký sud; a když se
+            vyrazilo, musel ho velitel vozu naplnit vodou a naložit na vůz,
+            neboť víno bylo příliš drahé; také byla u každého vozu motyka a
+            lopata.
           </li>
           <li>
-            Tytéž vozy se shromažďovaly na trhu a svolávali je Puchner a
+            Item tytéž vozy se shromažďovaly na trhu a svolávali je Puchner a
             svolavatelé.
           </li>
           <li>
-            Navíc se objednaly desky, a když se vyrazilo, musely se desky
+            Item navíc se objednaly desky, a když se vyrazilo, musely se desky
             zavěsit na vozy, a kdo je nezavěsil, ten v&nbsp;příslušné týdny
             nedostal žold.
           </li>

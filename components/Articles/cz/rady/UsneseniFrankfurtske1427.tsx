@@ -498,18 +498,18 @@ export const UsneseniFrankfurtske1427 = () => (
             svatého Petra a Pavla, zvláště ti, jimž přísluší tam táhnout.
           </li>
           <li>
-            Hejtmany výpravy mají být: [přijdou-li všichni tři arcibiskupové,
-            mohučský, kolínský a trevírský, osobně, má být hejtmanem arcibiskup
-            kolínský; nepřijde-li on, arcibiskup trevírský; nepřijde-li ani
-            jeden z nich, má jím být a zůstat arcibiskup mohučský, přijde-li
-            tam. A kdo z nich bude hejtmanem, má k sobě přibrat jednoho nebo
-            více z ostatních světských knížat, jak bude třeba, a dohodnout se s
-            nimi ještě na jednom hejtmanovi; a na kom se takto dohodnou, ten má
-            být a zůstat hejtmanem spolu s oním hejtmanem a nemá proti tomu nic
-            namítat.]
+            Item hejtmany výpravy mají být: [přijdou-li všichni tři
+            arcibiskupové, mohučský, kolínský a trevírský, osobně, má být
+            hejtmanem arcibiskup kolínský; nepřijde-li on, arcibiskup trevírský;
+            nepřijde-li ani jeden z nich, má jím být a zůstat arcibiskup
+            mohučský, přijde-li tam. A kdo z nich bude hejtmanem, má k sobě
+            přibrat jednoho nebo více z ostatních světských knížat, jak bude
+            třeba, a dohodnout se s nimi ještě na jednom hejtmanovi; a na kom se
+            takto dohodnou, ten má být a zůstat hejtmanem spolu s oním hejtmanem
+            a nemá proti tomu nic namítat.]
           </li>
           <li>
-            Knížata, na nichž se dohodli jako na hejtmanech, mohou k sobě
+            Item knížata, na nichž se dohodli jako na hejtmanech, mohou k sobě
             přibrat šest nebo více, osm poctivých mužů, bude-li se jim to zdát
             potřebné atd., z jiných knížat a pánů, kteří tam přijdou. Ti mají
             ustanovit, určit, nařídit a uspořádat, jak se má táhnout a
@@ -519,12 +519,12 @@ export const UsneseniFrankfurtske1427 = () => (
             řídit se jimi bez jakýchkoli námitek.
           </li>
           <li>
-            Každý má táhnout na vlastní náklad a stravu, bez škody jiným lidem.
-            Kde však nejsou ve městech a jsou v poli, smějí si bez zlého úmyslu
-            vzít přiměřenou potřebu sena a slámy. Kdyby to však nebylo možné
-            získat, ať jde o píci, nebo o jídlo, ani koupit, smějí si to vzít,
-            kde to lze dostat, a mají to poctivě zaplatit podle uvážení hejtmanů
-            nebo těch, koho k tomu hejtmani vyšlou.
+            Item každý má táhnout na vlastní náklad a stravu, bez škody jiným
+            lidem. Kde však nejsou ve městech a jsou v poli, smějí si bez zlého
+            úmyslu vzít přiměřenou potřebu sena a slámy. Kdyby to však nebylo
+            možné získat, ať jde o píci, nebo o jídlo, ani koupit, smějí si to
+            vzít, kde to lze dostat, a mají to poctivě zaplatit podle uvážení
+            hejtmanů nebo těch, koho k tomu hejtmani vyšlou.
           </li>
           <li>
             Každý kníže, hrabě, pán a město má zajistit trh, a zvláště ti, kdo
@@ -533,111 +533,111 @@ export const UsneseniFrankfurtske1427 = () => (
             nepoškozeni.
           </li>
           <li>
-            Kdo by nad to někomu vzal jeho majetek proti jeho vůli nebo loupil,
-            tomu má být bez milosti sťata hlava; a kdo krade, i s tím má být
-            naloženo podle práva. A nikdo tomu nemá bránit ani se proti tomu
+            Item kdo by nad to někomu vzal jeho majetek proti jeho vůli nebo
+            loupil, tomu má být bez milosti sťata hlava; a kdo krade, i s tím má
+            být naloženo podle práva. A nikdo tomu nemá bránit ani se proti tomu
             stavět, ať sám, nebo prostřednictvím jiných.
           </li>
           <li>
-            Také nemá táhnout ani následovat žádná žena, [hráč] ani žádná jiná
-            chátra, ať se nazývá jakkoli.
+            Item také nemá táhnout ani následovat žádná žena, [hráč] ani žádná
+            jiná chátra, ať se nazývá jakkoli.
           </li>
           <li>
-            Každý se má nejméně jednou týdně vyzpovídat a každý kníže, hejtman
-            atd. má k tomu své lidi vést a dbát, aby slyšeli mši, ve které dny
-            ji mohou mít, a aby přitom bylo Bohu slouženo pokorně, zbožně a s
-            veškerou pílí.
+            Item každý se má nejméně jednou týdně vyzpovídat a každý kníže,
+            hejtman atd. má k tomu své lidi vést a dbát, aby slyšeli mši, ve
+            které dny ji mohou mít, a aby přitom bylo Bohu slouženo pokorně,
+            zbožně a s veškerou pílí.
           </li>
           <li>
-            Kdo by svévolně a úmyslně klel nebo zle proklínal jiného člověka
-            nebo mu nadával, toho mají veřejně zavřít do pranýře až do milosti
-            hejtmanů, nebo ho ihned vyhnat obnaženého biči nebo metlami.
+            Item kdo by svévolně a úmyslně klel nebo zle proklínal jiného
+            člověka nebo mu nadával, toho mají veřejně zavřít do pranýře až do
+            milosti hejtmanů, nebo ho ihned vyhnat obnaženého biči nebo metlami.
           </li>
           <li>
-            Kdo by také svévolně tasil nebo vytrhl proti jinému meč, nůž, sekeru
-            nebo jinou zbraň, má bez milosti přijít o ruku. Kdyby však někoho
-            zranil, má mu být sťata hlava.
+            Item kdo by také svévolně tasil nebo vytrhl proti jinému meč, nůž,
+            sekeru nebo jinou zbraň, má bez milosti přijít o ruku. Kdyby však
+            někoho zranil, má mu být sťata hlava.
           </li>
           <li>
-            Kdyby došlo k srocení, rozepřím nebo potyčkám mezi knížaty, pány,
-            městy nebo jinými, mohou jmenovaní hejtmani přibrat jiná knížata
-            nebo kohokoli jiného, koho se věc netýká; nebo mohou tito hejtmani,
-            nemohou-li se tomu sami věnovat, vyslat místo sebe jiné. Ti mají věc
-            rozsoudit, a jak ji rozhodnou a rozsoudí, tak má zůstat a být pevně
-            a neporušitelně dodržováno.
+            Item kdyby došlo k srocení, rozepřím nebo potyčkám mezi knížaty,
+            pány, městy nebo jinými, mohou jmenovaní hejtmani přibrat jiná
+            knížata nebo kohokoli jiného, koho se věc netýká; nebo mohou tito
+            hejtmani, nemohou-li se tomu sami věnovat, vyslat místo sebe jiné.
+            Ti mají věc rozsoudit, a jak ji rozhodnou a rozsoudí, tak má zůstat
+            a být pevně a neporušitelně dodržováno.
           </li>
           <li>
-            Nikdo v české zemi nemá s lidmi jet, jít ani vozit pro píci nebo pro
-            cokoli jiného, leda by byla přitom korouhev, kterou k tomu vyslali
-            hejtmani, nebo na rozkaz hejtmanů atd.; a nikdo nemá v této zemi
-            pálit ani zakládat požáry, leda by to přikázali hejtmani nebo by
-            byla přitom korouhev, která je k tomu určena.
+            Item nikdo v české zemi nemá s lidmi jet, jít ani vozit pro píci
+            nebo pro cokoli jiného, leda by byla přitom korouhev, kterou k tomu
+            vyslali hejtmani, nebo na rozkaz hejtmanů atd.; a nikdo nemá v této
+            zemi pálit ani zakládat požáry, leda by to přikázali hejtmani nebo
+            by byla přitom korouhev, která je k tomu určena.
           </li>
           <li>
-            Nikdo také nemá bez řádné příčiny vraždit nebo zabíjet žádného
+            Item nikdo také nemá bez řádné příčiny vraždit nebo zabíjet žádného
             člověka, leda skutečné kacíře a ty, kdo s nimi drží a poskytují jim
             pomoc, pod výše uvedeným trestem ztráty hrdla.
           </li>
           <li>
-            Dají-li hejtmani nebo jejich zmocněnci glejt, mají ho všichni
+            Item dají-li hejtmani nebo jejich zmocněnci glejt, mají ho všichni
             dodržovat pod výše uvedeným trestem.
           </li>
           <li>
-            Komu hejtmani nebo jejich zmocněnci přikážou držet stráž, být na
-            hlídce nebo vyjet, ten má bez námitek poslechnout.
+            Item komu hejtmani nebo jejich zmocněnci přikážou držet stráž, být
+            na hlídce nebo vyjet, ten má bez námitek poslechnout.
           </li>
           <li>
-            Nikdo také nemá vytáhnout ani jet napřed nebo vzadu, leda by byla
-            přitom korouhev, která je k tomu určena. A když hejtmani přikážou
-            táhnout napřed nebo vzadu nebo jinak táhnout ke szteči, do bitvy,
-            běžet nebo stát, má ve všem poslechnout.
+            Item nikdo také nemá vytáhnout ani jet napřed nebo vzadu, leda by
+            byla přitom korouhev, která je k tomu určena. A když hejtmani
+            přikážou táhnout napřed nebo vzadu nebo jinak táhnout ke szteči, do
+            bitvy, běžet nebo stát, má ve všem poslechnout.
           </li>
           <li>
-            Každý kurfiřt a města mají zařídit, aby s nimi přišli tesaři,
+            Item každý kurfiřt a města mají zařídit, aby s nimi přišli tesaři,
             střelci a aby přivezli pušky, prach, kamení, šípy, tarasy (?),
             žebříky a jiné dobré zbraně.
           </li>
           <li>
-            Každý kurfiřt má pěšky nebo na vozech vyslat a přivést dvě stě
+            Item každý kurfiřt má pěšky nebo na vozech vyslat a přivést dvě stě
             střelců ze svých měst a země, vyjma arcibiskupy trevírského a
             kolínského, z nichž každý má přivést sto střelců.
           </li>
           <li>
-            Kurfiřti mají vtáhnout na jednom konci, vévoda saský na druhém,
+            Item kurfiřti mají vtáhnout na jednom konci, vévoda saský na druhém,
             Slezané na třetím a vévoda rakouský na čtvrtém, a to vše má
             proběhnout v jeden den.
           </li>
           <li>
-            K českým pánům a ostatním, kteří jsou ještě pravověrní, vyslat
+            Item k českým pánům a ostatním, kteří jsou ještě pravověrní, vyslat
             posly, zda by také chtěli vytáhnout do pole, a dohodnout se s nimi
             co nejlépe.
           </li>
           <li>
-            Všechna ostatní vojska mají také vyčkávat, zda je hejtmani, na nichž
-            se dohodli, nevyzvou, aby k nim přišla, a mají je poslouchat atd.
-            Kdyby se tato vojska dostala do tísně nebo kdyby potřebovala
+            Item všechna ostatní vojska mají také vyčkávat, zda je hejtmani, na
+            nichž se dohodli, nevyzvou, aby k nim přišla, a mají je poslouchat
+            atd. Kdyby se tato vojska dostala do tísně nebo kdyby potřebovala
             hejtmany s jejich vojskem, mají jim poslat zprávu a hejtmani mají
             poté k nim přijít a celou silou jim pomoci a radit.
           </li>
           <li>
-            Každý pán má se svými lidmi zařídit, aby nikdo, ať rytíř, nebo
+            Item každý pán má se svými lidmi zařídit, aby nikdo, ať rytíř, nebo
             panoš, neměl víc než jednoho pacholíka nebo jízdního pacholka, ale
             aby to byli samí bojeschopní a ozbrojení lidé, vyjma knížata a
             hrabata.
           </li>
           <li>
-            Zajistit, aby tato úmluva byla všem ohlášena jednou, třikrát,
+            Item zajistit, aby tato úmluva byla všem ohlášena jednou, třikrát,
             čtyřikrát nebo tak často, jak bude třeba, aby se jí poslouchalo, aby
             každý věděl, jak se jí řídit, a nejednal proti ní.
           </li>
           <li>
-            Každý pán má slíbit a ve svém vojsku zařídit, aby každý svému
+            Item každý pán má slíbit a ve svém vojsku zařídit, aby každý svému
             hejtmanovi rukou a ústy slíbil, že všechny tyto věci a články této
             úmluvy bude zcela dodržovat na svou věrnost a čest a pod trestem.
           </li>
           <li>
-            Každý kníže, hrabě, pán, rytíř a panoš a také každé město, země a
-            hrad, města, trhy, území, příslušenství a cesty, zvláště těch, kdo
+            Item každý kníže, hrabě, pán, rytíř a panoš a také každé město, země
+            a hrad, města, trhy, území, příslušenství a cesty, zvláště těch, kdo
             se na této věci podílejí tažením nebo pomocí, mají být po dobu, kdy
             jsou mimo domov, v bezpečí, nepoškozeni a ponecháni v pokoji ode
             všech, ať jsou jakéhokoli stavu, důstojnosti či postavení. A kdyby
@@ -650,44 +650,45 @@ export const UsneseniFrankfurtske1427 = () => (
             usvědčeného člověka.
           </li>
           <li>
-            Každý pán, město i ostatní mají po tu dobu zachovávat mír a
+            Item každý pán, město i ostatní mají po tu dobu zachovávat mír a
             nepodnikat žádné přepady.
           </li>
           <li>
-            Žádný kníže, pán ani město se nemá vymlouvat ani se z výpravy
+            Item žádný kníže, pán ani město se nemá vymlouvat ani se z výpravy
             vyvazovat poukazem na jiného, na jeho liknavost nebo na jakoukoli
             jinou věc, nýbrž výprava má mít plný průběh a zdar.
           </li>
           <li>
-            Páni mají s pomocí měst zařídit, aby až vytáhnou, byly nejbližší
-            hrady nebo města ležící v české zemi, která jsou křesťanská,
-            obsazena a opatřena posádkou pro každodenní válku, aby kacíři
-            nedostali žádnou podporu a nebyly jim dodávány ani přiváženy
+            Item páni mají s pomocí měst zařídit, aby až vytáhnou, byly
+            nejbližší hrady nebo města ležící v české zemi, která jsou
+            křesťanská, obsazena a opatřena posádkou pro každodenní válku, aby
+            kacíři nedostali žádnou podporu a nebyly jim dodávány ani přiváženy
             potřeby.
           </li>
           <li>
-            Každý biskup má nařídit duchovním i světským, aby v určitý den v
-            týdnu sloužili Bohu za tuto věc; a kdo by to neučinil, má být přísně
-            potrestán.
+            Item každý biskup má nařídit duchovním i světským, aby v určitý den
+            v týdnu sloužili Bohu za tuto věc; a kdo by to neučinil, má být
+            přísně potrestán.
           </li>
           <li>
-            Žádný kníže ani pán nemá v české zemi žádné statky, trhy, vesnice
-            nebo území brát ve smluvní ochranu (?), zastávat, chránit nebo
-            opatrovat, ani to dovolit svým lidem, ani tam hledat jakoukoli
+            Item žádný kníže ani pán nemá v české zemi žádné statky, trhy,
+            vesnice nebo území brát ve smluvní ochranu (?), zastávat, chránit
+            nebo opatrovat, ani to dovolit svým lidem, ani tam hledat jakoukoli
             výhodu před ostatními v jídle či píci nebo v jiných věcech. Najde-li
             však někdo píci nebo jídlo dříve než ostatní, smí si z toho vzít, co
             pro tu chvíli potřebuje, a potom k tomu pustit i jiné.
           </li>
           <li>
-            Nikdo nemá jet, vozit ani posílat pro dobytek kvůli jídlu, leda na
-            rozkaz hejtmana; pak mají všichni páni k tomu vyslat lidi, řádně to
-            uspořádat, jednomyslně zařídit a takové jídlo rozdělit rovným dílem.
+            Item nikdo nemá jet, vozit ani posílat pro dobytek kvůli jídlu, leda
+            na rozkaz hejtmana; pak mají všichni páni k tomu vyslat lidi, řádně
+            to uspořádat, jednomyslně zařídit a takové jídlo rozdělit rovným
+            dílem.
           </li>
           <li>
-            Kdyby byly dobyty jakékoli hrady, města, trhy nebo tvrze, nebo kdyby
-            se vzdaly, má se s nimi naložit podle rozhodnutí hejtmanů a těch,
-            kdo jim byli přiděleni, nebo podle většiny z nich, a obrátit je k
-            dobrému užitku.
+            Item kdyby byly dobyty jakékoli hrady, města, trhy nebo tvrze, nebo
+            kdyby se vzdaly, má se s nimi naložit podle rozhodnutí hejtmanů a
+            těch, kdo jim byli přiděleni, nebo podle většiny z nich, a obrátit
+            je k dobrému užitku.
           </li>
           <li>
             Koho by kdokoli, kdo přišel se svým pánem do pole na pánův náklad,
@@ -697,76 +698,78 @@ export const UsneseniFrankfurtske1427 = () => (
             zajatce ponechat nebo s nimi naložit podle své vůle.
           </li>
           <li>
-            Kdo by z pánů chtěl z vojska odjet, nemá mít mír ani glejt, leda by
-            měl od hejtmanů [znamení], osvědčení nebo list.
+            Item kdo by z pánů chtěl z vojska odjet, nemá mít mír ani glejt,
+            leda by měl od hejtmanů [znamení], osvědčení nebo list.
           </li>
           <li>
-            Kdo by se provinil a byl usvědčen a shledán vinným, nebo kvůli tomu
-            uprchl, nemá mít glejt v zemi, městech, trzích a územích žádného
-            pána ani nikde jinde, nýbrž má na něj být všude pamatováno podle
-            trestu, jak je výše napsáno.
+            Item kdo by se provinil a byl usvědčen a shledán vinným, nebo kvůli
+            tomu uprchl, nemá mít glejt v zemi, městech, trzích a územích
+            žádného pána ani nikde jinde, nýbrž má na něj být všude pamatováno
+            podle trestu, jak je výše napsáno.
           </li>
           <li>
-            Oba páni a arcibiskupové trevírský a kolínský mají každý přivézt 4
-            tarasnice, 20 ručnic, každý 10 000 šípů a každý 200 zápalných šípů,
-            k tomu prach, kamení a náčiní podle potřeby, a každý tři puškaře.
+            Item oba páni a arcibiskupové trevírský a kolínský mají každý
+            přivézt 4 tarasnice, 20 ručnic, každý 10 000 šípů a každý 200
+            zápalných šípů, k tomu prach, kamení a náčiní podle potřeby, a každý
+            tři puškaře.
           </li>
           <li>
-            Arcibiskup mohučský 6 komorových pušek a 30 ručnic, 4 tarasnice, 10
-            000 šípů, prach, kamení a náčiní podle potřeby; dále 200 zápalných
-            šípů a tři puškaře.
+            Item arcibiskup mohučský 6 komorových pušek a 30 ručnic, 4
+            tarasnice, 10 000 šípů, prach, kamení a náčiní podle potřeby; dále
+            200 zápalných šípů a tři puškaře.
           </li>
           <li>
-            Právě tolik všeho náčiní má přivézt nebo poslat falckrabě rýnský
-            jako arcibiskup mohučský, a navíc jednu velkou kamennou pušku, která
-            střílí kámen o váze půldruhého centu. Dále tři puškaře.
+            Item právě tolik všeho náčiní má přivézt nebo poslat falckrabě
+            rýnský jako arcibiskup mohučský, a navíc jednu velkou kamennou
+            pušku, která střílí kámen o váze půldruhého centu. Item tři puškaře.
           </li>
           <li>
-            Markrabě braniborský jednu velkou kamennou pušku, 4 tarasnice, 20
-            ručnic, 10 000 šípů, 200 zápalných šípů, prach, kamení a jiné
-            potřeby. Dále své puškaře.
+            Item markrabě braniborský jednu velkou kamennou pušku, 4 tarasnice,
+            20 ručnic, 10 000 šípů, 200 zápalných šípů, prach, kamení a jiné
+            potřeby. Item své puškaře.
           </li>
           <li>
-            Páni bavorští v Dolní zemi (?) jednu kamennou pušku, která střílí
-            kámen o váze dvou centů, 4 malé kamenné pušky, 22 ručnic, 10 000
-            šípů, 200 zápalných šípů, prach, kamení a jiné potřeby. Dále své
+            Item páni bavorští v Dolní zemi (?) jednu kamennou pušku, která
+            střílí kámen o váze dvou centů, 4 malé kamenné pušky, 22 ručnic, 10
+            000 šípů, 200 zápalných šípů, prach, kamení a jiné potřeby. Item své
             puškaře.
           </li>
           <li>
-            Vévoda Jan Bavorský jednu velkou pušku, 4 tarasnice, 20 ručnic, 10
-            000 šípů, kamení, prach a jiné potřeby a dostatek náčiní. Dále své
+            Item vévoda Jan Bavorský jednu velkou pušku, 4 tarasnice, 20 ručnic,
+            10 000 šípů, kamení, prach a jiné potřeby a dostatek náčiní. Item
+            své puškaře.
+          </li>
+          <li>
+            Item biskupové bamberský a würzburský mají přivézt pušky malé i
+            velké se šípy, prachem a náčiním, jak nejvíce mohou, a každý 4
             puškaře.
           </li>
           <li>
-            Biskupové bamberský a würzburský mají přivézt pušky malé i velké se
-            šípy, prachem a náčiním, jak nejvíce mohou, a každý 4 puškaře.
-          </li>
-          <li>
-            Město Norimberk jednu velkou kamennou pušku, která střílí kámen o
-            váze dvou centů, 6 malých kamenných pušek, 12 tarasnic, 60 ručnic,
-            20 000 šípů, 600 zápalných šípů a k tomu náčiní podle potřeby. Dále
+            Item město Norimberk jednu velkou kamennou pušku, která střílí kámen
+            o váze dvou centů, 6 malých kamenných pušek, 12 tarasnic, 60 ručnic,
+            20 000 šípů, 600 zápalných šípů a k tomu náčiní podle potřeby. Item
             šest puškařů.
           </li>
           <li>
-            Řezno jednu dobrou velkou kamennou pušku a dále malé pušky, prach,
-            náčiní atd. podle svých možností a k tomu své puškaře.
+            Item Řezno jednu dobrou velkou kamennou pušku a dále malé pušky,
+            prach, náčiní atd. podle svých možností a k tomu své puškaře.
           </li>
           <li>
-            Chebští jednu kamennou pušku a jiné pušky, prach, šípy a náčiní
+            Item Chebští jednu kamennou pušku a jiné pušky, prach, šípy a náčiní
             podle svých možností se svými puškaři.
           </li>
           <li>
-            Loketští, purkrabí i město, mají přijít se svou mocí a přivézt jednu
-            velkou kamennou pušku a jiné pušky, velké i malé, prach, kamení a
-            šípy, náčiní podle svých možností se svými puškaři.
+            Item Loketští, purkrabí i město, mají přijít se svou mocí a přivézt
+            jednu velkou kamennou pušku a jiné pušky, velké i malé, prach,
+            kamení a šípy, náčiní podle svých možností se svými puškaři.
           </li>
           <li>
-            Dále má každé město mít pušky, prach, kamení a náčiní podle svých
-            možností.
+            Item dále má každé město mít pušky, prach, kamení a náčiní podle
+            svých možností.
           </li>
           <li>
-            Kdyby se v této úmluvě našel nějaký nedostatek, mohou ho hejtmani
-            výpravy napravit.
+            Item kdyby se v této úmluvě našel nějaký nedostatek, mohou ho
+            hejtmani výpravy napravit.
           </li>
         </ol>
       </Col>

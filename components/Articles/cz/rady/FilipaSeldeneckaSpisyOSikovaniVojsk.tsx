@@ -254,9 +254,9 @@ export const FilipaSeldeneckaSpisyOSikovaniVojsk = () => (
           pěší pacholci se mají chovat tak, jak stojí dále.
         </p>
         <p>
-          Čtverhranný šik má být takto: Je-li v poli deset tisíc pacholků, patří
-          se dát sto mužů do jedné řady, o jednoho méně nebo více, neboť v řadě
-          má být vždy lichý počet. Má-li se pak mnoho střelců, lze postavit
+          Item čtverhranný šik má být takto: Je-li v poli deset tisíc pacholků,
+          patří se dát sto mužů do jedné řady, o jednoho méně nebo více, neboť v
+          řadě má být vždy lichý počet. Má-li se pak mnoho střelců, lze postavit
           napůl kopiníky a napůl střelce vedle sebe, avšak střelce na levou
           stranu. Není-li však střelců tolik jako kopiníků, lze je zúžit a
           udělat tolik řad, kolik lze, a střelce z kuší nebo z luků mezi ně
@@ -1460,7 +1460,7 @@ export const FilipaSeldeneckaSpisyOSikovaniVojsk = () => (
           veselou myslí.
         </p>
         <p>
-          Potom zavolej ty, kdo mají klusat vpředu a vzadu, a vedle voje po
+          Item potom zavolej ty, kdo mají klusat vpředu a vzadu, a vedle voje po
           straně dva, tři nebo čtyři, kterým se říká <i>örtterer</i> a jedou
           vedle voje a také dávají pozor (?) na ty, kdo klušou vpředu a vzadu,
           aby, zpozorují-li nepřítele nebo jinak něco, co je potřebné, řekli to
@@ -1470,12 +1470,12 @@ export const FilipaSeldeneckaSpisyOSikovaniVojsk = () => (
           Potom, máš-li <i>rennfenlein</i>, řekni jim, ať vyjedou před voj.
         </p>
         <p>
-          Potom mají střelci táhnout po pravé ruce houfu, občas také před houfem
-          nebo za ním, podle toho, jaké je pole a jak se věci mají, a zda jich
-          bude třeba před vojem nebo vzadu.
+          Item potom mají střelci táhnout po pravé ruce houfu, občas také před
+          houfem nebo za ním, podle toho, jaké je pole a jak se věci mají, a zda
+          jich bude třeba před vojem nebo vzadu.
         </p>
         <p>
-          Když jsi pak šik takto celý uspořádal a houfům jsi kázal jet (?),
+          Item když jsi pak šik takto celý uspořádal a houfům jsi kázal jet (?),
           chceš-li pak nechat šik nebo voj v šiku chvíli takto uspořádaný jet,
           nech pacholíky před vojem vedle sebe, kolik se sluší. Ustanov jejich
           hejtmana, nech je takto seřadit a táhnout před vojem, a potom voji
@@ -1504,15 +1504,15 @@ export const FilipaSeldeneckaSpisyOSikovaniVojsk = () => (
           proč se to děje a co se tím míní atd.
         </p>
         <p>
-          Když se při kořisti jmenuje hejtman, míní se tím ten, čí je ta výprava
-          (?) a věc a kdo tentokrát voj zaopatřoval. Jemu patří všichni zajatci,
-          které se tentokrát získají, k tomu krávy, telata, voli, ovce a vepři.
-          Ale z každého stáda krav nebo vepřů jeden celý nevykleštěný býk a
-          jeden nevykleštěný kanec, ti patří střelcům. A kdyby bylo ve stádě
-          více celého nevykleštěného dobytka, přesto střelcům nepatří víc než
-          jeden kus z každého stáda krav nebo vepřů. Stejně tak berani nebo celí{' '}
-          <i>stern</i> mezi ovcemi, kteří jsou také nevykleštění. I to však má
-          svou míru, o níž teď nejsem zpraven. Ale je to takto: ovčáci vědí,
+          Item když se při kořisti jmenuje hejtman, míní se tím ten, čí je ta
+          výprava (?) a věc a kdo tentokrát voj zaopatřoval. Jemu patří všichni
+          zajatci, které se tentokrát získají, k tomu krávy, telata, voli, ovce
+          a vepři. Ale z každého stáda krav nebo vepřů jeden celý nevykleštěný
+          býk a jeden nevykleštěný kanec, ti patří střelcům. A kdyby bylo ve
+          stádě více celého nevykleštěného dobytka, přesto střelcům nepatří víc
+          než jeden kus z každého stáda krav nebo vepřů. Stejně tak berani nebo
+          celí <i>stern</i> mezi ovcemi, kteří jsou také nevykleštění. I to však
+          má svou míru, o níž teď nejsem zpraven. Ale je to takto: ovčáci vědí,
           kolik ovcí potřebuje jeden beran nebo <i>stern</i>, a víc ze stáda
           střelcům nepatří. Tak jsem to slyšel prohlásit za právo ve sporu mezi
           urozenými a neurozenými proti střelcům od těch, kdo byli v jezdectví a
@@ -1530,13 +1530,13 @@ export const FilipaSeldeneckaSpisyOSikovaniVojsk = () => (
           korouhev byla přitom také v poli.
         </p>
         <p>
-          Jednu krávu dávají také tomu, kdo znal a ukázal cestu k lupu a dělal
-          zvěda.
+          Item jednu krávu dávají také tomu, kdo znal a ukázal cestu k lupu a
+          dělal zvěda.
         </p>
         <p>
-          Jednu krávu dávají někdy, a ne vždy, nýbrž když ji přejí, tomu, kdo ke
-          stádu krav přijde úplně první dříve než ostatní a vezme pastýři na
-          znamení jeho hůl a stádo krav pobídne a začne hnát; té se říká{' '}
+          Item jednu krávu dávají někdy, a ne vždy, nýbrž když ji přejí, tomu,
+          kdo ke stádu krav přijde úplně první dříve než ostatní a vezme pastýři
+          na znamení jeho hůl a stádo krav pobídne a začne hnát; té se říká{' '}
           <i>renn kue</i>. A to jméno pochází z toho: když pastýř se stádem krav
           před nepřáteli utíká ke vsi, a kdo krávám a stádu první předjede, aby
           se nedostaly do vsi, a obrátí je, tomu dávají krávu; té se říká{' '}
@@ -1574,23 +1574,23 @@ export const FilipaSeldeneckaSpisyOSikovaniVojsk = () => (
           ním jednoho z jeho pacholků, aby vezl kopí svého pána, a když došlo k
           bitvě, dbal na svého pána. To jsem slyšel chválit a také nechválit.
         </p>
-        <p>Chceš také vědět, komu se má svěřit korouhev nebo praporec.</p>
+        <p>Item chceš také vědět, komu se má svěřit korouhev nebo praporec.</p>
         <p>
-          Korouhev nebo praporec náleží svěřit čestnému muži, jemuž se té cti
-          přeje; to je pro něho také velká čest.
+          Item korouhev nebo praporec náleží svěřit čestnému muži, jemuž se té
+          cti přeje; to je pro něho také velká čest.
         </p>
         <p>
-          Každý, kdo je seřazen, a zvláště do každé řady, a také zvlášť ten
+          Item každý, kdo je seřazen, a zvláště do každé řady, a také zvlášť ten
           prostřední v každé, ti z toho mají čest.
         </p>
         <p>
-          Ti na hrotu mají být vždy nejsmělejší a koňmi a zbrojí nejlépe
+          Item ti na hrotu mají být vždy nejsmělejší a koňmi a zbrojí nejlépe
           vystrojení, neboť na nich mnoho záleží, a je to pro ně také
           nejnebezpečnější a také nejčestnější.
         </p>
         <p>
-          Každý hejtman, ať je u korouhve, praporce, střelců nebo jinde, má čest
-          ze svého hejtmanství a velení, neboť se o něm má za to, že je tak
+          Item každý hejtman, ať je u korouhve, praporce, střelců nebo jinde, má
+          čest ze svého hejtmanství a velení, neboť se o něm má za to, že je tak
           schopný a poctivý, že své hejtmanství a velení umí a dovede vykonávat.
         </p>
         <p>
@@ -1598,11 +1598,11 @@ export const FilipaSeldeneckaSpisyOSikovaniVojsk = () => (
           přidělen, a hleděl na něho a byl mu poslušen.
         </p>
         <p>
-          Když zpozoruješ nepřátele, zařiď s poctivými lidmi, nebo to udělej
-          sám, aby se nepřátelé obhlédli, aby se zjistila a poznala jejich síla,
-          také jejich uspořádání a šik, také jejich obratnost, kolik udělali
-          houfů a jak silný je každý houf a jak s nimi táhnou, aby se podle toho
-          mohlo řídit na tvé straně.
+          Item když zpozoruješ nepřátele, zařiď s poctivými lidmi, nebo to
+          udělej sám, aby se nepřátelé obhlédli, aby se zjistila a poznala
+          jejich síla, také jejich uspořádání a šik, také jejich obratnost,
+          kolik udělali houfů a jak silný je každý houf a jak s nimi táhnou, aby
+          se podle toho mohlo řídit na tvé straně.
         </p>
         <p>
           K takovému obhlížení, kdy jeden nepřítel obhlíží druhého, patří mnoho
@@ -1633,8 +1633,8 @@ export const FilipaSeldeneckaSpisyOSikovaniVojsk = () => (
           korouhví a v každé řadě.
         </p>
         <p>
-          Mají-li se tisíc koní, bez střelců, seřadit do jednoho houfu, udělej
-          to nejméně tak, aby bylo sedm seřazeno na hrotu a sedm řad před
+          Item mají-li se tisíc koní, bez střelců, seřadit do jednoho houfu,
+          udělej to nejméně tak, aby bylo sedm seřazeno na hrotu a sedm řad před
           korouhví. Je-li však houf větší, můžeš houf rozdělit nebo udělat na
           hrotu více a za korouhví potom také tři nebo čtyři řady, podle toho,
           jak je houf velký, jak stojí výše. A každá ze zadních řad musí mít o
@@ -1656,8 +1656,8 @@ export const FilipaSeldeneckaSpisyOSikovaniVojsk = () => (
           je vzadu v houfu dlouhý a neuspořádaný ocas.
         </p>
         <p>
-          Máš-li však seřadit dvě stě koní, udělej pět na hrot a čtyři řady s
-          korouhví.
+          Item máš-li však seřadit dvě stě koní, udělej pět na hrot a čtyři řady
+          s korouhví.
         </p>
         <p>
           Máš-li však seřadit sto, udělej tři na hrot a také čtyři řady, tak je
@@ -1665,8 +1665,8 @@ export const FilipaSeldeneckaSpisyOSikovaniVojsk = () => (
           velkého houfu, tak to dobře vypadá a je to dobré atd.
         </p>
         <p>
-          Kdyby u tebe v poli byla velká knížata nebo ten, koho se věc týká a
-          kdo je hejtmanem války, ty nedávej nijak seřadit do houfu, nýbrž jim
+          Item kdyby u tebe v poli byla velká knížata nebo ten, koho se věc týká
+          a kdo je hejtmanem války, ty nedávej nijak seřadit do houfu, nýbrž jim
           dej dobré lidi, podle toho, kolik jich máš v poli a kolik jich můžeš v
           šiku postrádat, a podle toho mu jich dej mnoho nebo málo, a aby ten
           kníže nebo pán, na němž tolik záleží, měl u sebe vlastní čeleď a houf.
@@ -1804,12 +1804,12 @@ export const FilipaSeldeneckaSpisyOSikovaniVojsk = () => (
           neuvidíš to takto dělat.
         </p>
         <p>
-          Když se chce s houfy udeřit, mají střelci stát vedle svého houfu na
-          pravé straně na dobrý dohoz kamene nebo dál a trochu před svým houfem
-          směrem k nepřátelům. A jakmile se houfy chtějí střetnout a už se skoro
-          dotýkají, mají střelci vrazit a udeřit za korouhev nepřátel, aby ty,
-          kdo jsou za korouhví nepřátel, odtlačili od jejich korouhve, aby
-          jejich uspořádání mohlo být tím méně pomoženo, a aby tvým, kteří
+          Item když se chce s houfy udeřit, mají střelci stát vedle svého houfu
+          na pravé straně na dobrý dohoz kamene nebo dál a trochu před svým
+          houfem směrem k nepřátelům. A jakmile se houfy chtějí střetnout a už
+          se skoro dotýkají, mají střelci vrazit a udeřit za korouhev nepřátel,
+          aby ty, kdo jsou za korouhví nepřátel, odtlačili od jejich korouhve,
+          aby jejich uspořádání mohlo být tím méně pomoženo, a aby tvým, kteří
           prorážejí, od těch, kdo měli jít za svou korouhví a byli odtlačeni od
           svého houfu, a tedy tvé straně od nich nevznikla žádná škoda (?). Ale
           jakmile střelci napříč prorazí, mají se ihned zase obrátit do nepřátel
@@ -2208,10 +2208,10 @@ export const FilipaSeldeneckaSpisyOSikovaniVojsk = () => (
           moudřejší a zkušenější, než jsi.
         </p>
         <p>
-          Nejprve je, kde je mnoho lidí a velké houfy, pro vážný boj a pro bitvu
-          nejlepší udělat proti nepříteli mnoho houfů a mnoho střetnutí, avšak s
-          takovým uspořádáním, aby to nepřátelům co nejvíce uškodilo a jejich
-          uspořádání a šik co nejlépe a nejdříve rozvrátilo a roztrhalo.
+          Item nejprve je, kde je mnoho lidí a velké houfy, pro vážný boj a pro
+          bitvu nejlepší udělat proti nepříteli mnoho houfů a mnoho střetnutí,
+          avšak s takovým uspořádáním, aby to nepřátelům co nejvíce uškodilo a
+          jejich uspořádání a šik co nejlépe a nejdříve rozvrátilo a roztrhalo.
         </p>
         <p>
           A máš vždy uvážit, jak můžeš svůj největší houf nejlépe chránit a
@@ -2285,11 +2285,11 @@ export const FilipaSeldeneckaSpisyOSikovaniVojsk = () => (
           abys tak
         </p>
         <p>
-          Seřaď třicet, čtyřicet, padesát nebo sto, vše podle toho, kolik máš
-          lidí, a ti také musí být dobří tovaryši, všichni s kopími, na pravou
-          stranu svého houfu. Stejně tak, chceš-li a myslíš-li, že je toho
-          třeba, můžeš i na levou stranu svého houfu seřadit stejně mnoho, méně
-          nebo více k tomu záměru, jak se dále dozvíš.
+          Item seřaď třicet, čtyřicet, padesát nebo sto, vše podle toho, kolik
+          máš lidí, a ti také musí být dobří tovaryši, všichni s kopími, na
+          pravou stranu svého houfu. Stejně tak, chceš-li a myslíš-li, že je
+          toho třeba, můžeš i na levou stranu svého houfu seřadit stejně mnoho,
+          méně nebo více k tomu záměru, jak se dále dozvíš.
         </p>
         <p>
           Nejprve, aby se ti, které jsi seřadil na pravou stranu svého houfu,
@@ -2401,25 +2401,26 @@ export const FilipaSeldeneckaSpisyOSikovaniVojsk = () => (
           udeřil do houfu nepřátel, jak stojí výše.
         </p>
         <p>
-          A obáváš-li se také, že by se něco takového, jak je teď výše popsáno,
-          stalo vzadu tvému houfu, udělej ještě jeden šik vzadu za svým houfem s
-          hroty a řadami, aby – kdyby nějaký šik chtěl udeřit zezadu do tvého
-          houfu – tito tvoji nyní uspořádaní a seřazení na to dávali pozor, a
-          když by zpozorovali, že ten do nich zezadu udeří, aby se pak se svým
-          hrotem a šikem proti němu obrátili a udeřili. Tím je protivníkovi jeho
-          záměr proti tobě rovněž překažen.
+          Item a obáváš-li se také, že by se něco takového, jak je teď výše
+          popsáno, stalo vzadu tvému houfu, udělej ještě jeden šik vzadu za svým
+          houfem s hroty a řadami, aby – kdyby nějaký šik chtěl udeřit zezadu do
+          tvého houfu – tito tvoji nyní uspořádaní a seřazení na to dávali
+          pozor, a když by zpozorovali, že ten do nich zezadu udeří, aby se pak
+          se svým hrotem a šikem proti němu obrátili a udeřili. Tím je
+          protivníkovi jeho záměr proti tobě rovněž překažen.
         </p>
         <p>
-          Ke všem těmto výše popsaným houfům a uspořádáním musí být mnoho lidí,
-          ale dalo by se to udělat a provést i s nemnoha v každém houfu, avšak
-          těžko pro ty, kdo by k tomu byli seřazeni.
+          Item ke všem těmto výše popsaným houfům a uspořádáním musí být mnoho
+          lidí, ale dalo by se to udělat a provést i s nemnoha v každém houfu,
+          avšak těžko pro ty, kdo by k tomu byli seřazeni.
         </p>
         <p>
-          Pak požádej, aby se každý pomodlil pět Otčenášů a pět Zdrávasů a jedno
-          Věřím ke chvále a cti Všemohoucího, k jeho svatému umučení, jímž nás
-          vysvobodil od našeho velkého nepřítele, abychom ani na takovou jeho
-          velkou milost nezapomněli, a tím pros, aby nám proti tomuto našemu
-          nepříteli ráčil udělit čestné vítězství atd. Modli se a obětuj (?).
+          Item pak požádej, aby se každý pomodlil pět Otčenášů a pět Zdrávasů a
+          jedno Věřím ke chvále a cti Všemohoucího, k jeho svatému umučení, jímž
+          nás vysvobodil od našeho velkého nepřítele, abychom ani na takovou
+          jeho velkou milost nezapomněli, a tím pros, aby nám proti tomuto
+          našemu nepříteli ráčil udělit čestné vítězství atd. Modli se a obětuj
+          (?).
         </p>
         <p>
           Také jsem v mládí od starých, kteří viděli války a byli v nich zběhlí,
@@ -2494,39 +2495,39 @@ export const FilipaSeldeneckaSpisyOSikovaniVojsk = () => (
       </Col>
       <Col md={6}>
         <p>
-          Když očekáváš, že budeš muset jet ve dne v noci, nedopusť, aby ses
-          ocitl bez chleba, který povezeš s sebou, ať je ho sebeméně, abys jím
-          mohl sobě i svým pacholkům zahnat hlad, neboť hlad činí nemocným a
+          Item když očekáváš, že budeš muset jet ve dne v noci, nedopusť, aby
+          ses ocitl bez chleba, který povezeš s sebou, ať je ho sebeméně, abys
+          jím mohl sobě i svým pacholkům zahnat hlad, neboť hlad činí nemocným a
           bezsilným.
         </p>
         <p>
-          Máš-li v poli žízeň, pij svou moč, ale první část moči nech odtéct a
-          tu druhou pij; to je zdravé a udrží ti sílu. Ale pít v poli vodu, víno
-          nebo pivo velmi oslabuje a svádí k dalšímu pití.
+          Item máš-li v poli žízeň, pij svou moč, ale první část moči nech
+          odtéct a tu druhou pij; to je zdravé a udrží ti sílu. Ale pít v poli
+          vodu, víno nebo pivo velmi oslabuje a svádí k dalšímu pití.
         </p>
         <p>
-          Chceš-li jet den nebo noc, opeč krajíce chleba, kolik jich chceš, a
-          nakrájej (?) je ještě teplé do mísy a polij je páleným vínem a sněz
+          Item chceš-li jet den nebo noc, opeč krajíce chleba, kolik jich chceš,
+          a nakrájej (?) je ještě teplé do mísy a polij je páleným vínem a sněz
           dva, tři nebo čtyři krajíce toho chleba, kolik se ti zdá dobré; to ti
           udrží žaludek v pořádku, takže celý den nebudeš hladovět vůbec nebo
           jen velmi málo. Ale to víno nepij, nýbrž ho jez, jak stojí výše.
         </p>
         <p>
-          Sníš-li celý muškátový oříšek, dodá ti mnoho síly a posílí ti žaludek,
-          ochrání tě také před hladem.
+          Item sníš-li celý muškátový oříšek, dodá ti mnoho síly a posílí ti
+          žaludek, ochrání tě také před hladem.
         </p>
         <p>
-          Kubeby, ty posilují hlavu a chrání ji před závratí; pomáhají také
+          Item kubeby, ty posilují hlavu a chrání ji před závratí; pomáhají také
           proti ztrátě síly, kdyby ji někdo z únavy ztratil.
         </p>
         <p>
-          Proto nedopusť, aby ses ocitl bez muškátových oříšků a kubeb, nýbrž je
-          měj u sebe, a shledáš, že ti mohou být k užitku.
+          Item proto nedopusť, aby ses ocitl bez muškátových oříšků a kubeb,
+          nýbrž je měj u sebe, a shledáš, že ti mohou být k užitku.
         </p>
-        <p>Česnek také brání žízni a nepřiměřenému horku atd.</p>
+        <p>Item česnek také brání žízni a nepřiměřenému horku atd.</p>
         <p>
-          Kořen <i>Berchtumb</i> (?), kousek vzatý do úst, brání a pomáhá proti
-          pálení žáhy, to je jisté a pravdivé; je také proti žízni.
+          Item kořen <i>Berchtumb</i> (?), kousek vzatý do úst, brání a pomáhá
+          proti pálení žáhy, to je jisté a pravdivé; je také proti žízni.
         </p>
       </Col>
     </Row>

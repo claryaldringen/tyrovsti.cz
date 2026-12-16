@@ -403,7 +403,7 @@ export const RadVevodyAlbrechtaRakouskeho = () => (
             stanoví, nýbrž aby jim byl bez újmy.
           </li>
           <li>
-            Dále bylo ujednáno a dohodnuto, že těchto dvacet vybraných má mít
+            Item bylo ujednáno a dohodnuto, že těchto dvacet vybraných má mít
             vlastní zbraň a zbroj za své vlastní peníze. Kdo by na to však
             neměl, tomu mají ostatní, kteří zůstanou doma, v tom pomoci. A z
             těchto dvaceti osob mají být tři střelci z pušek, osm střelců z
@@ -412,36 +412,36 @@ export const RadVevodyAlbrechtaRakouskeho = () => (
             kazajku (?) a dvě plechové rukavice.
           </li>
           <li>
-            Dále bylo také ujednáno: má-li desátý muž, kterého takto devět
+            Item bylo také ujednáno: má-li desátý muž, kterého takto devět
             ostatních postavilo a vybralo, nějakou vinici, pole nebo louku, mají
             mu ti devět kromě výše uvedené a níže popsané stravy a výbavy za
             jeho nepřítomnosti pomoci obdělávat jeho dědictví, co ho má, a
             sklidit z něho úrodu.
           </li>
           <li>
-            Dále má mít každý střelec z pušky jednu libru prachu, olověné kule o
+            Item má mít každý střelec z pušky jednu libru prachu, olověné kule o
             váze jedné libry a k tomu nabiják a odměrku (?); a každý ze střelců
             z kuše má mít v toulci deset střel.
           </li>
           <li>
-            Dále, aby z těchto dvaceti osob byl jeden hejtmanem ostatních a
+            Item, aby z těchto dvaceti osob byl jeden hejtmanem ostatních a
             jeden jejich vozatajem.
           </li>
           <li>
-            Dále, aby byl každý vůz na cestu proti nepřátelům zpočátku zásoben
+            Item, aby byl každý vůz na cestu proti nepřátelům zpočátku zásoben
             chlebem za čtyři šilinky feniků, sýrem za šedesát feniků, jedním
             bokem uzeného masa; masem (?) na čtvrtinu hovězího a jedním vědrem
             vína; a na tuto stravu se nemá sahat ani ji jíst, leda tam, kde se
             nenajde potrava, tam ji smějí sníst a užít.
           </li>
           <li>
-            Dále bylo ujednáno, že se každé osobě, která potáhne do pole, dá na
+            Item bylo ujednáno, že se každé osobě, která potáhne do pole, dá na
             měsíc šest šilinků feniků, a to tak, že je bude mít u sebe hejtman
             vozu a s vědomím ostatních je vydá na potřeby všech, zejména na
             stravu, a má s nimi naložit co nejlépe a nejpoctivěji, jak rozumí.
           </li>
           <li>
-            Dále, aby byl vždy nad deset vozů a lid, který na nich je, ustanoven
+            Item, aby byl vždy nad deset vozů a lid, který na nich je, ustanoven
             hejtman, a také nad padesát vozů a lid na nich hejtman, a potom nad
             sto vozů též aby byl dán a ustanoven hejtman, a aby tak dále podle
             množství vozů a lidu, kolik ho bude, byli ustanovováni hejtmané; a
@@ -450,7 +450,7 @@ export const RadVevodyAlbrechtaRakouskeho = () => (
             spořádaněji připraveno a vypraveno.
           </li>
           <li>
-            Dále, kdyby některý ze zemanů měl jednoho nebo několik svých
+            Item, kdyby některý ze zemanů měl jednoho nebo několik svých
             poddaných navíc nad dvacet osob, které by připadly na jeden vůz, má
             je přidělit jinému nebo několika svým sousedům, kteří nedosáhnou
             počtu a ze svých poddaných nemohou vypravit žádný vůz, aby i ten
@@ -461,7 +461,7 @@ export const RadVevodyAlbrechtaRakouskeho = () => (
             stranou.
           </li>
           <li>
-            Dále, kdyby některý ze zemanů, duchovní nebo světský, měl méně než
+            Item, kdyby některý ze zemanů, duchovní nebo světský, měl méně než
             deset poddaných a nemohl z nich postavit desátého muže, má k sobě
             poctivě přibrat jiného ze svých sousedů, aby on a tento jeho soused
             také postavili desátého muže a poslali ho nejvyššímu hejtmanovi, aby
@@ -488,7 +488,7 @@ export const RadVevodyAlbrechtaRakouskeho = () => (
             obecnému užitku, a má být k tomu potrestán na těle.
           </li>
           <li>
-            Dále bylo ujednáno, že náš milostivý pán má ve všech čtvrtích země a
+            Item bylo ujednáno, že náš milostivý pán má ve všech čtvrtích země a
             ve farnostech zařídit a svým úředníkům nařídit, aby se vyptávali a
             zjišťovali, zda by se někde našel některý ze zemanů, duchovní či
             světský, který by své lidi, jednoho nebo více, podle znění řádu
@@ -498,7 +498,7 @@ export const RadVevodyAlbrechtaRakouskeho = () => (
             jmenovaného řádu a pokuty.
           </li>
           <li>
-            Dále bylo stran statků cizinců, duchovních i světských, uváženo, aby
+            Item bylo stran statků cizinců, duchovních i světských, uváženo, aby
             náš milostivý pán rakouský v každé čtvrti k tomu dal a ustanovil dva
             muže, kteří by i lidi těchto cizinců vypravili podle znění řádu.
             Kdyby však některý z cizinců neměl poddané, nýbrž nemovité statky v
@@ -506,7 +506,7 @@ export const RadVevodyAlbrechtaRakouskeho = () => (
             statků nesli břemeno jako ostatní lidé v zemi podle znění řádu.
           </li>
           <li>
-            Dále se stavy jednomyslně našemu milostivému pánu vévodovi uvolily a
+            Item se stavy jednomyslně našemu milostivému pánu vévodovi uvolily a
             zavázaly, že mu všichni zemané, komu to mládí a stáří dovolí, budou
             osobně, na vlastní náklad a škodu, po celý měsíc sloužit, jezdit a
             bojovat proti nevěřícím kacířům v zemi i mimo zemi podle svých
@@ -520,7 +520,7 @@ export const RadVevodyAlbrechtaRakouskeho = () => (
             svých rádců.
           </li>
           <li>
-            Dále se náš milostivý pán vévoda zavázal stavům: kdyby jeden nebo
+            Item se náš milostivý pán vévoda zavázal stavům: kdyby jeden nebo
             více zemanů v poli padlo a nezanechalo po sobě syna, že léna, která
             od něho nyní drží, z milosti propůjčí jejich dcerám a jiným
             nejbližším příbuzným.
@@ -532,7 +532,7 @@ export const RadVevodyAlbrechtaRakouskeho = () => (
             tomu nemá stavět ani to jakkoli rozmlouvat.
           </li>
           <li>
-            Dále je vážnou vůlí našeho milostivého pána vévody, jak Jeho Milost
+            Item je vážnou vůlí našeho milostivého pána vévody, jak Jeho Milost
             stavům sama oznámila, ústně řekla a nařídila, aby veškeré války,
             nevole a nepřátelství, které má jeden zeman vůči druhému nebo mít
             může, ode dneška, totiž od soboty před svátkem svatého Filipa a
@@ -543,7 +543,7 @@ export const RadVevodyAlbrechtaRakouskeho = () => (
             uplatnit právní cestou.
           </li>
           <li>
-            Dále, aby náš milostivý pán zřídil ve vojsku svobodný trh tak, aby
+            Item, aby náš milostivý pán zřídil ve vojsku svobodný trh tak, aby
             bylo možno jeho vojsku přivážet jídlo, pití a jiné potřeby a aby
             vozkové mohli přede všemi bezpečně a volně přijíždět do vojska i z
             něho odjíždět; a kdyby někdo takové vozky proti tomuto ustanovení
@@ -551,7 +551,7 @@ export const RadVevodyAlbrechtaRakouskeho = () => (
             těle a statku bez jakékoli milosti.
           </li>
           <li>
-            Dále bylo stran sedláků, kteří se mají postavit, ujednáno, že
+            Item bylo stran sedláků, kteří se mají postavit, ujednáno, že
             všichni preláti, páni, rytíři a panoši, faráři a také měšťané, kteří
             mají poddané na venkově, mají všechny tyto své poddané sami podle
             znění řádu neprodleně postavit, a to tak, že zemané, duchovní i
@@ -569,7 +569,7 @@ export const RadVevodyAlbrechtaRakouskeho = () => (
             vědělo a mohlo se to dále rozdělit a uspořádat.
           </li>
           <li>
-            Dále co se týče pušek a jiného válečného náčiní k boji, to má náš
+            Item co se týče pušek a jiného válečného náčiní k boji, to má náš
             milostivý pán sám uvážit a uspořádat.
           </li>
         </ol>

@@ -205,85 +205,87 @@ export const UsneseniSlezske1429 = () => (
       <Col md={6}>
         <ol>
           <li>
-            K jednomu válečnému vozu má patřit šest střelců a ke každé kuši
+            Item k jednomu válečnému vozu má patřit šest střelců a ke každé kuši
             čtyři kopy šípů, dva muži s ručnicemi, ke každé čtyři kopy kulek
             (klötz) a dost prachu; čtyři muži s háky, čtyři muži s cepy, dvě
             sekery, dvě lopaty, dva krumpáče nebo rýče [lopaty].
           </li>
           <li>
-            Ke každému [vozu] čtyři silní hřebci; kdo však nemá silné koně
+            Item ke každému [vozu] čtyři silní hřebci; kdo však nemá silné koně
             [hřebce], ať jich vezme šest; a ať má každý vůz dva [dobře]
             ozbrojené vozataje.
           </li>
           <li>
-            Lopaty, rýče a sekery nepotřebují [mít] zvláštní lidi; bude-li jich
-            však třeba, vezmou se [dobře] z houfu, kde bude lidí dost. Celkem k
-            jednomu vozu 18 [48] osob, které se od vozu nemají vzdalovat, leda
-            na hejtmanův rozkaz [a také s jeho vůlí].
+            Item lopaty, rýče a sekery nepotřebují [mít] zvláštní lidi; bude-li
+            jich však třeba, vezmou se [dobře] z houfu, kde bude lidí dost.
+            Celkem k jednomu vozu 18 [48] osob, které se od vozu nemají
+            vzdalovat, leda na hejtmanův rozkaz [a také s jeho vůlí].
           </li>
           <li>
-            Takový silný vůz má být ve způsobu fasuňku [eine messung wit] s
+            Item takový silný vůz má být ve způsobu fasuňku [eine messung wit] s
             vysokými žebřinami, zatarasený od pole mezi žebřinami a pod
             žebřinami [dobrými] visutými prkny na silných houžvích nebo
             řetězech.
           </li>
           <li>
-            Ke každému vozu mají být řetězy, aby se vozy daly spojit, bude-li
-            toho třeba.
+            Item ke každému vozu mají být řetězy, aby se vozy daly spojit,
+            bude-li toho třeba.
           </li>
           <li>
-            Vždy na pět (vozů) má být jedna kamenná puška zvaná houfnice a ke
-            každé nejméně kopa kamenů a dost prachu; a pro tyto pušky a jejich
-            kameny je třeba mít zvláštní vůz.
+            Item vždy na pět (vozů) má být jedna kamenná puška zvaná houfnice a
+            ke každé nejméně kopa kamenů a dost prachu; a pro tyto pušky a
+            jejich kameny je třeba mít zvláštní vůz.
           </li>
           <li>
-            Na tytéž vozy se také nesmí nakládat jídlo, ale má se na nich nechat
-            místo, kam se [lidem] kladou kameny k házení.
+            Item na tytéž vozy se také nesmí nakládat jídlo, ale má se na nich
+            nechat místo, kam se [lidem] kladou kameny k házení.
           </li>
           <li>
-            Kolik lidí zbude nad obsazení vozů, ti všichni mají mít své zbraně a
-            jednat podle hejtmanova rozkazu.
+            Item kolik lidí zbude nad obsazení vozů, ti všichni mají mít své
+            zbraně a jednat podle hejtmanova rozkazu.
           </li>
           <li>
-            Mnoho věcí a opatření se k tomu dá přidat, které nelze sepsat, ale
-            je třeba je zařídit podle poměrů lidí a řádu, jak to člověk uvidí na
-            vlastní oči.
+            Item mnoho věcí a opatření se k tomu dá přidat, které nelze sepsat,
+            ale je třeba je zařídit podle poměrů lidí a řádu, jak to člověk
+            uvidí na vlastní oči.
           </li>
           <li>
-            Než se vytáhne do pole, ať jsou všechny výše psané kusy připraveny.
+            Item než se vytáhne do pole, ať jsou všechny výše psané kusy
+            připraveny.
           </li>
           <li>
-            Pro všechny výše psané věci mají být vybráni lidé, kteří vše
+            Item pro všechny výše psané věci mají být vybráni lidé, kteří vše
             prohlédnou a zařídí, aby se to provedlo úplně.
           </li>
           <li>
-            Mezi lidem má být takový řád, aby vždy deset mužů mělo jednoho
+            Item mezi lidem má být takový řád, aby vždy deset mužů mělo jednoho
             hejtmana, a sto jednoho a tisíc jednoho, a tak dále výš až k
             nejvyššímu hejtmanovi, pokud bude dost lidí, kteří takovou věc a
             uspořádání dovedou dobře zařídit; a aby vždy jeden hejtman hleděl k
             druhému, jak je zvykem.
           </li>
           <li>
-            Má se usilovat o to, aby všechny poddanské svazky byly zrušeny (?).
+            Item má se usilovat o to, aby všechny poddanské svazky byly zrušeny
+            (?).
           </li>
-          <li>Aby každý vytáhl osobně.</li>
+          <li>Item aby každý vytáhl osobně.</li>
           <li>
-            Kdo by však pro stáří a nemoc nemohl táhnout sám, ať může za sebe
-            postavit jiného.
-          </li>
-          <li>
-            Kdo by se ve výše psaných věcech ukázal neposlušným, na jeho hrdlo a
-            statek se má sáhnout jako na přívržence a pomocníka kacířů, bez
-            veškeré zlé lsti.
+            Item kdo by však pro stáří a nemoc nemohl táhnout sám, ať může za
+            sebe postavit jiného.
           </li>
           <li>
-            Aby se sehnalo co nejvíce jízdních koní [aby se sehnalo co nejvíce
-            jízdního lidu] na koních a aby se lidu [pěšímu lidu] do vozové
-            hradby poslali také jízdní lidé.
+            Item kdo by se ve výše psaných věcech ukázal neposlušným, na jeho
+            hrdlo a statek se má sáhnout jako na přívržence a pomocníka kacířů,
+            bez veškeré zlé lsti.
           </li>
           <li>
-            Také knížata, páni a města mají s sebou přivézt velké i malé pušky a
-            jiné válečné náčiní, co nejvíce mohou.
+            Item aby se sehnalo co nejvíce jízdních koní [aby se sehnalo co
+            nejvíce jízdního lidu] na koních a aby se lidu [pěšímu lidu] do
+            vozové hradby poslali také jízdní lidé.
+          </li>
+          <li>
+            Item také knížata, páni a města mají s sebou přivézt velké i malé
+            pušky a jiné válečné náčiní, co nejvíce mohou.
           </li>
         </ol>
       </Col>

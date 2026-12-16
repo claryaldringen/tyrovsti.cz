@@ -338,7 +338,7 @@ export const NavrhyKurfirstu1426 = () => (
             potřeby, dokud tam budou ležet, bez úskoku.
           </li>
           <li>
-            Dále se našim pánům a jejich přátelům zdá, že ti, kdo jsou zahrnuti
+            Item se našim pánům a jejich přátelům zdá, že ti, kdo jsou zahrnuti
             v největším rozpisu, jelikož je malý, mají zůstat na této straně
             Lesa na hradě Chamu (který patří vévodovi Hansovi) a ve Waldmünchenu
             (který patří Pflugovi), rovněž před Lesem, a tam čekat, dokud
@@ -346,50 +346,51 @@ export const NavrhyKurfirstu1426 = () => (
             vtáhnout do ležení, kam jsou určeni, zvláště ke Stříbru a jinam.
           </li>
           <li>
-            Aby přátelé našeho pána krále napsali všem městům a hradům, které
-            patří našemu pánu králi a jsou mu poslušny, aby vpouštěli a
+            Item aby přátelé našeho pána krále napsali všem městům a hradům,
+            které patří našemu pánu králi a jsou mu poslušny, aby vpouštěli a
             vypouštěli přátele našich pánů, které tam pošlou, a také hejtmany,
             kdykoli bude třeba, a prodávali jim potřeby a také je následovali,
             budou-li to žádat.
           </li>
           <li>
-            Aby vévoda saský a vévoda Hans bavorský a ostatní páni bavorští a
-            Dolní Bavorsko, markrabě braniborský, ti z Bamberka, Norimberka a
+            Item aby vévoda saský a vévoda Hans bavorský a ostatní páni bavorští
+            a Dolní Bavorsko, markrabě braniborský, ti z Bamberka, Norimberka a
             Řezna, Šestiměstí v Lužici a jiní, kdo s nimi sousedí, přispěchali
             přátelům našich pánů, kdykoli by nepřátelé pustošili, podle rady
             těch, jimž je to svěřeno.
           </li>
           <li>
-            Aby přátelé našeho pána krále jménem jeho milosti napsali všem pánům
-            a městům, kteří sousedí s ležením, aby do ležení dováželi, čeho je
-            třeba, a aby páni také chránili silnice, a aby každý, kdo bude takto
-            dovážet, měl přímý glejt a byl provázen pány, jimž to přísluší. A
-            kdo by glejt přestoupil a porušil, ať se to bez milosti trestá.
+            Item aby přátelé našeho pána krále jménem jeho milosti napsali všem
+            pánům a městům, kteří sousedí s ležením, aby do ležení dováželi,
+            čeho je třeba, a aby páni také chránili silnice, a aby každý, kdo
+            bude takto dovážet, měl přímý glejt a byl provázen pány, jimž to
+            přísluší. A kdo by glejt přestoupil a porušil, ať se to bez milosti
+            trestá.
           </li>
           <li>
-            Kdyby se získalo něco z koní a výzbroje nebo jinak: jak se s tím má
-            naložit – rozdělit to spravedlivě podle počtu ozbrojenců, jezdců a
-            řádných střelců, kteří byli při té události.
+            Item kdyby se získalo něco z koní a výzbroje nebo jinak: jak se s
+            tím má naložit – rozdělit to spravedlivě podle počtu ozbrojenců,
+            jezdců a řádných střelců, kteří byli při té události.
           </li>
           <li>
-            Aby nikdo, kdo by se stal hejtmanem, nebral ve smluvní ochranu nic,
-            co patří husitům, ani se toho nijak nezastával.
+            Item aby nikdo, kdo by se stal hejtmanem, nebral ve smluvní ochranu
+            nic, co patří husitům, ani se toho nijak nezastával.
           </li>
           <li>
-            Aby náš pán král pod velkými a těžkými tresty přísně přikázal
+            Item aby náš pán král pod velkými a těžkými tresty přísně přikázal
             všechno, co stojí v listech, které se mají napsat těm, kdo jsou v
             rozpisu, totiž aby se ustanovený rozpis dodržel.
           </li>
           <li>
-            Aby nikdo, ať je kdokoli, nebyl pro peníze, přízeň ani pro nic
+            Item aby nikdo, ať je kdokoli, nebyl pro peníze, přízeň ani pro nic
             jiného nijak zproštěn a osvobozen od takové služby a od lidí podle
             ustanoveného rozpisu.
           </li>
           <li>
-            Aby k těm, kdo budou položeni na pomoc a podporu výše jmenovaným
-            zemím, Míšni a Bavorům, vévodové a páni z Míšně a Bavor mocně
-            poslali a dali své znalé a přední přátele, kteří by také dovedli a
-            věděli ukázat a zařídit, co je tam užitečné učinit.
+            Item aby k těm, kdo budou položeni na pomoc a podporu výše
+            jmenovaným zemím, Míšni a Bavorům, vévodové a páni z Míšně a Bavor
+            mocně poslali a dali své znalé a přední přátele, kteří by také
+            dovedli a věděli ukázat a zařídit, co je tam užitečné učinit.
             <ol type="a">
               <li>
                 Také se nikdo nemá bez rady, vědomí a souhlasu výše jmenovaných
@@ -408,7 +409,7 @@ export const NavrhyKurfirstu1426 = () => (
             </ol>
           </li>
           <li>
-            Aby náš pán král – jak jsme porozuměli od jeho přátel i z jeho
+            Item aby náš pán král – jak jsme porozuměli od jeho přátel i z jeho
             listu, který nám jeho milost naposledy poslala sem do Norimberka, že
             jeho milost nechce šetřit životem ani statkem – se svým synem a
             ostatními z Rakous a také s věrnými z Moravy a dalšími svými zřídil
@@ -416,13 +417,13 @@ export const NavrhyKurfirstu1426 = () => (
             ať také vynaloží všechno úsilí, aby kacíře vyhladili a vykořenili.
           </li>
           <li>
-            Aby se král dánský, Prusové, páni ze Slezska a Šestiměstí z Lužice
-            také mocně položili na vhodných místech proti kacířům, avšak tak,
-            aby mohli našemu lidu, kdyby nastala nějaká nouze, přijít na
+            Item aby se král dánský, Prusové, páni ze Slezska a Šestiměstí z
+            Lužice také mocně položili na vhodných místech proti kacířům, avšak
+            tak, aby mohli našemu lidu, kdyby nastala nějaká nouze, přijít na
             záchranu, pomoc a útěchu.
           </li>
           <li>
-            Protože se král polský často nabízel, že v té věci pomůže,
+            Item protože se král polský často nabízel, že v té věci pomůže,
             ponecháváme na našem pánu králi, zda se má psát i jemu, nebo ne.
             <ol type="a">
               <li>
@@ -444,20 +445,20 @@ export const NavrhyKurfirstu1426 = () => (
             </ol>
           </li>
           <li>
-            Naši páni doufají, že když náš pán král výše jmenované laskavě
+            Item naši páni doufají, že když náš pán král výše jmenované laskavě
             obešle, vyzve a přátelsky požádá, přijde ke každodenní válce jistě
             takový počet, jaký si jeho královská milost předsevzala ve Vídni, i
             více.
           </li>
           <li>
-            Až výše jmenované voje přijdou do ležení a potom se uvidí, jak se
-            věci války vyvíjejí a jak se vedou, může se o tom radit a usnést,
+            Item až výše jmenované voje přijdou do ležení a potom se uvidí, jak
+            se věci války vyvíjejí a jak se vedou, může se o tom radit a usnést,
             zda věc v ležení podle okolností rozšířit, zmenšit nebo změnit, k
             čemuž chtějí být naši páni podle svých možností vždy ochotni.
           </li>
           <li>
-            Kdyby někdo chtěl pro Boha nebo pro rytířství jet na pomoc svatému
-            dílu proti kacířům, má mít glejt zeměmi všech pánů. A kdo by
+            Item kdyby někdo chtěl pro Boha nebo pro rytířství jet na pomoc
+            svatému dílu proti kacířům, má mít glejt zeměmi všech pánů. A kdo by
             takového napadl nebo poškodil, toho mají všichni páni a města stíhat
             a být mu nepřáteli a takové přestupky bez vší milosti trestat. A ti,
             kdo pojedou za naše pány nebo jinak na vlastní groš, nemají
@@ -471,7 +472,7 @@ export const NavrhyKurfirstu1426 = () => (
             </ol>
           </li>
           <li>
-            Má se vyhlásit, až se husité shromáždí, aby byl každý poslušen
+            Item má se vyhlásit, až se husité shromáždí, aby byl každý poslušen
             hejtmanů v místech, kam byli určeni, a aby spolu žili v míru; a
             kdyby mezi kýmkoli byl nějaký svár nebo nevole, ať je zcela utišen a
             urovnán, dokud se každá strana nevrátí zpět do svých zemí a domů. A
@@ -495,7 +496,7 @@ export const NavrhyKurfirstu1426 = () => (
             </ol>
           </li>
           <li>
-            Aby náš pán kardinál jménem našeho svatého otce papeže přísně
+            Item aby náš pán kardinál jménem našeho svatého otce papeže přísně
             přikázal všem duchovním knížatům, arcibiskupům, biskupům a prelátům,
             jimž to přísluší, aby ve svých duchovních panstvích zařídili, aby se
             ve všech kapitulách, klášterech a kostelích stále sloužila zvláštní

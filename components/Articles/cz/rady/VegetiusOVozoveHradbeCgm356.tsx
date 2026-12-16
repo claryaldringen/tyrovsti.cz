@@ -234,7 +234,7 @@ export const VegetiusOVozoveHradbeCgm356 = () => (
           příkop x stop hluboký a x stop široký. K tomu je třeba mít kůly na
           palisádu ze silného dřeva, které trabanti nebo pěší pacholci obvykle
           nosí, dále motyky a lopaty a také dobré sekery, dobré cepy, kosy a
-          srpy v dostatečném množství. Dále na každém voze, který stojí ve
+          srpy v dostatečném množství. Item na každém voze, který stojí ve
           vozové hradbě, dlouhé kopí, které má být 24 stop dlouhé a má mít
           vpředu ostré železo dobré k bodání a na železe hák, a český cep s
           železnými hroty a také na každém voze dva střelce z hákovnic s jejich

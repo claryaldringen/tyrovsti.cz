@@ -163,40 +163,40 @@ export const UsneseniNorimberske = () => (
       <Col md={6}>
         <ol>
           <li>
-            Radilo se a nyní zde v Norimberku se dohodlo na dalším sjezdu:
+            Item radilo se a nyní zde v Norimberku se dohodlo na dalším sjezdu:
             přijet sem do Norimberka na neděli po Božím těle, být tu na noc a
             ráno následujícího dne začít jednat.
           </li>
           <li>
-            Také se poradit, s jakými body, články a návrhy se má na řečený
+            Item také se poradit, s jakými body, články a návrhy se má na řečený
             sjezd přijet, aby se nikdo nemusel vymlouvat, že musí věc vzít zpět
             k poradě, neboť čas bude i tak dost krátký.
           </li>
           <li>
-            Také aby se každý kníže, hrabě, pán a město se svými, a zvláště s
-            rytíři a panoši, o té věci před sjezdem domluvil, aby na řečeném
+            Item také aby se každý kníže, hrabě, pán a město se svými, a zvláště
+            s rytíři a panoši, o té věci před sjezdem domluvil, aby na řečeném
             sjezdu dovedli říci, kdo, v jaké míře a kolik svých lidí mají ve své
             moci.
           </li>
           <li>
-            Také aby ti, kdo na sjezd přijedou, přijeli s plnou mocí za ty, kdo
-            je posílají.
+            Item také aby ti, kdo na sjezd přijedou, přijeli s plnou mocí za ty,
+            kdo je posílají.
           </li>
           <li>
-            A zejména aby se také učinil řád mezi prostým lidem, kolik mužů má
-            vypravit jednoho muže a jakým způsobem. A to se má stát tak, aby
+            Item a zejména aby se také učinil řád mezi prostým lidem, kolik mužů
+            má vypravit jednoho muže a jakým způsobem. A to se má stát tak, aby
             každý kníže, hrabě, pán nebo město rozdělil svá města, soudní okrsky
             a vesnice na čtyři díly, tak aby tři vypravili čtvrtý se zbrojí,
             puškami, kušemi, vozy, stravou a vší ostatní potřebou, kterou je pak
             třeba mít.
           </li>
           <li>
-            Kdyby však husité přitáhli tak silně, má pak vytáhnout polovina a
-            druhá polovina má umět tu polovinu, která takto vytáhne, vypravit
+            Item kdyby však husité přitáhli tak silně, má pak vytáhnout polovina
+            a druhá polovina má umět tu polovinu, která takto vytáhne, vypravit
             výše psaným způsobem.
           </li>
           <li>
-            Vybavit válečný vůz.
+            Item vybavit válečný vůz.
             <br />
             Ve městech 10 mužů k jednomu vozu.
             <br />
