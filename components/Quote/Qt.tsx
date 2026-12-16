@@ -12,7 +12,7 @@ import React, {
 const useIsomorphicLayoutEffect =
   typeof window !== 'undefined' ? useLayoutEffect : useEffect
 import styles from './Qt.module.scss'
-import Link from 'next/link'
+import { OdkazNaZdroj } from './OdkazNaZdroj'
 import { useOutsideClickHandler } from '../../hooks/useOutsideClickHandler'
 import { getCity } from './utils'
 import { useLanguage } from '../Language'
@@ -86,12 +86,12 @@ export const Qt = ({ publication, href, note }: QtProps) => {
       {open && (
         <span className={styles.box} ref={ref}>
           {_href ? (
-            <Link href={_href} target="_blank" rel="noopener noreferrer">
+            <OdkazNaZdroj href={_href}>
               {publication.author ? `${publication.author}: ` : null}
               <i>{publication.name}</i>
               {(getCity(publication.city, lang) || publication.year) && ', '}
               {getCity(publication.city, lang)} {publication.year}
-            </Link>
+            </OdkazNaZdroj>
           ) : (
             <span>
               {publication.author ? `${publication.author}: ` : null}

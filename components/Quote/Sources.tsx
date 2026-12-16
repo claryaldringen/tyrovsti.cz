@@ -2,7 +2,7 @@ import React, { useContext } from 'react'
 import { QuoteContext } from './QuoteProvider'
 import { Col, Row } from 'reactstrap'
 import { LANG_CS, LANG_DE, LANG_IT } from '../../shared/constants'
-import Link from 'next/link'
+import { OdkazNaZdroj } from './OdkazNaZdroj'
 import { useLanguage } from '../Language'
 import { getCity } from './utils'
 
@@ -30,9 +30,7 @@ export const Sources = () => {
                 {author ? `${author}: ` : null}
                 <i>
                   {href ? (
-                    <Link href={href} target="_blank">
-                      {name}
-                    </Link>
+                    <OdkazNaZdroj href={href}>{name}</OdkazNaZdroj>
                   ) : (
                     name
                   )}

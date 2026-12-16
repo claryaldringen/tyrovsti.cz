@@ -1,22 +1,13 @@
-import {
-  menuCs,
-  menuDe,
-  menuEn,
-  menuIt,
-  otherCs,
-  otherDe,
-  otherEn,
-  otherIt,
-} from '../shared/sitemap'
+import { SITEMAP_STRANKY } from '../shared/sitemapStranky'
 import type { GetServerSidePropsContext } from 'next'
 
+// seznam stránek generuje scripts/sitemap.mjs z pages/ (yarn dev i yarn build)
 const generateSiteMap = () =>
   `<?xml version="1.0" encoding="UTF-8"?>
    <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-     ${menuCs
-       .concat(menuEn, menuDe, menuIt, otherCs, otherEn, otherDe, otherIt)
-       .map(({ href }) => `<url><loc>https://tyrovsti.cz${href}</loc></url>`)
-       .join('')}
+     ${SITEMAP_STRANKY.map(
+       (href) => `<url><loc>https://tyrovsti.cz${href}</loc></url>`
+     ).join('')}
    </urlset>
  `
 

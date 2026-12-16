@@ -4,8 +4,8 @@
   "packageManager": "yarn@4.18.0",
   "private": true,
   "scripts": {
-    "dev": "node scripts/og-sceny.mjs && node scripts/samostatne-stranky.mjs && next dev -p 3005",
-    "build": "node scripts/og-sceny.mjs && node scripts/samostatne-stranky.mjs --prisne && next build",
+    "dev": "node scripts/og-sceny.mjs && node scripts/samostatne-stranky.mjs && node scripts/sitemap.mjs && next dev -p 3005",
+    "build": "node scripts/og-sceny.mjs && node scripts/samostatne-stranky.mjs --prisne && node scripts/sitemap.mjs && next build",
     "postbuild": "next-sitemap",
     "start": "next start",
     "lint": "eslint ."
