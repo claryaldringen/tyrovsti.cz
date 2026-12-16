@@ -42,7 +42,7 @@ Webová stránka o historické dokumentaci Jošta z Einsiedlu a vojenské histor
 - `HeadExtended` generuje: meta description, canonical URL, hreflang tagy (cs/en/x-default), og:url, og:description, twitter cards.
 - Každá stránka má vlastní `description` prop.
 - Homepage (`/`) používá `getStaticProps` + klientský redirect přes `useEffect` (ne server-side), aby Google viděl český obsah.
-- Sitemap pokrývá všech ~45 stránek.
+- Sitemapa obsahuje všechny stránky z `pages/` kromě technických a `noindex`. Seznam generuje `scripts/sitemap.mjs` do `shared/sitemapStranky.ts` při `yarn dev` i `yarn build`, ručně se neudržuje.
 
 ### Vzor struktury stránky
 
