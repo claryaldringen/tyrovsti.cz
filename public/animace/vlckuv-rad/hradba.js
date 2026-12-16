@@ -60,7 +60,8 @@ const T_STOJI = 6, T_HOTOVO = 10;
 // stěně, čelem ven ke stěně, 0,6 m od osy – stěnou, prkny boudy ani hlavní ručnice stříškou neprojde (změřeno v modelu
 // vuz_delovy.glb).
 const VUZ = { podlaha: 1.035, strilna: [1.35, 1.27, 0.12], bouda: [0.43, 0.825, 0.6], strelec: 0.6, kraj: 0.96 };
-const T_OTOC_VEN = 1.5, T_VYLEZ = 1.6;                    // s – otočení čelem ven, výstup na vůz
+const T_OTOC_VEN = 1.5, T_VYLEZ = 1.6;
+const TLAK_VZAD = 1.4;                                   // m – o kolik dozadu od středu vozu stojí lidé, kteří ho tlačí                    // s – otočení čelem ven, výstup na vůz
 // Martin 2026-12-14: Turci vyjedou zpoza okraje terénu a zase za něj odjedou – krajina scény se proto s kamerou
 // neposouvá (díly terénu kolem KRAJINA_X: x od −6400 do 1600, pochod i hradba na nich); okraj před hradbou je OKRAJ
 const KRAJINA_X = -2400, OKRAJ = rozsahX(KRAJINA_X)[1];
@@ -386,7 +387,7 @@ class Zavirani {
         const tr = (w.trasa = vypreh(w)), c = tr.posledni;
         if (w.sFin >= 0) {                                // z oblouku rohu napřed šikmo ke středu oblouku, pak dovnitř
           if (c.x > XR - OBLOUK && Math.abs(c.z) > W2 - OBLOUK) { const sx = XR - OBLOUK, sz = sg * (W2 - OBLOUK), d = Math.hypot(sx - c.x, sz - c.z); tr.jdi(c.x + ((sx - c.x) * 4) / d, c.z + ((sz - c.z) * 4) / d); }
-          const p = tr.posledni, z1 = sg * Math.min(Math.abs(p.z), W2 - 4);
+          const p = tr.posledni, z1 = sg * Math.min(Math.abs(p.z), W2 - 5);   // 5 m za vozy boku (dřív 4 – kolem jejich lidí)
           tr.jdi(p.x, z1).jdi(Math.min(XA, p.x), z1);
         }
         else tr.jdi(c.x, sg * (W2 - 14));                // napřed rovně dovnitř za lidi u vozů boku
@@ -460,8 +461,8 @@ class Zavirani {
       return Math.hypot(q.x - ax - u * dx, q.z - az - u * dz);
     };
     // volné místo nejblíž cíli, k němuž od (gx, gz) vede cesta, kde nikdo nestojí
-    const vyber = (pole, cx, cz, gx, gz) => {
-      const kand = pole.filter((p) => p.volne).sort((a, b) => Math.hypot(a.x - cx, a.z - cz) - Math.hypot(b.x - cx, b.z - cz));
+    const vyber = (pole, cx, cz, gx, gz, smi = () => true) => {
+      const kand = pole.filter((p) => p.volne && smi(p)).sort((a, b) => Math.hypot(a.x - cx, a.z - cz) - Math.hypot(b.x - cx, b.z - cz));
       const p = kand.slice(0, 15).find((p) => pole.every((q) => q.volne || q === p || odUsecky(q, gx, gz, p.x, p.z) >= 4)) || kand[0];
       p.volne = false;
       return p;
@@ -516,7 +517,10 @@ class Zavirani {
       } else {                                            // bok placu
         const z1 = w.sg * (ZM - 4.5);
         tr.jdi(b.x, z1);
-        naMisto(tr, vyber(M.B, b.x, w.sg * (ZM - 12), b.x, z1), w);
+        // branní vůz a vozy kousek před branou jen místo před sebou – za nimi jede branní vůz s lidmi na straně placu
+        // (Martin 2026-12-16: dřív šli koně zpátky podél řady přes ně); vůz za branou dál za sebe (vpředu stojí lidé brány)
+        const uBrany = brany.some((br) => br.sg === w.sg && b.x > br.x - 1 && b.x < br.x + 20);
+        naMisto(tr, vyber(M.B, b.x, w.sg * (ZM - 12), b.x, z1, uBrany ? (p) => p.x > b.x - 1 : undefined), w);
       }
     }
     // koně krajních řad – Martin 2026-12-12/13: čelo a zadek placu jsou přirozené vchody, brány jsou pro boky.
@@ -1144,7 +1148,13 @@ function postavHradbu({ rozvrh, sablonyVozu, jezdci }, seed = 1490) {
         k.lide = w;
         k.vazba = { w, lx: k.x - x, lz: k.z - z, lrot: rot, ven: (-d * Math.PI) / 2 };
         k.ceka = { lx: ((m % 6) - 2.5) * 0.75, lz: d * (2.6 + Math.floor(m / 6) * 0.85) };
-        k.tlak = { lx: ((m % 8) - 3.5) * 0.55, lz: d * (1.9 + Math.floor(m / 8) * 0.6) };
+        // kde jsou lidé na straně, kam jdou vypřažení koně (krajní řady, vozy zadku placu), tlačí kolem prostředku vozu, víc
+        // vzadu (Martin 2026-12-16: dřív i od přední části – s vozem pak došli tam, odkud ještě odcházeli jejich koně; víc
+        // dozadu nejde, tam přijede spřežení dalšího vozu); u předního rohu (vozy 45–48) jen napůl – cesty koní se
+        // v oblouku sbíhají ke středu; poslední vůz zadku se dotlačí, až jsou jeho koně pryč
+        const posledni = i === K.predni + K.zadni - 1, naStraneKoni = (rada.vozu === 300 || i >= K.predni) && !posledni;
+        const vzad = !naStraneKoni ? 0 : rada.vozu === 300 && i >= 45 && i <= 48 ? TLAK_VZAD / 2 : TLAK_VZAD;
+        k.tlak = { lx: ((m % 8) - 3.5) * 0.55 - vzad, lz: d * (1.9 + Math.floor(m / 8) * 0.6) };
         // lidé posledního vozu boku krajní řady stojí o kus dál od zadního rohu – kolem jdou koně posledního vozu zadku
         k.klid = { lx: ((m % 3) - 1) * 1.15 + (rada.vozu === 300 && i === KRUH.krajni.predni - 1 ? 2.5 : 0), lz: d * (3 + Math.floor(m / 3) * 1.1) };
         k.venOdchylka = (r2() - 0.5) * 0.2;              // čelem ven, ne jako podle pravítka
