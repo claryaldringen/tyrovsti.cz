@@ -418,7 +418,9 @@ export class Zavirani {
     for (const g of H.filter((g) => g.predni)) { drahaHoufnice(g); naplanuj(g, [{ s: g.draha.rohy[g.kde === "predek" ? 1 : 0] - TELO - 1, t: mezeraHotova(g) }]); }
     const vypreh = (w) => {                               // spřežení se vypřáhne; trasa od středu koní před vozem
       if (w.houfnice) {                                   // koně houfnice napřed rovně dovnitř za lidi u vozů, pak zatáčí
-        const [x, z, th] = w.draha.poz(w.sKonec + TELO), [x2, z2] = w.draha.poz(w.sKonec + TELO + 8);
+        // (vrch: ulička je úzká – z boku jen do krajní poloviny uličky, u placních vozů už mohou stát jejich lidé)
+        const [x, z, th] = w.draha.poz(w.sKonec + TELO), dal = G.VRCH && w.kde === "bok" ? Math.max(0, Math.min(8, Math.abs(z) - SW - 1.5)) : 8;
+        const [x2, z2] = w.draha.poz(w.sKonec + TELO + dal);
         return new Trasa(w.tU + T_VYPREZ / 2, x, z, th).jdi(x2, z2);
       }
       const [x, z, th] = this.pozNaDraze(w, w.pre + TELO);
@@ -935,7 +937,8 @@ export class Zavirani {
       const tr = w.trasa, z = zl(w.sg * Math.min(Math.abs(tr.posledni.z), ZL[1]));
       tr.jdi(XRW, z).jdi(XZP + 6, z);
     }
-    for (const w of V.filter((w) => w.drzena)) { const tr = (w.trasa = vypreh(w)); tr.jdi(tr.posledni.x, w.sg * ZL[1]).jdi(XZP + 6, w.sg * ZL[1]); C.push(w); }
+    // (koně zadku placu po vstupu kus dovnitř – podél boku placu stojí lidé branního vozu až ve čtyřech řadách)
+    for (const w of V.filter((w) => w.drzena)) { const tr = (w.trasa = vypreh(w)); tr.jdi(tr.posledni.x, w.sg * ZL[1]).jdi(XZP + 6, w.sg * ZL[1]).jdi(XZP + 12, w.sg * (ZL[1] - 4)); C.push(w); }
     let tZavrit = 0;
     for (const sg of [-1, 1]) {
       const vse = C.filter((w) => w.sg === sg).sort((a, b) => a.trasa.konec - b.trasa.konec);
@@ -1602,7 +1605,9 @@ export function postavZastupce(st1, G, prirazeni, predstih = 0) {
   for (const [j1, p] of prirazeni) {
     if (!p.houfnice) continue;
     const q = rady.find((r) => r.jm === p.houfnice.rada), sg = Math.sign(q.z), { kde, i: c } = p.houfnice, m = p.houfnice.m || 0;
-    const i = kde === "zadek" ? G.KRUH.krajni.predni + c : c, x = kde === "zadek" ? q.x1 - R * (1 + m) : q.x0 - i * R, z = q.z + sg * ULICKA_H;
+    // (slot: houfnice se zařadí vedle krajního vozu, s nímž vyjela – ke své mezeře v dalším položení pak dojede vně řady)
+    const i = kde === "zadek" ? G.KRUH.krajni.predni + c : c, z = q.z + sg * ULICKA_H;
+    const x = p.houfnice.slot !== undefined ? q.x0 - p.houfnice.slot * R : kde === "zadek" ? q.x1 - R * (1 + m) : q.x0 - i * R;
     const ku = j1.kusy, h = kopie(ku.houfnice, x, z, Math.PI);
     h.vzad = true;
     jednotky.push({ druh: "houfnice", rada: q.jm, kde, i, kusy: { houfnice: h, tym: kopie(ku.tym, x, z), vozka: kopie(ku.vozka, x, z) }, puvodni: j1 });

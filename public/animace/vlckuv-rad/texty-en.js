@@ -212,10 +212,12 @@ export default {
       "“If they march against you, feed them well from cannons; you'll be able to strike at them, but they won't at you.” From the hill our howitzers reach about 112 m, the enemy's from below only 86 m.",
     "Nepřítel se položil čelem asi 100 m pod naším čelem – jeho koule padají do stráně pod naše vozy, naše do jeho hradby.":
       "The enemy has set up its front about 100 m below ours – its balls fall into the slope below our wagons, ours into its wagon fort.",
-    "Nepřítel otevírá hradbu: lidé vytlačí zadek placu za roh, koně jdou zadkem placu k vozům, jedno zadní okřídlí odtlačí zpátky a vozy vyjíždějí mezerou v zadku – boky od zadku, čelo poslední.":
-      "The enemy opens its wagon fort: the people push the rear of the square back round the corner, the horses go out through the rear of the square to the wagons, one rear wing is pushed back and the wagons drive out through the gap in the rear – the sides from the rear, the front last.",
+    "Nepřítel otevírá hradbu: lidé vytlačí zadek placu za roh a rohové vozy zadku za roh – v obou zadních rozích vznikne mezera a každá strana vyjíždí svou, ve dvou řadách vedle sebe. Koně jdou zadkem placu k vozům; napřed vyjede zadek, pak boky od zadku, rohy, čelo placu a nakonec čelo.":
+      "The enemy opens its wagon fort: the people push the rear of the square back round the corner and the corner wagons of the rear round the corner – a gap opens in both rear corners and each side drives out through its own, in two rows side by side. The horses go out through the rear of the square to the wagons; the rear leaves first, then the sides from the rear, the corners, the front of the square and finally the front.",
     "„Pakli by byli vám silní, a chtěli okolo k vám, tehdy muožte hned odtáhnúti okolo toho vrchu“ – i naše hradba se otevírá a vozy se za ní řadí k odtahu.":
       "“If they are more numerous and want to go around you, you can withdraw around the hill right away” – our wagon fort opens too and the wagons line up behind it to move off.",
+    "Táhneme kolem vrchu jihem, nepřítel se ještě řadí – potáhne severem.":
+      "We march around the hill by the south, the enemy is still lining up – it will go by the north.",
     "Nepřítel táhne kolem vrchu severem, my jihem – stejným směrem, kolony se nepotkají.":
       "The enemy marches around the hill by the north, we by the south – in the same direction, so the columns never meet.",
     "„A též se opet položiti jako prvé okolo vrchu a krajné vozy na vrch“ – naše čelo je zase na vrcholu, zbytek na druhé, východní stráni.":

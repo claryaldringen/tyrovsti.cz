@@ -35,7 +35,8 @@ const HLAVA_NEPRITELE = 1000;                             // m – hlava nepří
 // a zbude chodba pro koně za lidmi u zadku hradby
 const VRCH_HRADBA = {
   ...VOZY_K_BOJI, vrch: true, zmDelitel: 1 / 0.55, stadoMin: 4, zastupu: 4, rohTlak: undefined, tlakRoh: -0.5, klidOd: 10, drzet: -4, rozCeka: 4.6,
-  kone: ({ W2, ZM, XZ, XRP }) => ({ SW: (W2 + ZM) / 2, XRW: XZ + 11.5, ZL: [5, ZM - 8], EA: [XRP + 4, ZM / 2] }),
+  // (ZL: koně podél boku placu dál než lidé branního vozu – ti stojí za ním až ve čtyřech řadách)
+  kone: ({ W2, ZM, XZ, XRP }) => ({ SW: (W2 + ZM) / 2, XRW: XZ + 11.5, ZL: [5, ZM - 9.5], EA: [XRP + 4, ZM / 2] }),
 };
 // houfnice: číslo vozu hned za mezerou (od středu čela, od začátku boku, od středu zadku) – 2 vpředu, 1 + 1 v bocích,
 // u nepřítele i 1 + 1 vzadu; brány placu v třetinách boků placu
@@ -161,8 +162,8 @@ class Palba {
 // 1. naši táhnou na vrch a zavřou se, čelo na vrcholu; nepřítel vyrazí, až stojí naše čelo, a zavře se pod nimi;
 //    palba po celou dobu jeho příchodu a ještě PO_ZAVRENI;
 // 2. nepřítel otevře hradbu (otevirani.js) a seřadí se za ní k odtahu na východ, my o PO_NEPRITELI později stejně na
-//    západ; obě sestavy vyrazí najednou (tR) – nepřítel kolem vrchu severem, my jihem, stejným směrem, takže se kolony
-//    nepotkají;
+//    západ; každá sestava vyrazí, jakmile je celá (my máme méně vozů, vyrazíme o chvíli dřív – „hned odtáhnúti“) –
+//    nepřítel kolem vrchu severem, my jihem, stejným směrem, takže se kolony nepotkají;
 // 3. my se zavřeme zrcadlově na východní stráni, čelo zase na vrcholu (Zavirani zástupců po cestě odtahu); nepřítel
 //    dojde na západě dole do dosahu a zastaví – jakmile jsou naše houfnice čela na místě, je pod palbou PALBA2.
 const PO_ZAVRENI = 120;                                   // s – palba ještě po zavření nepřítele
@@ -214,12 +215,12 @@ class VrchScena {
     };
     this.st2N = zast(oN, GN, mapaN2);
     this.st2E = zast(oE, GE, mapaE2);
-    // obě sestavy vyrazí najednou, až jsou celé
-    const tR = (this.tR = Math.max(oE.tSestava, oN.tSestava) + 5);
+    // každá sestava vyrazí, jakmile je celá (tRN naši, tRE nepřítel; tR – první z nich)
+    const tRN = (this.tRN = oN.tSestava + 5), tRE = (this.tRE = oE.tSestava + 5), tR = (this.tR = Math.min(tRN, tRE));
     this.N2 = new Zavirani(this.st2N, GN, mapaN2);
     // nepřítel: hlava zastaví asi 100 m pod naším čelem (vozy hlavy 8 m za tím, koně před nimi)
-    this.tah = new Tah(this.st2E, mapaE2, tR, mapaE2.xKonec - (HX + 400 - (HX - D_NEPRITELE - 8)));
-    this.tN2 = tR - this.N2.t2;                           // čas scény = čas N2 + tN2
+    this.tah = new Tah(this.st2E, mapaE2, tRE, mapaE2.xKonec - (HX + 400 - (HX - D_NEPRITELE - 8)));
+    this.tN2 = tRN - this.N2.t2;                          // čas scény = čas N2 + tN2
     // --- palba: zdroje (svět), střílí na lidi druhé strany (střelci na vozech ne)
     const zdroje = (Z, mapa, t0) => Z.zdroje.filter((z) => z.zdroj === "houfnice").map((z) => {
       const [X, Zs, smer] = mapa.svet(z.bod[0], z.bod[2], z.smer, z.bod[2]);
@@ -247,9 +248,10 @@ class VrchScena {
       { t: this.tE, popis: "Naše čelo stojí na vrcholu. Nepřítel vyráží a táhne zdola proti vrchu." },
       { t: this.tZpomalit, popis: "„Jest-li žeby proti vám táhli, poživete jich dobře z děl; vy budete moci k nim bíti, ale oni k vám nic.“ Naše houfnice z vrchu dostřelí asi 112 m, nepřátelské zdola jen 86 m." },
       { t: this.tZavrenE, popis: "Nepřítel se položil čelem asi 100 m pod naším čelem – jeho koule padají do stráně pod naše vozy, naše do jeho hradby." },
-      { t: T1, popis: "Nepřítel otevírá hradbu: lidé vytlačí zadek placu za roh, koně jdou zadkem placu k vozům, jedno zadní okřídlí odtlačí zpátky a vozy vyjíždějí mezerou v zadku – boky od zadku, čelo poslední." },
+      { t: T1, popis: "Nepřítel otevírá hradbu: lidé vytlačí zadek placu za roh a rohové vozy zadku za roh – v obou zadních rozích vznikne mezera a každá strana vyjíždí svou, ve dvou řadách vedle sebe. Koně jdou zadkem placu k vozům; napřed vyjede zadek, pak boky od zadku, rohy, čelo placu a nakonec čelo." },
       { t: oN.t0, popis: "„Pakli by byli vám silní, a chtěli okolo k vám, tehdy muožte hned odtáhnúti okolo toho vrchu“ – i naše hradba se otevírá a vozy se za ní řadí k odtahu." },
-      { t: tR, popis: "Nepřítel táhne kolem vrchu severem, my jihem – stejným směrem, kolony se nepotkají." },
+      ...(tRN < tRE - 20 ? [{ t: tRN, popis: "Táhneme kolem vrchu jihem, nepřítel se ještě řadí – potáhne severem." }] : []),
+      { t: Math.max(tR, tRE - 20), popis: "Nepřítel táhne kolem vrchu severem, my jihem – stejným směrem, kolony se nepotkají." },
       { t: this.tN2 + this.N2.konecBoku, popis: "„A též se opet položiti jako prvé okolo vrchu a krajné vozy na vrch“ – naše čelo je zase na vrcholu, zbytek na druhé, východní stráni." },
       { t: this.tPalba2, popis: "Nepřítel došel na západě dole do dosahu: „a vy k nim budete opět moci bíti, ale oni k vám nic. Tak vždy, kolikkrát by vám potřebí bylo.“" },
     ].sort((a, b) => a.t - b.t);
@@ -303,7 +305,7 @@ class VrchScena {
       const tau = t - q.t0, w = q.w;
       return { zaprazeny: tau < w.trasa.k[0].t, hotovy: w.houfnice ? tau > w.tU + 3 : tau > w.tFin + 0.05 };
     }
-    if (t < this.tR) return o.o.stav(o.u, t);
+    if (t < (o.o === this.oN ? this.tRN : this.tRE)) return o.o.stav(o.u, t);
     const w2 = this.ridi2.get(j);
     if (w2) {
       const tau = t - this.tN2;
@@ -323,7 +325,7 @@ class VrchScena {
   nastav(t) {
     // naši: zavírání, otevírání, odtah a druhé položení (zástupci → skutečné kusy)
     if (t < this.N.delka) this.N.krok(t);
-    else if (t < this.tR) this.oN.krok(t, this.pos);
+    else if (t < this.tRN) this.oN.krok(t, this.pos);
     else {
       this.N2.krok(Math.min(t - this.tN2, this.N2.delka));
       for (const [c, k] of this.st2N.puvod) {
@@ -334,7 +336,7 @@ class VrchScena {
     }
     // nepřítel: zavírání (vyrazí v tE), otevírání, tah
     if (t - this.tE < this.E.delka) this.E.krok(Math.max(0, t - this.tE));
-    else if (t < this.tR) this.oE.krok(t, this.pos);
+    else if (t < this.tRE) this.oE.krok(t, this.pos);
     else this.tah.krok(t, this.pos);
     this.palba.update(t, this.vystrely);
     let p = this.kroky[0].popis;
@@ -352,8 +354,9 @@ export const VRCH = {
   pocet: "vrch",
   kopec: KOPEC,
   krajinaX: HX,                                           // krajina stojí (díl s kopcem má vlastní síť)
-  // profil návrší zboku (od jihu): naše hradba na vrcholu a za ním po stráni, nepřítel přitáhne z východu pod ni
-  kameraCelku: (st) => ({ cil: [st.vrch.x + 20, 26, 0], kde: [st.vrch.x + 20, 55, -520] }),
+  // Martin 2026-12-17: celek z výšky zpoza našich vozů ze západu přes vrch na východ – na začátku jsou vidět vozy obou
+  // vojsk (naši táhnou na vrch, nepřítel asi kilometr za ním), později obě položené hradby
+  kameraCelku: (st) => ({ cil: [st.vrch.x + 350, 0, 0], kde: [st.vrch.x - 700, 380, -300] }),
   nazev: "Položení u vrchu",
   titulek: "„Krajné vozy nahoře na vrchu a vojsko při strani doluov“ – 200 vozů na vrchu proti 250 zdola, a když chtějí okolo, přeložit se kolem vrchu",
   citat: "Jest-li že kde budete proti sobě lidí míti a vojska proti sobě lehnú, takto je buohdá sklamáte: hleďte vždy zištného místa, položiti se při vrchu nebo při stráni nevysoké, aby se mohl při tom vrchu položiti, aby krajné vozy nahoře na vrchu byly a vojsko při strani doluov. Jest-li žeby proti vám táhli, poživete jich dobře z děl; vy budete moci k nim bíti, ale oni k vám nic; a v rovné dolině rovně též. Pakli by byli vám silní, a chtěli okolo k vám, tehdy muožte hned odtáhnúti okolo toho vrchu a též se opet položiti jako prvé okolo vrchu a krajné vozy na vrch; a vy k nim budete opět moci bíti, ale oni k vám nic. Tak vždy, kolikkrát by vám potřebí bylo. … Než vždy hleďte toho, aby na vrchu byl jeden řad vozuov, a to kolikkrát by toho potřebí bylo, a jiní za vrchem.",
