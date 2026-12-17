@@ -1,0 +1,20 @@
+{
+ "klus": {
+  "akce": "horse.trot",
+  "snimku": 20,
+  "perioda": 0.833333,
+  "krok": 1.8753
+ },
+ "cval": {
+  "akce": "horse.canter",
+  "snimku": 17,
+  "perioda": 0.708333,
+  "krok": 2.4903
+ },
+ "trysk": {
+  "akce": "horse.gallop",
+  "snimku": 10,
+  "perioda": 0.416667,
+  "krok": 2.0026
+ }
+}

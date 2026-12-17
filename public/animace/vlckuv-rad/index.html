@@ -137,9 +137,9 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { Krajina, PROSTREDI_0AD as P0, vyska, ZVLNENI } from "./krajina.js?v=3";
-import { Dav, MODELY } from "../vlckuv-heerzug/dav.js?v=4";
+import { Dav, MODELY } from "../vlckuv-heerzug/dav.js?v=5";
 import { SIKY, VYCHOZI, VSE, PRED_SPICI, sikPro, postavVojsko, popiskySiku, obarviKorouhve, Pochod, NEPREBARVOVAT, RYCHLOST } from "./rad.js?v=26";
-import { SITUACE, situacePro, titulekSceny } from "./situace.js?v=78";
+import { SITUACE, situacePro, titulekSceny } from "./situace.js?v=79";
 import { VYCHOZI_JAZYK, JAZYKY, jazykZ, preklad, textySceny } from "./texty.js?v=1";
 import { Kour } from "./kour.js?v=1";
 import { Korouhve } from "./korouhve.js?v=5";
@@ -274,6 +274,34 @@ function nacti(soubor) {
 }
 const json = async (cesta) => { try { return await (await fetch(cesta)).json(); } catch { return null; } };
 const meta = (soubor) => json(`${MODELY}${soubor}.json`);
+// chody (Martin 2026-12-17: „A útočící koně ať cválají“): klus, cval a trysk jako klipy jen s kostrou koně
+// (web_chody_kone.py), délky kroku v kun_jezdecky_chody.json – pro jezdecké koně a jezdce na nich (jezdec sedí na kosti
+// hřbetu koně). Chod kusu volí Dav podle rychlosti (scéna ho může vynutit: k.chod = "krok" | "klus" | "cval" | "trysk").
+const KONE_S_CHODY = /^kun_jezdecky(_decka)?$/;    // vzpínající se kůň (Z1) jen v kroku
+const HRBET = "DEF-spine.004";                     // kost hřbetu koně, na které jezdec sedí (jezdec.py)
+let chodyKone = null;
+function nactiChody() {
+  chodyKone ??= (async () => {
+    const m = await meta("kun_jezdecky_chody"), ch = {};
+    if (!m) return null;
+    await Promise.all(["klus", "cval", "trysk"].map(async (jm) => {
+      const g = m[jm] ? await nacti(`kun_jezdecky_${jm}`) : null;
+      if (g?.animations.length) ch[jm] = { klip: g.animations[0], perioda: m[jm].perioda, krok: m[jm].krok };
+    }));
+    return Object.keys(ch).length ? ch : null;
+  })();
+  return chodyKone;
+}
+// doplní cfg jezdeckého koně nebo jezdce o chody (jezdec: kůň z popisu jezdce .json)
+async function pridejChody(t, cfg) {
+  const kun = t.startsWith("kun_") ? null : (jezdci?.[t] || (await meta(t)))?.kun;
+  if (!KONE_S_CHODY.test(kun || t)) return cfg;
+  const [chody, g] = await Promise.all([nactiChody(), kun ? nacti(kun) : null]);
+  if (!chody || (kun && !g?.animations.length)) return cfg;
+  cfg.chody = chody;
+  if (kun) cfg.nasedl = { gltf: g, kost: HRBET };
+  return cfg;
+}
 const krajina = new Krajina(scene, nacti);
 krajina.nastavSlunce(SMER_SLUNCE);
 
@@ -307,6 +335,7 @@ async function pripravit() {
     for (const o of m.oteze || []) { pridejKotvu(o.a_soubor === "kun" ? m.kun : typ, o.a); pridejKotvu(o.b_soubor === "kun" ? m.kun : typ, o.b); }
   }
   const typy = [...new Set([...Object.keys(jezdci), ...Object.values(jezdci).map((m) => m.kun)])];
+  nactiChody();                                      // klipy chodů se načítají souběžně s modely
   let hotovo = 0;
   const celkem = typy.length * 2;
   const gltfy = await Promise.all(typy.map(async (t) => {
@@ -321,7 +350,7 @@ async function pripravit() {
       ? { perioda: CYKLUS_KONE, krok: KROK_KONE, srst: "kun" }
       : { perioda: CYKLUS_KONE, krok: KROK_KONE, prebarvit: !NEPREBARVOVAT.test(t) };
     cfg.kotvy = [...(kotvy.get(t) || [])];
-    await dav.pripravTyp(t, g, cfg);
+    await dav.pripravTyp(t, g, await pridejChody(t, cfg));
     postup(tr("Připravuji {0}… {1} / {2}", t.replace(/_/g, " "), i + 1, typy.length), (typy.length + i + 1) / celkem);
     await dalsiSnimek();
   }
@@ -382,6 +411,7 @@ async function pripravitTypy(st) {
     else if (t.startsWith("kun_")) cfg = { perioda: CYKLUS_KONE, krok: KROK_KONE, srst: "kun" };
     else cfg = { perioda: CYKLUS_KONE, krok: KROK_KONE, prebarvit: !NEPREBARVOVAT.test(t) };
     cfg.kotvy = [...(kotvy.get(t) || [])];
+    if (t.startsWith("kun_") || t.startsWith("jezdec_")) await pridejChody(t, cfg);
     await dav.pripravTyp(t, g, cfg);
     postup(tr("Připravuji {0}… {1} / {2}", t.replace(/_/g, " "), i + 1, typy.length), (typy.length + i + 1) / celkem);
     await dalsiSnimek();
@@ -639,6 +669,7 @@ let fpsCas = 0, fpsSnimku = 0, casDavu = 0;
 function snimek() {
   const dt = Math.min(clock.getDelta(), 0.1);
   if (pochod) {
+    let dtScena = 0;                               // krok času scény (Dav z něj počítá rychlost kusů pro chody)
     if (!pauza) {
       const u0 = pochod.ujeto;
       let dtr = dt * rychlost;
@@ -651,6 +682,7 @@ function snimek() {
         if (rychlost !== 1) { rychlost = 1; ukazPrehravani(); }
       }
       pochod.update(dtr);
+      dtScena = dtr;
       if (!pochod.vlastni) for (const k of stavba.naTerenu) k.py = vyska(k.px, k.pz);
       const dx = pochod.ujeto - u0;
       if (pochod.vystrely?.length) {                 // výstřely pěších: obláček u ústí hlavně
@@ -674,7 +706,7 @@ function snimek() {
       controls.target.x += dx;
     }
     const t0 = performance.now();
-    dav.update(camera);
+    dav.update(camera, dtScena);
     casDavu = 0.95 * casDavu + 0.05 * (performance.now() - t0);
   }
   krajina.update(controls.target, sik?.krajinaX);   // situace s pevnou krajinou (okraj terénu stojí)

@@ -5,6 +5,13 @@
 // a přehrává ji vertex shader podle fáze kusu – bez koster a mixerů na CPU. Jednodušší úrovně detailu počítá
 // meshoptimizer (jen nový index, vrcholy i váhy kostí zůstávají), takže jedna textura kostí slouží všem úrovním.
 // Srst koní a barvy oděvů jsou atributy instance (jako konskyMaterial a prebarvenyMaterial v /heerzug).
+//
+// Chody (Martin 2026-12-17: „A útočící koně ať cválají“): jezdecký kůň a jezdec mají v textuře za smyčkou kroku
+// i smyčky klusu, cvalu a trysku (klipy jen s kostrou koně z web_chody_kone.py; jezdec sedí tuhý na kosti hřbetu,
+// jeho smyčky se odvodí z pohybu té kosti). Chod kusu se volí podle rychlosti (posun za snímek v čase scény,
+// vyhlazený, s hysterezí), nebo ho scéna vynutí vlastností kusu `k.chod = "krok" | "klus" | "cval" | "trysk"`
+// (jezdci i koni zvlášť).
+// Fáze každého chodu = ujetá dráha / délka kroku chodu; při změně chodu se oba chody krátce prolnou.
 import * as THREE from "three";
 import { MeshoptSimplifier } from "https://cdn.jsdelivr.net/npm/meshoptimizer@0.22.0/meshopt_simplifier.module.js";
 import { SRSTI } from "/animace/heerzug/heerzug.js?v=2";
@@ -19,6 +26,17 @@ const LOD1 = [0.3, 0.02];                            // podíl, chyba (meshoptim
 const LOD_SHLUK = [0.06, 0.015];                     // podíl pro úrovně 2 a 3
 const D_OTEZE = 70;                                  // m – otěže jen zblízka (tenké řemeny v dálce nejsou vidět)
 const MAX_OTEZI = 480;                               // řemenů v jedné dávce (vůz 4 + zápřah 12–16, jezdec 4)
+// chody: 0 krok (klip modelu), 1 klus, 2 cval, 3 trysk. Klus od 2,5 m/s, cval od 4,6 m/s, trysk od 6,3 m/s; zpět
+// až pod 2, 4,2 a 5,8 m/s (hystereze). Scény: klus 4 m/s zůstane klusem, objíždění 5 m/s a koněberci 6 m/s cválají,
+// útok „tryskem“ 6,5 m/s, odtah 7 m/s a honba 8–9 m/s je trysk. Cval (horse.canter) má kopyta v opoře čistá,
+// trysk (horse.gallop, 10 snímků) je natažený, ale kopyta v něm trochu kloužou – proto až pro nejrychlejší jízdu.
+export const CHODY = ["krok", "klus", "cval", "trysk"];
+const CHOD_NAHORU = [2.5, 4.6, 6.3];                 // m/s: krok → klus, klus → cval, cval → trysk
+const CHOD_DOLU = [2.0, 4.2, 5.8];                   // m/s: klus → krok, cval → klus, trysk → cval
+const V_TAU = 0.15;                                  // s – vyhlazení rychlosti (čas scény)
+const V_MAX = 25;                                    // m/s – rychlejší posun je skok (restart scény), ne jízda
+const PRECHOD = 0.25;                                // s – prolnutí dvou chodů při změně (čas scény)
+const MIN_RADKU_CHODU = 20;                          // řádků textury na smyčku dalšího chodu (aspoň)
 
 // --- smyčka klipu (jako /heerzug): posun na nulu, délka = perioda, závěrečný klíč rovný prvnímu ----------------
 const upraveneKlipy = new WeakSet();
@@ -141,7 +159,12 @@ function texturyDreva() {
 
 // --- shadery ---------------------------------------------------------------------------------------------------
 const VS_DEKLARACE = /* glsl */ `
+#ifdef DAV_CHODY
+attribute vec3 aFaze;                  // chod + fáze (0–1), předchozí chod + fáze, váha předchozího (prolnutí)
+uniform vec2 uChody[4];                // první řádek a počet řádků smyčky chodu v textuře kostí
+#else
 attribute float aFaze;
+#endif
 #ifdef DAV_LOCAL
 uniform mat4 uLocal; uniform mat3 uLocalN;
 #endif
@@ -156,14 +179,7 @@ mat4 davKost(int b, int f) {
   return mat4(texelFetch(uKosti, ivec2(x, f), 0), texelFetch(uKosti, ivec2(x + 1, f), 0),
               texelFetch(uKosti, ivec2(x + 2, f), 0), texelFetch(uKosti, ivec2(x + 3, f), 0));
 }
-mat4 davSkin() {                       // vážený součet matic kostí, lineárně mezi dvěma snímky smyčky
-  int f0, f1; float w;
-  if (aFaze < -0.5) { f0 = int(uSnimku + 0.5); f1 = f0; w = 0.0; }   // klidový snímek za smyčkou (kus stojí)
-  else {
-    float fz = fract(aFaze) * uSnimku, f0f = floor(fz);
-    w = fz - f0f; f0 = int(f0f); f1 = f0 + 1;
-    if (f1 >= int(uSnimku + 0.5)) f1 = 0;
-  }
+mat4 davSkinRadky(int f0, int f1, float w) {   // vážený součet matic kostí, lineárně mezi dvěma řádky
   mat4 S = mat4(0.0);
   for (int k = 0; k < 4; k++) {
     float wk = skinWeight[k];
@@ -171,6 +187,32 @@ mat4 davSkin() {                       // vážený součet matic kostí, lineá
   }
   return S;
 }
+#ifdef DAV_CHODY
+mat4 davSkinChod(float x) {            // x = chod + fáze; smyčka chodu od řádku uChody[chod].x, uChody[chod].y řádků
+  float g = floor(x);
+  vec2 ch = uChody[int(g + 0.5)];
+  float fz = (x - g) * ch.y, f0f = floor(fz);
+  int f0 = int(ch.x + f0f + 0.5);
+  int f1 = f0f + 1.5 > ch.y ? int(ch.x + 0.5) : f0 + 1;
+  return davSkinRadky(f0, f1, fz - f0f);
+}
+mat4 davSkin() {
+  mat4 S = davSkinChod(aFaze.x);
+  if (aFaze.z > 0.0) S = (1.0 - aFaze.z) * S + aFaze.z * davSkinChod(aFaze.y);   // prolnutí s předchozím chodem
+  return S;
+}
+#else
+mat4 davSkin() {                       // lineárně mezi dvěma snímky smyčky
+  int f0, f1; float w;
+  if (aFaze < -0.5) { f0 = int(uSnimku + 0.5); f1 = f0; w = 0.0; }   // klidový snímek za smyčkou (kus stojí)
+  else {
+    float fz = fract(aFaze) * uSnimku, f0f = floor(fz);
+    w = fz - f0f; f0 = int(f0f); f1 = f0 + 1;
+    if (f1 >= int(uSnimku + 0.5)) f1 = 0;
+  }
+  return davSkinRadky(f0, f1, w);
+}
+#endif
 #endif
 `;
 const FS_SRST = /* glsl */ `
@@ -190,12 +232,14 @@ else if (vColor.a > 0.37 && vColor.a <= 0.62) { if (vB2.a > 0.5) diffuseColor.rg
 const uniformyDilu = (kosti, local) => {
   const u = {};
   if (kosti) Object.assign(u, { uKosti: { value: kosti.tex }, uSnimku: { value: kosti.n } });
+  if (kosti?.chody) u.uChody = { value: kosti.chody };
   if (local) Object.assign(u, { uLocal: { value: local }, uLocalN: { value: new THREE.Matrix3().getNormalMatrix(local) } });
   return u;
 };
 function upravitMaterial(mat, varianta, kosti, local, prumer) {
   mat.defines = { ...(mat.defines || {}) };
   if (kosti) mat.defines.DAV_KOSTI = "";
+  if (kosti?.chody) mat.defines.DAV_CHODY = "";
   if (local) mat.defines.DAV_LOCAL = "";
   if (varianta === "srst" || varianta === "latka") mat.defines.DAV_BARVY = "";
   const u = uniformyDilu(kosti, local);
@@ -233,13 +277,14 @@ varying vec4 vB1; varying vec4 vB2;
 ${varianta === "latka" ? "uniform vec3 uPrumKabat; uniform vec3 uPrumNohavice;" : ""}`)
       .replace("#include <color_fragment>", `#include <color_fragment>\n${fs}\ndiffuseColor.a = opacity;`);
   };
-  mat.customProgramCacheKey = () => `dav_${varianta}_${kosti ? 1 : 0}_${local ? 1 : 0}_${mat.map ? 1 : 0}`;
+  mat.customProgramCacheKey = () => `dav_${varianta}_${kosti ? (kosti.chody ? 2 : 1) : 0}_${local ? 1 : 0}_${mat.map ? 1 : 0}`;
   return mat;
 }
 function materialStinu(kosti, local) {
   const m = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking });
   m.defines = {};
   if (kosti) m.defines.DAV_KOSTI = "";
+  if (kosti?.chody) m.defines.DAV_CHODY = "";
   if (local) m.defines.DAV_LOCAL = "";
   const u = uniformyDilu(kosti, local);
   m.onBeforeCompile = (sh) => {
@@ -254,7 +299,7 @@ transformed = (davSkin() * vec4(transformed, 1.0)).xyz;
 transformed = (uLocal * vec4(transformed, 1.0)).xyz;
 #endif`);
   };
-  m.customProgramCacheKey = () => `davstin_${kosti ? 1 : 0}_${local ? 1 : 0}`;
+  m.customProgramCacheKey = () => `davstin_${kosti ? (kosti.chody ? 2 : 1) : 0}_${local ? 1 : 0}`;
   return m;
 }
 
@@ -265,6 +310,52 @@ const _frustum = new THREE.Frustum(), _koule = new THREE.Sphere();
 const _e = new THREE.Euler(), _q = new THREE.Quaternion(), _s3 = new THREE.Vector3();
 const stejne = (a, b) => a.length === b.length && a.every((x, i) => Math.abs(x - b[i]) < 1e-5);
 const PRAVA_NOHA = /^(pelvis|upperleg\d*|lowerleg\d*|foot|toe[\d-]*)\.R$/;   // kosti pravé nohy pěšáka (web_pesak.py)
+
+// klip chodu na kořeni jiného souboru (kůň z kun_jezdecky*.glb): jen stopy uzlů, které tam jsou (jinak hlásí chybu)
+function klipPro(root, klip) {
+  const tracks = klip.tracks.filter((tr) => root.getObjectByName(THREE.PropertyBinding.parseTrackName(tr.name).nodeName));
+  return new THREE.AnimationClip(klip.name, klip.duration, tracks);
+}
+const stavUzlu = (root) => { const a = []; root.traverse((o) => a.push([o, o.position.clone(), o.quaternion.clone(), o.scale.clone()])); return a; };
+const obnovUzly = (a) => { for (const [o, p, q, s] of a) { o.position.copy(p); o.quaternion.copy(q); o.scale.copy(s); } };
+// světové matice kosti `kost` koně (gltf) po n snímcích smyčky klipu – kost hřbetu, na které sedí jezdec
+const _drahyKosti = new WeakMap();
+function drahaKosti(gltf, klip, perioda, n, kost) {
+  let c = _drahyKosti.get(klip);
+  if (!c) _drahyKosti.set(klip, (c = new Map()));
+  const kl = `${n}|${perioda}|${kost}|${gltf.scene.uuid}`;
+  if (c.has(kl)) return c.get(kl);
+  const root = gltf.scene, puvodni = stavUzlu(root);
+  root.position.set(0, 0, 0); root.rotation.set(0, 0, 0); root.scale.set(1, 1, 1);
+  const b = root.getObjectByName(THREE.PropertyBinding.sanitizeNodeName(kost));
+  const mixer = new THREE.AnimationMixer(root);
+  mixer.clipAction(klipPro(root, klip)).play();
+  const out = [];
+  for (let f = 0; f < n; f++) {
+    mixer.setTime((f / n) * perioda);
+    root.updateMatrixWorld(true);
+    out.push(b ? b.matrixWorld.clone() : null);
+  }
+  mixer.stopAllAction(); mixer.uncacheRoot(root);
+  obnovUzly(puvodni);
+  root.updateMatrixWorld(true);
+  const vysl = b ? out : null;
+  c.set(kl, vysl);
+  return vysl;
+}
+
+// fáze kusu k v chodu ch (0–1; těsně pod 1, aby chod + fáze ve float32 nepřetekl do dalšího chodu)
+function fazeChodu(ch, k) {
+  const x = k.ujeto / ch.krok + k.faze0;
+  return Math.min(x - Math.floor(x), 0.9999);
+}
+// poloha kotvy (souřadnice typu) v chodu + fázi x
+const _K = new THREE.Vector3();
+function kotvaChodu(t, d, x, out) {
+  const g = Math.floor(x), ch = t.chody[g], fz = (x - g) * ch.n, f0 = Math.floor(fz), w = fz - f0;
+  const r0 = (ch.od + f0) * 3, r1 = (ch.od + ((f0 + 1) % ch.n)) * 3;
+  return out.set(d[r0] * (1 - w) + d[r1] * w, d[r0 + 1] * (1 - w) + d[r1 + 1] * w, d[r0 + 2] * (1 - w) + d[r1 + 2] * w);
+}
 
 function textura(data, sirka, vyska) {
   const t = new THREE.DataTexture(data, sirka, vyska, THREE.RGBAFormat, THREE.FloatType);
@@ -288,10 +379,13 @@ export class Dav {
     this.kreslenych = 0;
     this.jednotky = [];
     this.oteze = new OtezeDavka(scene, MAX_OTEZI);
+    this.cas = 0;                                    // čas scény (s) – rychlost kusů pro chody
   }
 
   // cfg: { perioda (s smyčky), krok (m za cyklus), prebarvit, srst: "kun" | "tym" | null, kola: {uzel: r}, kotvy: [jména],
-  // klid (pěšák z web_pesak.py: zapéct i klidový postoj – kus s k.stoji pak stojí, ne zastavený v kroku) }
+  // klid (pěšák z web_pesak.py: zapéct i klidový postoj – kus s k.stoji pak stojí, ne zastavený v kroku),
+  // chody: { klus, cval, trysk: { klip, perioda, krok } } (jezdecký kůň – klipy kostry koně; jezdec s nasedl),
+  // nasedl: { gltf (kůň jezdce), kost } – jezdec sedí tuhý na kosti koně, smyčky jeho chodů se odvodí z pohybu kosti }
   async pripravTyp(klic, gltf, cfg = {}) {
     await MeshoptSimplifier.ready;
     const root = gltf.scene;
@@ -308,6 +402,24 @@ export class Dav {
     // noha je ve vzduchu. Klidový postoj = horní polovina a levá noha z 1/4, pravá noha z 3/4 – nohy u sebe, obě na
     // zemi. Uloží se jako snímek n za smyčkou (řádek textury navíc); kreslí ho kus s k.stoji (aFaze = −1).
     const klid = !!(klip && cfg.klid), nr = n + (klid ? 1 : 0);
+    // jezdec: tělo (uzel pod kořenem, který klip kroku posouvá) = kost hřbetu koně × stálý posun z prvního snímku kroku
+    const telo = klip && cfg.chody && cfg.nasedl ? root.children.find((o) => klip.tracks.some((tr) => tr.name.startsWith(o.name + "."))) : null;
+    const hrbetKroku = telo ? drahaKosti(cfg.nasedl.gltf, smycka(cfg.nasedl.gltf.animations[0], cfg.perioda), cfg.perioda, n, cfg.nasedl.kost) : null;
+    // chody (klus, cval, trysk): smyčky za krokem (a klidovým snímkem), každá s vlastním počtem řádků; jezdec jen
+    // když ví, na které kosti koně sedí
+    const chodyTypu = [{ od: 0, n, krok: cfg.krok || 1 }];
+    let radky = nr;
+    if (klip && cfg.chody && (!cfg.nasedl || hrbetKroku)) {
+      for (const jm of CHODY.slice(1)) {
+        const ch = cfg.chody[jm];
+        if (!ch?.klip) { chodyTypu.push(null); continue; }
+        const ng = Math.max(MIN_RADKU_CHODU, Math.round(ch.perioda * FPS));
+        chodyTypu.push({ od: radky, n: ng, krok: ch.krok, perioda: ch.perioda, klip: smycka(ch.klip, ch.perioda) });
+        radky += ng;
+      }
+    }
+    const sChody = radky > nr;
+    const vychozi = sChody ? stavUzlu(root) : null;   // uzly před animací (chod koně začíná z klidové pózy souboru)
     const mixer = klip ? new THREE.AnimationMixer(root) : null;
     if (mixer) mixer.clipAction(klip).play();
     const kostry = new Map();                        // klíč kostry → {data, nb, meshe}
@@ -316,16 +428,16 @@ export class Dav {
     for (const m of meshe) {
       if (!m.isSkinnedMesh) continue;
       const kk = klicKostry(m);
-      if (!kostry.has(kk)) kostry.set(kk, { nb: m.skeleton.bones.length, data: new Float32Array(m.skeleton.bones.length * 16 * nr), m });
+      if (!kostry.has(kk)) kostry.set(kk, { nb: m.skeleton.bones.length, data: new Float32Array(m.skeleton.bones.length * 16 * radky), m });
       kostraMeshe.set(m, kostry.get(kk));
     }
     const pevne = new Map();                         // síť bez kostry → matice po snímcích
-    for (const m of meshe) if (!m.isSkinnedMesh) pevne.set(m, new Float32Array(16 * nr));
+    for (const m of meshe) if (!m.isSkinnedMesh) pevne.set(m, new Float32Array(16 * radky));
     const kotvy = (cfg.kotvy || []).map((jm) => [jm, root.getObjectByName(jm)]).filter(([, o]) => o);
-    const kotvyData = new Map(kotvy.map(([jm]) => [jm, new Float32Array(3 * n)]));
-    // matice kostí v čase cas do řádku f (jenNoha: jen kosti pravé nohy – klidový snímek)
+    const kotvyData = new Map(kotvy.map(([jm]) => [jm, new Float32Array(3 * radky)]));
+    // matice kostí v čase cas do řádku f (jenNoha: jen kosti pravé nohy – klidový snímek; cas null: póza už nastavená)
     const zapec = (cas, f, jenNoha = false) => {
-      if (mixer) mixer.setTime(cas);
+      if (mixer && cas !== null) mixer.setTime(cas);
       root.updateMatrixWorld(true);
       for (const K of kostry.values()) {
         const m = K.m, sk = m.skeleton;
@@ -339,15 +451,47 @@ export class Dav {
       if (jenNoha) return;
       for (const [m, a] of pevne) m.matrixWorld.toArray(a, f * 16);
     };
+    const zapecKotvy = (f) => { for (const [jm, o] of kotvy) o.getWorldPosition(_v).toArray(kotvyData.get(jm), f * 3); };
+    let posun = null;
     for (let f = 0; f < n; f++) {
       zapec((f / n) * cfg.perioda, f);
-      for (const [jm, o] of kotvy) o.getWorldPosition(_v).toArray(kotvyData.get(jm), f * 3);
+      zapecKotvy(f);
+      if (f === 0 && sChody && hrbetKroku) posun = hrbetKroku[0].clone().invert().multiply(telo.matrixWorld);
     }
     if (klid) { zapec(0.25 * cfg.perioda, n); zapec(0.75 * cfg.perioda, n, true); }
     if (mixer) { mixer.stopAllAction(); mixer.uncacheRoot(root); }
-    for (const K of kostry.values()) K.tex = textura(K.data, K.nb * 4, nr);
+    if (sChody) {
+      const poKroku = stavUzlu(root);
+      for (const ch of chodyTypu.slice(1)) {
+        if (!ch) continue;
+        if (posun) {                               // jezdec jede s koněm: tělo na kosti hřbetu v chodu koně
+          const hrbet = drahaKosti(cfg.nasedl.gltf, ch.klip, ch.perioda, ch.n, cfg.nasedl.kost);
+          for (let f = 0; f < ch.n; f++) {
+            _m.multiplyMatrices(hrbet[f], posun).decompose(telo.position, telo.quaternion, telo.scale);
+            zapec(null, ch.od + f);
+            zapecKotvy(ch.od + f);
+          }
+        } else {                                   // kůň: klip chodu na kostře z klidové pózy
+          obnovUzly(vychozi);
+          const m2 = new THREE.AnimationMixer(root);
+          m2.clipAction(klipPro(root, ch.klip)).play();
+          for (let f = 0; f < ch.n; f++) {
+            m2.setTime((f / ch.n) * ch.perioda);
+            zapec(null, ch.od + f);
+            zapecKotvy(ch.od + f);
+          }
+          m2.stopAllAction(); m2.uncacheRoot(root);
+        }
+      }
+      obnovUzly(poKroku);                          // dál (úrovně detailu, pevné díly) jako bez chodů
+      root.updateMatrixWorld(true);
+    }
+    for (const K of kostry.values()) K.tex = textura(K.data, K.nb * 4, radky);
+    // uniform uChody: (první řádek, řádků) pro krok, klus, cval a trysk; chybějící chod = krok (nevybere se)
+    const uChody = sChody ? chodyTypu.map((ch) => new THREE.Vector2((ch || chodyTypu[0]).od, (ch || chodyTypu[0]).n)) : null;
 
-    const typ = { klic, cfg, n, klid, krok: cfg.krok || 1, casti: [], kusy: [], kotvy: kotvyData, stred: new THREE.Vector3(), polomer: 1 };
+    const typ = { klic, cfg, n, klid, krok: cfg.krok || 1, chody: sChody ? chodyTypu : null, casti: [], kusy: [], kotvy: kotvyData,
+      stred: new THREE.Vector3(), polomer: 1 };
     const obal = new THREE.Box3();
     for (const m of meshe) {
       const g0 = m.geometry;
@@ -357,13 +501,13 @@ export class Dav {
       let kosti = null, local = null, kolo = null;
       if (m.isSkinnedMesh) {
         const K = kostraMeshe.get(m);
-        kosti = { tex: K.tex, n };
+        kosti = { tex: K.tex, n, chody: uChody };
       } else {
         const a = pevne.get(m);
         let pohybliva = false;
-        for (let f = 1; f < nr && !pohybliva; f++) pohybliva = !stejne(a.subarray(0, 16), a.subarray(f * 16, f * 16 + 16));
+        for (let f = 1; f < radky && !pohybliva; f++) pohybliva = !stejne(a.subarray(0, 16), a.subarray(f * 16, f * 16 + 16));
         if (pohybliva) {                             // tuhý díl na animovaném uzlu → jedna „kost“
-          kosti = { tex: textura(a, 4, nr), n };
+          kosti = { tex: textura(a, 4, radky), n, chody: uChody };
           const nv = g0.attributes.position.count;
           g.setAttribute("skinIndex", new THREE.BufferAttribute(new Uint8Array(nv * 4), 4));
           const w = new Float32Array(nv * 4);
@@ -461,7 +605,7 @@ export class Dav {
       if (!kap) continue;
       const klice = [...new Set(t.casti.map((c) => c.barvaKlic).filter(Boolean))];
       t.sdilene = [0, 1, 2, 3].map(() => ({
-        matice: atribut(kap, 16), faze: atribut(kap, 1),
+        matice: atribut(kap, 16), faze: atribut(kap, t.chody ? 3 : 1),
         barvy: Object.fromEntries(klice.map((kl) => [kl, { b1: atribut(kap, 4), b2: atribut(kap, 4) }])),
       }));
       // barvy kusů předem: klíč → [b1 rgba, b2 rgba] na kus
@@ -507,8 +651,45 @@ export class Dav {
     this.jednotky = vojsko.jednotky.filter((j) => j.popisOtezi?.length);
   }
 
-  // každý snímek: ořez pohledem, úroveň detailu podle vzdálenosti, matice a fáze kusů do dávek
-  update(camera) {
+  // chod kusu: podle rychlosti (posun od minulého výpočtu v čase scény, vyhlazený) s hysterezí, nebo vynucený k.chod.
+  // Počítá se jen pro kreslené kusy – schovaný nebo mimo záběr dostane po návratu průměrnou rychlost za tu dobu.
+  // Výsledek pro shader: k._chA = chod + fáze, k._chB = předchozí chod + fáze, k._chW = váha předchozího (prolnutí)
+  chodKusu(t, k, dt, alfa) {
+    const cas = this.cas;
+    if (k._chU === undefined) { k._chU = k.ujeto; k._chC = cas; k._chV = -1; k._ch = 0; k._chP = 0; k._chT = -1e9; }
+    const dtk = cas - k._chC;
+    if (dtk > 1e-4) {
+      const v = Math.abs(k.ujeto - k._chU) / dtk;
+      k._chU = k.ujeto; k._chC = cas;
+      if (v > V_MAX) k._chV = -1;                    // skok (restart scény, přesazení) – rychlost zatím neznámá
+      else if (k._chV < 0) k._chV = v;
+      else k._chV += (v - k._chV) * (Math.abs(dtk - dt) < 1e-6 ? alfa : 1 - Math.exp(-dtk / V_TAU));
+    }
+    let g = k._ch;
+    const vynuceny = k.chod ? CHODY.indexOf(k.chod) : -1;
+    if (vynuceny >= 0) g = vynuceny;
+    else if (k._chV >= 0) {
+      const v = k._chV;
+      while (g < CHOD_NAHORU.length && v > CHOD_NAHORU[g]) g++;
+      while (g > 0 && v < CHOD_DOLU[g - 1]) g--;
+    }
+    while (g > 0 && !t.chody[g]) g--;
+    if (g !== k._ch) { k._chP = k._ch; k._ch = g; k._chT = this.cas; }
+    const w = k._chP !== g ? 1 - (this.cas - k._chT) / PRECHOD : 0;
+    k._chA = g + fazeChodu(t.chody[g], k);
+    if (w > 0) { k._chB = k._chP + fazeChodu(t.chody[k._chP], k); k._chW = w; } else { k._chB = 0; k._chW = 0; }
+  }
+
+  // každý snímek: ořez pohledem, úroveň detailu podle vzdálenosti, matice a fáze kusů do dávek. dt = krok času scény
+  // (s; 0 při pauze) – z něj rychlost kusů pro chody; bez něj (natáčení videa) skutečný čas mezi snímky
+  update(camera, dt) {
+    if (dt === undefined) {
+      const ted = performance.now() / 1000;
+      dt = this._ted === undefined ? 0 : Math.min(ted - this._ted, 0.1);
+      this._ted = ted;
+    }
+    this.cas += dt;
+    const alfa = 1 - Math.exp(-dt / V_TAU);          // vyhlazení rychlosti za tento snímek
     camera.updateMatrixWorld();
     _projekce.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
     _frustum.setFromProjectionMatrix(_projekce);
@@ -520,7 +701,7 @@ export class Dav {
       if (!kusy.length) continue;
       const c = t.pocty;
       c[0] = c[1] = c[2] = c[3] = 0;
-      const sx0 = t.stred.x, sy0 = t.stred.y, sz0 = t.stred.z;
+      const sx0 = t.stred.x, sy0 = t.stred.y, sz0 = t.stred.z, chody = t.chody;
       for (let j = 0; j < kusy.length; j++) {
         const k = kusy[j];
         if (k.skryt) continue;                       // schovaný kus (nepřítel před příjezdem, za obzorem)
@@ -541,7 +722,12 @@ export class Dav {
           _e.set(k.naklon || 0, k.prot, k.sklon || 0, "YXZ");
           _m.compose(_v.set(k.px, k.py, k.pz), _q.setFromEuler(_e), _s3.setScalar(s)).toArray(arr, o16);
         }
-        sd.faze.array[i] = k.stoji && t.klid ? -1 : k.ujeto / t.krok + k.faze0;   // stojí: klidový snímek
+        if (chody) {
+          this.chodKusu(t, k, dt, alfa);
+          const fa = sd.faze.array;
+          fa[i * 3] = k._chA; fa[i * 3 + 1] = k._chB; fa[i * 3 + 2] = k._chW;
+        }
+        else sd.faze.array[i] = k.stoji && t.klid ? -1 : k.ujeto / t.krok + k.faze0;   // stojí: klidový snímek
         for (const kl in sd.barvy) {
           const src = t.barvyKusu[kl], o = j * 8, b1 = sd.barvy[kl].b1.array, b2 = sd.barvy[kl].b2.array;
           for (let q = 0; q < 4; q++) { b1[i * 4 + q] = src[o + q]; b2[i * 4 + q] = src[o + 4 + q]; }
@@ -558,7 +744,7 @@ export class Dav {
         const n = c[l], sd = t.sdilene[l];
         if (n) {
           obnov(sd.matice, n, 16);
-          obnov(sd.faze, n, 1);
+          obnov(sd.faze, n, chody ? 3 : 1);
           for (const kl in sd.barvy) { obnov(sd.barvy[kl].b1, n, 4); obnov(sd.barvy[kl].b2, n, 4); }
         }
         for (const cast of t.casti) {
@@ -582,8 +768,13 @@ export class Dav {
   kotva(t, jm, k, out) {                             // poloha kotvy typu t v čase kusu k (svět)
     const d = t.kotvy.get(jm);
     if (!d) return false;
-    const fz = (((k.ujeto / t.krok + k.faze0) % 1) + 1) % 1 * t.n, f0 = Math.floor(fz), w = fz - f0, f1 = (f0 + 1) % t.n;
-    out.set(d[f0 * 3] * (1 - w) + d[f1 * 3] * w, d[f0 * 3 + 1] * (1 - w) + d[f1 * 3 + 1] * w, d[f0 * 3 + 2] * (1 - w) + d[f1 * 3 + 2] * w);
+    if (t.chody && k._chA !== undefined) {           // chod kusu (a prolnutí s předchozím) jako v shaderu
+      kotvaChodu(t, d, k._chA, out);
+      if (k._chW > 0) out.lerp(kotvaChodu(t, d, k._chB, _K), k._chW);
+    } else {
+      const fz = (((k.ujeto / t.krok + k.faze0) % 1) + 1) % 1 * t.n, f0 = Math.floor(fz), w = fz - f0, f1 = (f0 + 1) % t.n;
+      out.set(d[f0 * 3] * (1 - w) + d[f1 * 3] * w, d[f0 * 3 + 1] * (1 - w) + d[f1 * 3 + 1] * w, d[f0 * 3 + 2] * (1 - w) + d[f1 * 3 + 2] * w);
+    }
     if (k.svah) {                                    // náklon podle svahu (Vlčkův řád – vrch): kotva natočená s kusem
       out.multiplyScalar(k.s).applyQuaternion(_q.setFromEuler(_e.set(k.naklon || 0, k.prot, k.sklon || 0, "YXZ")));
       out.set(k.px + out.x, k.py + out.y, k.pz + out.z);
