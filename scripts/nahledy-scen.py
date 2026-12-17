@@ -140,8 +140,8 @@ POHLEDY = {
     "bezvozu": {"kusy": "k.x > -2900 && k.x < -2140", "azimut": 35, "vyska": 25, "zaber": 1.3},
     # voj šiku 8000 pod tureckou korouhví u čela zavřené hradby, z vozů se střílí (dým)
     "hradba": {"cas": 3936, "rychlost": 64, "kusy": "!k.skryt && k.px > -160 && k.px < 260 && Math.abs(k.pz) < 330", "azimut": 35, "vyska": 28, "zaber": 1.25},
-    # honci v boku švýcarské jízdy, posilci udeří čelem (Martin 2026-12-17)
-    "tazeni": {"cas": 318, "rychlost": 16, "kusy": "!k.skryt && k.px > st.plan.X_CAV - 110 && k.px < st.plan.X_CAV + 140 && k.pz > st.plan.zBok - 120 && k.pz < 60", "azimut": 35, "vyska": 26, "zaber": 1.2},
+    # honci drží korouhev předvoje, praporec sv. Adriána jim jede obloukem do týla, za ním posilci (Martin 2026-12-17)
+    "tazeni": {"cas": 213, "rychlost": 16, "kusy": "!k.skryt && k.px > st.plan.xT - 20 && k.px < st.plan.xSrazky + 50 && k.pz > -110 && k.pz < 40", "azimut": 55, "vyska": 26, "zaber": 1.2},
     # hauf 7000 s pěšími a za ním valný hauf s králem
     "kral": {"kusy": "k.x > -1120 && k.x < -370", "azimut": 35, "vyska": 25, "zaber": 1.2},
     # haufek vskočí nepříteli ve hřbet, haufy za ním

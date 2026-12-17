@@ -49,6 +49,9 @@ export class Korouhve {
     prapor.rotateY(Math.PI);
     prapor.translate(xZerdi - STRANA / 2 - 0.03, yStred, zZerdi);
     this.prapor = prapor;
+    // praporec (Martin 2026-12-17: praporec sv. Adriána ve Velkém vojsku proti Švýcarům) – menší, 2 × 1,4 m
+    const yMaly = VRCH - 0.8, uMaly = (yMaly - PATKA.y) / osa.y;
+    this.praporMaly = new THREE.PlaneGeometry(2, 1.4).rotateY(Math.PI).translate(PATKA.x + osa.x * uMaly - 1 - 0.03, yMaly, PATKA.z + osa.z * uMaly);
     // Martin 2026-12-16: korouhev na voze („Jiné šikování vuzuov“) – stejná žerď a prapor, svisle od paty (0, 0, 0)
     this.zerdSvisle = new THREE.CylinderGeometry(0.03, 0.035, delka, 8).translate(0, delka / 2, 0);
     this.praporSvisle = new THREE.PlaneGeometry(STRANA, STRANA).rotateY(Math.PI).translate(-STRANA / 2 - 0.03, delka - 0.1 - STRANA / 2, 0);
@@ -79,7 +82,7 @@ export class Korouhve {
       const kus = j.role === "korouhev" && (j.naVoze ? j.kusy?.vuz : j.kusy?.jezdec);
       if (!kus) continue;
       const obj = new THREE.Group(), nv = j.naVoze;
-      const z = new THREE.Mesh(nv ? this.zerdSvisle : this.zerd, this.matZerdi), p = new THREE.Mesh(nv ? this.praporSvisle : this.prapor, this.material(j.znak, j.barva));
+      const z = new THREE.Mesh(nv ? this.zerdSvisle : this.zerd, this.matZerdi), p = new THREE.Mesh(nv ? this.praporSvisle : j.praporec ? this.praporMaly : this.prapor, this.material(j.znak, j.barva));
       z.castShadow = p.castShadow = true;
       if (nv) for (const m of [z, p]) m.position.set(nv.lx, nv.ly, nv.lz);
       obj.add(z, p);

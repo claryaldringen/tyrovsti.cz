@@ -196,7 +196,8 @@ export default {
     "předvoj": "vanguard",
     "hlavní voj": "main army",
     "zadní voj": "rearguard",
-    "<b>jízdní</b> Švýcarů": "<b>Swiss</b> riders",
+    "korouhev předvoje": "vanguard banner",
+    "praporec sv. Adriána": "pennon of St Adrian",
     "<b>krajní vozy</b> na vrchu": "<b>side wagons</b> on the top",
     "<b>vojsko</b> při stráni": "<b>army</b> downhill",
 
@@ -223,26 +224,32 @@ export default {
       "“And set up again as before, by the hill, with the side wagons on the top” – our front is on the summit again, the rest on the other, eastern slope.",
     "Nepřítel došel na západě dole do dosahu: „a vy k nim budete opět moci bíti, ale oni k vám nic. Tak vždy, kolikkrát by vám potřebí bylo.“":
       "The enemy has come within range below on the west: “again, you'll be able to strike at them, but they won't be able to strike you. Do this as many times as necessary.”",
-    "Velké vojsko táhne: dvě stě napřed s koněberci, za nimi 250 v honcích, 500 v posilcích, tisíc a za jeho stracenci dvě kolony pěších, celkem 16 šiků se 40 děly. Proti nim táhnou Švýcaři ve třech šicích, před nimi jejich jízda.":
-      "A large army on the march: 200 in front with outriders, behind them 250 in the vanguard, 500 as reinforcements, a thousand and behind its side squads two columns of infantry, 16 ranks with 40 cannons in all. The Swiss march against them in three ranks, their riders in front.",
-    "Koněberci Švýcary našli. Dvě stě – samí jízdní střelci – se rozjedou k Švýcarům, honci se stahují stranou do chumlu, posilci jdou krokem dál.":
-      "The outriders have found the Swiss. The 200 – all of them mounted crossbowmen – ride out towards the Swiss, the vanguard gathers in a cluster to the side, the reinforcements keep marching at a walk.",
+    "Velké vojsko táhne: dvě stě napřed s koněberci, za nimi 250 v honcích, 500 v posilcích, tisíc a za jeho stracenci dvě kolony pěších, celkem 16 šiků se 40 děly. Proti nim táhnou Švýcaři ve třech šicích, před nimi jejich jízda: korouhev předvoje se 400 koňmi a daleko v poli vedle ní praporec sv. Adriána se 200.":
+      "A large army on the march: 200 in front with outriders, behind them 250 in the vanguard, 500 as reinforcements, a thousand and behind its side squads two columns of infantry, 16 ranks with 40 cannons in all. The Swiss march against them in three ranks, their riders in front: the vanguard banner with 400 horses and, far out in the field beside it, the pennon of St Adrian with 200.",
+    "Koněberci Švýcary našli. Dvě stě – samí jízdní střelci – se rozjedou proti oběma švýcarským houfům, honci se stahují do chumlu, posilci jdou klusem za nimi.":
+      "The outriders have found the Swiss. The 200 – all of them mounted crossbowmen – ride out against both Swiss troops, the vanguard gathers in a cluster, the reinforcements follow them at a trot.",
     "Tisíc a pěší se rozvinou: stracence tisíce z sebe udělají dva šiky střelců před křídly, valný hauf jde do linie mezi ně, pěší po obou stranách a děla do mezer mezi šiky.":
       "The thousand and the infantry deploy: the side squads of the thousand form two ranks of shooters in front of the wings, the main troop moves into the line between them, the infantry on both sides and the cannons into the gaps between the ranks.",
-    "Koněberci střílejí z kuší na švýcarskou jízdu – z odstupu, blíž než na sedmdesát metrů ji k sobě nepustí.":
-      "The outriders shoot their crossbows at the Swiss riders – from a distance, never letting them closer than about seventy metres.",
+    "Koněberci dotírají z kuší na korouhev předvoje i na praporec – z odstupu, blíž než na sedmdesát metrů je k sobě nepustí.":
+      "The outriders harass both the vanguard banner and the pennon with their crossbows – from a distance, never letting them closer than about seventy metres.",
+    "Šiky se trochu rozruší: po padlých zůstávají mezery, řady uhýbají, koně se plaší.":
+      "The ranks are somewhat disrupted: the fallen leave gaps, the rows give way, horses shy.",
     "Krajní koněberci jízdu objeli a střílejí i na pěší.":
       "The outermost outriders have ridden around the riders and shoot at the infantry too.",
     "Pod střelbou se pěší Švýcaři zastaví a „zavrú … v své šiky“.":
       "Under fire, the Swiss infantry halts and “forms their infantry ranks”.",
-    "Švýcarská jízda vyráží na koněberce; ti couvnou nebo uhnou a střílejí dál – jízda se tak vzdaluje od svých pěších.":
-      "The Swiss riders charge the outriders; they fall back or swerve aside and keep shooting – and so the riders get further and further from their infantry.",
-    "Jízda stane před posilci. Honci z chumlu udeří do jejího boku.":
-      "The riders halt in front of the reinforcements. The vanguard strikes their flank from the cluster.",
-    "Bok jízdy je rozvrácený a posilci udeří čelem: „A vy třete jedno vždy před se na jízdné, když jste již nad nimi silní.“":
-      "The riders' flank is broken and the reinforcements strike them head-on: “Always attack the riders first, if you are stronger.”",
-    "„Uzříte, že je od pěších odtržete a bohdá ztepete i polámete.“ Jízda se rozpadne a jednotliví jízdní prchají do všech stran.":
-      "“You'll see, you'll drive them away from the infantry, and God give, even slay them.” The riders break apart and flee one by one in all directions.",
+    "Honci z chumlu cvalem udeří přímo na čelo korouhve předvoje, aby ji zadrželi.":
+      "The vanguard gallops out of the cluster straight at the front of the vanguard banner to hold it up.",
+    "Praporec sv. Adriána vyráží cvalem korouhvi na pomoc – široce objíždí.":
+      "The pennon of St Adrian gallops to the banner's aid – riding wide around.",
+    "Honci se zaklesli do čela korouhve; ta stojí a jen pomalu tlačí.":
+      "The vanguard has locked into the banner's front; the banner stands and only pushes slowly.",
+    "Praporec sv. Adriána vpadl honcům do týla – a dostal se tak přímo před posilce.":
+      "The pennon of St Adrian has struck the vanguard from behind – and so has ended up right in front of the reinforcements.",
+    "Posilci cvalem udeří na praporec: „A vy třete jedno vždy před se na jízdné, když jste již nad nimi silní.“":
+      "The reinforcements charge the pennon at a gallop: “Always attack the riders first, if you are stronger.”",
+    "Praporec se rozpadne, po něm i korouhev předvoje: „Uzříte, že je od pěších odtržete a bohdá ztepete i polámete.“ Jednotliví jízdní prchají všemi směry.":
+      "The pennon breaks, and after it the vanguard banner too: “You'll see, you'll drive them away from the infantry, and God give, even slay them.” The riders flee one by one in all directions.",
     "Honci a koněberci je honí, aby se znovu nesešli, pak zůstanou daleko stranou; posilci stojí. Pěší Švýcaři stojí, „takéť žádného neztepú“.":
       "The vanguard and the outriders chase them so that they cannot rally, then stay far off to the sides; the reinforcements hold their ground. The Swiss infantry stands, “they won't hurt anyone”.",
     "Střelci se „před se tiskli“ šikmo do stran – „a pěší tak budú odkryti“.":
