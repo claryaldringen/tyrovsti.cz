@@ -192,7 +192,7 @@ export default {
     "<b>harcovníci</b>": "<b>skirmishers</b>",
     "<b>vozy</b> a haufy": "<b>wagons</b> and troops",
     "v posilcích": "as reinforcements",
-    "<b>pěší</b> a děla": "<b>infantry</b> and cannons",
+    "valný hauf": "main troop",
     "<b>Švýcaři</b> – {0}": "<b>the Swiss</b> – {0}",
     "předvoj": "vanguard",
     "hlavní voj": "main army",
@@ -222,16 +222,22 @@ export default {
       "“And set up again as before, by the hill, with the side wagons on the top” – our front is on the summit again, the rest on the other, eastern slope.",
     "Nepřítel došel na západě dole do dosahu: „a vy k nim budete opět moci bíti, ale oni k vám nic. Tak vždy, kolikkrát by vám potřebí bylo.“":
       "The enemy has come within range below on the west: “again, you'll be able to strike at them, but they won't be able to strike you. Do this as many times as necessary.”",
-    "Velké vojsko táhne: dvě stě napřed s koněberci, za nimi 250 v honcích, 500 v posilcích, tisíc a 16 šiků pěších se 40 děly. Proti nim táhnou Švýcaři ve třech šicích, vedle předvoje jejich jízdní.":
-      "A large army on the march: 200 in front with outriders, behind them 250 in the vanguard, 500 as reinforcements, a thousand and 16 infantry ranks with 40 cannons. The Swiss march against them in three ranks, their riders next to the vanguard.",
-    "Koněberci Švýcary našli – Švýcaři se zastaví a „zavrú … v své šiky“.":
-      "The outriders have found the Swiss – the Swiss halt and “form their infantry ranks”.",
-    "Střelci ze stracenců vyjedou před pěší a seřadí se do dvou šiků, tisíc a posilci jdou na kraje, pěší se mezi nimi rozvinou do linie a děla zajedou do mezer mezi šiky.":
-      "The shooters of the side squads ride out in front of the infantry and form two ranks, the thousand and the reinforcements move to the wings, the infantry deploys into a line between them and the cannons drive into the gaps between the ranks.",
-    "„A vy třete jedno vždy před se na jízdné, když jste již nad nimi silní“ – pěší šiky stojí, „takéť žádného neztepú“.":
-      "“Always attack the riders first, if you are stronger” – the infantry ranks stand, “they won't hurt anyone”.",
-    "„Uzříte, že je od pěších odtržete a bohdá ztepete i polámete.“":
-      "“You'll see, you'll drive them away from the infantry, and God give, even slay them.”",
+    "Velké vojsko táhne: dvě stě napřed s koněberci, za nimi 250 v honcích, 500 v posilcích, tisíc a za jeho stracenci dvě kolony pěších, celkem 16 šiků se 40 děly. Proti nim táhnou Švýcaři ve třech šicích, před nimi jejich jízda.":
+      "A large army on the march: 200 in front with outriders, behind them 250 in the vanguard, 500 as reinforcements, a thousand and behind its side squads two columns of infantry, 16 ranks with 40 cannons in all. The Swiss march against them in three ranks, their riders in front.",
+    "Koněberci Švýcary našli – pěší Švýcaři se zastaví a „zavrú … v své šiky“, jejich jízda táhne dál proti nám.":
+      "The outriders have found the Swiss – the Swiss infantry halts and “forms their infantry ranks”, their riders keep marching against us.",
+    "Tisíc a pěší se rozvinou: stracence tisíce z sebe udělají dva šiky střelců před křídly, valný hauf jde do linie mezi ně, pěší po obou stranách a děla do mezer mezi šiky. Přední voje jdou krokem dál.":
+      "The thousand and the infantry deploy: the side squads of the thousand form two ranks of shooters in front of the wings, the main troop moves into the line between them, the infantry on both sides and the cannons into the gaps between the ranks. The front troops keep marching at a walk.",
+    "Švýcarská jízda vyrazí na dvě stě.":
+      "The Swiss riders set off against the 200.",
+    "Jízda na dvě stě narazí – ti ustoupí po stranách k honcům (250), jízdní dotírají.":
+      "The riders clash with the 200 – they fall back on both sides to the vanguard (250), the riders press on.",
+    "Jízdní dotírají dál – 450 je pořád méně než 600, ustoupí k posilcům (500).":
+      "The riders keep pressing – 450 are still fewer than 600, so they fall back to the reinforcements (500).",
+    "„A vy třete jedno vždy před se na jízdné, když jste již nad nimi silní“ – 950 našich na 600 jízdných; pěší Švýcaři stojí, „takéť žádného neztepú“.":
+      "“Always attack the riders first, if you are stronger” – 950 of ours against 600 riders; the Swiss infantry stands, “they won't hurt anyone”.",
+    "„Uzříte, že je od pěších odtržete a bohdá ztepete i polámete.“ Jízdní se rozprchnou a prchají stranou, dvě stě a honci odjedou na křídla.":
+      "“You'll see, you'll drive them away from the infantry, and God give, even slay them.” The riders scatter and flee to the side, the 200 and the vanguard ride off to the wings.",
     "Střelci se „před se tiskli“ šikmo do stran – „a pěší tak budú odkryti“.":
       "The shooters “gather in front” obliquely to the sides – “infantry will be exposed so”.",
     "„A potom s pěšími naložíte, jakž sami chcete, svezúce děla na ně.“":
