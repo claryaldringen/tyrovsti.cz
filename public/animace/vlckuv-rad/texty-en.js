@@ -172,9 +172,8 @@ export default {
     "<b>pěší</b> uprostřed": "<b>infantry</b> in the middle",
     "<b>hauf</b> {0}": "<b>troop</b> {0}",
     "<b>střelci</b> na koních": "<b>shooters</b> on horseback",
-    "napřed": "in front",
-    "v honcích, rozptýleně": "in the vanguard, scattered",
-    "<b>koněberci</b>": "<b>outriders</b>",
+    "koněberci": "outriders",
+    "v honcích": "in the vanguard",
     "<b>král</b> u korouhve": "<b>king</b> at the banner",
     "<b>kopiníci a střelci</b>": "<b>spearmen and shooters</b>",
     "<b>k zavření</b> zadku": "<b>to close</b> the rear",
@@ -226,20 +225,26 @@ export default {
       "The enemy has come within range below on the west: “again, you'll be able to strike at them, but they won't be able to strike you. Do this as many times as necessary.”",
     "Velké vojsko táhne: dvě stě napřed s koněberci, za nimi 250 v honcích, 500 v posilcích, tisíc a za jeho stracenci dvě kolony pěších, celkem 16 šiků se 40 děly. Proti nim táhnou Švýcaři ve třech šicích, před nimi jejich jízda.":
       "A large army on the march: 200 in front with outriders, behind them 250 in the vanguard, 500 as reinforcements, a thousand and behind its side squads two columns of infantry, 16 ranks with 40 cannons in all. The Swiss march against them in three ranks, their riders in front.",
-    "Koněberci Švýcary našli – pěší Švýcaři se zastaví a „zavrú … v své šiky“, jejich jízda táhne dál proti nám.":
-      "The outriders have found the Swiss – the Swiss infantry halts and “forms their infantry ranks”, their riders keep marching against us.",
-    "Tisíc a pěší se rozvinou: stracence tisíce z sebe udělají dva šiky střelců před křídly, valný hauf jde do linie mezi ně, pěší po obou stranách a děla do mezer mezi šiky. Přední voje jdou krokem dál.":
-      "The thousand and the infantry deploy: the side squads of the thousand form two ranks of shooters in front of the wings, the main troop moves into the line between them, the infantry on both sides and the cannons into the gaps between the ranks. The front troops keep marching at a walk.",
-    "Švýcarská jízda vyrazí na dvě stě.":
-      "The Swiss riders set off against the 200.",
-    "Jízda na dvě stě narazí – ti ustoupí po stranách k honcům (250), jízdní dotírají.":
-      "The riders clash with the 200 – they fall back on both sides to the vanguard (250), the riders press on.",
-    "Jízdní dotírají dál – 450 je pořád méně než 600, ustoupí k posilcům (500).":
-      "The riders keep pressing – 450 are still fewer than 600, so they fall back to the reinforcements (500).",
-    "„A vy třete jedno vždy před se na jízdné, když jste již nad nimi silní“ – 950 našich na 600 jízdných; pěší Švýcaři stojí, „takéť žádného neztepú“.":
-      "“Always attack the riders first, if you are stronger” – 950 of ours against 600 riders; the Swiss infantry stands, “they won't hurt anyone”.",
-    "„Uzříte, že je od pěších odtržete a bohdá ztepete i polámete.“ Jízdní se rozprchnou a prchají stranou, dvě stě a honci odjedou na křídla.":
-      "“You'll see, you'll drive them away from the infantry, and God give, even slay them.” The riders scatter and flee to the side, the 200 and the vanguard ride off to the wings.",
+    "Koněberci Švýcary našli. Dvě stě – samí jízdní střelci – se rozjedou k Švýcarům, honci se stahují stranou do chumlu, posilci jdou krokem dál.":
+      "The outriders have found the Swiss. The 200 – all of them mounted crossbowmen – ride out towards the Swiss, the vanguard gathers in a cluster to the side, the reinforcements keep marching at a walk.",
+    "Tisíc a pěší se rozvinou: stracence tisíce z sebe udělají dva šiky střelců před křídly, valný hauf jde do linie mezi ně, pěší po obou stranách a děla do mezer mezi šiky.":
+      "The thousand and the infantry deploy: the side squads of the thousand form two ranks of shooters in front of the wings, the main troop moves into the line between them, the infantry on both sides and the cannons into the gaps between the ranks.",
+    "Koněberci střílejí z kuší na švýcarskou jízdu – z odstupu, blíž než na sedmdesát metrů ji k sobě nepustí.":
+      "The outriders shoot their crossbows at the Swiss riders – from a distance, never letting them closer than about seventy metres.",
+    "Krajní koněberci jízdu objeli a střílejí i na pěší.":
+      "The outermost outriders have ridden around the riders and shoot at the infantry too.",
+    "Pod střelbou se pěší Švýcaři zastaví a „zavrú … v své šiky“.":
+      "Under fire, the Swiss infantry halts and “forms their infantry ranks”.",
+    "Švýcarská jízda vyráží na koněberce; ti couvnou nebo uhnou a střílejí dál – jízda se tak vzdaluje od svých pěších.":
+      "The Swiss riders charge the outriders; they fall back or swerve aside and keep shooting – and so the riders get further and further from their infantry.",
+    "Jízda stane před posilci. Honci z chumlu udeří do jejího boku.":
+      "The riders halt in front of the reinforcements. The vanguard strikes their flank from the cluster.",
+    "Bok jízdy je rozvrácený a posilci udeří čelem: „A vy třete jedno vždy před se na jízdné, když jste již nad nimi silní.“":
+      "The riders' flank is broken and the reinforcements strike them head-on: “Always attack the riders first, if you are stronger.”",
+    "„Uzříte, že je od pěších odtržete a bohdá ztepete i polámete.“ Jízda se rozpadne a jednotliví jízdní prchají do všech stran.":
+      "“You'll see, you'll drive them away from the infantry, and God give, even slay them.” The riders break apart and flee one by one in all directions.",
+    "Honci a koněberci je honí, aby se znovu nesešli, pak zůstanou daleko stranou; posilci stojí. Pěší Švýcaři stojí, „takéť žádného neztepú“.":
+      "The vanguard and the outriders chase them so that they cannot rally, then stay far off to the sides; the reinforcements hold their ground. The Swiss infantry stands, “they won't hurt anyone”.",
     "Střelci se „před se tiskli“ šikmo do stran – „a pěší tak budú odkryti“.":
       "The shooters “gather in front” obliquely to the sides – “infantry will be exposed so”.",
     "„A potom s pěšími naložíte, jakž sami chcete, svezúce děla na ně.“":
