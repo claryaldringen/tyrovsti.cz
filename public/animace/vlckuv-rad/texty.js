@@ -2,19 +2,23 @@
 // i scény píšou tr("český text {0}", …) a překladač tr pro jiný jazyk vrátí text ze slovníku toho jazyka (jako gettext).
 // Jazyk se volí parametrem ?lang= (bez něj čeština). Čistý JS – bere ho i scripts/og-sceny.mjs a testy v Node.
 //
-// Nový jazyk (de, it…): slovník texty-<jazyk>.js podle texty-en.js (sceny = názvy, titulky a citáty scén podle klíče
+// Nový jazyk: slovník texty-<jazyk>.js podle texty-en.js (sceny = názvy, titulky a citáty scén podle klíče
 // scény, texty = český text → překlad), přidat do SLOVNIKY a JAZYKY. Co ve slovníku chybí, zůstane česky a zapíše se
 // do tr.chybi (test pak selže).
 
 import EN from "./texty-en.js";
+import DE from "./texty-de.js";
+import IT from "./texty-it.js";
 
 export const VYCHOZI_JAZYK = "cs";
 // locale pro čísla („1 000“ / „1,000“), og:locale náhledů pro sociální sítě
 export const JAZYKY = {
   cs: { locale: "cs-CZ", og: "cs_CZ" },
   en: { locale: "en-GB", og: "en_GB" },
+  de: { locale: "de-DE", og: "de_DE" },
+  it: { locale: "it-IT", og: "it_IT" },
 };
-const SLOVNIKY = { en: EN };
+const SLOVNIKY = { en: EN, de: DE, it: IT };
 
 // jazyk z ?lang= – neznámý nebo žádný je čeština
 export const jazykZ = (lang) => (typeof lang === "string" && Object.hasOwn(JAZYKY, lang) ? lang : VYCHOZI_JAZYK);

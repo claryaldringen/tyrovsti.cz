@@ -4,7 +4,14 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { Qt } from '../../../Quote/Qt'
 import { PUBLICATIONS } from '../../../../shared/constants'
+import { UkazkaSceny } from '../../../Animace/UkazkaSceny'
 import { OdkazNaClanek } from '../../../OdkazNaClanek'
+
+// odkaz „animazione“ na 3D scénu Vlčkova řádu v italštině na konci odstavce, který ukazuje (jako „ukázka“ v českém
+// článku); návštěvníci vidí jen schválené scény
+const Demo = ({ scena }: { scena: number | string }) => (
+  <UkazkaSceny scena={scena} jazyk="it" />
+)
 
 export const ManualeVaclavVlcek = () => (
   <>
@@ -54,53 +61,59 @@ export const ManualeVaclavVlcek = () => (
           Sto koní takto máš šikovati: 20 koní v honcích a 30 v posilcích a 50 v
           haufci za nimi. Každý haufec má jmíti jedoho staršieho, aby je vedl; a
           v těch padesáti koní v haufě s každé strany dva střelce v stracencích,
-          dva kopinníky na špici, tři za nimi, po čtyřech ať jedú za nimi.
+          dva kopinníky na špici, tři za nimi, po čtyřech ať jedú za nimi.{' '}
+          <Demo scena={100} />
         </p>
         <p>
           Dvě stě koní takto máš šikovati: aby v posilcích bylo tomuto prvnímu
           haufci sto koní, dvoje stracence, v jedněch 25 koní, v druhých 35, a v
           baufě 140 koní. První stracence dva na špici, tři za nimi a po čtyřech
           ať jedú; a v druhých stracencích ať jedú tři na špici, čtyři za nimi a
-          po pěti ať jedú v šiku.
+          po pěti ať jedú v šiku. <Demo scena={200} />
         </p>
         <p>
           Tři sta koní takto máš šikovati: 32 koní v stracencích, a druhé
           stracence 42, v haufě 226 koní. V jedněch stracencích tři na špici,
           člyři za nimi, a po pěti ať jedú v šiku. Každý haufec ať jeden vede, a
-          v haufě pět na špici, šest za nimi, po sedmi (ať jedú v šiku.)
+          v haufě pět na špici, šest za nimi, po sedmi (ať jedú v šiku.){' '}
+          <Demo scena={300} />
         </p>
         <p>
           Čtyři sta koní takto máš šikovati: 50 koní v jedněch stracencích, 3 na
           špici, 4 za nimi, po čtyřech ať jedú v šiku. V druhém haufci sto koní,
           pět na špici, šest za nimi, po šesti ať jedú v šiku za nimi; a v haufě
           ať je 250 koní, 5 na špici, 6 za nimi, po 7 ať jedú za nimi a po 8 ať
-          jedú v šiku za nimi; a každý haufec ať jeden vede.
+          jedú v šiku za nimi; a každý haufec ať jeden vede.{' '}
+          <Demo scena={400} />
         </p>
         <p>
           Pět set koní takto máš šikovati : 80 koní v jedněch stracencích, a v
           druhých tolikéž koní, na špici 4, a po 5 za nimi, a po 6 ať jedú v
-          šiku; v haufě 350 koní, 5 na špici, 6 za nimi, po 8 ať jedú v šiku.
+          šiku; v haufě 350 koní, 5 na špici, 6 za nimi, po 8 ať jedú v šiku.{' '}
+          <Demo scena={500} />
         </p>
         <p>
           Šest set koní taklo máš šikovati: 100 V jedněch stracencích a v
           druhých také 100; po 5 na špici, po 6 za nimi, po 7 ať jedú v šiku;
-          400 v haufě, 7 na špici, 9 za nimi a po 11 ať jedú v šiku za nimi.
+          400 v haufě, 7 na špici, 9 za nimi a po 11 ať jedú v šiku za nimi.{' '}
+          <Demo scena={600} />
         </p>
         <p>
           Sedm set koní takto máš šikovati: po 125 koní ve dvoje stracence, po 5
           na špici, po 6 za nimi, po 7 ať jedú v šiku, 450 koní v haufē, 7 na
-          špici, 9 za nimi, po 11 ať jedú v šiku za nimi.
+          špici, 9 za nimi, po 11 ať jedú v šiku za nimi. <Demo scena={700} />
         </p>
         <p>
           Osm set koní takto máš šikovati: dvoje stracence po 150 koní, 5 na
           špici, 6 za nimi, po 7 ať v šicích jedú za nimi; 500 v haufě, 9 na
-          špici, 10 za nimi, po 11 ať v šicích jedú za nimi.
+          špici, 10 za nimi, po 11 ať v šicích jedú za nimi.{' '}
+          <Demo scena={800} />
         </p>
         <p>
           Devět set koní takto máš šikovati: dvoje stracence po 150 koní, po 5
           na špicích, 6 za nimi, po 7 v šicích ať jedú za nimi. V haufě 600, 9
           na špici, 11 za nimi a 14 v šicích ať jedú za nimi. Haufy ať dva vedú,
-          každé stracence ať jeden vede.
+          každé stracence ať jeden vede. <Demo scena={900} />
         </p>
         <p>
           Tisíc koní takto máš šikovati: 150 v jedněch stracencích a 200 v
@@ -108,54 +121,57 @@ export const ManualeVaclavVlcek = () => (
           nimi, po 7 ať v šicích jedú za nimi. V druhých stracencích, ve dvú set
           koní, 7 na špici a po 9 ať jedú za nimi. 650 v haufě, 10 na špici, 11
           za nimi, po 14 ať jedú v šicích za nimi. Hauf ať vedú dva, každé
-          stracence ať jeden vede.
+          stracence ať jeden vede. <Demo scena={1000} />
         </p>
         <p>
           Tisíc pět set koní takto máš šikovati: dvoje stracence, každých 250
           koní, 7 na špici, po 9 za nimi v šicích. V haufě tisíc koní, 11 na
           špici, 13 za nimi, po 15 ať jedú v šicích za nimi. hauf ať vedú dva, a
-          každé stracence ať jeden vede.
+          každé stracence ať jeden vede. <Demo scena={1500} />
         </p>
         <p>
           Dva tisíce koní takto máš šikovati : dvoje stracence po 400 koní s
           každé strany, 7 na špicích, po 8 za nimi, po 9 ať jedú za nimi. V
           haufe 12 set koní, na špici 14, za nimi po 16 ať jedú v šiku za nimi.
-          Hauf ať dva vedú a každé stracence ať vede jeden.
+          Hauf ať dva vedú a každé stracence ať vede jeden.{' '}
+          <Demo scena={2000} />
         </p>
         <p>
           Tři tisíce koní takto máš šikovati: dvoje stracence po 500 na každú
           stranu, po 9 na špici, po 10 za nimi, po 12 ať jedú v šicích. V haufě
-          2000 koní, 18 na špici, 20 za nimi, po 22 ať jedú v šicích.
+          2000 koní, 18 na špici, 20 za nimi, po 22 ať jedú v šicích.{' '}
+          <Demo scena={3000} />
         </p>
         <p>
           Čtyry tisíce koní takto máš šikovati: po 700 ve dvojích stracencích s
           každé strany haufu, po 9 na špicích, po 10 za nimi, po 12 v šicích ať
           jedú za nimi; v haufě 2600, 20 na špicích, 23 za nimi, po 25 ať jedú v
-          šicích za nimi.
+          šicích za nimi. <Demo scena={4000} />
         </p>
         <p>
           Pět tisíc koní takto máš šikovati: po tisíci ve dvoje stracence podlé
           haufuov - s každé strany; po 9 na špicích, po 11 za nimi a po 15 ať
           jedú v šicích za nimi. V haufě 3000 koní, po 25 na špici, 27 za nimi,
-          28 ať jedú v šicích za nimi.
+          28 ať jedú v šicích za nimi. <Demo scena={5000} />
         </p>
         <p>
           Šest tisíc koní takto máš šikovati: po 12 stech v stracencích s každé
           strany, 12 na špici, 14 za nimi, po 16 at jedú v šicích. V haufě 3600
           koní, 28 na špici, 31 za nimi, 33 ať jedú v šicích; tři ať vedú hauf,
-          a ty každé stracence ať dva vedú.
+          a ty každé stracence ať dva vedú. <Demo scena={6000} />
         </p>
         <p>
           Sedm tisíc koní takto máš šikovati: po 1500 v stracencích s každé
           strany haufu, po 11 na špicích, po 15 za nimi, po 18 v šicích at jedú,
           3000 v haufě, 35 na špici, 37 za nimi, 39 ať jedú v šicích; tři ať
-          vedú hauf, a ty dvoje stracence každý ať dva vedeta.
+          vedú hauf, a ty dvoje stracence každý ať dva vedeta.{' '}
+          <Demo scena={7000} />
         </p>
         <p>
           Osm tisíc koní takto máš šikovati: po 1500 ve dvoje stracence s každé
           strany, 35 na špici, 37 za nimi, po 40 v šicích. Pět tisíc v haufě, 38
           na špici, 41 za nimi, po 44 at jedú v šicích. Ten ať tři vedú, a každý
-          hauf v stracencích ať dva vedeta.
+          hauf v stracencích ať dva vedeta. <Demo scena={8000} />
         </p>
         <p>V těch všech haufích učiní summa 40.000 koní.</p>
         <p>
@@ -169,7 +185,7 @@ export const ManualeVaclavVlcek = () => (
           jest najméň 10 haufnic, a 10 harcovnic, a nazad vojska rovně též ; a
           na bociech vojska vně po několiko haufnicích, aby je zvláště vozili,
           kdeby potřebí bylo, a zvláště proti Turkóm. A tak má napraveno vojsko
-          býti.
+          býti. <Demo scena="vozy" />
         </p>
         <p>
           Králi milý! Tato šikování jsú proti Turkóm; proto veliké stracence
@@ -184,10 +200,10 @@ export const ManualeVaclavVlcek = () => (
           pilně poslúchali, kdyby zatrúbili, aby chutně tiskli, a kdyžby
           bubnovali, aby chutně stáli a dále nehonili. A s vozy vždy za nimi
           potiskati i s jinými haufy, a bohdá je polomíte, byť jich bylo
-          najviec. Pakli byste se jměli biti bez vozuov, tak na ně trhněte s
-          milým Buohem, šikujíce tak jakož tuto psáno stojí. A k bitvě mievajle
-          heslo: &bdquo;Pán Buoh s námi a svatý Michal!&ldquo; uzřite buohdá,
-          žeť před vámi nic neostojí.
+          najviec. <Demo scena="harc" /> Pakli byste se jměli biti bez vozuov,
+          tak na ně trhněte s milým Buohem, šikujíce tak jakož tuto psáno stojí.
+          A k bitvě mievajle heslo: &bdquo;Pán Buoh s námi a svatý
+          Michal!&ldquo; uzřite buohdá, žeť před vámi nic neostojí.
         </p>
         <p>
           Do valního haufu dajte korúhev Uherskú, kdež osm tisíc koní; před
@@ -200,7 +216,7 @@ export const ManualeVaclavVlcek = () => (
           korúhev, který má počátek bitvy mieti činiti; do toho haufu, který má
           tisíc koní v honcích, dajte některého hajtmana korúhev, at jest hned
           za harcovníky; poručeni komu budú, dajte jemu nějakú korúhev, ať se
-          harcovníci znají.
+          harcovníci znají. <Demo scena="vse" />
         </p>
         <p>
           U valním haufě, v kterém král JMť bude, ráčí-li býti v tom šiku před
@@ -219,7 +235,8 @@ export const ManualeVaclavVlcek = () => (
           konečně aby se postavili, a vedlé valního haufu aby tak učinili, jako
           na dobré lidi sluší; a to má povědieno býti každému haufu. A u každého
           valního haufu má býti nazad v stracencích dva šiky kopinníkuov a tři
-          šiky střeleuov dobrých. Tak budú buohdá haufové opatřeni dobře.
+          šiky střeleuov dobrých. Tak budú buohdá haufové opatřeni dobře.{' '}
+          <Demo scena="kral" />
         </p>
         <p>
           Králi milý! Teď VMti posielám spis k šikování. Daj Buoh, aby VMti i
@@ -237,14 +254,15 @@ export const ManualeVaclavVlcek = () => (
           rovně též. Pakli by byli vám silní, a chtěli okolo k vám, tehdy muožte
           hned odtáhnúti okolo toho vrchu a též se opet položiti jako prvé okolo
           vrchu a krajné vozy na vrch; a vy k nim budete opět moci bíti, ale oni
-          k vám nic. Tak vždy, kolikkrát by vám potřebí bylo.
+          k vám nic. Tak vždy, kolikkrát by vám potřebí bylo.{' '}
+          <Demo scena="vrch" />
         </p>
         <p>
           Králi milý! To druhý kus: jest-li že byšte viděli, žel jsau silně na
           picování z vojska vytáhli, trhněte svým vojskem mezi ně v prostřed;
           jedni druhých nebudú moci retovati, některé vždy ztepete, nebo ty z
           vojska, ježto budú chtíti picovníky retovati, aneb ježto by picovníci
-          chtěli zase do vojska přibyti.
+          chtěli zase do vojska přibyti. <Demo scena="picovnici" />
         </p>
         <p>
           Králi milý! Opět zištný kus tuto třetí: kdež proti vám vytáhnú na pole
@@ -259,7 +277,7 @@ export const ManualeVaclavVlcek = () => (
           svými haufy tomu svému haufci na pomoc, nepřátelé budú chtíti utíkati
           před vámi, i obrátí se chtíc domuov táhnúti. A ten haufek váš vskočí
           jim hned ve hřbet, budú je biti, zbádati, a vy zatím a svými
-          přibudete, a tak je buohdá zčesáte a porazíte.
+          přibudete, a tak je buohdá zčesáte a porazíte. <Demo scena="lest" />
         </p>
         <p>
           A také každému haufu menšímu račte dáti jednoho, ať vede hauf, a
@@ -316,7 +334,7 @@ export const ManualeVaclavVlcek = () => (
         <p>
           Kdyžby bez vozuov k bitvě táhl, máš-li pěších dosti, opeř ten hauf
           jimi, kteří před valním haufem, a valní hauf též, a jiných nie, než ať
-          táhnú vedlé zřízení před se.
+          táhnú vedlé zřízení před se. <Demo scena="bezvozu" />
         </p>
         <p>
           Když vojsko veliké táhne, pust dvě stě koní napřed; a ti ať koněberky
@@ -327,16 +345,17 @@ export const ManualeVaclavVlcek = () => (
         </p>
         <p>
           Bude-li vojsko větší, více daj ve všecky ty haufy; a bude-li menší,
-          tehdy méně. A zavrú-liť se Švajcari nebo Němci kteří kolivěk pěšky v
-          své šiky, nechť tak stojí, takéť žádného neztepú, stojíc v jednom
-          mistě. A vy třete jedno vždy před se na jízdné, když jste již nad nimi
-          silní, a uzříte, že je od pěších odtržete a bohdá ztepete i polámete;
-          a potom s pěšími naložíte, jakž sami chcete, svezúce děla na ně. A
-          jest-li žeť vás dočekají v zákopách, nestřelte na ně; uhlédajíc sobě
-          zištné místo, položte se podle nich nevelmi blízko, ať vám z děl
-          neuškodí. A když na picování potáhnú, aneb když se z toho místa hýbati
-          budú, buďte jich pilni, a budete na nich na hýbání; a shledáte buohdá
-          že bude dobře, a vyhráte a je polomite. Amen, tak buohdá se stane.
+          tehdy méně. <Demo scena="tazeni" /> A zavrú-liť se Švajcari nebo Němci
+          kteří kolivěk pěšky v své šiky, nechť tak stojí, takéť žádného
+          neztepú, stojíc v jednom mistě. A vy třete jedno vždy před se na
+          jízdné, když jste již nad nimi silní, a uzříte, že je od pěších
+          odtržete a bohdá ztepete i polámete; a potom s pěšími naložíte, jakž
+          sami chcete, svezúce děla na ně. <Demo scena="tazeni" /> A jest-li žeť
+          vás dočekají v zákopách, nestřelte na ně; uhlédajíc sobě zištné místo,
+          položte se podle nich nevelmi blízko, ať vám z děl neuškodí. A když na
+          picování potáhnú, aneb když se z toho místa hýbati budú, buďte jich
+          pilni, a budete na nich na hýbání; a shledáte buohdá že bude dobře, a
+          vyhráte a je polomite. Amen, tak buohdá se stane.
         </p>
         <p>
           A když již k bitvě puojdete, poklekněte a proste milého pána Boha, at
@@ -358,7 +377,8 @@ export const ManualeVaclavVlcek = () => (
           dietro di essi. Ciascun corpo deve avere un anziano che lo conduca, e
           in quella formazione di 50 cavalieri vi devono essere due tiratori (a
           cavallo) su ciascun lato, due lancieri (a cavallo) in punta, tre
-          dietro di essi e poi procedano in file di quattro.
+          dietro di essi e poi procedano in file di quattro.{' '}
+          <Demo scena={100} />
         </p>
         <p>
           Duecento cavalieri devono essere disposti in questo modo: 100
@@ -367,7 +387,7 @@ export const ManualeVaclavVlcek = () => (
           cavalieri nel corpo principale. Nella prima ala laterale, due in
           punta, tre dietro di essi, poi procedano in file di quattro. E nella
           seconda ala laterale, tre in punta, quattro dietro di essi, poi
-          procedano in file di cinque.
+          procedano in file di cinque. <Demo scena={200} />
         </p>
         <p>
           Trecento cavalieri devono essere disposti in questo modo: su un lato
@@ -375,7 +395,7 @@ export const ManualeVaclavVlcek = () => (
           42 cavalieri, e nel corpo principale 226 cavalieri. Su un lato tre in
           punta, quattro dietro di essi, e poi cinque in fila. Ciascun corpo sia
           condotto da uno, e nel corpo principale cinque in testa, sei dietro di
-          essi, e poi procedano in file di sette.
+          essi, e poi procedano in file di sette. <Demo scena={300} />
         </p>
         <p>
           Quattrocento cavalieri devono essere disposti in questo modo: un
@@ -384,39 +404,41 @@ export const ManualeVaclavVlcek = () => (
           cavalieri - cinque in punta, sei dietro di essi, e sei in fila. Nel
           corpo principale vi siano 250 cavalieri - 5 in punta, 6 dietro di
           essi, 7 dietro a questi, e poi procedano in file di otto. E ciascun
-          corpo sia condotto da uno.
+          corpo sia condotto da uno. <Demo scena={400} />
         </p>
         <p>
           Cinquecento cavalieri devono essere disposti in questo modo: su
           entrambi i lati un distaccamento di 80 cavalieri - 4 in punta, 5
           dietro di essi, e poi in file di sei. Vi sono 350 cavalieri nel corpo
           principale, 5 in punta, 6 dietro di essi, e poi procedano in file di
-          otto.
+          otto. <Demo scena={500} />
         </p>
         <p>
           Seicento cavalieri devono essere disposti in questo modo: 100
           cavalieri nei settori su ciascun lato - 5 in punta, 6 dietro di essi,
           e poi 7 in fila. 400 cavalieri nel corpo principale, 7 in punta, 9
-          dietro di essi, e poi in file di 11.
+          dietro di essi, e poi in file di 11. <Demo scena={600} />
         </p>
         <p>
           Settecento cavalieri devono essere disposti in questo modo: 125
           cavalieri in ciascuno dei due settori estremi, 5 in punta, 6 dietro di
           essi, e poi 7 in fila. 450 cavalieri nel corpo principale, 7 in punta,
-          9 dietro di essi, e poi procedano in formazione di 11 in fila.
+          9 dietro di essi, e poi procedano in formazione di 11 in fila.{' '}
+          <Demo scena={700} />
         </p>
         <p>
           Ottocento cavalieri devono essere disposti in questo modo: due squadre
           laterali di 150 cavalieri, cinque in punta, sei dietro di essi, e
           sette in fila. 500 cavalieri nel corpo principale, 9 in punta, 10
-          dietro di essi, e poi procedano in formazione di 11 in fila.
+          dietro di essi, e poi procedano in formazione di 11 in fila.{' '}
+          <Demo scena={800} />
         </p>
         <p>
           Novecento cavalieri devono essere disposti in questo modo: due squadre
           sui lati di 150 cavalieri, 5 in prima fila, 6 dietro di essi, e poi 7
           nelle file. Nel corpo principale 600, 9 in punta, 11 dietro di essi e
           poi procedano in file di 14. Due conducano i corpi, e uno conduca
-          ciascuna squadra laterale.
+          ciascuna squadra laterale. <Demo scena={900} />
         </p>
         <p>
           Mille cavalieri devono essere disposti in questo modo: 150 in un
@@ -425,47 +447,51 @@ export const ManualeVaclavVlcek = () => (
           poi procedano in file di 7. Nel secondo settore laterale - 7 in punta
           e poi procedano in file di 9. 650 nel corpo principale, 10 in punta,
           11 dietro di essi, e poi procedano in file di 14. Due conducano il
-          corpo principale, e uno conduca ciascuna delle squadre laterali.
+          corpo principale, e uno conduca ciascuna delle squadre laterali.{' '}
+          <Demo scena={1000} />
         </p>
         <p>
           Millecinquecento cavalieri devono essere disposti in questo modo: due
           squadre, ciascuna di 250 cavalieri, 7 in punta, poi 9 dietro di essi
           nelle file. Nel corpo principale mille cavalieri, 11 in punta, 13
           dietro di essi, poi procedano in file di 15. Due conducano il corpo
-          principale, e uno conduca ciascuna squadra.
+          principale, e uno conduca ciascuna squadra. <Demo scena={1500} />
         </p>
         <p>
           Duemila cavalieri devono essere disposti in questo modo: due squadre
           di 400 cavalieri su ciascun lato, 7 in punta, 8 dietro di essi, e poi
           procedano in file di 9. Nel corpo principale 1200 cavalieri, 14 in
           punta e 16 in fila dietro di essi. Due conducano il corpo principale,
-          e uno conduca ciascuna delle squadre laterali.
+          e uno conduca ciascuna delle squadre laterali. <Demo scena={2000} />
         </p>
         <p>
           Tremila cavalieri devono essere disposti in questo modo: due squadre
           sui lati di 500 cavalieri, 9 in prima fila, 10 dietro di essi, e poi
           12 nelle file. Nel corpo principale 2000 cavalieri, 18 in punta, 20
-          dietro di essi, e poi in formazione in file di 22.
+          dietro di essi, e poi in formazione in file di 22.{' '}
+          <Demo scena={3000} />
         </p>
         <p>
           Quattromila cavalieri devono essere disposti in questo modo: 700 nelle
           due squadre su ciascun lato del corpo principale, 9 in punta, 10
           dietro di essi, e poi procedano in file di 12. Nel corpo principale
           2600 cavalieri, 20 in punta, 23 dietro di essi, e poi in formazione in
-          file di 25.
+          file di 25. <Demo scena={4000} />
         </p>
         <p>
           Cinquemila cavalieri devono essere disposti in questo modo: mille in
           ciascuna delle due squadre - su ciascun lato. 9 in punta, 11 dietro di
           essi, e poi in file di 15. Nel corpo principale 3000 cavalieri, 25 in
-          punta, 27 dietro di essi, e poi in formazione in file di 28.
+          punta, 27 dietro di essi, e poi in formazione in file di 28.{' '}
+          <Demo scena={5000} />
         </p>
         <p>
           Seimila cavalieri devono essere disposti in questo modo: 1200 nelle
           squadre su ciascun lato, 12 in punta, 14 dietro di essi, e poi 16
           nelle file. Nel corpo principale 3600 cavalieri, 28 in punta, 31
           dietro di essi, e poi in file di 33. Tre conducano il corpo
-          principale, e due conducano ciascuna delle squadre laterali.
+          principale, e due conducano ciascuna delle squadre laterali.{' '}
+          <Demo scena={6000} />
         </p>
         <p>
           Settemila cavalieri devono essere disposti in questo modo: 1500 in
@@ -474,7 +500,8 @@ export const ManualeVaclavVlcek = () => (
           trascrittore - probabilmente un errore nella trascrizione - il numero
           corretto dovrebbe verosimilmente essere 4000), 35 in prima fila, 37
           dietro di essi, e poi procedano nelle file di 39. Tre conducano il
-          corpo principale, e due conducano ciascuna delle squadre laterali.
+          corpo principale, e due conducano ciascuna delle squadre laterali.{' '}
+          <Demo scena={7000} />
         </p>
         <p>
           Ottomila cavalieri devono essere disposti in questo modo: 1500 in
@@ -482,7 +509,7 @@ export const ManualeVaclavVlcek = () => (
           e poi in file di 40. Cinquemila nel corpo principale, 38 in prima
           fila, 41 dietro di essi, e poi procedano nelle file di 44. Tre
           conducano il corpo principale, e due conducano ciascuna delle squadre
-          laterali.
+          laterali. <Demo scena={8000} />
         </p>
         <p>In tutti questi corpi, la somma dei cavalieri è 40.000.</p>
         <p>
@@ -499,7 +526,8 @@ export const ManualeVaclavVlcek = () => (
           dietro l&apos;esercito parimenti; e sui fianchi dell&apos;esercito,
           all&apos;esterno, diversi obici, che dovranno essere trasportati
           soprattutto dove siano necessari, e in particolar modo contro i
-          Turchi. E così un esercito deve essere schierato.
+          Turchi. E così un esercito deve essere schierato.{' '}
+          <Demo scena="vozy" />
         </p>
         <p>
           Caro re! Queste disposizioni di formazione sono da usarsi contro i
@@ -516,11 +544,11 @@ export const ManualeVaclavVlcek = () => (
           corno, che attacchino vigorosamente, e se odono i tamburi, che si
           fermino e non inseguano oltre il nemico. E dietro di essi, avanzate
           con i carri e anche con gli altri corpi, e Dio conceda che prevarrete
-          anche contro i nemici più numerosi. Se doveste combattere senza i
-          carri, allora attaccateli, e con l&apos;aiuto di Dio, disponete il
-          vostro esercito come qui sta scritto. E per la battaglia usate il
-          motto: &rdquo;Dio con noi! E San Michele!&rdquo; E vedrete, Dio
-          conceda, che nulla resisterà davanti a voi.
+          anche contro i nemici più numerosi. <Demo scena="harc" /> Se doveste
+          combattere senza i carri, allora attaccateli, e con l&apos;aiuto di
+          Dio, disponete il vostro esercito come qui sta scritto. E per la
+          battaglia usate il motto: &rdquo;Dio con noi! E San Michele!&rdquo; E
+          vedrete, Dio conceda, che nulla resisterà davanti a voi.
         </p>
         <p>
           Nel corpo principale, dove vi sono ottomila cavalieri, ponete lo
@@ -536,7 +564,7 @@ export const ManualeVaclavVlcek = () => (
           cavalieri nell&apos;avanguardia, ponete lo stendardo di qualche
           hauptmann, e che egli proceda subito dopo gli scaramucciatori. Chi
           sarà al comando, dovrà avere qualche stendardo riconoscibile dagli
-          scaramucciatori.
+          scaramucciatori. <Demo scena="vse" />
         </p>
         <p>
           Se il re desidera trovarsi nel corpo principale, dovrà essere davanti
@@ -557,7 +585,8 @@ export const ManualeVaclavVlcek = () => (
           uomini valorosi. E questo dovrà essere detto a ciascun corpo. E presso
           ciascun corpo principale vi dovranno essere in retroguardia, nelle
           squadre laterali, due file di lancieri e tre file di tiratori esperti.
-          Così, Dio conceda, i vostri corpi saranno ben protetti.
+          Così, Dio conceda, i vostri corpi saranno ben protetti.{' '}
+          <Demo scena="kral" />
         </p>
         <p>
           Caro re! Ora vi invio questo scritto sulle formazioni
@@ -579,7 +608,7 @@ export const ManualeVaclavVlcek = () => (
           esercito attorno alla collina, come la prima volta, solo
           sull&apos;altro versante, con i carri laterali nuovamente in cima. Di
           nuovo, potrete colpirli, ma essi non potranno colpire voi. Fate questo
-          quante volte sia necessario.
+          quante volte sia necessario. <Demo scena="vrch" />
         </p>
         <p>
           Caro re! Questo è il secondo espediente: se vedete che una gran parte
@@ -588,7 +617,7 @@ export const ManualeVaclavVlcek = () => (
           principale. In questo modo non potranno aiutarsi a vicenda, ne
           sconfiggerete alcuni, sia quelli che vorranno soccorrere i
           saccheggiatori, sia i saccheggiatori che vorranno ritornare al corpo
-          principale.
+          principale. <Demo scena="picovnici" />
         </p>
         <p>
           Caro re! Ancora un espediente vantaggioso, il terzo: se marciano
@@ -605,7 +634,7 @@ export const ManualeVaclavVlcek = () => (
           squadra, vorranno fuggire e si volteranno per tornare a casa. E in
           quel momento, la vostra squadra li attaccherà alle spalle, nel
           frattempo arriverete con i vostri rinforzi. E, Dio conceda, li
-          disperderete e sconfiggerete.
+          disperderete e sconfiggerete. <Demo scena="lest" />
         </p>
         <p>
           E così ponete a ciascun corpo piccolo o squadra uno che comandi il
@@ -673,7 +702,7 @@ export const ManualeVaclavVlcek = () => (
           Se avete abbastanza fanteria, e state marciando alla battaglia senza
           carri, fiancheggiate con essa il corpo principale e il corpo davanti
           al corpo principale, ma non gli altri corpi, e marchino come comandato
-          in avanti.
+          in avanti. <Demo scena="bezvozu" />
         </p>
         <p>
           Quando un grande esercito è in marcia, lasciate 200 cavalieri in
@@ -684,16 +713,17 @@ export const ManualeVaclavVlcek = () => (
         </p>
         <p>
           Se il vostro esercito è più grande, ingrandite i vostri corpi, e se
-          più piccolo, rimpiccoliteli. E se gli Svizzeri o i Tedeschi formano le
-          loro file di fanteria, lasciateli stare - non faranno male a nessuno,
-          restando fermi in un posto. Attaccate sempre prima i cavalieri, se
-          siete più forti, e vedrete, li separerete dalla fanteria, e Dio
-          conceda, li abbatterete. E poi puntate i vostri cannoni sulla fanteria
-          e trattateli come vi aggrada. E se vi attendono nelle trincee,
-          disponete il vostro esercito accanto a loro - non troppo vicino,
-          cosicché i loro cannoni non vi danneggino. E se vanno a saccheggiare,
-          o se si muovono da quel luogo, attaccateli, e Dio conceda, andrà bene
-          e vincerete e li disperderete. Amen, come Dio concederà, così avverrà.
+          più piccolo, rimpiccoliteli. <Demo scena="tazeni" /> E se gli Svizzeri
+          o i Tedeschi formano le loro file di fanteria, lasciateli stare - non
+          faranno male a nessuno, restando fermi in un posto. Attaccate sempre
+          prima i cavalieri, se siete più forti, e vedrete, li separerete dalla
+          fanteria, e Dio conceda, li abbatterete. E poi puntate i vostri
+          cannoni sulla fanteria e trattateli come vi aggrada.{' '}
+          <Demo scena="tazeni" /> E se vi attendono nelle trincee, disponete il
+          vostro esercito accanto a loro - non troppo vicino, cosicché i loro
+          cannoni non vi danneggino. E se vanno a saccheggiare, o se si muovono
+          da quel luogo, attaccateli, e Dio conceda, andrà bene e vincerete e li
+          disperderete. Amen, come Dio concederà, così avverrà.
         </p>
         <p>
           E se andrete in battaglia, inginocchiatevi e pregate il nostro buon
@@ -723,32 +753,34 @@ export const ManualeVaclavVlcek = () => (
           pavézníkuov za nimi podál jako přes jizbu. Opět za nimi sudličníky; a
           za nimi dříví praporečné má býti pochýleno přes pavézníky, aby na ně
           jízdní nemohli dojíti bez škody. It. týmž obyčejem tři sta nebo čtyři
-          sta. It. pět set týmž během: vezmi 20 pěších v stracence s ručnicemi,
-          nemají-li ručnic, ale s kušemi; deset pavézníkuov před valním haufem,
-          a za nimi deset sudličníkuov ; a za těmi podále přes jizbu 15
-          pavézníkuov, a za nimi opět tolikéž sudličníkuov, anebo s oštípy, a
-          dřěví praporcčué holé bez praporcuov ať též přes pavézniky pochýleno
-          jest a tuze v temi drží, pro jízdné, kdyby na pěší třeli, aby jim tím
-          dřívím odepřeli. Než ať se nepotýkají jdúce s jízdnými, než ať se
-          zatnú, aby se oni ustrčili a mohli pevně státi. A kdyžby již nemohli
-          rozraziti, teprve předse na ně šikem, ažby pak jízdní prchli. A
-          ostatek pavézníkuov ať se zastrú s boku jakž mohú. A kdyžby jízdní
-          nemohli na ně doraziti a prchli, teprv za nimi aby hnuli. A ti
-          střelci, kteříž budú za pavézníky, aby jim stříleli koně před potkáním
-          i po potkání. A tak více-li bude pěších, více dávaj v stracence, tiem
-          během jakož napřed psáno stojí.
+          sta. <Demo scena="pesi100" /> It. pět set týmž během: vezmi 20 pěších
+          v stracence s ručnicemi, nemají-li ručnic, ale s kušemi; deset
+          pavézníkuov před valním haufem, a za nimi deset sudličníkuov ; a za
+          těmi podále přes jizbu 15 pavézníkuov, a za nimi opět tolikéž
+          sudličníkuov, anebo s oštípy, a dřěví praporcčué holé bez praporcuov
+          ať též přes pavézniky pochýleno jest a tuze v temi drží, pro jízdné,
+          kdyby na pěší třeli, aby jim tím dřívím odepřeli. Než ať se nepotýkají
+          jdúce s jízdnými, než ať se zatnú, aby se oni ustrčili a mohli pevně
+          státi. A kdyžby již nemohli rozraziti, teprve předse na ně šikem, ažby
+          pak jízdní prchli. A ostatek pavézníkuov ať se zastrú s boku jakž
+          mohú. A kdyžby jízdní nemohli na ně doraziti a prchli, teprv za nimi
+          aby hnuli. A ti střelci, kteříž budú za pavézníky, aby jim stříleli
+          koně před potkáním i po potkání. A tak více-li bude pěších, více dávaj
+          v stracence, tiem během jakož napřed psáno stojí.{' '}
+          <Demo scena="pesi500" />
         </p>
         <p>
           A když máš pěších při jízdných, tehdy je šikuj s každé strany jízdného
-          haufu týmž během; pakli chceš, muožeš je prostřed jízdných jmíti, aby
-          jim s každé strany jízdný houf byl a oni u prostředku. A před nimi dva
-          šiky střelcuov na koních, ty kteříš mají býti v stracencích u
-          jízdných, aby jimi pěší zakryl. A když bude ku potkání, aby ti jízdní
-          před pěšími před se tiskli a na nepřátely vystřelili; a pěší tak budú
-          odkryti; a tak at se zatnů jízdní i pěší, kdyžby bylo ku potkání, ať
-          pěší prvé vystúpí před jízdné, a na nepřátely ať trú a střélejí; a ti
-          jízdní s obú stran at také táhnú předse na nepřátely; neb jim pěší
-          šiky zruší, a jízdní na ně tu chvíli doskočte s obú stran.
+          haufu týmž během; <Demo scena="pesijizda" /> pakli chceš, muožeš je
+          prostřed jízdných jmíti, aby jim s každé strany jízdný houf byl a oni
+          u prostředku. A před nimi dva šiky střelcuov na koních, ty kteříš mají
+          býti v stracencích u jízdných, aby jimi pěší zakryl. A když bude ku
+          potkání, aby ti jízdní před pěšími před se tiskli a na nepřátely
+          vystřelili; a pěší tak budú odkryti; a tak at se zatnů jízdní i pěší,
+          kdyžby bylo ku potkání, ať pěší prvé vystúpí před jízdné, a na
+          nepřátely ať trú a střélejí; a ti jízdní s obú stran at také táhnú
+          předse na nepřátely; neb jim pěší šiky zruší, a jízdní na ně tu chvíli
+          doskočte s obú stran. <Demo scena="pesimezi" />
         </p>
         <p>
           A tak když pak nebudete jmíti na ně hajtmanuov rozumných, šikujte
@@ -802,39 +834,41 @@ export const ManualeVaclavVlcek = () => (
           aste su cui solitamente si portano gli stendardi, dovranno essere
           inclinate sopra i pavesi cosicché i cavalieri non li raggiungano
           indenni. Con la stessa formula, formate anche trecento o quattrocento
-          fanti. 500 fanti nella stessa maniera: ponete 20 fanti con archibugi o
-          balestre sui loro lati, 10 pavesi davanti al corpo principale e 10
-          alabardieri dietro di essi, e 15 pavesari dietro di quelli a una
-          distanza di una stanza e lo stesso numero di alabardieri o lancieri
-          dietro di essi, e lasciate che le aste portastendardo senza stendardi
-          siano piegate sopra i pavesi e fermamente piantate nel terreno,
-          cosicché possano respingere gli attacchi della cavalleria. Ma non
-          lasciate che avanzino a combattere con la cavalleria, bensì che stiano
-          fermi cosicché la cavalleria si infranga contro di essi. E quando la
-          cavalleria non potrà più sfondare, solo allora caricate contro di essa
-          in formazione cosicché i cavalieri fuggano. E lasciate che il resto
-          dei pavesari si copra dai fianchi come meglio possono. E quando i
-          cavalieri sono in fuga e non possono più minacciarli, solo allora
-          lasciateli inseguire. E quei tiratori che si troveranno dietro i
-          pavesari, sparino ai cavalli dei cavalieri prima e dopo lo scontro. E
-          quando vi sono più fanti, ponetene di più sui lati nella stessa
-          maniera sopra descritta.
+          fanti. <Demo scena="pesi100" /> 500 fanti nella stessa maniera: ponete
+          20 fanti con archibugi o balestre sui loro lati, 10 pavesi davanti al
+          corpo principale e 10 alabardieri dietro di essi, e 15 pavesari dietro
+          di quelli a una distanza di una stanza e lo stesso numero di
+          alabardieri o lancieri dietro di essi, e lasciate che le aste
+          portastendardo senza stendardi siano piegate sopra i pavesi e
+          fermamente piantate nel terreno, cosicché possano respingere gli
+          attacchi della cavalleria. Ma non lasciate che avanzino a combattere
+          con la cavalleria, bensì che stiano fermi cosicché la cavalleria si
+          infranga contro di essi. E quando la cavalleria non potrà più
+          sfondare, solo allora caricate contro di essa in formazione cosicché i
+          cavalieri fuggano. E lasciate che il resto dei pavesari si copra dai
+          fianchi come meglio possono. E quando i cavalieri sono in fuga e non
+          possono più minacciarli, solo allora lasciateli inseguire. E quei
+          tiratori che si troveranno dietro i pavesari, sparino ai cavalli dei
+          cavalieri prima e dopo lo scontro. E quando vi sono più fanti,
+          ponetene di più sui lati nella stessa maniera sopra descritta.{' '}
+          <Demo scena="pesi500" />
         </p>
         <p>
           Se avete fanteria con cavalleria, allora disponetela da ciascun lato
-          della cavalleria nella stessa maniera. Se volete, potete averla al
-          centro della cavalleria cosicché abbiano un&apos;unità di cavalleria
-          su ciascun lato e si trovino essi stessi al centro. E davanti a essi
-          due file di tiratori a cavallo, quelli che devono trovarsi sui lati
-          dei cavalieri per essere coperti dalla fanteria. E quando lo scontro è
-          imminente, lasciate che i cavalieri si raccolgano davanti alla
-          fanteria e sparino al nemico. La fanteria sarà così scoperta. E così
-          la cavalleria e la fanteria si fermeranno e quando sembra che vi sarà
-          uno scontro, lasciate che la fanteria avanzi davanti alla cavalleria e
-          colpisca i nemici e spari contro di essi. E quei tiratori montati da
-          entrambi i lati dovranno anch&apos;essi avanzare contro il nemico
-          poiché scompagineranno le loro file di fanteria e in quel momento
-          siano attaccati dalla cavalleria pesante da entrambi i lati.
+          della cavalleria nella stessa maniera. <Demo scena="pesijizda" /> Se
+          volete, potete averla al centro della cavalleria cosicché abbiano
+          un&apos;unità di cavalleria su ciascun lato e si trovino essi stessi
+          al centro. E davanti a essi due file di tiratori a cavallo, quelli che
+          devono trovarsi sui lati dei cavalieri per essere coperti dalla
+          fanteria. E quando lo scontro è imminente, lasciate che i cavalieri si
+          raccolgano davanti alla fanteria e sparino al nemico. La fanteria sarà
+          così scoperta. E così la cavalleria e la fanteria si fermeranno e
+          quando sembra che vi sarà uno scontro, lasciate che la fanteria avanzi
+          davanti alla cavalleria e colpisca i nemici e spari contro di essi. E
+          quei tiratori montati da entrambi i lati dovranno anch&apos;essi
+          avanzare contro il nemico poiché scompagineranno le loro file di
+          fanteria e in quel momento siano attaccati dalla cavalleria pesante da
+          entrambi i lati. <Demo scena="pesimezi" />
         </p>
         <p>
           E se non avete hauptmann ragionevoli per i vostri soldati, potete
@@ -973,7 +1007,7 @@ export const ManualeVaclavVlcek = () => (
           svého hajtmana a jeden praporec anebo jednu korúhev a více nic. A ti
           haufové mají býti uvedeni na ten plac, kdež koně stojí: jest-li žeby
           bylo těžko předku, aby jeden hauf posílil; pakli by v zadek vskočili,
-          aby druhý hauf zadku posílil,
+          aby druhý hauf zadku posílil, <Demo scena="hradba" />
         </p>
         <p>
           Kdyžby k boji táhl, tohoto fortele aby hleděl, by se pak neměl den,
@@ -1100,7 +1134,7 @@ export const ManualeVaclavVlcek = () => (
           essere condotti sulla piazza dove stanno i cavalli. Se la situazione
           fosse critica al fronte, un reparto dovrà rinforzarlo, e similmente,
           se il nemico attaccasse le retrovie, il secondo reparto dovrà
-          rinforzarle.
+          rinforzarle. <Demo scena="hradba" />
         </p>
         <p>
           Se doveste andare in battaglia avendo un giorno, due o tre di

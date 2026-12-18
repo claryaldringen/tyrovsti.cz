@@ -1,0 +1,260 @@
+// Němčina stránky Vlčkova řádu (?lang=de) – viz texty.js. Citáty Vlčka jsou doslova z německého článku
+// (components/Articles/de/ordnungen/VaclavVlceksHandbuch.tsx), vynechaná místa „ … “; z něj jsou i úryvky Vlčka
+// v titulcích situací a v popisech kroků (německé uvozovky „…“).
+// Pojmy jako v článku (sjednocené 2026-12-18): voj (hauf šiku) i valný hauf = Haupthaufen, hauf/haufec = Haufen,
+// haufek = Häuflein (jako v Seldeneckovi), stracence = Flankenabteilung, honci = Vorhut, posilci = Verstärkung,
+// harcovníci = Plänkler, picovníci = Fourageure, pavézník = Pavesenträger, sudličník = Hellebardier,
+// kopiník = Speerträger, střelci = Schützen, korouhev = Fahne, praporec = Fähnlein, hejtman = Hauptmann, plac = Platz,
+// krajní/prostřední řada = Seitenreihe/mittlere Reihe, houfnice = Haufnitze, ručnice = Handbüchse, děla = Geschütze,
+// šik = Formation. Článek je nemá: koněberci = Streifreiter (článek je mylně překládá „fouragieren“), vozová hradba =
+// Wagenburg (ostatní německé články), švýcarský předvoj/hlavní/zadní voj = Vorhut/Gewalthaufen/Nachhut.
+// Čísla v klíčích po německu (1.000), stránka je formátuje toLocaleString("de-DE").
+
+export default {
+  // podle klíče scény (?scena=): nazev (nabídka) a titulek (záložka, og) mají jen situace, šiky je skládají z počtu
+  sceny: {
+    100: { citat: "Hundert Reiter sollen folgendermaßen aufgestellt werden: 20 Reiter in der ersten Vorhut, 30 in der zweiten Vorhut und 50 im Haufen dahinter. Jeder Haufen soll einen Älteren haben, der ihn führt, und in jenem Fünfziger-Haufen sollen auf jeder Seite zwei (berittene) Schützen stehen, zwei (berittene) Speerträger an der Spitze, drei hinter ihnen und dann sollen sie zu viert folgen." },
+    200: { citat: "Zweihundert Reiter sollen folgendermaßen aufgestellt werden: 100 Reiter als Verstärkung für den ersten Haufen, zwei Flankenabteilungen, 25 Reiter in der einen, 35 in der anderen und 140 Reiter im Haupthaufen. In der ersten Flankenabteilung zwei an der Spitze, drei hinter ihnen, dann zu viert. In der zweiten Flankenabteilung drei an der Spitze, vier hinter ihnen, dann zu fünft in den Reihen." },
+    300: { citat: "Dreihundert Reiter sollen folgendermaßen aufgestellt werden: eine Flankenabteilung von 32 Reitern, die andere von 42 Reitern und im Haupthaufen 226 Reiter. In einer Flankenabteilung drei an der Spitze, vier hinter ihnen, dann zu fünft in der Reihe. Jeden Haufen soll einer führen, und im Haupthaufen fünf an der Spitze, sechs hinter ihnen, dann zu siebent in den Reihen." },
+    400: { citat: "Vierhundert Reiter sollen folgendermaßen aufgestellt werden: eine Flankenabteilung von 50 Reitern - 3 an der Spitze, 4 hinter ihnen, dann zu viert in der Formation. In der anderen Flankenabteilung hundert Reiter - fünf an der Spitze, sechs hinter ihnen, dann zu sechst in der Reihe. Im Haupthaufen sollen 250 Reiter sein - 5 an der Spitze, 6 hinter ihnen, 7 hinter diesen, dann zu acht in den Reihen. Und jeden Haufen soll einer führen." },
+    500: { citat: "Fünfhundert Reiter sollen folgendermaßen aufgestellt werden: auf beiden Seiten je eine Flankenabteilung von 80 Reitern - 4 an der Spitze, 5 hinter ihnen, dann zu sechst in der Reihe. Im Haupthaufen 350 Reiter, 5 an der Spitze, 6 hinter ihnen, dann zu acht in den Reihen." },
+    600: { citat: "Sechshundert Reiter sollen folgendermaßen aufgestellt werden: je 100 Reiter in den Flankenabteilungen auf jeder Seite - 5 an der Spitze, 6 hinter ihnen, dann zu siebent in der Reihe. 400 Reiter im Haupthaufen, 7 an der Spitze, 9 hinter ihnen, dann zu elft in den Reihen." },
+    700: { citat: "Siebenhundert Reiter sollen folgendermaßen aufgestellt werden: je 125 Reiter in den zwei Flankenabteilungen, 5 an der Spitze, 6 hinter ihnen, dann zu siebent in der Reihe. 450 Reiter im Haupthaufen, 7 an der Spitze, 9 hinter ihnen, dann zu elft in den Reihen." },
+    800: { citat: "Achthundert Reiter sollen folgendermaßen aufgestellt werden: zwei Flankenabteilungen zu je 150 Reitern, fünf an der Spitze, sechs hinter ihnen, zu siebent in der Reihe. 500 Reiter im Haupthaufen, 9 an der Spitze, 10 hinter ihnen, dann zu elft in den Reihen." },
+    900: { citat: "Neunhundert Reiter sollen folgendermaßen aufgestellt werden: zwei Flankenabteilungen zu je 150 Reitern, 5 an der Spitze, 6 hinter ihnen, dann zu siebent in den Reihen. Im Haupthaufen 600, 9 an der Spitze, 11 hinter ihnen, dann zu vierzehnt in den Reihen. Zwei sollen den Haufen führen und je einer jede Flankenabteilung." },
+    1000: { citat: "Tausend Reiter sollst du folgendermaßen aufstellen: 150 in einer Flankenabteilung und 200 in der anderen und 650 im Haupthaufen. In der einen Flankenabteilung 5 an der Spitze, 6 hinter ihnen, dann zu siebent in den Reihen. In der zweiten Flankenabteilung 7 an der Spitze, dann zu neunt in den Reihen. 650 im Haupthaufen, 10 an der Spitze, 11 hinter ihnen, dann zu vierzehnt in den Reihen. Zwei sollen den Haufen führen, je einer jede Flankenabteilung." },
+    1500: { citat: "Fünfzehnhundert Reiter sollen folgendermaßen aufgestellt werden: zwei Flankenabteilungen zu je 250 Reitern, 7 an der Spitze, dann zu neunt in den Reihen dahinter. Im Haupthaufen tausend Reiter, 11 an der Spitze, 13 hinter ihnen, dann zu fünfzehnt in den Reihen. Zwei sollen den Haufen führen, je einer jede Flankenabteilung." },
+    2000: { citat: "Zweitausend Reiter sollen folgendermaßen aufgestellt werden: zwei Flankenabteilungen zu je 400 Reitern auf den Seiten, 7 an den Spitzen, 8 hinter ihnen, dann zu neunt in den Reihen. Im Haupthaufen 1200 Reiter, 14 an der Spitze und zu sechzehnt in den Reihen dahinter. Zwei sollen den Haufen führen und je einer jede Flankenabteilung." },
+    3000: { citat: "Dreitausend Reiter sollen folgendermaßen aufgestellt werden: zwei Flankenabteilungen zu je 500 Reitern auf den Seiten, 9 an der Spitze, 10 hinter ihnen, dann zu zwölft in den Reihen. Im Haupthaufen 2000 Reiter, 18 an der Spitze, 20 hinter ihnen, dann zu zweiundzwanzigst in den Reihen." },
+    4000: { citat: "Viertausend Reiter sollen folgendermaßen aufgestellt werden: je 700 in den zwei Flankenabteilungen auf jeder Seite des Haufens, 9 an den Spitzen, 10 hinter ihnen, dann zu zwölft in den Reihen. Im Haupthaufen 2600 Reiter, 20 an den Spitzen, 23 hinter ihnen, dann zu fünfundzwanzigst in den Reihen." },
+    5000: { citat: "Fünftausend Reiter sollen folgendermaßen aufgestellt werden: je tausend in den zwei Flankenabteilungen - auf jeder Seite. 9 an der Spitze, 11 hinter ihnen, dann zu fünfzehnt in den Reihen. Im Haupthaufen 3000 Reiter, 25 an der Spitze, 27 hinter ihnen, dann zu achtundzwanzigst in den Reihen." },
+    6000: { citat: "Sechstausend Reiter sollen folgendermaßen aufgestellt werden: je 1200 in den Flankenabteilungen auf jeder Seite, 12 an der Spitze, 14 hinter ihnen, dann zu sechzehnt in den Reihen. Im Haupthaufen 3600 Reiter, 28 an der Spitze, 31 hinter ihnen, dann zu dreiunddreißigst in den Reihen. Drei sollen den Haufen führen und je zwei jede Flankenabteilung." },
+    // poznámka transkriptora k „3000“ vynechaná – česká stránka ukazuje Vlčkův text také bez ní
+    7000: { citat: "Siebentausend Reiter sollen folgendermaßen aufgestellt werden: je 1500 in den Flankenabteilungen auf den Seiten, 11 an der Spitze, 15 hinter ihnen, dann zu achtzehnt in den Reihen. 3000 im Haupthaufen … 35 an der Spitze, 37 hinter ihnen, dann zu neununddreißigst in den Reihen. Drei sollen den Haufen führen und je zwei jede Flankenabteilung." },
+    8000: { citat: "Achttausend Reiter sollen folgendermaßen aufgestellt werden: je 1500 in den Flankenabteilungen auf den Seiten, 35 an der Spitze, 37 hinter ihnen, dann zu vierzigst in den Reihen. Fünftausend im Haupthaufen, 38 an der Spitze, 41 hinter ihnen, dann zu vierundvierzigst in den Reihen. Drei sollen den Haufen führen und je zwei jede Flankenabteilung." },
+    vse: { citat: "In den Haupthaufen, wo achttausend Reiter sind, gebt die ungarische Fahne. In den Haufen vor dem Haupthaufen, wo siebentausend Reiter sind, gebt die böhmische Fahne. In den Haufen, wo sechstausend Reiter sind, gebt die mährische Fahne. In den mit fünftausend die schlesische Fahne, und wo viertausend sind, die Plänklerfahne. Wo dreitausend Reiter sind, gebt die Fahne des bosnischen Königs. In den mit zweitausend gebt die Fahne eines Fürstentums. Und in den mit fünfzehnhundert Reitern gebt die Fahne eines Herrn, der die Schlacht eröffnen soll. Und in den Haufen mit tausend Reitern in der Vorhut gebt die Fahne eines Hauptmanns, und er soll direkt hinter den Plänklern reiten. Wem sie anvertraut werden, dem gebt eine erkennbare Fahne für die Plänkler." },
+    vozy: {
+      nazev: "Haufen bei den Wagen",
+      titulek: "„So soll ein Heer aufgestellt sein“ – drei Haufen mit Fußvolk zwischen den Wagen",
+      citat: "Die letzten zwei oder sogar drei Haufen - umgebt sie mit gepanzertem Fußvolk, Pavesenträgern und Leuten mit Hellebarden und Dreschflegeln, und dazwischen setzt die Schützen mit Handbüchsen. Und diese drei Haufen sollen bereit auf dem Platz bei den Wagen stehen, und schickt sie nicht von den Wagen fort, es sei denn die Not erfordert es. Einer davon soll vorn an den Flügeln der Wagen stehen, einer hinten an den Flügeln und der größte in der Mitte auf dem Platz bei den Wagen. Der Rest des Fußvolks soll in den Seitenwagen auf beiden Seiten des Heeres sein, und auf jedem Seitenwagen sollen zwei Hakenbüchsen sein. Und vorn am Flügel sollen mindestens 10 Haufnitzen (Haubitze) und 10 kleinere Geschütze stehen, und hinten am Heer ebenso. Und an den Seiten des Heeres außen mehrere Haufnitzen, die besonders dorthin gefahren werden sollen, wo sie gebraucht werden, und insbesondere gegen die Türken. So soll ein Heer aufgestellt sein.",
+    },
+    bezvozu: {
+      nazev: "Ohne Wagen in die Schlacht",
+      titulek: "„Wenn Ihr ohne Wagen in die Schlacht zieht“ – Fußvolk an den Seiten des Haufens 7000 und des Haupthaufens",
+      citat: "Wenn Ihr ohne Wagen in die Schlacht zieht und genug Fußvolk habt, so umgebt den Haufen vor dem Haupthaufen damit, und den Haupthaufen ebenso, aber die anderen nicht, sondern sie sollen in der angeordneten Aufstellung vorwärts marschieren.",
+    },
+    pesi100: {
+      nazev: "Fußvolk 100",
+      titulek: "„Wenn du hundert Fußsoldaten aufstellen sollst“ – Deutungen der Formation nebeneinander, Flankenabteilungen 3 + 3 und 6 + 6",
+      citat: "Wenn du hundert Fußsoldaten aufstellen sollst, setze zuerst sechs Pavesenträger mit Handbüchsen oder Armbrüsten an die Flanken. Dann stelle drei Pavesenträger an die Spitze und drei Hellebardiere hinter sie. Dahinter sieben Pavesenträger, im Abstand einer Stube. Hinter diesen wiederum die Hellebardiere, und hinter ihnen sollen die langen Fahnenstangen über die Pavesen geneigt werden, damit die Reiterei nicht unversehrt an sie herankommt. Auf die gleiche Weise stelle dreihundert oder vierhundert Fußsoldaten auf.",
+    },
+    pesi500: {
+      nazev: "Fußvolk 500",
+      titulek: "„Fünfhundert auf die gleiche Art“ – Deutungen der Formation nebeneinander, Flankenabteilungen 10 + 10 und 20 + 20",
+      citat: "Fünfhundert auf die gleiche Art: setze 20 Fußsoldaten mit Handbüchsen oder Armbrüsten an die Flanken, 10 Pavesenträger vor den Haupthaufen und 10 Hellebardiere hinter sie, und 15 Pavesenträger dahinter im Abstand einer Stube und ebenso viele Hellebardiere oder Speerträger hinter ihnen, und die blanken Fahnenstangen ohne Fahnen sollen ebenfalls über die Pavesen geneigt und fest im Boden verankert werden, damit sie bei einem Reiterangriff die Pferde abwehren können. Doch soll das Fußvolk nicht im Vormarsch gegen die Reiterei kämpfen, sondern sich festsetzen, damit die Reiterei sich an ihnen bricht und sie fest stehen können. Und wenn die Reiterei sie nicht mehr brechen kann, erst dann in Formation gegen sie vorrücken, bis die Reiter fliehen. Und die übrigen Pavesenträger sollen sich so gut es geht von den Seiten decken. Und wenn die Reiter nicht mehr angreifen können und fliehen, erst dann ihnen nachsetzen. Und jene Schützen hinter den Pavesenträgern sollen auf die Pferde der Reiter schießen, vor und nach dem Zusammenstoß. Und je mehr Fußvolk da ist, desto mehr setzt an die Flanken, auf dieselbe Weise wie oben beschrieben.",
+    },
+    pesijizda: {
+      nazev: "Fußvolk neben der Reiterei",
+      titulek: "„Stelle es auf jeder Seite des Reiterhaufens auf die gleiche Weise auf“ – Fußvolk auf beiden Seiten des Haufens",
+      citat: "Wenn du Fußvolk mit Reiterei hast, dann stelle es auf jeder Seite des Reiterhaufens auf die gleiche Weise auf.",
+    },
+    pesimezi: {
+      nazev: "Fußvolk inmitten der Reiterei",
+      titulek: "„Wenn du willst, kannst du es auch in die Mitte der Reiterei setzen“ – berittene Schützen verdecken das Fußvolk, beim Zusammenstoß tritt das Fußvolk vor",
+      citat: "Wenn du willst, kannst du es auch in die Mitte der Reiterei setzen, sodass auf jeder Seite ein Reiterhaufen steht und das Fußvolk in der Mitte. Und vor ihnen zwei Reihen berittener Schützen, jene, die an den Flanken der Reiterei stehen sollen, um das Fußvolk zu verdecken. Und wenn es zum Zusammenstoß kommt, sollen die Reiter vor dem Fußvolk vorstoßen und auf den Feind schießen. So wird das Fußvolk aufgedeckt; und so sollen Reiterei und Fußvolk Stellung beziehen, und wenn der Zusammenstoß bevorsteht, soll das Fußvolk vor die Reiterei treten und auf die Feinde schlagen und schießen. Und die Reiter sollen von beiden Seiten ebenfalls gegen den Feind vorrücken; denn das Fußvolk wird deren Reihen sprengen, und in diesem Moment soll die schwere Reiterei von beiden Seiten angreifen.",
+    },
+    tazeni: {
+      nazev: "Großes Heer gegen die Schweizer",
+      titulek: "„Wenn ein großes Heer marschiert“ und die Schweizer „ihre Fußvolk-Reihen schließen“ – die Reiter vom Fußvolk trennen, die Geschütze auf die Formationen richten",
+      citat: "Wenn ein großes Heer marschiert, lasst 200 Reiter vorausreiten, damit sie fouragieren, Wache halten und nach dem Feind Ausschau halten. Hinter ihnen lasst 250 Reiter als Plänkler, dann 500 als Verstärkung, dahinter tausend, … Und wenn die Schweizer oder Deutschen ihre Fußvolk-Reihen schließen, lasst sie stehen - sie werden niemanden besiegen, wenn sie an einem Ort stehen bleiben. Greift stets zuerst die Reiter an, wenn Ihr stärker seid, und Ihr werdet sehen, dass Ihr sie vom Fußvolk trennt und, so Gott will, sie schlagt und brecht. Dann richtet die Geschütze auf das Fußvolk und verfahrt mit ihm, wie Ihr wollt.",
+    },
+    kral: {
+      nazev: "Haupthaufen mit dem König",
+      titulek: "„Wenn der König in dem Haupthaufen sein will“ – Reihen mit blanken Schwertern, der König bei der Fahne, Fußvolk auf beiden Seiten",
+      citat: "Wenn der König in dem Haupthaufen sein will, vor den Fahnen, so stellt eine Reihe mit blanken Schwertern und Streitkolben vor ihn, und hinter ihnen in die Reihe, wo die Fahne steht. Will er seinen eigenen Haufen haben, fünfzig oder hundert Reiter, die ihn beim Haufen bewachen, so kann auch das sein. Und ebenso in den anderen zwei Haufen vor dem königlichen Haufen sollen zwei Reihen mit blanken Schwertern und Streitkolben bei der Fahne stehen, und Fußvolk auf beiden Seiten, wie geschrieben steht. Und die Schützen, die vor den Knappen reiten, sollen, wenn es zum Zusammenstoß kommt, in den Flankenabteilungen auf beiden Seiten neben der Spitze sein; und sie sollen auf die Feinde schießen, bevor die Haufen zusammenprallen, und am besten auf die Pferde, damit die verwundeten Pferde deren Reihen sprengen. Und wenn unsere vorderen Haufen zurückgedrängt oder zerstreut werden, was Gott verhüte, soll ihnen gesagt werden, nicht weiter zu laufen als bis zum Haupthaufen und sich dort endgültig aufzustellen und neben dem Haupthaufen zu tun, was guten Leuten geziemt; und dies soll jedem Haufen gesagt werden. Und bei jedem Haupthaufen sollen hinten in den Flankenabteilungen zwei Reihen Speerträger und drei Reihen guter Schützen stehen. So werden die Haufen, so Gott will, gut gesichert sein.",
+    },
+    hradba: {
+      nazev: "Wagen zum Kampf",
+      titulek: "„Eine andere Art der Wagenaufstellung“ – tausend Wagen schließen sich zur Wagenburg und halten einer Formation von 8000 Reitern stand",
+      citat: "Wenn es für Euch nötig sein sollte, gegen Eure Feinde zu kämpfen, so lasst die Vorbereitungen treffen und die Schlachtordnung folgendermaßen aufstellen: auf tausend Wagen sollen 20.000 bewaffnete Männer kommen. Es sollen anderthalbmal so viele Wagen in den Seitenreihen wie in den mittleren Reihen sein, damit sowohl die Vorder- als auch die Rückseite geschlossen werden können. … An die vorderen Wagen mindestens zehn Haufnitzen; je mehr, desto besser. An die hinteren Wagen mindestens vier Haufnitzen; je mehr, desto besser. Auf jeder Seite in den Seitenreihen je vier Haufnitzen. Das ist genau richtig.",
+    },
+    lest: {
+      nazev: "List mit dem Häuflein",
+      titulek: "„Noch ein vorteilhaftes Stück, schon das dritte“ – das Häuflein lockt, die Haufen eilen zu Hilfe, der Feind flieht",
+      citat: "Noch ein vorteilhaftes Stück, schon das dritte: Wenn sie in mehreren Haufen gegen Euch ausrücken, um Euch aufzuspüren, zu plänkeln oder gegen Euch Wache zu stehen, so stellt Euch so geheim wie möglich hinter einem Hügel oder beim Heerlager mit Euren Haufen auf. Sind es tausend, schickt hundert oder zweihundert Reiter gegen sie. Sie werden vor den Euren nicht fliehen, denn sie werden sich nicht fürchten. Eure Reiter sollen ganz nahe vor ihnen stehen bleiben, als wollten sie mit ihnen verhandeln. Wenn sie die Euren verfolgen, führen die Euren sie zu Eurem Heer. Wenn sie nicht verfolgen, schickt schnell Haufen um Haufen den Euren zu Hilfe. Wenn die Feinde sehen, dass Ihr schnell mit Euren Haufen dem Euren zu Hilfe eilt, werden sie fliehen und sich umwenden wollen. Und jener Eure Haufen wird ihnen sofort in den Rücken fallen, sie schlagen und bedrängen, und Ihr werdet unterdessen mit Euren Verstärkungen eintreffen. Und so werdet Ihr sie, so Gott will, aufreiben und besiegen.",
+    },
+    picovnici: {
+      nazev: "Gegen die Fourageure",
+      titulek: "„Dies ist das zweite Stück“ – zwischen das feindliche Lager und seine Fourageure stoßen",
+      citat: "Dies ist das zweite Stück: Wenn Ihr seht, dass ein großer Teil des Heeres zum Fouragieren ausgezogen ist, stoßt mit Eurem Heer zwischen sie und das feindliche Hauptheer. So können sie einander nicht helfen, und Ihr werdet einige von ihnen schlagen - entweder die, die den Fourageuren zu Hilfe kommen wollen, oder die, die ins Hauptheer zurückkehren wollen.",
+    },
+    harc: {
+      nazev: "Plänkeln",
+      titulek: "„Schickt sie alle zum Plänkeln“ – auf Hornsignal stoßen sie vor, auf Trommelschlag bleiben sie stehen, Wagen und Haufen hinter ihnen",
+      citat: "Und wenn Ihr Serben und Walachen in Eurem Heer habt, das Gesindel, das sich nicht für Formationen eignet, schickt sie alle zum Plänkeln, und setzt einen Vernünftigen über sie, damit er mit ihnen gegen den Feind vordringen und sich auch wieder zurückziehen kann, und zwar durch Hornzeichen zum Angriff und durch Trommelschlag zum Rückzug. Und befehlt ihnen, genau zuzuhören: wenn das Horn ertönt, sollen sie kräftig vorstoßen, und wenn die Trommel ertönt, sollen sie stehen bleiben und nicht weiter verfolgen. Und mit den Wagen rückt stets hinter ihnen nach, auch mit den anderen Haufen, und so Gott will, werdet ihr sie besiegen, selbst wenn sie noch so zahlreich sind.",
+    },
+    vrch: {
+      nazev: "Aufstellung am Hügel",
+      titulek: "„Die Seitenwagen oben auf dem Hügel und das Heer hangabwärts“ – 200 Wagen auf dem Rücken des Vydřiduch gegen 250 von unten",
+      citat: "Wenn die Feinde gegen Euch marschieren und die Heere einander gegenüberliegen, so werdet Ihr sie, so Gott will, folgendermaßen überlisten: Sucht stets einen vorteilhaften Platz, lagert Euch an einem Hügel oder wenigstens an einem Hang, sodass die Seitenwagen oben auf dem Hügel stehen und das Heer hangabwärts liegt. Wenn sie gegen Euch marschieren, empfangt sie tüchtig mit Euren Geschützen. Ihr könnt auf sie schießen, aber sie nicht auf Euch; und ebenso in einem flachen Tal. Wenn sie zahlreicher sind und Euch umgehen wollen, könnt Ihr um den Hügel herum abmarschieren und Euch ebenso wie zuvor auf der anderen Seite des Hügels lagern, mit den Seitenwagen wieder oben. Wieder könnt Ihr auf sie schießen, aber sie nicht auf Euch. Dies tut, so oft es nötig ist. … Achtet aber stets darauf, dass eine Reihe Wagen oben auf dem Hügel steht, und dies so oft wie nötig, und die übrigen hinter dem Hügel.",
+    },
+  },
+
+  // český text (klíč) → německý; {0}, {1}… = hodnoty
+  texty: {
+    // stránka (index.html); titulek a popis z hlavičky jen pro obecnou německou stránku s og tagy (og-sceny.mjs)
+    "Vlčkův řád – {0}": "Vlčeks Ordnung – {0}",
+    "Vlčkův řád – šikování jízdy": "Vlčeks Ordnung – Aufstellung der Reiterei",
+    "Šikování jízdy podle Václava Vlčka z Čenova: voj a stracence pro 100 až 8000 jezdců, jak je popisuje Naučení ku králi Vladislavovi.":
+      "Aufstellung der Reiterei nach Václav Vlček von Čenov: Haupthaufen und Flankenabteilungen für 100 bis 8000 Reiter, wie sie sein Handbuch für König Vladislav beschreibt.",
+    "<b>V</b>lčkův řád": "<b>V</b>lčeks Ordnung",
+    "Skrýt ovládání": "Steuerung ausblenden",
+    "Ovládání": "Steuerung",
+    "Počet jezdců nebo situace": "Anzahl der Reiter oder Situation",
+    "Počet jezdců": "Anzahl der Reiter",
+    "Další situace": "Weitere Situationen",
+    // stránky Vlčkova řádu (Martin 2026-12-18)
+    "Stránky Vlčkova řádu": "Seiten von Vlčeks Ordnung",
+    "Šikování jezdců": "Aufstellung der Reiterei",
+    "Šikování pěších": "Aufstellung des Fußvolks",
+    "Taktické situace": "Taktische Situationen",
+    "Počet pěších": "Anzahl der Fußsoldaten",
+    "{0} jezdců": "{0} Reiter",
+    "Všechny haufy": "Alle Haufen",
+    "Celek": "Gesamtansicht",
+    "Plán": "Draufsicht",
+    "Špice": "Spitze",
+    "Přehrávání": "Wiedergabe",
+    "Na začátek": "Zum Anfang",
+    "Přetočit zpět": "Zurückspulen",
+    "Přehrát": "Abspielen",
+    "Pozastavit": "Pause",
+    "Rychlost přehrávání (1×, 4×, 16×, 64×)": "Wiedergabegeschwindigkeit (1×, 4×, 16×, 64×)",
+    "Rychlost přehrávání {0}× (1×, 4×, 16×, 64×)": "Wiedergabegeschwindigkeit {0}× (1×, 4×, 16×, 64×)",
+    "Vývojový režim: ✓ schválené (vidí je návštěvníci), ✎ rozpracované (jen ty). Vypnout: ?vse=0":
+      "Entwicklungsmodus: ✓ freigegeben (Besucher sehen sie), ✎ in Arbeit (nur du). Ausschalten: ?vse=0",
+    "Krajina:": "Landschaft:",
+    "Načítám jízdu…": "Reiterei wird geladen…",
+    "Načítám modely…": "Modelle werden geladen…",
+    "Načítám modely… {0} / {1}": "Modelle werden geladen… {0} / {1}",
+    "Připravuji {0}… {1} / {2}": "Modelle werden vorbereitet… {1} / {2}",
+    "Stavím vojsko…": "Heer wird aufgestellt…",
+    "Situaci se nepodařilo načíst: {0}": "Die Situation konnte nicht geladen werden: {0}",
+    "Jízdu se nepodařilo načíst: {0}": "Die Reiterei konnte nicht geladen werden: {0}",
+    "Nepodařilo se načíst popisy jezdců.": "Die Reiter konnten nicht geladen werden.",
+    "Nepodařilo se načíst rozvrh Heerzugu.": "Die Aufstellung des Heerzugs konnte nicht geladen werden.",
+    "{0} vozů": "{0} Wagen",
+    "{0} pěších": "{0} Fußsoldaten",
+    "{0} jezdců na koních": "{0} Reiter zu Pferd",
+    "{0} · {1} mil. troj. · {2} fps": "{0} · {1} Mio. Dreiecke · {2} fps",
+
+    // šiky (rad.js): oddíly, tvar, korouhve haufů
+    "levé stracence": "linke Flankenabteilung",
+    "pravé stracence": "rechte Flankenabteilung",
+    "voj": "Haupthaufen",
+    "haufec": "Haufen",
+    "honci": "Vorhut",
+    "posilci": "Verstärkung",
+    "rozptýleně": "verstreut",
+    "v chumlu": "im Pulk",
+    "po {0}": "Reihen zu {0}",
+    "hejtman": "Hauptmann",
+    "pán, začíná bitvu": "Herr, eröffnet die Schlacht",
+    "knížectví": "Fürstentum",
+    "bosenský král": "bosnischer König",
+    "hončí": "Vorhut",
+    "slezská": "schlesische",
+    "moravská": "mährische",
+    "česká": "böhmische",
+    "uherská – valný hauf": "ungarische – Haupthaufen",
+
+    // situace
+    "<b>{0}</b> řada · {1} vozů": "<b>{0}</b> · {1} Wagen",
+    "krajní levá": "linke Seitenreihe",
+    "prostřední levá": "linke mittlere Reihe",
+    "prostřední pravá": "rechte mittlere Reihe",
+    "krajní pravá": "rechte Seitenreihe",
+    "s pěšími": "mit Fußvolk",
+    "stracence napřed": "Flankenabteilungen vorn",
+    "pavézník před střelcem": "Pavesenträger vor jedem Schützen",
+    "hrot 45°": "45°-Spitze",
+    "<b>hauf jízdy</b> {0}": "<b>Reiterhaufen</b> {0}",
+    "<b>pěší</b> vlevo": "<b>Fußvolk</b> links",
+    "<b>pěší</b> vpravo": "<b>Fußvolk</b> rechts",
+    "<b>pěší</b> uprostřed": "<b>Fußvolk</b> in der Mitte",
+    "<b>hauf</b> {0}": "<b>Haufen</b> {0}",
+    "<b>střelci</b> na koních": "<b>Schützen</b> zu Pferd",
+    "koněberci": "Streifreiter",
+    "v honcích": "in der Vorhut",
+    "<b>král</b> u korouhve": "<b>König</b> bei der Fahne",
+    "<b>kopiníci a střelci</b>": "<b>Speerträger und Schützen</b>",
+    "<b>k zavření</b> zadku": "<b>zum Schließen</b> des Hecks",
+    "<b>houfnice</b>": "<b>Haufnitze</b>",
+    "<b>Turci</b> {0} jezdců": "<b>Türken</b> {0} Reiter",
+    "<b>nepřítel</b>": "<b>Feind</b>",
+    "<b>nepřítel</b> 1 000": "<b>Feind</b> 1.000",
+    "<b>haufek</b> 200": "<b>Häuflein</b> 200",
+    "<b>hauf</b> 1 000": "<b>Haufen</b> 1.000",
+    "<b>hauf</b> 1 500": "<b>Haufen</b> 1.500",
+    "<b>ležení</b> nepřítele": "<b>Lager</b> des Feindes",
+    "<b>picovníci</b>": "<b>Fourageure</b>",
+    "<b>z ležení</b> na pomoc": "<b>aus dem Lager</b> zu Hilfe",
+    "<b>vaše vojsko</b>": "<b>Euer Heer</b>",
+    "<b>harcovníci</b>": "<b>Plänkler</b>",
+    "<b>vozy</b> a haufy": "<b>Wagen</b> und Haufen",
+    "v posilcích": "als Verstärkung",
+    "valný hauf": "Haupthaufen",
+    "<b>Švýcaři</b> – {0}": "<b>Schweizer</b> – {0}",
+    "předvoj": "Vorhut",
+    "hlavní voj": "Gewalthaufen",
+    "zadní voj": "Nachhut",
+    "korouhev předvoje": "Fahne der Vorhut",
+    "praporec sv. Adriána": "Fähnlein des hl. Adrian",
+    "<b>krajní vozy</b> na vrchu": "<b>Seitenwagen</b> oben auf dem Hügel",
+    "<b>vojsko</b> při stráni": "<b>Heer</b> hangabwärts",
+    'Výškopis © <a href="https://geoportal.cuzk.cz/" target="_blank" rel="noopener">ČÚZK</a> (DMR 5G), cesta a potok © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">přispěvatelé OpenStreetMap</a>':
+      'Höhendaten © <a href="https://geoportal.cuzk.cz/" target="_blank" rel="noopener">ČÚZK</a> (DMR 5G), Weg und Bach © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap-Mitwirkende</a>',
+
+    // popisy kroků scén (na stránce se neukazují)
+    "Naše vojsko přitáhlo od Mýta ve čtyřech řadách po cestě podél jihovýchodní paty Vydřiduchu; vozy sjíždějí z cesty, stoupají šikmo po stráni na jihozápadní rameno hřbetu a táhnou po něm k vrcholu.":
+      "Unser Heer ist von Mýto in vier Reihen auf dem Weg am südöstlichen Fuß des Vydřiduch herangezogen; die Wagen verlassen den Weg, steigen schräg den Hang hinauf auf die südwestliche Schulter des Rückens und ziehen auf ihr zum Gipfel.",
+    "„Aby krajné vozy nahoře na vrchu byly a vojsko při strani doluov“ – hradba se zavírá podél hřbetu: severozápadní krajní řada stojí na hřebeni, plac s koňmi a jihovýchodní řada za hřebenem po stráni dolů. Vozy zavírají jako ve Vozech k boji: vůz dojede se zápřahem, koně jdou na plac a vůz dotlačí jeho lidé.":
+      "„Sodass die Seitenwagen oben auf dem Hügel stehen und das Heer hangabwärts liegt“ – die Wagenburg schließt sich entlang des Rückens: die nordwestliche Seitenreihe steht auf dem Kamm, der Platz mit den Pferden und die südöstliche Reihe hinter dem Kamm den Hang hinab. Die Wagen schließen wie in „Wagen zum Kampf“: ein Wagen fährt mit seinem Gespann heran, die Pferde gehen auf den Platz und seine Leute schieben den Wagen das letzte Stück.",
+    "Nepřítel táhne od Rokycan, přebrodí Chejlavu u jihozápadního konce hřbetu a jde jejím údolím podél severozápadní paty.":
+      "Der Feind zieht von Rokycany heran, durchwatet die Chejlava am südwestlichen Ende des Rückens und folgt ihrem Tal am nordwestlichen Fuß entlang.",
+    "„Jest-li žeby proti vám táhli, poživete jich dobře z děl; vy budete moci k nim bíti, ale oni k vám nic.“ Naše houfnice z hřebene dostřelí asi 140 m, nepřátelské zdola jen asi 40 m.":
+      "„Wenn sie gegen Euch marschieren, empfangt sie tüchtig mit Euren Geschützen. Ihr könnt auf sie schießen, aber sie nicht auf Euch.“ Unsere Haufnitzen reichen vom Kamm etwa 140 m weit, die feindlichen von unten nur etwa 40 m.",
+    "Nepřítel se položil pod námi na stráni, asi 120 m od naší hřebenové řady a asi 45 m níž – jeho koule padají do stráně pod naše vozy, naše do jeho hradby.":
+      "Der Feind hat sich unter uns am Hang gelagert, etwa 120 m von unserer Reihe auf dem Kamm und etwa 45 m tiefer – seine Kugeln schlagen in den Hang unter unseren Wagen ein, unsere in seine Wagenburg.",
+    "Velké vojsko táhne: dvě stě napřed s koněberci, za nimi 250 v honcích, 500 v posilcích, tisíc a za jeho stracenci dvě kolony pěších, celkem 16 šiků se 40 děly. Proti nim táhnou Švýcaři ve třech šicích, před nimi jejich jízda: korouhev předvoje se 400 koňmi a daleko v poli vedle ní praporec sv. Adriána se 200.":
+      "Ein großes Heer marschiert: zweihundert vorweg mit den Streifreitern, hinter ihnen 250 in der Vorhut, 500 als Verstärkung, tausend und hinter dessen Flankenabteilungen zwei Kolonnen Fußvolk, insgesamt 16 Formationen mit 40 Geschützen. Gegen sie ziehen die Schweizer in drei Formationen, vor ihnen ihre Reiterei: die Fahne der Vorhut mit 400 Pferden und weit draußen im Feld neben ihr das Fähnlein des hl. Adrian mit 200.",
+    "Koněberci Švýcary našli. Dvě stě – samí jízdní střelci – se rozjedou proti oběma švýcarským houfům, honci se stahují do chumlu, posilci jedou za nimi.":
+      "Die Streifreiter haben die Schweizer gefunden. Die Zweihundert – lauter berittene Schützen – schwärmen gegen beide Schweizer Haufen aus, die Vorhut zieht sich zu einem Pulk zusammen, die Verstärkung reitet hinter ihr her.",
+    "Tisíc a pěší se rozvinou: stracence tisíce z sebe udělají dva šiky střelců před křídly, valný hauf jde do linie mezi ně, pěší po obou stranách a děla do mezer mezi šiky.":
+      "Die Tausend und das Fußvolk entfalten sich: die Flankenabteilungen der Tausend bilden zwei Formationen von Schützen vor den Flügeln, der Haupthaufen rückt zwischen sie in die Linie, das Fußvolk auf beiden Seiten und die Geschütze in die Lücken zwischen den Formationen.",
+    "Koněberci před nimi uhýbají do stran a z kuší jim dotírají do boků: každý sám přicválá na 25–35 m, zpomalí do kroku a vystřelí, odcválá do bezpečí, v kroku natáhne kuši a jede znovu.":
+      "Die Streifreiter weichen ihnen zu den Seiten aus und bedrängen ihre Flanken mit Armbrüsten: jeder galoppiert allein auf 25–35 m heran, fällt in den Schritt und schießt, galoppiert in Sicherheit zurück, spannt im Schritt die Armbrust und reitet erneut an.",
+    "Střelba šiky rozvrací: po padlých zůstávají mezery, zasažení a splašení koně vybočují a vzpínají se, sousedé uhýbají, řady se vlní, šik se rozvolňuje a protahuje.":
+      "Der Beschuss bringt die Formationen in Unordnung: wo Reiter gefallen sind, bleiben Lücken, getroffene und scheuende Pferde brechen aus und bäumen sich auf, die Nachbarn weichen aus, die Reihen geraten ins Wanken, die Formation lockert sich und zieht sich in die Länge.",
+    "Krajní koněberci jízdu objeli a střílejí i na pěší.":
+      "Die äußersten Streifreiter haben die Reiterei umritten und schießen auch auf das Fußvolk.",
+    "Pod střelbou se pěší Švýcaři zastaví a „zavrú … v své šiky“.":
+      "Unter Beschuss bleiben die Schweizer Fußsoldaten stehen und schließen „ihre Fußvolk-Reihen“.",
+    "Jakmile se k ní koněberci a honci blíží, korouhev předvoje vyrazí cvalem na honce a ti jí vyrazí naproti. Praporec sv. Adriána vyráží s ní – kousek rovně a hned těsným obloukem do týla honců.":
+      "Sobald sich die Streifreiter und die Vorhut ihr nähern, stürmt die Fahne der Vorhut im Galopp auf unsere Vorhut los, und diese galoppiert ihr entgegen. Das Fähnlein des hl. Adrian bricht mit ihr auf – ein kurzes Stück geradeaus und sofort in engem Bogen in den Rücken der Vorhut.",
+    "Srážka: první řady spolu bojují ve dvojicích a hloučcích – točí se, uhýbají, přešlapují, ale drží místo. Další řady je objíždějí zleva i zprava a vpadají do boje na kraji: linie střetu se roztahuje do šířky, obě strany se snaží obklíčit protivníka.":
+      "Der Zusammenstoß: die vorderen Reihen kämpfen paarweise und in kleinen Gruppen – sie drehen sich, weichen aus, treten auf der Stelle, halten aber ihren Platz. Die folgenden Reihen umreiten sie links und rechts und greifen an den Rändern in den Kampf ein: die Kampflinie zieht sich in die Breite, beide Seiten versuchen, den Gegner zu umfassen.",
+    "Praporec sv. Adriána vpadl honcům do týla a bojuje stejně – a dostal se tak přímo před posilce.":
+      "Das Fähnlein des hl. Adrian ist der Vorhut in den Rücken gefallen und kämpft ebenso – und ist so direkt vor die Verstärkung geraten.",
+    "Posilci cvalem udeří na praporec: „A vy třete jedno vždy před se na jízdné, když jste již nad nimi silní.“":
+      "Die Verstärkung greift das Fähnlein im Galopp an: „Greift stets zuerst die Reiter an, wenn Ihr stärker seid.“",
+    "Praporec se rozpadne, po něm i korouhev předvoje: „Uzříte, že je od pěších odtržete a bohdá ztepete i polámete.“ Jednotliví jízdní prchají všemi směry.":
+      "Das Fähnlein zerfällt, nach ihm auch die Fahne der Vorhut: „Ihr werdet sehen, dass Ihr sie vom Fußvolk trennt und, so Gott will, sie schlagt und brecht.“ Einzelne Reiter fliehen in alle Richtungen.",
+    "Honci a koněberci je honí, aby se znovu nesešli, pak zůstanou daleko stranou; posilci stojí. Pěší Švýcaři stojí, „takéť žádného neztepú“.":
+      "Die Vorhut und die Streifreiter jagen ihnen nach, damit sie sich nicht wieder sammeln, und bleiben dann weit abseits; die Verstärkung hält. Das Schweizer Fußvolk steht, „sie werden niemanden besiegen“.",
+    "Střelci se „před se tiskli“ šikmo do stran – „a pěší tak budú odkryti“.":
+      "Die Schützen stoßen schräg zu den Seiten „vor dem Fußvolk“ vor – „So wird das Fußvolk aufgedeckt“.",
+    "„A potom s pěšími naložíte, jakž sami chcete, svezúce děla na ně.“":
+      "„Dann richtet die Geschütze auf das Fußvolk und verfahrt mit ihm, wie Ihr wollt.“",
+  },
+};

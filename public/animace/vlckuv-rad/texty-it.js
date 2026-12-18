@@ -1,0 +1,259 @@
+// Italština stránky Vlčkova řádu (?lang=it) – viz texty.js. Citáty Vlčka jsou doslova z italského článku
+// (components/Articles/it/ordinanze/ManualeVaclavVlcek.tsx, italská verze anglického překladu Kryštofa Šámala),
+// vynechaná místa „ … “; stejné úryvky jako v texty-en.js. Úryvky Vlčka v titulcích a popisech kroků jsou také z článku.
+// Pojmy jako v článku (který ale pojmy nesjednocuje – stracence jsou v něm i „ali laterali“, „distaccamento“, „settori“):
+// voj, valný hauf i hlavní voj = corpo principale, hauf/haufec = corpo, haufek = squadra, stracence = squadre laterali,
+// honci (i hončí korouhev, předvoj) = avanguardia, posilci = rinforzi, harcovníci = scaramucciatori, koněberci =
+// esploratori (článek má jen „facciano ricognizione“), picovníci = saccheggiatori, pavézník = pavesaro, sudličník =
+// alabardiere, kopiník = lanciere, střelci = tiratori, korouhev = stendardo, praporec = pennone (jako „venlein“ ve
+// švýcarských řádech), hejtman = hauptmann, vozová hradba = forte dei carri (ustálené na italském webu), plac = piazza,
+// krajní/prostřední řada = fila laterale/centrale, houfnice = obice, šik = schiera. Čísla it-IT: 1000, 20.000.
+
+export default {
+  // podle klíče scény (?scena=): nazev (nabídka) a titulek (záložka, og) mají jen situace, šiky je skládají z počtu
+  sceny: {
+    100: { citat: "Cento cavalieri devono essere disposti in questo modo: 20 cavalieri nell'avanguardia, 30 nei rinforzi e 50 nel corpo principale dietro di essi. Ciascun corpo deve avere un anziano che lo conduca, e in quella formazione di 50 cavalieri vi devono essere due tiratori (a cavallo) su ciascun lato, due lancieri (a cavallo) in punta, tre dietro di essi e poi procedano in file di quattro." },
+    200: { citat: "Duecento cavalieri devono essere disposti in questo modo: 100 cavalieri devono essere assegnati come rinforzi al primo contingente, due ali laterali, 25 cavalieri su un lato, 35 sull'altro, e 140 cavalieri nel corpo principale. Nella prima ala laterale, due in punta, tre dietro di essi, poi procedano in file di quattro. E nella seconda ala laterale, tre in punta, quattro dietro di essi, poi procedano in file di cinque." },
+    300: { citat: "Trecento cavalieri devono essere disposti in questo modo: su un lato un distaccamento di 32 cavalieri, sull'altro un distaccamento di 42 cavalieri, e nel corpo principale 226 cavalieri. Su un lato tre in punta, quattro dietro di essi, e poi cinque in fila. Ciascun corpo sia condotto da uno, e nel corpo principale cinque in testa, sei dietro di essi, e poi procedano in file di sette." },
+    400: { citat: "Quattrocento cavalieri devono essere disposti in questo modo: un gruppo di 50 cavalieri su un lato - 3 in punta, 4 dietro di essi, e poi in file di quattro. Nel gruppo dell'altro lato, cento cavalieri - cinque in punta, sei dietro di essi, e sei in fila. Nel corpo principale vi siano 250 cavalieri - 5 in punta, 6 dietro di essi, 7 dietro a questi, e poi procedano in file di otto. E ciascun corpo sia condotto da uno." },
+    500: { citat: "Cinquecento cavalieri devono essere disposti in questo modo: su entrambi i lati un distaccamento di 80 cavalieri - 4 in punta, 5 dietro di essi, e poi in file di sei. Vi sono 350 cavalieri nel corpo principale, 5 in punta, 6 dietro di essi, e poi procedano in file di otto." },
+    600: { citat: "Seicento cavalieri devono essere disposti in questo modo: 100 cavalieri nei settori su ciascun lato - 5 in punta, 6 dietro di essi, e poi 7 in fila. 400 cavalieri nel corpo principale, 7 in punta, 9 dietro di essi, e poi in file di 11." },
+    700: { citat: "Settecento cavalieri devono essere disposti in questo modo: 125 cavalieri in ciascuno dei due settori estremi, 5 in punta, 6 dietro di essi, e poi 7 in fila. 450 cavalieri nel corpo principale, 7 in punta, 9 dietro di essi, e poi procedano in formazione di 11 in fila." },
+    800: { citat: "Ottocento cavalieri devono essere disposti in questo modo: due squadre laterali di 150 cavalieri, cinque in punta, sei dietro di essi, e sette in fila. 500 cavalieri nel corpo principale, 9 in punta, 10 dietro di essi, e poi procedano in formazione di 11 in fila." },
+    900: { citat: "Novecento cavalieri devono essere disposti in questo modo: due squadre sui lati di 150 cavalieri, 5 in prima fila, 6 dietro di essi, e poi 7 nelle file. Nel corpo principale 600, 9 in punta, 11 dietro di essi e poi procedano in file di 14. Due conducano i corpi, e uno conduca ciascuna squadra laterale." },
+    1000: { citat: "Mille cavalieri devono essere disposti in questo modo: 150 in un settore estremo e 200 nell'altro settore estremo e 650 nel corpo principale. In uno dei settori laterali 5 in punta, 6 dietro di essi e poi procedano in file di 7. Nel secondo settore laterale - 7 in punta e poi procedano in file di 9. 650 nel corpo principale, 10 in punta, 11 dietro di essi, e poi procedano in file di 14. Due conducano il corpo principale, e uno conduca ciascuna delle squadre laterali." },
+    1500: { citat: "Millecinquecento cavalieri devono essere disposti in questo modo: due squadre, ciascuna di 250 cavalieri, 7 in punta, poi 9 dietro di essi nelle file. Nel corpo principale mille cavalieri, 11 in punta, 13 dietro di essi, poi procedano in file di 15. Due conducano il corpo principale, e uno conduca ciascuna squadra." },
+    2000: { citat: "Duemila cavalieri devono essere disposti in questo modo: due squadre di 400 cavalieri su ciascun lato, 7 in punta, 8 dietro di essi, e poi procedano in file di 9. Nel corpo principale 1200 cavalieri, 14 in punta e 16 in fila dietro di essi. Due conducano il corpo principale, e uno conduca ciascuna delle squadre laterali." },
+    3000: { citat: "Tremila cavalieri devono essere disposti in questo modo: due squadre sui lati di 500 cavalieri, 9 in prima fila, 10 dietro di essi, e poi 12 nelle file. Nel corpo principale 2000 cavalieri, 18 in punta, 20 dietro di essi, e poi in formazione in file di 22." },
+    4000: { citat: "Quattromila cavalieri devono essere disposti in questo modo: 700 nelle due squadre su ciascun lato del corpo principale, 9 in punta, 10 dietro di essi, e poi procedano in file di 12. Nel corpo principale 2600 cavalieri, 20 in punta, 23 dietro di essi, e poi in formazione in file di 25." },
+    5000: { citat: "Cinquemila cavalieri devono essere disposti in questo modo: mille in ciascuna delle due squadre - su ciascun lato. 9 in punta, 11 dietro di essi, e poi in file di 15. Nel corpo principale 3000 cavalieri, 25 in punta, 27 dietro di essi, e poi in formazione in file di 28." },
+    6000: { citat: "Seimila cavalieri devono essere disposti in questo modo: 1200 nelle squadre su ciascun lato, 12 in punta, 14 dietro di essi, e poi 16 nelle file. Nel corpo principale 3600 cavalieri, 28 in punta, 31 dietro di essi, e poi in file di 33. Tre conducano il corpo principale, e due conducano ciascuna delle squadre laterali." },
+    // poznámka přepisovatele k „3000“ vynechaná – česká stránka ukazuje Vlčkův text také bez ní
+    7000: { citat: "Settemila cavalieri devono essere disposti in questo modo: 1500 in ciascuna delle squadre sui lati, 11 in punta, 15 dietro di essi, e poi procedano in file di 18. 3000 nel corpo principale … 35 in prima fila, 37 dietro di essi, e poi procedano nelle file di 39. Tre conducano il corpo principale, e due conducano ciascuna delle squadre laterali." },
+    8000: { citat: "Ottomila cavalieri devono essere disposti in questo modo: 1500 in ciascuna delle squadre sui lati, 35 in prima fila, 37 dietro di essi, e poi in file di 40. Cinquemila nel corpo principale, 38 in prima fila, 41 dietro di essi, e poi procedano nelle file di 44. Tre conducano il corpo principale, e due conducano ciascuna delle squadre laterali." },
+    vse: { citat: "Nel corpo principale, dove vi sono ottomila cavalieri, ponete lo stendardo ungherese. Nel corpo davanti al corpo principale, dove vi sono settemila cavalieri, ponete lo stendardo boemo. Nel corpo dove vi sono seimila cavalieri, ponete lo stendardo moravo. In quello dove ve ne sono cinquemila, ponete lo stendardo slesiano, e dove quattromila, ponete lo stendardo degli esploratori. Dove vi sono tremila cavalieri, ponete lo stendardo del re di Bosnia. In quello dove ve ne sono duemila, ponete lo stendardo di qualche principato. E in quello dove vi sono millecinquecento cavalieri, ponete lo stendardo di qualche signore che darà inizio alla battaglia. E nel corpo che ha mille cavalieri nell'avanguardia, ponete lo stendardo di qualche hauptmann, e che egli proceda subito dopo gli scaramucciatori. Chi sarà al comando, dovrà avere qualche stendardo riconoscibile dagli scaramucciatori." },
+    vozy: {
+      nazev: "Corpi presso i carri",
+      titulek: "“E così un esercito deve essere schierato” – tre corpi con la fanteria tra i carri",
+      citat: "Gli ultimi due o anche tre corpi — fiancheggiateli con fanteria completamente armata, pavesari e uomini con alabarde e correggiati, e tra di essi collocate gli archibugieri. E questi tre corpi dovranno stare pronti nello spazio aperto presso i carri, e non inviateli lontano dai carri, salvo che la necessità lo imponga. Uno di questi corpi si trovi davanti ai carri sulle ali, un altro dietro sulle ali e il più grande nello spazio aperto tra i carri. Il resto della fanteria si trovi nei carri laterali su entrambi i lati dell'esercito, e su ciascun carro laterale vi siano due archibugi a gancio. E davanti all'ala vi siano almeno 10 obici e 10 cannoni più piccoli, e dietro l'esercito parimenti; e sui fianchi dell'esercito, all'esterno, diversi obici, che dovranno essere trasportati soprattutto dove siano necessari, e in particolar modo contro i Turchi. E così un esercito deve essere schierato.",
+    },
+    bezvozu: {
+      nazev: "In battaglia senza carri",
+      titulek: "“State marciando alla battaglia senza carri” – fanteria sui fianchi del corpo da 7000 e del corpo principale",
+      citat: "Se avete abbastanza fanteria, e state marciando alla battaglia senza carri, fiancheggiate con essa il corpo principale e il corpo davanti al corpo principale, ma non gli altri corpi, e marchino come comandato in avanti.",
+    },
+    pesi100: {
+      nazev: "Fanteria 100",
+      titulek: "“Se dovete schierare cento fanti” – interpretazioni della formazione affiancate, squadre laterali 3 + 3 e 6 + 6",
+      citat: "Se dovete schierare cento fanti, ponete innanzitutto sei pavesari sui lati, insieme a tiratori di archibugi o balestre. Poi ponete tre pavesari in punta e tre alabardieri dietro di essi. Dietro di loro vi sono sette pavesari, a una distanza come attraverso una stanza. Dietro di essi, ancora una volta, gli alabardieri, e dietro di essi le lunghe aste su cui solitamente si portano gli stendardi, dovranno essere inclinate sopra i pavesi cosicché i cavalieri non li raggiungano indenni. Con la stessa formula, formate anche trecento o quattrocento fanti.",
+    },
+    pesi500: {
+      nazev: "Fanteria 500",
+      titulek: "“500 fanti nella stessa maniera” – interpretazioni della formazione affiancate, squadre laterali 10 + 10 e 20 + 20",
+      citat: "500 fanti nella stessa maniera: ponete 20 fanti con archibugi o balestre sui loro lati, 10 pavesi davanti al corpo principale e 10 alabardieri dietro di essi, e 15 pavesari dietro di quelli a una distanza di una stanza e lo stesso numero di alabardieri o lancieri dietro di essi, e lasciate che le aste portastendardo senza stendardi siano piegate sopra i pavesi e fermamente piantate nel terreno, cosicché possano respingere gli attacchi della cavalleria. Ma non lasciate che avanzino a combattere con la cavalleria, bensì che stiano fermi cosicché la cavalleria si infranga contro di essi. E quando la cavalleria non potrà più sfondare, solo allora caricate contro di essa in formazione cosicché i cavalieri fuggano. E lasciate che il resto dei pavesari si copra dai fianchi come meglio possono. E quando i cavalieri sono in fuga e non possono più minacciarli, solo allora lasciateli inseguire. E quei tiratori che si troveranno dietro i pavesari, sparino ai cavalli dei cavalieri prima e dopo lo scontro. E quando vi sono più fanti, ponetene di più sui lati nella stessa maniera sopra descritta.",
+    },
+    pesijizda: {
+      nazev: "Fanteria accanto alla cavalleria",
+      titulek: "“Disponetela da ciascun lato della cavalleria nella stessa maniera” – fanteria su entrambi i lati del corpo",
+      citat: "Se avete fanteria con cavalleria, allora disponetela da ciascun lato della cavalleria nella stessa maniera.",
+    },
+    pesimezi: {
+      nazev: "Fanteria in mezzo alla cavalleria",
+      titulek: "“Potete averla al centro della cavalleria” – i tiratori a cavallo coprono la fanteria, allo scontro la fanteria avanza",
+      citat: "Se volete, potete averla al centro della cavalleria cosicché abbiano un'unità di cavalleria su ciascun lato e si trovino essi stessi al centro. E davanti a essi due file di tiratori a cavallo, quelli che devono trovarsi sui lati dei cavalieri per essere coperti dalla fanteria. E quando lo scontro è imminente, lasciate che i cavalieri si raccolgano davanti alla fanteria e sparino al nemico. La fanteria sarà così scoperta. E così la cavalleria e la fanteria si fermeranno e quando sembra che vi sarà uno scontro, lasciate che la fanteria avanzi davanti alla cavalleria e colpisca i nemici e spari contro di essi. E quei tiratori montati da entrambi i lati dovranno anch'essi avanzare contro il nemico poiché scompagineranno le loro file di fanteria e in quel momento siano attaccati dalla cavalleria pesante da entrambi i lati.",
+    },
+    tazeni: {
+      nazev: "Un grande esercito contro gli Svizzeri",
+      titulek: "“Quando un grande esercito è in marcia” e gli Svizzeri “formano le loro file di fanteria” – separare i cavalieri dalla fanteria, puntare i cannoni sulle schiere",
+      citat: "Quando un grande esercito è in marcia, lasciate 200 cavalieri in avanti, cosicché facciano ricognizione, sorveglino e cerchino il nemico. Dietro di essi lasciate 250 cavalieri come scaramucciatori, e poi 500 cavalieri come rinforzi, dietro di essi mille, … E se gli Svizzeri o i Tedeschi formano le loro file di fanteria, lasciateli stare - non faranno male a nessuno, restando fermi in un posto. Attaccate sempre prima i cavalieri, se siete più forti, e vedrete, li separerete dalla fanteria, e Dio conceda, li abbatterete. E poi puntate i vostri cannoni sulla fanteria e trattateli come vi aggrada.",
+    },
+    kral: {
+      nazev: "Corpo principale con il re",
+      titulek: "“Se il re desidera trovarsi nel corpo principale” – file con spade sguainate, il re presso lo stendardo, fanteria da entrambi i lati",
+      citat: "Se il re desidera trovarsi nel corpo principale, dovrà essere davanti agli stendardi, e ponetegli una fila di cavalieri con spade e mazze sguainate, e un'altra nella fila dove si trova lo stendardo. Se desidera avere il proprio corpo, cinquanta o cento cavalieri dovranno custodirlo. Anche così si può fare. E poi in due ulteriori squadre davanti al corpo reale vi devono essere due file di uomini con spade e mazze sguainate, e presso lo stendardo. E la fanteria da entrambi i lati, come è stato scritto. E se la battaglia è imminente, i tiratori, che cavalcano davanti agli scudieri, dovranno trovarsi su entrambi i lati della punta, e sparare al nemico prima che gli eserciti si scontrino, e preferibilmente mirare ai cavalli, cosicché i cavalli feriti scompaginino le loro file. E se i nostri ranghi avanzati vengono respinti, o si disperdono, cosa che Dio non consenta, dovrà essere loro ordinato di non arretrare oltre il corpo principale, e lì fermarsi infine, e accanto al corpo principale agire come si addice a uomini valorosi. E questo dovrà essere detto a ciascun corpo. E presso ciascun corpo principale vi dovranno essere in retroguardia, nelle squadre laterali, due file di lancieri e tre file di tiratori esperti. Così, Dio conceda, i vostri corpi saranno ben protetti.",
+    },
+    hradba: {
+      nazev: "Carri per la battaglia",
+      titulek: "“Un altro modo di disporre i carri” – mille carri si chiudono in un forte e respingono una formazione di 8000 cavalieri",
+      citat: "Se vi fosse necessario combattere i vostri nemici, date ordine di prepararvi e schierarvi per la battaglia in questo modo: che vi siano 20.000 uomini armati con mille carri. Cosicché vi siano una volta e mezza più carri sui lati che nelle file centrali, cosicché sia il fronte che il retro possano essere chiusi. … Ai carri di testa, ponete almeno dieci obici, più ve ne sono e meglio è. Ai carri posteriori, almeno quattro obici, più ve ne sono e meglio è. Su ciascun lato nelle file laterali dei carri, quattro obici. Questo è il numero giusto.",
+    },
+    lest: {
+      nazev: "Stratagemma con una squadra",
+      titulek: "“Ancora un espediente vantaggioso, il terzo” – la squadra attira il nemico, i corpi accorrono in aiuto, il nemico fugge",
+      citat: "Ancora un espediente vantaggioso, il terzo: se marciano contro di voi in più corpi, per cercarvi, per scaramucciare, o per sorvegliarvi, disponetevi il più segretamente possibile dietro una collina vicino al campo di battaglia. Se sono mille, inviate contro di loro cento o duecento cavalieri. Non fuggiranno davanti a voi, poiché non vi temeranno. Così i vostri cavalieri si fermeranno davanti a loro, piuttosto vicini, come se volessero parlamentare con essi. Se caricano contro i vostri cavalieri, questi li condurranno verso il vostro esercito. Se non caricano, inviate rapidamente un corpo dopo l'altro in aiuto ai vostri. Così quando i nemici vedranno che state rapidamente marciando con i vostri corpi in aiuto della vostra squadra, vorranno fuggire e si volteranno per tornare a casa. E in quel momento, la vostra squadra li attaccherà alle spalle, nel frattempo arriverete con i vostri rinforzi. E, Dio conceda, li disperderete e sconfiggerete.",
+    },
+    picovnici: {
+      nazev: "Contro i saccheggiatori",
+      titulek: "“Questo è il secondo espediente” – irrompere tra l’accampamento nemico e i suoi saccheggiatori",
+      citat: "Questo è il secondo espediente: se vedete che una gran parte dell'esercito è uscita a saccheggiare per vettovaglie, caricate con il vostro esercito nel mezzo tra i saccheggiatori e il corpo principale. In questo modo non potranno aiutarsi a vicenda, ne sconfiggerete alcuni, sia quelli che vorranno soccorrere i saccheggiatori, sia i saccheggiatori che vorranno ritornare al corpo principale.",
+    },
+    harc: {
+      nazev: "Scaramuccia",
+      titulek: "“Inviateli tutti a scaramucciare” – al corno premono, al tamburo si fermano, dietro di loro carri e corpi",
+      citat: "E se aveste nel vostro esercito Serbi e Valacchi, quella feccia inadatta alle formazioni, inviateli tutti a scaramucciare, e abbiate qualcuno ragionevole a comandarli, cosicché possa premere contro il nemico con essi, e sia anche capace di ritirarsi di nuovo, e per far ciò, segnalate con il corno per l'attacco, e con il tamburo per la ritirata. E comandate loro di ascoltare attentamente, e se odono il corno, che attacchino vigorosamente, e se odono i tamburi, che si fermino e non inseguano oltre il nemico. E dietro di essi, avanzate con i carri e anche con gli altri corpi, e Dio conceda che prevarrete anche contro i nemici più numerosi.",
+    },
+    vrch: {
+      nazev: "Schieramento presso una collina",
+      titulek: "“I carri laterali sulla cima e poi il resto dell’esercito in discesa” – 200 carri sul crinale del Vydřiduch contro 250 dal basso",
+      citat: "Se i nemici marceranno contro di voi, e gli eserciti si disporranno l'uno contro l'altro, in questo modo, Dio conceda, li ingannerete: cercate sempre una posizione migliore, una collina o almeno un pendio, cosicché possiate disporre il vostro esercito con i carri laterali sulla cima e poi il resto dell'esercito in discesa. Se marciano contro di voi, nutriteli a dovere con i vostri cannoni. Così potrete colpirli, ma essi non potranno colpire voi. E lo stesso in una valle pianeggiante. Se sono più numerosi e vogliono girarvi intorno, potete marciare con il vostro esercito attorno alla collina, come la prima volta, solo sull'altro versante, con i carri laterali nuovamente in cima. Di nuovo, potrete colpirli, ma essi non potranno colpire voi. Fate questo quante volte sia necessario. … Ma curate sempre che vi sia una fila di carri in cima, e quante volte sia necessario, e il resto dietro la collina.",
+    },
+  },
+
+  // český text (klíč) → italský; {0}, {1}… = hodnoty
+  texty: {
+    // stránka (index.html); titulek a popis z hlavičky jen pro obecnou italskou stránku s og tagy (og-sceny.mjs)
+    "Vlčkův řád – {0}": "Ordinanza di Vlček – {0}",
+    "Vlčkův řád – šikování jízdy": "Ordinanza di Vlček – formazioni di cavalleria",
+    "Šikování jízdy podle Václava Vlčka z Čenova: voj a stracence pro 100 až 8000 jezdců, jak je popisuje Naučení ku králi Vladislavovi.":
+      "Formazioni di cavalleria secondo Václav Vlček di Čenov: corpo principale e squadre laterali da 100 a 8000 cavalieri, come le descrive il suo manuale per il re Vladislao.",
+    "<b>V</b>lčkův řád": "<b>O</b>rdinanza di Vlček",
+    "Skrýt ovládání": "Nascondi i comandi",
+    "Ovládání": "Comandi",
+    "Počet jezdců nebo situace": "Numero di cavalieri o situazione",
+    "Počet jezdců": "Numero di cavalieri",
+    "Další situace": "Altre situazioni",
+    // stránky Vlčkova řádu (Martin 2026-12-18)
+    "Stránky Vlčkova řádu": "Pagine dell’Ordinanza di Vlček",
+    "Šikování jezdců": "Schieramenti di cavalleria",
+    "Šikování pěších": "Schieramenti di fanteria",
+    "Taktické situace": "Situazioni tattiche",
+    "Počet pěších": "Numero di fanti",
+    "{0} jezdců": "{0} cavalieri",
+    "Všechny haufy": "Tutti i corpi",
+    "Celek": "Panoramica",
+    "Plán": "Pianta",
+    "Špice": "Punta",
+    "Přehrávání": "Riproduzione",
+    "Na začátek": "Torna all’inizio",
+    "Přetočit zpět": "Riavvolgi",
+    "Přehrát": "Riproduci",
+    "Pozastavit": "Pausa",
+    "Rychlost přehrávání (1×, 4×, 16×, 64×)": "Velocità di riproduzione (1×, 4×, 16×, 64×)",
+    "Rychlost přehrávání {0}× (1×, 4×, 16×, 64×)": "Velocità di riproduzione {0}× (1×, 4×, 16×, 64×)",
+    "Vývojový režim: ✓ schválené (vidí je návštěvníci), ✎ rozpracované (jen ty). Vypnout: ?vse=0":
+      "Modalità di sviluppo: ✓ approvate (le vedono i visitatori), ✎ in lavorazione (solo tu). Disattiva: ?vse=0",
+    "Krajina:": "Paesaggio:",
+    "Načítám jízdu…": "Caricamento della cavalleria…",
+    "Načítám modely…": "Caricamento dei modelli…",
+    "Načítám modely… {0} / {1}": "Caricamento dei modelli… {0} / {1}",
+    "Připravuji {0}… {1} / {2}": "Preparazione dei modelli… {1} / {2}",
+    "Stavím vojsko…": "Schieramento dell’esercito…",
+    "Situaci se nepodařilo načíst: {0}": "Impossibile caricare la situazione: {0}",
+    "Jízdu se nepodařilo načíst: {0}": "Impossibile caricare la cavalleria: {0}",
+    "Nepodařilo se načíst popisy jezdců.": "Impossibile caricare le descrizioni dei cavalieri.",
+    "Nepodařilo se načíst rozvrh Heerzugu.": "Impossibile caricare la disposizione dell’Heerzug.",
+    "{0} vozů": "{0} carri",
+    "{0} pěších": "{0} fanti",
+    "{0} jezdců na koních": "{0} uomini a cavallo",
+    "{0} · {1} mil. troj. · {2} fps": "{0} · {1} mln triangoli · {2} fps",
+
+    // šiky (rad.js): oddíly, tvar, korouhve haufů
+    "levé stracence": "squadra laterale sinistra",
+    "pravé stracence": "squadra laterale destra",
+    "voj": "corpo principale",
+    "haufec": "corpo",
+    "honci": "avanguardia",
+    "posilci": "rinforzi",
+    "rozptýleně": "in ordine sparso",
+    "v chumlu": "in gruppo compatto",
+    "po {0}": "in file di {0}",
+    "hejtman": "hauptmann",
+    "pán, začíná bitvu": "signore, dà inizio alla battaglia",
+    "knížectví": "principato",
+    "bosenský král": "re di Bosnia",
+    "hončí": "avanguardia",
+    "slezská": "slesiano",
+    "moravská": "moravo",
+    "česká": "boemo",
+    "uherská – valný hauf": "ungherese – corpo principale",
+
+    // situace
+    "<b>{0}</b> řada · {1} vozů": "fila <b>{0}</b> · {1} carri",
+    "krajní levá": "laterale sinistra",
+    "prostřední levá": "centrale sinistra",
+    "prostřední pravá": "centrale destra",
+    "krajní pravá": "laterale destra",
+    "s pěšími": "con fanteria",
+    "stracence napřed": "squadre laterali davanti",
+    "pavézník před střelcem": "un pavesaro davanti a ogni tiratore",
+    "hrot 45°": "punta a 45°",
+    "<b>hauf jízdy</b> {0}": "<b>corpo di cavalleria</b> {0}",
+    "<b>pěší</b> vlevo": "<b>fanteria</b> a sinistra",
+    "<b>pěší</b> vpravo": "<b>fanteria</b> a destra",
+    "<b>pěší</b> uprostřed": "<b>fanteria</b> al centro",
+    "<b>hauf</b> {0}": "<b>corpo</b> {0}",
+    "<b>střelci</b> na koních": "<b>tiratori</b> a cavallo",
+    "koněberci": "esploratori",
+    "v honcích": "nell’avanguardia",
+    "<b>král</b> u korouhve": "<b>il re</b> presso lo stendardo",
+    "<b>kopiníci a střelci</b>": "<b>lancieri e tiratori</b>",
+    "<b>k zavření</b> zadku": "<b>per chiudere</b> il retro",
+    "<b>houfnice</b>": "<b>obice</b>",
+    "<b>Turci</b> {0} jezdců": "<b>Turchi</b> {0} cavalieri",
+    "<b>nepřítel</b>": "<b>nemico</b>",
+    "<b>nepřítel</b> 1 000": "<b>nemico</b> 1000",
+    "<b>haufek</b> 200": "<b>squadra</b> 200",
+    "<b>hauf</b> 1 000": "<b>corpo</b> 1000",
+    "<b>hauf</b> 1 500": "<b>corpo</b> 1500",
+    "<b>ležení</b> nepřítele": "<b>accampamento</b> nemico",
+    "<b>picovníci</b>": "<b>saccheggiatori</b>",
+    "<b>z ležení</b> na pomoc": "<b>dall’accampamento</b> in aiuto",
+    "<b>vaše vojsko</b>": "<b>il vostro esercito</b>",
+    "<b>harcovníci</b>": "<b>scaramucciatori</b>",
+    "<b>vozy</b> a haufy": "<b>carri</b> e corpi",
+    "v posilcích": "come rinforzi",
+    "valný hauf": "corpo principale",
+    "<b>Švýcaři</b> – {0}": "<b>Svizzeri</b> – {0}",
+    "předvoj": "avanguardia",
+    "hlavní voj": "corpo principale",
+    "zadní voj": "retroguardia",
+    "korouhev předvoje": "stendardo dell’avanguardia",
+    "praporec sv. Adriána": "pennone di Sant’Adriano",
+    "<b>krajní vozy</b> na vrchu": "<b>carri laterali</b> sulla cima",
+    "<b>vojsko</b> při stráni": "<b>esercito</b> in discesa",
+    'Výškopis © <a href="https://geoportal.cuzk.cz/" target="_blank" rel="noopener">ČÚZK</a> (DMR 5G), cesta a potok © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">přispěvatelé OpenStreetMap</a>':
+      'Altimetria © <a href="https://geoportal.cuzk.cz/" target="_blank" rel="noopener">ČÚZK</a> (DMR 5G), strada e ruscello © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">contributori di OpenStreetMap</a>',
+
+    // popisy kroků scén (na stránce se neukazují)
+    "Naše vojsko přitáhlo od Mýta ve čtyřech řadách po cestě podél jihovýchodní paty Vydřiduchu; vozy sjíždějí z cesty, stoupají šikmo po stráni na jihozápadní rameno hřbetu a táhnou po něm k vrcholu.":
+      "Il nostro esercito è giunto da Mýto in quattro file lungo la strada ai piedi sud-orientali del Vydřiduch; i carri lasciano la strada, salgono obliquamente lungo il pendio fino alla spalla sud-occidentale del crinale e avanzano lungo di essa verso la cima.",
+    "„Aby krajné vozy nahoře na vrchu byly a vojsko při strani doluov“ – hradba se zavírá podél hřbetu: severozápadní krajní řada stojí na hřebeni, plac s koňmi a jihovýchodní řada za hřebenem po stráni dolů. Vozy zavírají jako ve Vozech k boji: vůz dojede se zápřahem, koně jdou na plac a vůz dotlačí jeho lidé.":
+      "“Con i carri laterali sulla cima e poi il resto dell’esercito in discesa” – il forte dei carri si chiude lungo il crinale: la fila laterale nord-occidentale sta sulla cresta, la piazza con i cavalli e la fila sud-orientale dietro la cresta giù per il pendio. I carri si chiudono come in Carri per la battaglia: il carro arriva con il suo tiro, i cavalli vanno sulla piazza e la sua gente spinge il carro al suo posto.",
+    "Nepřítel táhne od Rokycan, přebrodí Chejlavu u jihozápadního konce hřbetu a jde jejím údolím podél severozápadní paty.":
+      "Il nemico marcia da Rokycany, guada la Chejlava all’estremità sud-occidentale del crinale e ne risale la valle lungo i piedi nord-occidentali.",
+    "„Jest-li žeby proti vám táhli, poživete jich dobře z děl; vy budete moci k nim bíti, ale oni k vám nic.“ Naše houfnice z hřebene dostřelí asi 140 m, nepřátelské zdola jen asi 40 m.":
+      "“Se marciano contro di voi, nutriteli a dovere con i vostri cannoni. Così potrete colpirli, ma essi non potranno colpire voi.” Dalla cresta i nostri obici tirano a circa 140 m, quelli nemici dal basso solo a circa 40 m.",
+    "Nepřítel se položil pod námi na stráni, asi 120 m od naší hřebenové řady a asi 45 m níž – jeho koule padají do stráně pod naše vozy, naše do jeho hradby.":
+      "Il nemico si è attestato sotto di noi sul pendio, a circa 120 m dalla nostra fila sulla cresta e circa 45 m più in basso – le sue palle cadono nel pendio sotto i nostri carri, le nostre nel suo forte dei carri.",
+    "Velké vojsko táhne: dvě stě napřed s koněberci, za nimi 250 v honcích, 500 v posilcích, tisíc a za jeho stracenci dvě kolony pěších, celkem 16 šiků se 40 děly. Proti nim táhnou Švýcaři ve třech šicích, před nimi jejich jízda: korouhev předvoje se 400 koňmi a daleko v poli vedle ní praporec sv. Adriána se 200.":
+      "Un grande esercito in marcia: duecento in testa con gli esploratori, dietro di loro 250 nell’avanguardia, 500 come rinforzi, mille e, dietro le sue squadre laterali, due colonne di fanteria, in tutto 16 schiere con 40 cannoni. Contro di loro marciano gli Svizzeri in tre schiere, davanti a loro la loro cavalleria: lo stendardo dell’avanguardia con 400 cavalli e, lontano nel campo accanto a esso, il pennone di Sant’Adriano con 200.",
+    "Koněberci Švýcary našli. Dvě stě – samí jízdní střelci – se rozjedou proti oběma švýcarským houfům, honci se stahují do chumlu, posilci jedou za nimi.":
+      "Gli esploratori hanno trovato gli Svizzeri. I duecento – tutti tiratori a cavallo – si lanciano contro entrambi i corpi svizzeri, l’avanguardia si raccoglie in un gruppo compatto, i rinforzi la seguono.",
+    "Tisíc a pěší se rozvinou: stracence tisíce z sebe udělají dva šiky střelců před křídly, valný hauf jde do linie mezi ně, pěší po obou stranách a děla do mezer mezi šiky.":
+      "Il mille e la fanteria si dispiegano: le squadre laterali del mille formano due schiere di tiratori davanti alle ali, il corpo principale si dispone in linea tra di esse, la fanteria su entrambi i lati e i cannoni negli intervalli tra le schiere.",
+    "Koněberci před nimi uhýbají do stran a z kuší jim dotírají do boků: každý sám přicválá na 25–35 m, zpomalí do kroku a vystřelí, odcválá do bezpečí, v kroku natáhne kuši a jede znovu.":
+      "Gli esploratori si scostano di lato davanti a loro e li molestano ai fianchi con le balestre: ciascuno da solo si avvicina al galoppo a 25–35 m, rallenta al passo e tira, si allontana al galoppo al sicuro, al passo ricarica la balestra e torna di nuovo.",
+    "Střelba šiky rozvrací: po padlých zůstávají mezery, zasažení a splašení koně vybočují a vzpínají se, sousedé uhýbají, řady se vlní, šik se rozvolňuje a protahuje.":
+      "Il tiro scompagina le schiere: i caduti lasciano vuoti, i cavalli colpiti e imbizzarriti scartano e si impennano, i vicini si scostano, le file ondeggiano, la schiera si allenta e si allunga.",
+    "Krajní koněberci jízdu objeli a střílejí i na pěší.":
+      "Gli esploratori più esterni hanno aggirato la cavalleria e tirano anche sulla fanteria.",
+    "Pod střelbou se pěší Švýcaři zastaví a „zavrú … v své šiky“.":
+      "Sotto il tiro gli Svizzeri a piedi si fermano e “formano le loro file di fanteria”.",
+    "Jakmile se k ní koněberci a honci blíží, korouhev předvoje vyrazí cvalem na honce a ti jí vyrazí naproti. Praporec sv. Adriána vyráží s ní – kousek rovně a hned těsným obloukem do týla honců.":
+      "Appena gli esploratori e l’avanguardia gli si avvicinano, lo stendardo dell’avanguardia carica al galoppo la nostra avanguardia, che gli si lancia incontro. Il pennone di Sant’Adriano parte con esso – un breve tratto dritto e subito con una stretta curva alle spalle dell’avanguardia.",
+    "Srážka: první řady spolu bojují ve dvojicích a hloučcích – točí se, uhýbají, přešlapují, ale drží místo. Další řady je objíždějí zleva i zprava a vpadají do boje na kraji: linie střetu se roztahuje do šířky, obě strany se snaží obklíčit protivníka.":
+      "Lo scontro: le prime file combattono tra loro a coppie e in piccoli gruppi – girano, schivano, si spostano, ma tengono la posizione. Le file successive le aggirano a sinistra e a destra e si gettano nella mischia ai margini: la linea dello scontro si allarga, entrambe le parti cercano di accerchiare l’avversario.",
+    "Praporec sv. Adriána vpadl honcům do týla a bojuje stejně – a dostal se tak přímo před posilce.":
+      "Il pennone di Sant’Adriano è piombato alle spalle dell’avanguardia e combatte allo stesso modo – e così si è trovato proprio davanti ai rinforzi.",
+    "Posilci cvalem udeří na praporec: „A vy třete jedno vždy před se na jízdné, když jste již nad nimi silní.“":
+      "I rinforzi caricano al galoppo il pennone: “Attaccate sempre prima i cavalieri, se siete più forti.”",
+    "Praporec se rozpadne, po něm i korouhev předvoje: „Uzříte, že je od pěších odtržete a bohdá ztepete i polámete.“ Jednotliví jízdní prchají všemi směry.":
+      "Il pennone si sfalda, e dopo di esso anche lo stendardo dell’avanguardia: “Vedrete, li separerete dalla fanteria, e Dio conceda, li abbatterete.” I cavalieri fuggono uno per uno in tutte le direzioni.",
+    "Honci a koněberci je honí, aby se znovu nesešli, pak zůstanou daleko stranou; posilci stojí. Pěší Švýcaři stojí, „takéť žádného neztepú“.":
+      "L’avanguardia e gli esploratori li inseguono perché non si riuniscano, poi restano lontano ai lati; i rinforzi restano fermi. Gli Svizzeri a piedi restano fermi, “non faranno male a nessuno”.",
+    "Střelci se „před se tiskli“ šikmo do stran – „a pěší tak budú odkryti“.":
+      "I tiratori si raccolgono davanti, obliquamente ai lati – “la fanteria sarà così scoperta”.",
+    "„A potom s pěšími naložíte, jakž sami chcete, svezúce děla na ně.“":
+      "“E poi puntate i vostri cannoni sulla fanteria e trattateli come vi aggrada.”",
+  },
+};

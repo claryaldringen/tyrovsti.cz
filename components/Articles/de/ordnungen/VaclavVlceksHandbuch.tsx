@@ -4,7 +4,14 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { Qt } from '../../../Quote/Qt'
 import { PUBLICATIONS } from '../../../../shared/constants'
+import { UkazkaSceny } from '../../../Animace/UkazkaSceny'
 import { OdkazNaClanek } from '../../../OdkazNaClanek'
+
+// odkaz „Animation“ na 3D scénu Vlčkova řádu v němčině na konci odstavce, který ukazuje (jako „ukázka“ v českém
+// článku); návštěvníci vidí jen schválené scény
+const Demo = ({ scena }: { scena: number | string }) => (
+  <UkazkaSceny scena={scena} jazyk="de" />
+)
 
 export const VaclavVlceksHandbuch = () => (
   <>
@@ -52,53 +59,59 @@ export const VaclavVlceksHandbuch = () => (
           Sto koní takto máš šikovati: 20 koní v honcích a 30 v posilcích a 50 v
           haufci za nimi. Každý haufec má jmíti jedoho staršieho, aby je vedl; a
           v těch padesáti koní v haufě s každé strany dva střelce v stracencích,
-          dva kopinníky na špici, tři za nimi, po čtyřech ať jedú za nimi.
+          dva kopinníky na špici, tři za nimi, po čtyřech ať jedú za nimi.{' '}
+          <Demo scena={100} />
         </p>
         <p>
           Dvě stě koní takto máš šikovati: aby v posilcích bylo tomuto prvnímu
           haufci sto koní, dvoje stracence, v jedněch 25 koní, v druhých 35, a v
           baufě 140 koní. První stracence dva na špici, tři za nimi a po čtyřech
           ať jedú; a v druhých stracencích ať jedú tři na špici, čtyři za nimi a
-          po pěti ať jedú v šiku.
+          po pěti ať jedú v šiku. <Demo scena={200} />
         </p>
         <p>
           Tři sta koní takto máš šikovati: 32 koní v stracencích, a druhé
           stracence 42, v haufě 226 koní. V jedněch stracencích tři na špici,
           člyři za nimi, a po pěti ať jedú v šiku. Každý haufec ať jeden vede, a
-          v haufě pět na špici, šest za nimi, po sedmi (ať jedú v šiku.)
+          v haufě pět na špici, šest za nimi, po sedmi (ať jedú v šiku.){' '}
+          <Demo scena={300} />
         </p>
         <p>
           Čtyři sta koní takto máš šikovati: 50 koní v jedněch stracencích, 3 na
           špici, 4 za nimi, po čtyřech ať jedú v šiku. V druhém haufci sto koní,
           pět na špici, šest za nimi, po šesti ať jedú v šiku za nimi; a v haufě
           ať je 250 koní, 5 na špici, 6 za nimi, po 7 ať jedú za nimi a po 8 ať
-          jedú v šiku za nimi; a každý haufec ať jeden vede.
+          jedú v šiku za nimi; a každý haufec ať jeden vede.{' '}
+          <Demo scena={400} />
         </p>
         <p>
           Pět set koní takto máš šikovati : 80 koní v jedněch stracencích, a v
           druhých tolikéž koní, na špici 4, a po 5 za nimi, a po 6 ať jedú v
-          šiku; v haufě 350 koní, 5 na špici, 6 za nimi, po 8 ať jedú v šiku.
+          šiku; v haufě 350 koní, 5 na špici, 6 za nimi, po 8 ať jedú v šiku.{' '}
+          <Demo scena={500} />
         </p>
         <p>
           Šest set koní taklo máš šikovati: 100 V jedněch stracencích a v
           druhých také 100; po 5 na špici, po 6 za nimi, po 7 ať jedú v šiku;
-          400 v haufě, 7 na špici, 9 za nimi a po 11 ať jedú v šiku za nimi.
+          400 v haufě, 7 na špici, 9 za nimi a po 11 ať jedú v šiku za nimi.{' '}
+          <Demo scena={600} />
         </p>
         <p>
           Sedm set koní takto máš šikovati: po 125 koní ve dvoje stracence, po 5
           na špici, po 6 za nimi, po 7 ať jedú v šiku, 450 koní v haufē, 7 na
-          špici, 9 za nimi, po 11 ať jedú v šiku za nimi.
+          špici, 9 za nimi, po 11 ať jedú v šiku za nimi. <Demo scena={700} />
         </p>
         <p>
           Osm set koní takto máš šikovati: dvoje stracence po 150 koní, 5 na
           špici, 6 za nimi, po 7 ať v šicích jedú za nimi; 500 v haufě, 9 na
-          špici, 10 za nimi, po 11 ať v šicích jedú za nimi.
+          špici, 10 za nimi, po 11 ať v šicích jedú za nimi.{' '}
+          <Demo scena={800} />
         </p>
         <p>
           Devět set koní takto máš šikovati: dvoje stracence po 150 koní, po 5
           na špicích, 6 za nimi, po 7 v šicích ať jedú za nimi. V haufě 600, 9
           na špici, 11 za nimi a 14 v šicích ať jedú za nimi. Haufy ať dva vedú,
-          každé stracence ať jeden vede.
+          každé stracence ať jeden vede. <Demo scena={900} />
         </p>
         <p>
           Tisíc koní takto máš šikovati: 150 v jedněch stracencích a 200 v
@@ -106,54 +119,57 @@ export const VaclavVlceksHandbuch = () => (
           nimi, po 7 ať v šicích jedú za nimi. V druhých stracencích, ve dvú set
           koní, 7 na špici a po 9 ať jedú za nimi. 650 v haufě, 10 na špici, 11
           za nimi, po 14 ať jedú v šicích za nimi. Hauf ať vedú dva, každé
-          stracence ať jeden vede.
+          stracence ať jeden vede. <Demo scena={1000} />
         </p>
         <p>
           Tisíc pět set koní takto máš šikovati: dvoje stracence, každých 250
           koní, 7 na špici, po 9 za nimi v šicích. V haufě tisíc koní, 11 na
           špici, 13 za nimi, po 15 ať jedú v šicích za nimi. hauf ať vedú dva, a
-          každé stracence ať jeden vede.
+          každé stracence ať jeden vede. <Demo scena={1500} />
         </p>
         <p>
           Dva tisíce koní takto máš šikovati : dvoje stracence po 400 koní s
           každé strany, 7 na špicích, po 8 za nimi, po 9 ať jedú za nimi. V
           haufe 12 set koní, na špici 14, za nimi po 16 ať jedú v šiku za nimi.
-          Hauf ať dva vedú a každé stracence ať vede jeden.
+          Hauf ať dva vedú a každé stracence ať vede jeden.{' '}
+          <Demo scena={2000} />
         </p>
         <p>
           Tři tisíce koní takto máš šikovati: dvoje stracence po 500 na každú
           stranu, po 9 na špici, po 10 za nimi, po 12 ať jedú v šicích. V haufě
-          2000 koní, 18 na špici, 20 za nimi, po 22 ať jedú v šicích.
+          2000 koní, 18 na špici, 20 za nimi, po 22 ať jedú v šicích.{' '}
+          <Demo scena={3000} />
         </p>
         <p>
           Čtyry tisíce koní takto máš šikovati: po 700 ve dvojích stracencích s
           každé strany haufu, po 9 na špicích, po 10 za nimi, po 12 v šicích ať
           jedú za nimi; v haufě 2600, 20 na špicích, 23 za nimi, po 25 ať jedú v
-          šicích za nimi.
+          šicích za nimi. <Demo scena={4000} />
         </p>
         <p>
           Pět tisíc koní takto máš šikovati: po tisíci ve dvoje stracence podlé
           haufuov - s každé strany; po 9 na špicích, po 11 za nimi a po 15 ať
           jedú v šicích za nimi. V haufě 3000 koní, po 25 na špici, 27 za nimi,
-          28 ať jedú v šicích za nimi.
+          28 ať jedú v šicích za nimi. <Demo scena={5000} />
         </p>
         <p>
           Šest tisíc koní takto máš šikovati: po 12 stech v stracencích s každé
           strany, 12 na špici, 14 za nimi, po 16 at jedú v šicích. V haufě 3600
           koní, 28 na špici, 31 za nimi, 33 ať jedú v šicích; tři ať vedú hauf,
-          a ty každé stracence ať dva vedú.
+          a ty každé stracence ať dva vedú. <Demo scena={6000} />
         </p>
         <p>
           Sedm tisíc koní takto máš šikovati: po 1500 v stracencích s každé
           strany haufu, po 11 na špicích, po 15 za nimi, po 18 v šicích at jedú,
           3000 v haufě, 35 na špici, 37 za nimi, 39 ať jedú v šicích; tři ať
-          vedú hauf, a ty dvoje stracence každý ať dva vedeta.
+          vedú hauf, a ty dvoje stracence každý ať dva vedeta.{' '}
+          <Demo scena={7000} />
         </p>
         <p>
           Osm tisíc koní takto máš šikovati: po 1500 ve dvoje stracence s každé
           strany, 35 na špici, 37 za nimi, po 40 v šicích. Pět tisíc v haufě, 38
           na špici, 41 za nimi, po 44 at jedú v šicích. Ten ať tři vedú, a každý
-          hauf v stracencích ať dva vedeta.
+          hauf v stracencích ať dva vedeta. <Demo scena={8000} />
         </p>
         <p>V těch všech haufích učiní summa 40.000 koní.</p>
         <p>
@@ -167,7 +183,7 @@ export const VaclavVlceksHandbuch = () => (
           jest najméň 10 haufnic, a 10 harcovnic, a nazad vojska rovně též ; a
           na bociech vojska vně po několiko haufnicích, aby je zvláště vozili,
           kdeby potřebí bylo, a zvláště proti Turkóm. A tak má napraveno vojsko
-          býti.
+          býti. <Demo scena="vozy" />
         </p>
         <p>
           Králi milý! Tato šikování jsú proti Turkóm; proto veliké stracence
@@ -182,10 +198,10 @@ export const VaclavVlceksHandbuch = () => (
           pilně poslúchali, kdyby zatrúbili, aby chutně tiskli, a kdyžby
           bubnovali, aby chutně stáli a dále nehonili. A s vozy vždy za nimi
           potiskati i s jinými haufy, a bohdá je polomíte, byť jich bylo
-          najviec. Pakli byste se jměli biti bez vozuov, tak na ně trhněte s
-          milým Buohem, šikujíce tak jakož tuto psáno stojí. A k bitvě mievajle
-          heslo: &bdquo;Pán Buoh s námi a svatý Michal!&ldquo; uzřite buohdá,
-          žeť před vámi nic neostojí.
+          najviec. <Demo scena="harc" /> Pakli byste se jměli biti bez vozuov,
+          tak na ně trhněte s milým Buohem, šikujíce tak jakož tuto psáno stojí.
+          A k bitvě mievajle heslo: &bdquo;Pán Buoh s námi a svatý
+          Michal!&ldquo; uzřite buohdá, žeť před vámi nic neostojí.
         </p>
         <p>
           Do valního haufu dajte korúhev Uherskú, kdež osm tisíc koní; před
@@ -198,7 +214,7 @@ export const VaclavVlceksHandbuch = () => (
           korúhev, který má počátek bitvy mieti činiti; do toho haufu, který má
           tisíc koní v honcích, dajte některého hajtmana korúhev, at jest hned
           za harcovníky; poručeni komu budú, dajte jemu nějakú korúhev, ať se
-          harcovníci znají.
+          harcovníci znají. <Demo scena="vse" />
         </p>
         <p>
           U valním haufě, v kterém král JMť bude, ráčí-li býti v tom šiku před
@@ -217,7 +233,8 @@ export const VaclavVlceksHandbuch = () => (
           konečně aby se postavili, a vedlé valního haufu aby tak učinili, jako
           na dobré lidi sluší; a to má povědieno býti každému haufu. A u každého
           valního haufu má býti nazad v stracencích dva šiky kopinníkuov a tři
-          šiky střeleuov dobrých. Tak budú buohdá haufové opatřeni dobře.
+          šiky střeleuov dobrých. Tak budú buohdá haufové opatřeni dobře.{' '}
+          <Demo scena="kral" />
         </p>
         <p>
           Králi milý! Teď VMti posielám spis k šikování. Daj Buoh, aby VMti i
@@ -235,14 +252,15 @@ export const VaclavVlceksHandbuch = () => (
           rovně též. Pakli by byli vám silní, a chtěli okolo k vám, tehdy muožte
           hned odtáhnúti okolo toho vrchu a též se opet položiti jako prvé okolo
           vrchu a krajné vozy na vrch; a vy k nim budete opět moci bíti, ale oni
-          k vám nic. Tak vždy, kolikkrát by vám potřebí bylo.
+          k vám nic. Tak vždy, kolikkrát by vám potřebí bylo.{' '}
+          <Demo scena="vrch" />
         </p>
         <p>
           Králi milý! To druhý kus: jest-li že byšte viděli, žel jsau silně na
           picování z vojska vytáhli, trhněte svým vojskem mezi ně v prostřed;
           jedni druhých nebudú moci retovati, některé vždy ztepete, nebo ty z
           vojska, ježto budú chtíti picovníky retovati, aneb ježto by picovníci
-          chtěli zase do vojska přibyti.
+          chtěli zase do vojska přibyti. <Demo scena="picovnici" />
         </p>
         <p>
           Králi milý! Opět zištný kus tuto třetí: kdež proti vám vytáhnú na pole
@@ -257,7 +275,7 @@ export const VaclavVlceksHandbuch = () => (
           svými haufy tomu svému haufci na pomoc, nepřátelé budú chtíti utíkati
           před vámi, i obrátí se chtíc domuov táhnúti. A ten haufek váš vskočí
           jim hned ve hřbet, budú je biti, zbádati, a vy zatím a svými
-          přibudete, a tak je buohdá zčesáte a porazíte.
+          přibudete, a tak je buohdá zčesáte a porazíte. <Demo scena="lest" />
         </p>
         <p>
           A také každému haufu menšímu račte dáti jednoho, ať vede hauf, a
@@ -314,7 +332,7 @@ export const VaclavVlceksHandbuch = () => (
         <p>
           Kdyžby bez vozuov k bitvě táhl, máš-li pěších dosti, opeř ten hauf
           jimi, kteří před valním haufem, a valní hauf též, a jiných nie, než ať
-          táhnú vedlé zřízení před se.
+          táhnú vedlé zřízení před se. <Demo scena="bezvozu" />
         </p>
         <p>
           Když vojsko veliké táhne, pust dvě stě koní napřed; a ti ať koněberky
@@ -325,16 +343,17 @@ export const VaclavVlceksHandbuch = () => (
         </p>
         <p>
           Bude-li vojsko větší, více daj ve všecky ty haufy; a bude-li menší,
-          tehdy méně. A zavrú-liť se Švajcari nebo Němci kteří kolivěk pěšky v
-          své šiky, nechť tak stojí, takéť žádného neztepú, stojíc v jednom
-          mistě. A vy třete jedno vždy před se na jízdné, když jste již nad nimi
-          silní, a uzříte, že je od pěších odtržete a bohdá ztepete i polámete;
-          a potom s pěšími naložíte, jakž sami chcete, svezúce děla na ně. A
-          jest-li žeť vás dočekají v zákopách, nestřelte na ně; uhlédajíc sobě
-          zištné místo, položte se podle nich nevelmi blízko, ať vám z děl
-          neuškodí. A když na picování potáhnú, aneb když se z toho místa hýbati
-          budú, buďte jich pilni, a budete na nich na hýbání; a shledáte buohdá
-          že bude dobře, a vyhráte a je polomite. Amen, tak buohdá se stane.
+          tehdy méně. <Demo scena="tazeni" /> A zavrú-liť se Švajcari nebo Němci
+          kteří kolivěk pěšky v své šiky, nechť tak stojí, takéť žádného
+          neztepú, stojíc v jednom mistě. A vy třete jedno vždy před se na
+          jízdné, když jste již nad nimi silní, a uzříte, že je od pěších
+          odtržete a bohdá ztepete i polámete; a potom s pěšími naložíte, jakž
+          sami chcete, svezúce děla na ně. <Demo scena="tazeni" /> A jest-li žeť
+          vás dočekají v zákopách, nestřelte na ně; uhlédajíc sobě zištné místo,
+          položte se podle nich nevelmi blízko, ať vám z děl neuškodí. A když na
+          picování potáhnú, aneb když se z toho místa hýbati budú, buďte jich
+          pilni, a budete na nich na hýbání; a shledáte buohdá že bude dobře, a
+          vyhráte a je polomite. Amen, tak buohdá se stane.
         </p>
         <p>
           A když již k bitvě puojdete, poklekněte a proste milého pána Boha, at
@@ -353,7 +372,7 @@ export const VaclavVlceksHandbuch = () => (
           Jeder Haufen soll einen Älteren haben, der ihn führt, und in jenem
           Fünfziger-Haufen sollen auf jeder Seite zwei (berittene) Schützen
           stehen, zwei (berittene) Speerträger an der Spitze, drei hinter ihnen
-          und dann sollen sie zu viert folgen.
+          und dann sollen sie zu viert folgen. <Demo scena={100} />
         </p>
         <p>
           Zweihundert Reiter sollen folgendermaßen aufgestellt werden: 100
@@ -361,7 +380,8 @@ export const VaclavVlceksHandbuch = () => (
           25 Reiter in der einen, 35 in der anderen und 140 Reiter im
           Haupthaufen. In der ersten Flankenabteilung zwei an der Spitze, drei
           hinter ihnen, dann zu viert. In der zweiten Flankenabteilung drei an
-          der Spitze, vier hinter ihnen, dann zu fünft in den Reihen.
+          der Spitze, vier hinter ihnen, dann zu fünft in den Reihen.{' '}
+          <Demo scena={200} />
         </p>
         <p>
           Dreihundert Reiter sollen folgendermaßen aufgestellt werden: eine
@@ -369,7 +389,7 @@ export const VaclavVlceksHandbuch = () => (
           Haupthaufen 226 Reiter. In einer Flankenabteilung drei an der Spitze,
           vier hinter ihnen, dann zu fünft in der Reihe. Jeden Haufen soll einer
           führen, und im Haupthaufen fünf an der Spitze, sechs hinter ihnen,
-          dann zu siebent in den Reihen.
+          dann zu siebent in den Reihen. <Demo scena={300} />
         </p>
         <p>
           Vierhundert Reiter sollen folgendermaßen aufgestellt werden: eine
@@ -378,39 +398,42 @@ export const VaclavVlceksHandbuch = () => (
           hundert Reiter - fünf an der Spitze, sechs hinter ihnen, dann zu
           sechst in der Reihe. Im Haupthaufen sollen 250 Reiter sein - 5 an der
           Spitze, 6 hinter ihnen, 7 hinter diesen, dann zu acht in den Reihen.
-          Und jeden Haufen soll einer führen.
+          Und jeden Haufen soll einer führen. <Demo scena={400} />
         </p>
         <p>
           Fünfhundert Reiter sollen folgendermaßen aufgestellt werden: auf
           beiden Seiten je eine Flankenabteilung von 80 Reitern - 4 an der
           Spitze, 5 hinter ihnen, dann zu sechst in der Reihe. Im Haupthaufen
           350 Reiter, 5 an der Spitze, 6 hinter ihnen, dann zu acht in den
-          Reihen.
+          Reihen. <Demo scena={500} />
         </p>
         <p>
           Sechshundert Reiter sollen folgendermaßen aufgestellt werden: je 100
           Reiter in den Flankenabteilungen auf jeder Seite - 5 an der Spitze, 6
           hinter ihnen, dann zu siebent in der Reihe. 400 Reiter im Haupthaufen,
-          7 an der Spitze, 9 hinter ihnen, dann zu elft in den Reihen.
+          7 an der Spitze, 9 hinter ihnen, dann zu elft in den Reihen.{' '}
+          <Demo scena={600} />
         </p>
         <p>
           Siebenhundert Reiter sollen folgendermaßen aufgestellt werden: je 125
           Reiter in den zwei Flankenabteilungen, 5 an der Spitze, 6 hinter
           ihnen, dann zu siebent in der Reihe. 450 Reiter im Haupthaufen, 7 an
-          der Spitze, 9 hinter ihnen, dann zu elft in den Reihen.
+          der Spitze, 9 hinter ihnen, dann zu elft in den Reihen.{' '}
+          <Demo scena={700} />
         </p>
         <p>
           Achthundert Reiter sollen folgendermaßen aufgestellt werden: zwei
           Flankenabteilungen zu je 150 Reitern, fünf an der Spitze, sechs hinter
           ihnen, zu siebent in der Reihe. 500 Reiter im Haupthaufen, 9 an der
-          Spitze, 10 hinter ihnen, dann zu elft in den Reihen.
+          Spitze, 10 hinter ihnen, dann zu elft in den Reihen.{' '}
+          <Demo scena={800} />
         </p>
         <p>
           Neunhundert Reiter sollen folgendermaßen aufgestellt werden: zwei
           Flankenabteilungen zu je 150 Reitern, 5 an der Spitze, 6 hinter ihnen,
           dann zu siebent in den Reihen. Im Haupthaufen 600, 9 an der Spitze, 11
           hinter ihnen, dann zu vierzehnt in den Reihen. Zwei sollen den Haufen
-          führen und je einer jede Flankenabteilung.
+          führen und je einer jede Flankenabteilung. <Demo scena={900} />
         </p>
         <p>
           Tausend Reiter sollst du folgendermaßen aufstellen: 150 in einer
@@ -419,42 +442,45 @@ export const VaclavVlceksHandbuch = () => (
           siebent in den Reihen. In der zweiten Flankenabteilung 7 an der
           Spitze, dann zu neunt in den Reihen. 650 im Haupthaufen, 10 an der
           Spitze, 11 hinter ihnen, dann zu vierzehnt in den Reihen. Zwei sollen
-          den Haufen führen, je einer jede Flankenabteilung.
+          den Haufen führen, je einer jede Flankenabteilung.{' '}
+          <Demo scena={1000} />
         </p>
         <p>
           Fünfzehnhundert Reiter sollen folgendermaßen aufgestellt werden: zwei
           Flankenabteilungen zu je 250 Reitern, 7 an der Spitze, dann zu neunt
           in den Reihen dahinter. Im Haupthaufen tausend Reiter, 11 an der
           Spitze, 13 hinter ihnen, dann zu fünfzehnt in den Reihen. Zwei sollen
-          den Haufen führen, je einer jede Flankenabteilung.
+          den Haufen führen, je einer jede Flankenabteilung.{' '}
+          <Demo scena={1500} />
         </p>
         <p>
           Zweitausend Reiter sollen folgendermaßen aufgestellt werden: zwei
           Flankenabteilungen zu je 400 Reitern auf den Seiten, 7 an den Spitzen,
           8 hinter ihnen, dann zu neunt in den Reihen. Im Haupthaufen 1200
           Reiter, 14 an der Spitze und zu sechzehnt in den Reihen dahinter. Zwei
-          sollen den Haufen führen und je einer jede Flankenabteilung.
+          sollen den Haufen führen und je einer jede Flankenabteilung.{' '}
+          <Demo scena={2000} />
         </p>
         <p>
           Dreitausend Reiter sollen folgendermaßen aufgestellt werden: zwei
           Flankenabteilungen zu je 500 Reitern auf den Seiten, 9 an der Spitze,
           10 hinter ihnen, dann zu zwölft in den Reihen. Im Haupthaufen 2000
           Reiter, 18 an der Spitze, 20 hinter ihnen, dann zu zweiundzwanzigst in
-          den Reihen.
+          den Reihen. <Demo scena={3000} />
         </p>
         <p>
           Viertausend Reiter sollen folgendermaßen aufgestellt werden: je 700 in
           den zwei Flankenabteilungen auf jeder Seite des Haufens, 9 an den
           Spitzen, 10 hinter ihnen, dann zu zwölft in den Reihen. Im Haupthaufen
           2600 Reiter, 20 an den Spitzen, 23 hinter ihnen, dann zu
-          fünfundzwanzigst in den Reihen.
+          fünfundzwanzigst in den Reihen. <Demo scena={4000} />
         </p>
         <p>
           Fünftausend Reiter sollen folgendermaßen aufgestellt werden: je
           tausend in den zwei Flankenabteilungen - auf jeder Seite. 9 an der
           Spitze, 11 hinter ihnen, dann zu fünfzehnt in den Reihen. Im
           Haupthaufen 3000 Reiter, 25 an der Spitze, 27 hinter ihnen, dann zu
-          achtundzwanzigst in den Reihen.
+          achtundzwanzigst in den Reihen. <Demo scena={5000} />
         </p>
         <p>
           Sechstausend Reiter sollen folgendermaßen aufgestellt werden: je 1200
@@ -462,7 +488,7 @@ export const VaclavVlceksHandbuch = () => (
           ihnen, dann zu sechzehnt in den Reihen. Im Haupthaufen 3600 Reiter, 28
           an der Spitze, 31 hinter ihnen, dann zu dreiunddreißigst in den
           Reihen. Drei sollen den Haufen führen und je zwei jede
-          Flankenabteilung.
+          Flankenabteilung. <Demo scena={6000} />
         </p>
         <p>
           Siebentausend Reiter sollen folgendermaßen aufgestellt werden: je 1500
@@ -471,7 +497,8 @@ export const VaclavVlceksHandbuch = () => (
           des Transkribenten - wahrscheinlich ein Fehler in der Abschrift - die
           richtige Zahl sollte höchstwahrscheinlich 4000 sein), 35 an der
           Spitze, 37 hinter ihnen, dann zu neununddreißigst in den Reihen. Drei
-          sollen den Haufen führen und je zwei jede Flankenabteilung.
+          sollen den Haufen führen und je zwei jede Flankenabteilung.{' '}
+          <Demo scena={7000} />
         </p>
         <p>
           Achttausend Reiter sollen folgendermaßen aufgestellt werden: je 1500
@@ -479,7 +506,7 @@ export const VaclavVlceksHandbuch = () => (
           ihnen, dann zu vierzigst in den Reihen. Fünftausend im Haupthaufen, 38
           an der Spitze, 41 hinter ihnen, dann zu vierundvierzigst in den
           Reihen. Drei sollen den Haufen führen und je zwei jede
-          Flankenabteilung.
+          Flankenabteilung. <Demo scena={8000} />
         </p>
         <p>In all diesen Haufen beträgt die Gesamtzahl der Reiter 40.000.</p>
         <p>
@@ -496,7 +523,8 @@ export const VaclavVlceksHandbuch = () => (
           kleinere Geschütze stehen, und hinten am Heer ebenso. Und an den
           Seiten des Heeres außen mehrere Haufnitzen, die besonders dorthin
           gefahren werden sollen, wo sie gebraucht werden, und insbesondere
-          gegen die Türken. So soll ein Heer aufgestellt sein.
+          gegen die Türken. So soll ein Heer aufgestellt sein.{' '}
+          <Demo scena="vozy" />
         </p>
         <p>
           Lieber König! Diese Aufstellungen sind gegen die Türken gedacht;
@@ -513,11 +541,11 @@ export const VaclavVlceksHandbuch = () => (
           wenn die Trommel ertönt, sollen sie stehen bleiben und nicht weiter
           verfolgen. Und mit den Wagen rückt stets hinter ihnen nach, auch mit
           den anderen Haufen, und so Gott will, werdet ihr sie besiegen, selbst
-          wenn sie noch so zahlreich sind. Wenn ihr ohne Wagen kämpfen müsst,
-          greift sie an mit dem lieben Gott, und stellt euch auf, wie hier
-          geschrieben steht. Und zur Schlacht habt die Losung: &bdquo;Gott mit
-          uns und der heilige Michael!&ldquo; Und ihr werdet sehen, so Gott
-          will, dass nichts vor euch bestehen wird.
+          wenn sie noch so zahlreich sind. <Demo scena="harc" /> Wenn ihr ohne
+          Wagen kämpfen müsst, greift sie an mit dem lieben Gott, und stellt
+          euch auf, wie hier geschrieben steht. Und zur Schlacht habt die
+          Losung: &bdquo;Gott mit uns und der heilige Michael!&ldquo; Und ihr
+          werdet sehen, so Gott will, dass nichts vor euch bestehen wird.
         </p>
         <p>
           In den Haupthaufen, wo achttausend Reiter sind, gebt die ungarische
@@ -531,7 +559,7 @@ export const VaclavVlceksHandbuch = () => (
           eröffnen soll. Und in den Haufen mit tausend Reitern in der Vorhut
           gebt die Fahne eines Hauptmanns, und er soll direkt hinter den
           Plänklern reiten. Wem sie anvertraut werden, dem gebt eine erkennbare
-          Fahne für die Plänkler.
+          Fahne für die Plänkler. <Demo scena="vse" />
         </p>
         <p>
           Wenn der König in dem Haupthaufen sein will, vor den Fahnen, so stellt
@@ -553,7 +581,7 @@ export const VaclavVlceksHandbuch = () => (
           Haufen gesagt werden. Und bei jedem Haupthaufen sollen hinten in den
           Flankenabteilungen zwei Reihen Speerträger und drei Reihen guter
           Schützen stehen. So werden die Haufen, so Gott will, gut gesichert
-          sein.
+          sein. <Demo scena="kral" />
         </p>
         <p>
           Lieber König! Hiermit sende ich Eurer Majestät die Schrift über das
@@ -575,7 +603,7 @@ export const VaclavVlceksHandbuch = () => (
           umgehen wollen, könnt Ihr um den Hügel herum abmarschieren und Euch
           ebenso wie zuvor auf der anderen Seite des Hügels lagern, mit den
           Seitenwagen wieder oben. Wieder könnt Ihr auf sie schießen, aber sie
-          nicht auf Euch. Dies tut, so oft es nötig ist.
+          nicht auf Euch. Dies tut, so oft es nötig ist. <Demo scena="vrch" />
         </p>
         <p>
           Lieber König! Dies ist das zweite Stück: Wenn Ihr seht, dass ein
@@ -583,7 +611,7 @@ export const VaclavVlceksHandbuch = () => (
           Heer zwischen sie und das feindliche Hauptheer. So können sie einander
           nicht helfen, und Ihr werdet einige von ihnen schlagen - entweder die,
           die den Fourageuren zu Hilfe kommen wollen, oder die, die ins
-          Hauptheer zurückkehren wollen.
+          Hauptheer zurückkehren wollen. <Demo scena="picovnici" />
         </p>
         <p>
           Lieber König! Noch ein vorteilhaftes Stück, schon das dritte: Wenn sie
@@ -600,7 +628,7 @@ export const VaclavVlceksHandbuch = () => (
           und sich umwenden wollen. Und jener Eure Haufen wird ihnen sofort in
           den Rücken fallen, sie schlagen und bedrängen, und Ihr werdet
           unterdessen mit Euren Verstärkungen eintreffen. Und so werdet Ihr sie,
-          so Gott will, aufreiben und besiegen.
+          so Gott will, aufreiben und besiegen. <Demo scena="lest" />
         </p>
         <p>
           Und so gebt jedem kleineren Haufen einen, der ihn führt, und jedem
@@ -667,7 +695,7 @@ export const VaclavVlceksHandbuch = () => (
           Wenn Ihr ohne Wagen in die Schlacht zieht und genug Fußvolk habt, so
           umgebt den Haufen vor dem Haupthaufen damit, und den Haupthaufen
           ebenso, aber die anderen nicht, sondern sie sollen in der angeordneten
-          Aufstellung vorwärts marschieren.
+          Aufstellung vorwärts marschieren. <Demo scena="bezvozu" />
         </p>
         <p>
           Wenn ein großes Heer marschiert, lasst 200 Reiter vorausreiten, damit
@@ -678,18 +706,18 @@ export const VaclavVlceksHandbuch = () => (
         </p>
         <p>
           Ist Euer Heer größer, vergrößert Eure Haufen; ist es kleiner,
-          verkleinert sie. Und wenn die Schweizer oder Deutschen ihre
-          Fußvolk-Reihen schließen, lasst sie stehen - sie werden niemanden
-          besiegen, wenn sie an einem Ort stehen bleiben. Greift stets zuerst
-          die Reiter an, wenn Ihr stärker seid, und Ihr werdet sehen, dass Ihr
-          sie vom Fußvolk trennt und, so Gott will, sie schlagt und brecht. Dann
-          richtet die Geschütze auf das Fußvolk und verfahrt mit ihm, wie Ihr
-          wollt. Und wenn sie Euch in Gräben erwarten, lagert Euer Heer neben
-          ihnen - nicht zu nahe, damit Euch ihre Geschütze nicht schaden. Und
-          wenn sie fouragieren gehen oder ihren Platz verlassen, seid auf der
-          Hut und greift sie beim Aufbruch an, und so Gott will, wird es gut
-          ausgehen, und Ihr werdet siegen und sie zerstreuen. Amen, so Gott
-          will, wird es geschehen.
+          verkleinert sie. <Demo scena="tazeni" /> Und wenn die Schweizer oder
+          Deutschen ihre Fußvolk-Reihen schließen, lasst sie stehen - sie werden
+          niemanden besiegen, wenn sie an einem Ort stehen bleiben. Greift stets
+          zuerst die Reiter an, wenn Ihr stärker seid, und Ihr werdet sehen,
+          dass Ihr sie vom Fußvolk trennt und, so Gott will, sie schlagt und
+          brecht. Dann richtet die Geschütze auf das Fußvolk und verfahrt mit
+          ihm, wie Ihr wollt. <Demo scena="tazeni" /> Und wenn sie Euch in
+          Gräben erwarten, lagert Euer Heer neben ihnen - nicht zu nahe, damit
+          Euch ihre Geschütze nicht schaden. Und wenn sie fouragieren gehen oder
+          ihren Platz verlassen, seid auf der Hut und greift sie beim Aufbruch
+          an, und so Gott will, wird es gut ausgehen, und Ihr werdet siegen und
+          sie zerstreuen. Amen, so Gott will, wird es geschehen.
         </p>
         <p>
           Und wenn Ihr in die Schlacht zieht, kniet nieder und bittet den lieben
@@ -720,32 +748,34 @@ export const VaclavVlceksHandbuch = () => (
           pavézníkuov za nimi podál jako přes jizbu. Opět za nimi sudličníky; a
           za nimi dříví praporečné má býti pochýleno přes pavézníky, aby na ně
           jízdní nemohli dojíti bez škody. It. týmž obyčejem tři sta nebo čtyři
-          sta. It. pět set týmž během: vezmi 20 pěších v stracence s ručnicemi,
-          nemají-li ručnic, ale s kušemi; deset pavézníkuov před valním haufem,
-          a za nimi deset sudličníkuov ; a za těmi podále přes jizbu 15
-          pavézníkuov, a za nimi opět tolikéž sudličníkuov, anebo s oštípy, a
-          dřěví praporcčué holé bez praporcuov ať též přes pavézniky pochýleno
-          jest a tuze v temi drží, pro jízdné, kdyby na pěší třeli, aby jim tím
-          dřívím odepřeli. Než ať se nepotýkají jdúce s jízdnými, než ať se
-          zatnú, aby se oni ustrčili a mohli pevně státi. A kdyžby již nemohli
-          rozraziti, teprve předse na ně šikem, ažby pak jízdní prchli. A
-          ostatek pavézníkuov ať se zastrú s boku jakž mohú. A kdyžby jízdní
-          nemohli na ně doraziti a prchli, teprv za nimi aby hnuli. A ti
-          střelci, kteříž budú za pavézníky, aby jim stříleli koně před potkáním
-          i po potkání. A tak více-li bude pěších, více dávaj v stracence, tiem
-          během jakož napřed psáno stojí.
+          sta. <Demo scena="pesi100" /> It. pět set týmž během: vezmi 20 pěších
+          v stracence s ručnicemi, nemají-li ručnic, ale s kušemi; deset
+          pavézníkuov před valním haufem, a za nimi deset sudličníkuov ; a za
+          těmi podále přes jizbu 15 pavézníkuov, a za nimi opět tolikéž
+          sudličníkuov, anebo s oštípy, a dřěví praporcčué holé bez praporcuov
+          ať též přes pavézniky pochýleno jest a tuze v temi drží, pro jízdné,
+          kdyby na pěší třeli, aby jim tím dřívím odepřeli. Než ať se nepotýkají
+          jdúce s jízdnými, než ať se zatnú, aby se oni ustrčili a mohli pevně
+          státi. A kdyžby již nemohli rozraziti, teprve předse na ně šikem, ažby
+          pak jízdní prchli. A ostatek pavézníkuov ať se zastrú s boku jakž
+          mohú. A kdyžby jízdní nemohli na ně doraziti a prchli, teprv za nimi
+          aby hnuli. A ti střelci, kteříž budú za pavézníky, aby jim stříleli
+          koně před potkáním i po potkání. A tak více-li bude pěších, více dávaj
+          v stracence, tiem během jakož napřed psáno stojí.{' '}
+          <Demo scena="pesi500" />
         </p>
         <p>
           A když máš pěších při jízdných, tehdy je šikuj s každé strany jízdného
-          haufu týmž během; pakli chceš, muožeš je prostřed jízdných jmíti, aby
-          jim s každé strany jízdný houf byl a oni u prostředku. A před nimi dva
-          šiky střelcuov na koních, ty kteříš mají býti v stracencích u
-          jízdných, aby jimi pěší zakryl. A když bude ku potkání, aby ti jízdní
-          před pěšími před se tiskli a na nepřátely vystřelili; a pěší tak budú
-          odkryti; a tak at se zatnů jízdní i pěší, kdyžby bylo ku potkání, ať
-          pěší prvé vystúpí před jízdné, a na nepřátely ať trú a střélejí; a ti
-          jízdní s obú stran at také táhnú předse na nepřátely; neb jim pěší
-          šiky zruší, a jízdní na ně tu chvíli doskočte s obú stran.
+          haufu týmž během; <Demo scena="pesijizda" /> pakli chceš, muožeš je
+          prostřed jízdných jmíti, aby jim s každé strany jízdný houf byl a oni
+          u prostředku. A před nimi dva šiky střelcuov na koních, ty kteříš mají
+          býti v stracencích u jízdných, aby jimi pěší zakryl. A když bude ku
+          potkání, aby ti jízdní před pěšími před se tiskli a na nepřátely
+          vystřelili; a pěší tak budú odkryti; a tak at se zatnů jízdní i pěší,
+          kdyžby bylo ku potkání, ať pěší prvé vystúpí před jízdné, a na
+          nepřátely ať trú a střélejí; a ti jízdní s obú stran at také táhnú
+          předse na nepřátely; neb jim pěší šiky zruší, a jízdní na ně tu chvíli
+          doskočte s obú stran. <Demo scena="pesimezi" />
         </p>
         <p>
           A tak když pak nebudete jmíti na ně hajtmanuov rozumných, šikujte
@@ -798,40 +828,41 @@ export const VaclavVlceksHandbuch = () => (
           diesen wiederum die Hellebardiere, und hinter ihnen sollen die langen
           Fahnenstangen über die Pavesen geneigt werden, damit die Reiterei
           nicht unversehrt an sie herankommt. Auf die gleiche Weise stelle
-          dreihundert oder vierhundert Fußsoldaten auf. Fünfhundert auf die
-          gleiche Art: setze 20 Fußsoldaten mit Handbüchsen oder Armbrüsten an
-          die Flanken, 10 Pavesenträger vor den Haupthaufen und 10 Hellebardiere
-          hinter sie, und 15 Pavesenträger dahinter im Abstand einer Stube und
-          ebenso viele Hellebardiere oder Speerträger hinter ihnen, und die
-          blanken Fahnenstangen ohne Fahnen sollen ebenfalls über die Pavesen
-          geneigt und fest im Boden verankert werden, damit sie bei einem
-          Reiterangriff die Pferde abwehren können. Doch soll das Fußvolk nicht
-          im Vormarsch gegen die Reiterei kämpfen, sondern sich festsetzen,
-          damit die Reiterei sich an ihnen bricht und sie fest stehen können.
-          Und wenn die Reiterei sie nicht mehr brechen kann, erst dann in
-          Formation gegen sie vorrücken, bis die Reiter fliehen. Und die übrigen
-          Pavesenträger sollen sich so gut es geht von den Seiten decken. Und
-          wenn die Reiter nicht mehr angreifen können und fliehen, erst dann
-          ihnen nachsetzen. Und jene Schützen hinter den Pavesenträgern sollen
-          auf die Pferde der Reiter schießen, vor und nach dem Zusammenstoß. Und
-          je mehr Fußvolk da ist, desto mehr setzt an die Flanken, auf dieselbe
-          Weise wie oben beschrieben.
+          dreihundert oder vierhundert Fußsoldaten auf. <Demo scena="pesi100" />{' '}
+          Fünfhundert auf die gleiche Art: setze 20 Fußsoldaten mit Handbüchsen
+          oder Armbrüsten an die Flanken, 10 Pavesenträger vor den Haupthaufen
+          und 10 Hellebardiere hinter sie, und 15 Pavesenträger dahinter im
+          Abstand einer Stube und ebenso viele Hellebardiere oder Speerträger
+          hinter ihnen, und die blanken Fahnenstangen ohne Fahnen sollen
+          ebenfalls über die Pavesen geneigt und fest im Boden verankert werden,
+          damit sie bei einem Reiterangriff die Pferde abwehren können. Doch
+          soll das Fußvolk nicht im Vormarsch gegen die Reiterei kämpfen,
+          sondern sich festsetzen, damit die Reiterei sich an ihnen bricht und
+          sie fest stehen können. Und wenn die Reiterei sie nicht mehr brechen
+          kann, erst dann in Formation gegen sie vorrücken, bis die Reiter
+          fliehen. Und die übrigen Pavesenträger sollen sich so gut es geht von
+          den Seiten decken. Und wenn die Reiter nicht mehr angreifen können und
+          fliehen, erst dann ihnen nachsetzen. Und jene Schützen hinter den
+          Pavesenträgern sollen auf die Pferde der Reiter schießen, vor und nach
+          dem Zusammenstoß. Und je mehr Fußvolk da ist, desto mehr setzt an die
+          Flanken, auf dieselbe Weise wie oben beschrieben.{' '}
+          <Demo scena="pesi500" />
         </p>
         <p>
           Wenn du Fußvolk mit Reiterei hast, dann stelle es auf jeder Seite des
-          Reiterhaufens auf die gleiche Weise auf. Wenn du willst, kannst du es
-          auch in die Mitte der Reiterei setzen, sodass auf jeder Seite ein
-          Reiterhaufen steht und das Fußvolk in der Mitte. Und vor ihnen zwei
-          Reihen berittener Schützen, jene, die an den Flanken der Reiterei
-          stehen sollen, um das Fußvolk zu verdecken. Und wenn es zum
-          Zusammenstoß kommt, sollen die Reiter vor dem Fußvolk vorstoßen und
-          auf den Feind schießen. So wird das Fußvolk aufgedeckt; und so sollen
-          Reiterei und Fußvolk Stellung beziehen, und wenn der Zusammenstoß
-          bevorsteht, soll das Fußvolk vor die Reiterei treten und auf die
-          Feinde schlagen und schießen. Und die Reiter sollen von beiden Seiten
-          ebenfalls gegen den Feind vorrücken; denn das Fußvolk wird deren
-          Reihen sprengen, und in diesem Moment soll die schwere Reiterei von
-          beiden Seiten angreifen.
+          Reiterhaufens auf die gleiche Weise auf. <Demo scena="pesijizda" />{' '}
+          Wenn du willst, kannst du es auch in die Mitte der Reiterei setzen,
+          sodass auf jeder Seite ein Reiterhaufen steht und das Fußvolk in der
+          Mitte. Und vor ihnen zwei Reihen berittener Schützen, jene, die an den
+          Flanken der Reiterei stehen sollen, um das Fußvolk zu verdecken. Und
+          wenn es zum Zusammenstoß kommt, sollen die Reiter vor dem Fußvolk
+          vorstoßen und auf den Feind schießen. So wird das Fußvolk aufgedeckt;
+          und so sollen Reiterei und Fußvolk Stellung beziehen, und wenn der
+          Zusammenstoß bevorsteht, soll das Fußvolk vor die Reiterei treten und
+          auf die Feinde schlagen und schießen. Und die Reiter sollen von beiden
+          Seiten ebenfalls gegen den Feind vorrücken; denn das Fußvolk wird
+          deren Reihen sprengen, und in diesem Moment soll die schwere Reiterei
+          von beiden Seiten angreifen. <Demo scena="pesimezi" />
         </p>
         <p>
           Und wenn ihr keine vernünftigen Hauptleute dafür habt, stellt selbst
@@ -973,7 +1004,7 @@ export const VaclavVlceksHandbuch = () => (
           svého hajtmana a jeden praporec anebo jednu korúhev a více nic. A ti
           haufové mají býti uvedeni na ten plac, kdež koně stojí: jest-li žeby
           bylo těžko předku, aby jeden hauf posílil; pakli by v zadek vskočili,
-          aby druhý hauf zadku posílil,
+          aby druhý hauf zadku posílil, <Demo scena="hradba" />
         </p>
         <p>
           Kdyžby k boji táhl, tohoto fortele aby hleděl, by se pak neměl den,
@@ -1097,7 +1128,7 @@ export const VaclavVlceksHandbuch = () => (
           zwei Haufen sollen auf den Platz geführt werden, wo die Pferde stehen.
           Wenn die Lage vorn schwierig wird, soll ein Haufen verstärken; und
           wenn der Feind den Rücken angreift, soll der zweite Haufen das Heck
-          verstärken.
+          verstärken. <Demo scena="hradba" />
         </p>
         <p>
           Wenn du in die Schlacht ziehst, nutze folgenden Vorteil, auch wenn du
