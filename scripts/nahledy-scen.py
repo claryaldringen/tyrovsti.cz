@@ -139,7 +139,7 @@ POHLEDY = {
     # haufy 7000 a 8000 s pěšími
     "bezvozu": {"kusy": "k.x > -2900 && k.x < -2140", "azimut": 35, "vyska": 25, "zaber": 1.3},
     # voj šiku 8000 pod tureckou korouhví u čela zavřené hradby, z vozů se střílí (dým)
-    "hradba": {"cas": 3936, "rychlost": 64, "kusy": "!k.skryt && k.px > -160 && k.px < 260 && Math.abs(k.pz) < 330", "azimut": 35, "vyska": 28, "zaber": 1.25},
+    "hradba": {"cas": 3883, "rychlost": 64, "kusy": "!k.skryt && k.px > -160 && k.px < 260 && Math.abs(k.pz) < 330", "azimut": 35, "vyska": 28, "zaber": 1.25},
     # tlačenice honců s korouhví předvoje, za ní její šik rozvrácený střelbou koněberců (Martin 2026-12-18)
     "tazeni": {"cas": 182, "rychlost": 16, "kusy": "!k.skryt && k.typ.startsWith('jezdec') && k.px > st.plan.xB0 - 70 && k.px < st.plan.xB0 + 70 && Math.abs(k.pz) < 40", "azimut": 80, "vyska": 28, "zaber": 1.1},
     # hauf 7000 s pěšími a za ním valný hauf s králem
