@@ -1,32 +1,15 @@
 import { Col, Row } from 'reactstrap'
-import React, { useEffect, useState } from 'react'
-import Link from 'next/link'
+import React from 'react'
 import { Qt } from '../../../Quote/Qt'
 import { PUBLICATIONS } from '../../../../shared/constants'
-import SCHVALENE from '../../../../public/animace/vlckuv-rad/schvalene.json'
 import { OdkazNaClanek } from '../../../OdkazNaClanek'
+import { UkazkaSceny } from '../../../Animace/UkazkaSceny'
 
-// vývojový režim scén (?vse na stránce scén, zapamatovaný v prohlížeči) – ukáže i rozpracované scény
-const KLIC_VYVOJ = 'tyrovsti-animace-vse'
-
-// odkaz na 3D animaci šiku jízdy podle odstavce, na jehož konci stojí; návštěvníci vidí jen schválené scény
-const Animace = ({ pocet }: { pocet: number | string }) => {
-  const [vyvoj, setVyvoj] = useState(false)
-  useEffect(() => {
-    try {
-      setVyvoj(localStorage.getItem(KLIC_VYVOJ) === '1')
-    } catch {
-      // bez úložiště (soukromé okno) – jen schválené
-    }
-  }, [])
-  const schvalena = SCHVALENE.includes(String(pocet))
-  if (!schvalena && !vyvoj) return null
-  return (
-    <Link href={`/animace/vlckuv-rad?scena=${pocet}`} target="_blank">
-      {schvalena ? 'ukázka' : 'ukázka (rozpracováno)'}
-    </Link>
-  )
-}
+// odkaz „ukázka“ na 3D animaci scény podle odstavce, na jehož konci stojí (hezká adresa stránky scény); návštěvníci
+// vidí jen schválené scény
+const Animace = ({ pocet }: { pocet: number | string }) => (
+  <UkazkaSceny scena={pocet} jazyk="cs" />
+)
 
 export const NauceniKuKraliVladislavovi = () => (
   <>

@@ -3,66 +3,77 @@ const fs = require('fs')
 const path = require('path')
 /* eslint-enable @typescript-eslint/no-var-requires */
 
-// Náhledy scén Vlčkova řádu pro sociální sítě: scripts/og-sceny.mjs (spouští ho build i dev) vyrobí pro každou scénu
-// public/animace/vlckuv-rad/sceny/<klíč>.html s og tagy té scény. Přepis bere klíče z těch souborů, takže neznámý
-// klíč nepřepíše a spadne na běžný index.html.
-// Jiné jazyky (?lang=en) mají stránky scén v sceny/<jazyk>/ a obecnou sceny/<jazyk>/index.html (pro ?lang bez scény).
+// Stránky Vlčkova řádu (Martin 2026-12-18): šikování jezdců, šikování pěších a každá taktická situace na hezké
+// adrese v každém jazyce – tabulka public/animace/vlckuv-rad/adresy.js (/animace/vlckuv-rad/sikovani-jezdcu/300,
+// /animations/vlceks-handbook/skirmish …). scripts/og-sceny.mjs (spouští ho build i dev) vyrobí pro každou stránku
+// kopii index.html s og tagy, canonical a hreflang: public/animace/vlckuv-rad/sceny/<jazyk>/<cesta>.html, kde <cesta>
+// je hezká adresa bez základu jazyka (sikovani-jezdcu/300, harc). Přepisy níž ji servírují pod hezkou adresou, stránka
+// si jazyk a scénu přečte z adresy. Jazyky stránek = podadresáře sceny/ (og-sceny je dělá jen pro jazyky registrované
+// v texty.js); middleware.ts je dostane přes env. Staré adresy ?scena=…&lang=… přesměrovává middleware.ts.
 const SCENY = path.join(__dirname, 'public/animace/vlckuv-rad/sceny')
-function hodnotaScen(skupina, jazyk = '') {
-  const adr = path.join(SCENY, jazyk)
-  const klice = fs.existsSync(adr)
-    ? fs
-        .readdirSync(adr)
-        .filter((f) => /^[a-z0-9]+\.html$/.test(f) && f !== 'index.html')
-        .map((f) => f.slice(0, -'.html'.length))
-    : []
-  if (!klice.length) {
-    throw new Error(
-      'Chybí stránky scén v public/animace/vlckuv-rad/sceny – spusť node scripts/og-sceny.mjs (dělá to yarn build i yarn dev).'
-    )
-  }
-  // ^…$ výslovně: Next je přidává sám, Vercel nemusí
-  return `^(?<${skupina}>${klice.join('|')})$`
-}
-// přepisy pro jiné jazyky – před českými: ?scena=<klíč>&lang=<jazyk>, staré ?jezdcu=, ?lang=<jazyk> bez známé scény
-const JINE_JAZYKY = fs.existsSync(SCENY)
+const JAZYKY_STRANEK = fs.existsSync(SCENY)
   ? fs
       .readdirSync(SCENY, { withFileTypes: true })
       .filter((d) => d.isDirectory() && /^[a-z]{2}$/.test(d.name))
       .map((d) => d.name)
   : []
-const prepisyJazyku = () =>
-  JINE_JAZYKY.flatMap((jazyk) => {
-    const lang = { type: 'query', key: 'lang', value: `^${jazyk}$` }
+if (!JAZYKY_STRANEK.includes('cs')) {
+  throw new Error(
+    'Chybí stránky scén v public/animace/vlckuv-rad/sceny – spusť node scripts/og-sceny.mjs (dělá to yarn build i yarn dev).'
+  )
+}
+// tabulka adres je ES modul (bere ji i stránka v prohlížeči) – next.config.js je CommonJS, proto import()
+const adresy = () => import('./public/animace/vlckuv-rad/adresy.js')
+
+// přepisy hezkých adres na stránky scén: v každém jazyce skupiny (šikování jezdců, pěších) a taktické situace
+async function prepisyScen() {
+  const A = await adresy()
+  const slugy = (skupina, jazyk) =>
+    A.SCENY.filter((s) => (s.skupina || null) === skupina)
+      .map((s) => s[jazyk])
+      .join('|')
+  return JAZYKY_STRANEK.flatMap((jazyk) => {
     const cil = `/animace/vlckuv-rad/sceny/${jazyk}`
     return [
+      ...Object.keys(A.SKUPINY).map((skupina) => ({
+        source: `${A.adresaSkupiny(skupina, jazyk)}/:scena(${slugy(skupina, jazyk)})`,
+        destination: `${cil}/${A.SKUPINY[skupina][jazyk]}/:scena.html`,
+      })),
       {
-        source: '/animace/vlckuv-rad',
-        has: [
-          { type: 'query', key: 'scena', value: hodnotaScen('scena', jazyk) },
-          lang,
-        ],
+        source: `${A.ZAKLADY[jazyk]}/:scena(${slugy(null, jazyk)})`,
         destination: `${cil}/:scena.html`,
-      },
-      {
-        source: '/animace/vlckuv-rad',
-        has: [
-          { type: 'query', key: 'jezdcu', value: hodnotaScen('jezdcu', jazyk) },
-          lang,
-        ],
-        missing: [{ type: 'query', key: 'scena' }],
-        destination: `${cil}/:jezdcu.html`,
-      },
-      {
-        source: '/animace/vlckuv-rad',
-        has: [lang],
-        destination: `${cil}/index.html`,
       },
     ]
   })
+}
+
+// adresa skupiny bez scény → její výchozí scéna, základ jiného jazyka než češtiny → jeho šikování jezdců
+// (český základ /animace/vlckuv-rad je stará adresa – tu přesměrovává middleware.ts i s ?scena=)
+async function presmerovaniScen() {
+  const A = await adresy()
+  return JAZYKY_STRANEK.flatMap((jazyk) => [
+    ...Object.entries(A.SKUPINY).map(([skupina, s]) => ({
+      source: A.adresaSkupiny(skupina, jazyk),
+      destination: A.adresaSceny(s.vychozi, jazyk),
+      permanent: true,
+    })),
+    ...(jazyk === 'cs'
+      ? []
+      : [
+          {
+            source: A.ZAKLADY[jazyk],
+            destination: A.adresaSceny(A.VYCHOZI_SCENA, jazyk),
+            permanent: true,
+          },
+        ]),
+  ])
+}
 
 module.exports = {
   poweredByHeader: false,
+
+  // jazyky stránek Vlčkova řádu pro middleware.ts (staré adresy ?lang=) – vloží se při buildu
+  env: { VLCKUV_RAD_JAZYKY: JAZYKY_STRANEK.join(',') },
 
   images: {
     formats: ['image/avif', 'image/webp'],
@@ -95,23 +106,9 @@ module.exports = {
 
   async rewrites() {
     return {
-      // scéna Vlčkova řádu (?scena=<klíč>, staré odkazy ?jezdcu=<klíč>): kopie index.html s og tagy té scény,
-      // adresa v prohlížeči zůstává, stránka si scénu vybere sama. Musí být před soubory – Vercel jinak
-      // /animace/vlckuv-rad obslouží rovnou jako adresář s index.html a k pozdějším přepisům se nedostane.
-      beforeFiles: [
-        ...prepisyJazyku(),
-        {
-          source: '/animace/vlckuv-rad',
-          has: [{ type: 'query', key: 'scena', value: hodnotaScen('scena') }],
-          destination: '/animace/vlckuv-rad/sceny/:scena.html',
-        },
-        {
-          source: '/animace/vlckuv-rad',
-          has: [{ type: 'query', key: 'jezdcu', value: hodnotaScen('jezdcu') }],
-          missing: [{ type: 'query', key: 'scena' }],
-          destination: '/animace/vlckuv-rad/sceny/:jezdcu.html',
-        },
-      ],
+      // stránky Vlčkova řádu na hezkých adresách: kopie index.html s og tagy té stránky (scripts/og-sceny.mjs), adresa
+      // v prohlížeči zůstává. Před soubory – české adresy leží pod public/animace/vlckuv-rad.
+      beforeFiles: await prepisyScen(),
       afterFiles: [
         {
           source: '/prezentace/cesti-zoldneri-v-risi/:lang(cs|en|de|it)',
@@ -122,15 +119,12 @@ module.exports = {
           source: '/animace/heerzug',
           destination: '/animace/heerzug/index.html',
         },
-        {
-          source: '/animace/vlckuv-rad',
-          destination: '/animace/vlckuv-rad/index.html',
-        },
       ],
     }
   },
 
   async redirects() {
+    const A = await adresy()
     return [
       // scény Heerzugu se přesunuly do /animace (2026-12-11)
       {
@@ -138,17 +132,14 @@ module.exports = {
         destination: '/animace/heerzug',
         permanent: true,
       },
-      // Vlčkův Heerzug zrušen (Martin 2026-12-14) – jeho moduly (dav.js, vojsko.js) dál používá Vlčkův řád
-      {
-        source: '/vlckuv-heerzug',
-        destination: '/animace/vlckuv-rad',
+      // Vlčkův Heerzug zrušen (Martin 2026-12-14) – jeho moduly (dav.js, vojsko.js) dál používá Vlčkův řád; vede
+      // rovnou na výchozí stránku Vlčkova řádu (šikování jezdců)
+      ...['/vlckuv-heerzug', '/animace/vlckuv-heerzug'].map((source) => ({
+        source,
+        destination: A.adresaSceny(A.VYCHOZI_SCENA, 'cs'),
         permanent: true,
-      },
-      {
-        source: '/animace/vlckuv-heerzug',
-        destination: '/animace/vlckuv-rad',
-        permanent: true,
-      },
+      })),
+      ...(await presmerovaniScen()),
       {
         source: '/vaclav-vlcek-o-sikovani-vojska',
         destination:

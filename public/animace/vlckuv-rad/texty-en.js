@@ -108,6 +108,12 @@ export default {
     "Počet jezdců nebo situace": "Number of horsemen or situation",
     "Počet jezdců": "Number of horsemen",
     "Další situace": "Other situations",
+    // stránky Vlčkova řádu (Martin 2026-12-18)
+    "Stránky Vlčkova řádu": "Pages of Vlček’s Order",
+    "Šikování jezdců": "Cavalry formations",
+    "Šikování pěších": "Infantry formations",
+    "Taktické situace": "Tactical situations",
+    "Počet pěších": "Number of infantry",
     "{0} jezdců": "{0} horsemen",
     "Všechny haufy": "All troops",
     "Celek": "Overview",
