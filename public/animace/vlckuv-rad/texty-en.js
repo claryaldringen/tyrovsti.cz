@@ -230,20 +230,22 @@ export default {
       "The outriders have found the Swiss. The 200 – all of them mounted crossbowmen – ride out against both Swiss troops, the vanguard gathers in a cluster, the reinforcements follow them at a trot.",
     "Tisíc a pěší se rozvinou: stracence tisíce z sebe udělají dva šiky střelců před křídly, valný hauf jde do linie mezi ně, pěší po obou stranách a děla do mezer mezi šiky.":
       "The thousand and the infantry deploy: the side squads of the thousand form two ranks of shooters in front of the wings, the main troop moves into the line between them, the infantry on both sides and the cannons into the gaps between the ranks.",
-    "Koněberci dotírají z kuší na korouhev předvoje i na praporec – z odstupu, blíž než na sedmdesát metrů je k sobě nepustí.":
-      "The outriders harass both the vanguard banner and the pennon with their crossbows – from a distance, never letting them closer than about seventy metres.",
-    "Šiky se trochu rozruší: po padlých zůstávají mezery, řady uhýbají, koně se plaší.":
-      "The ranks are somewhat disrupted: the fallen leave gaps, the rows give way, horses shy.",
+    "Koněberci dotírají z kuší na korouhev předvoje i na praporec: každý sám přicválá na dostřel, zpomalí do kroku a vystřelí, odcválá do bezpečí, v kroku natáhne kuši a jede znovu.":
+      "The outriders harass both the vanguard banner and the pennon with their crossbows: each of them gallops up within range on his own, slows to a walk and shoots, gallops back to safety, spans his crossbow at a walk and comes again.",
+    "Střelba šiky rozvrací: po padlých zůstávají mezery, zasažení a splašení koně vybočují a vzpínají se, sousedé uhýbají, řady se vlní, šik se rozvolňuje a protahuje.":
+      "The shooting breaks up the ranks: the fallen leave gaps, hit and frightened horses swerve out and rear, their neighbours shy away, the rows waver, the ranks loosen and string out.",
     "Krajní koněberci jízdu objeli a střílejí i na pěší.":
       "The outermost outriders have ridden around the riders and shoot at the infantry too.",
     "Pod střelbou se pěší Švýcaři zastaví a „zavrú … v své šiky“.":
       "Under fire, the Swiss infantry halts and “forms their infantry ranks”.",
-    "Honci z chumlu cvalem udeří přímo na čelo korouhve předvoje, aby ji zadrželi.":
-      "The vanguard gallops out of the cluster straight at the front of the vanguard banner to hold it up.",
+    "Korouhev předvoje to pod střelbou nevydrží a vyrazí cvalem na honce.":
+      "The vanguard banner cannot bear the shooting any longer and charges the vanguard at a gallop.",
+    "Honci vyrazí z chumlu cvalem naproti, aby korouhev zadrželi; koněberci před ní uhýbají do stran.":
+      "The vanguard gallops out of the cluster to meet it and hold it up; the outriders swerve out of its way to the sides.",
     "Praporec sv. Adriána vyráží cvalem korouhvi na pomoc – široce objíždí.":
       "The pennon of St Adrian gallops to the banner's aid – riding wide around.",
-    "Honci se zaklesli do čela korouhve; ta stojí a jen pomalu tlačí.":
-      "The vanguard has locked into the banner's front; the banner stands and only pushes slowly.",
+    "Srážka: honci a korouhev se do sebe tlačí, čela se promíchají, pás srážky se přelévá sem a tam a korouhev postupuje jen pomalu.":
+      "The clash: the vanguard and the banner press into each other, their fronts intermingle, the line of the fight surges back and forth and the banner gains ground only slowly.",
     "Praporec sv. Adriána vpadl honcům do týla – a dostal se tak přímo před posilce.":
       "The pennon of St Adrian has struck the vanguard from behind – and so has ended up right in front of the reinforcements.",
     "Posilci cvalem udeří na praporec: „A vy třete jedno vždy před se na jízdné, když jste již nad nimi silní.“":

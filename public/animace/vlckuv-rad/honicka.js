@@ -82,8 +82,8 @@ export class Stopa {
   }
 }
 
-// simulace: agent = { x, z, h, t0 (od kdy jede sám), kin (polohu mu nastavuje volající), cv: [vx, vz] (cílová rychlost),
-// hCil (kam hledí, když stojí), zrych (m/s²) }; krok(t, prekazky, obdelniky) – překážky jsou kotouče { x, z, r },
+// simulace: agent = { x, z, h, t0 (od kdy jede sám), mrtvy (od té chvíle se nepočítá), kin (polohu mu nastavuje volající), cv: [vx, vz] (cílová rychlost),
+// hCil (kam hledí, když stojí nebo jede pomaleji než pomalu – výchozí POMALU), zrych (m/s²) }; krok(t, prekazky, obdelniky) – překážky jsou kotouče { x, z, r },
 // obdélníky { x0, x1, z0, z1 } (x0 > x1 jako jinde v tazeni.js) a kolem nich drží odstup R_JEZDCE. Stojící jezdec
 // spí (nepočítá se), dokud nechce jet nebo do něj něco nevjede.
 export class Simulace {
@@ -95,9 +95,10 @@ export class Simulace {
   }
   krok(t, prekazky = [], obdelniky = [], dt = this.dt) {
     const akt = [];
-    for (const a of this.ag) if (t >= a.t0 - 1e-9) akt.push(a);
+    for (const a of this.ag) if (t >= a.t0 - 1e-9 && a.mrtvy === undefined) akt.push(a);   // padlého zastupuje volající překážkou
     for (const a of akt) {
       a.dyn = !a.kin;
+      if (!a.kin && !a.stopa.t.length) a.stopa.zapis(t, a.x, a.z, a.h);   // kde začal (stopa pak zapisuje polohu po kroku)
       a.px = a.x; a.pz = a.z;
       if (a.kin) { a.spi = false; continue; }
       if (a.spi) { if (a.cv[0] || a.cv[1]) a.spi = false; else continue; }   // stojící spí, dokud nechce jet
@@ -111,9 +112,11 @@ export class Simulace {
     // mřížky seznam přes M (hlava) a dalsi; mimo mřížku je M[…] undefined
     const na = akt.length, n = na + prekazky.length, M = (this.M ??= new Int32Array(NX * NZ).fill(-1));
     const X = new Float64Array(n), Z = new Float64Array(n), R = new Float64Array(n), S = new Uint8Array(n), dalsi = new Int32Array(n), bunky = new Int32Array(n);
+    const PX = new Float64Array(n), PZ = new Float64Array(n);   // poloha před krokem (kdo se za krok minul, nesmí skrz)
     for (let i = 0; i < n; i++) {
       const o = i < na ? akt[i] : prekazky[i - na];
       X[i] = o.x; Z[i] = o.z; R[i] = o.r; S[i] = i < na && o.dyn ? (o.spi ? 1 : 2) : 0;
+      PX[i] = i < na ? o.px : o.x; PZ[i] = i < na ? o.pz : o.z;
       const c = bunkaX(o.x) * NZ + bunkaZ(o.z); bunky[i] = c; dalsi[i] = M[c]; M[c] = i;
     }
     // spícího probudí, co do něj vjíždí (pohyblivá překážka, jezdec vedený volajícím)
@@ -141,7 +144,11 @@ export class Simulace {
             if (e === a || (S[e] === 2 && e < a)) continue;
             const rr = R[a] + R[e], dx = X[a] - X[e], dz = Z[a] - Z[e], d2 = dx * dx + dz * dz;
             if (d2 >= rr * rr) continue;
-            const d = Math.sqrt(d2), nx = d > 1e-9 ? dx / d : 1, nz = d > 1e-9 ? dz / d : 0, pr = rr - d + 0.005;   // o kousek dál, ať se to usadí
+            let d = Math.sqrt(d2), nx = d > 1e-9 ? dx / d : 1, nz = d > 1e-9 ? dz / d : 0;
+            // minuli se za krok (čelně ve cvalu)? pak zpátky na stranu, odkud přijeli – ne skrz
+            const qx = PX[a] - PX[e], qz = PZ[a] - PZ[e], q = Math.sqrt(qx * qx + qz * qz);
+            if (q > 1e-9 && dx * qx + dz * qz < 0) { nx = qx / q; nz = qz / q; d = dx * nx + dz * nz; }
+            const pr = rr - d + 0.005;                       // o kousek dál, ať se to usadí
             if (S[e]) { S[e] = 2; X[a] += (nx * pr) / 2; Z[a] += (nz * pr) / 2; X[e] -= (nx * pr) / 2; Z[e] -= (nz * pr) / 2; }
             else { X[a] += nx * pr; Z[a] += nz * pr; }
             if (pr > 0.05) posun = true;                      // drobné zbytky (kotouč má rezervu) další průchod nepotřebují
@@ -162,12 +169,12 @@ export class Simulace {
       if (S[i] === 2) { a.x = X[i]; a.z = Z[i]; a.spi = false; }
       a.vx = (a.x - a.px) / dt; a.vz = (a.z - a.pz) / dt;
       if (!a.kin) {
-        const v = Math.sqrt(a.vx * a.vx + a.vz * a.vz), cil = v > POMALU ? smerPohybu(a.vx, a.vz) : a.hCil ?? a.h;
+        const v = Math.sqrt(a.vx * a.vx + a.vz * a.vz), cil = v > (a.pomalu ?? POMALU) ? smerPohybu(a.vx, a.vz) : a.hCil ?? a.h;
         const d = zabal(cil - a.h), m = OTACENI * dt;
         if (Math.abs(d) > 1e-9) a.h += Math.max(-m, Math.min(m, d));
         if (!a.spi && v < 0.01 && !a.cv[0] && !a.cv[1] && Math.abs(d) < 1e-3) { a.spi = true; a.vx = a.vz = 0; a.x = a.px; a.z = a.pz; }
       }
-      a.stopa.zapis(t, a.x, a.z, a.h);
+      a.stopa.zapis(a.kin ? t : t + dt, a.x, a.z, a.h);   // poloha v čase, kdy v ní je (vedeného volající staví na t)
     }
   }
   dokonci() { for (const a of this.ag) a.stopa.dokonci(); }
