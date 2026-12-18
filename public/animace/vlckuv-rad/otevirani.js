@@ -33,17 +33,26 @@ export function polozNaTeren(k, vyska, spad) {
 // osa cesty ve světě (body, poloměry zatáček – Cesta z utok.js) od začátku k místnímu x = xKonec na jejím konci (čelo
 // dalšího položení); místní z je napříč. Řady (pas = z řady) jdou po cestě stažené k ose na kMin, od sPlne − prechod do
 // sPlne se roztáhnou na plnou šíři hradby; lidé, koně a vozy kolem řady stojí od ní jako jinde (nestahují se).
+// tuhe (vrch.js, příchod na první položení – Martin 2026-12-18): kus s kotvou (k.kotva – jeho vůz nebo houfnice, už
+// posunutá ve světě) jde s kotvou jako celek (tuze kolem ní), ne každý po své dráze – v zatáčkách a při roztahování řad
+// by se lidé a koně u vozu jinak posunuli proti sobě (koně by šli skrz lidi)
 export class MapaCesty {
-  constructor(body, polomery, { xKonec, kMin = 0.5, sPlne = Infinity, prechod = 60 }, vyska, spad) {
+  constructor(body, polomery, { xKonec, kMin = 0.5, sPlne = Infinity, prechod = 60, tuhe = false }, vyska, spad) {
     this.c = new Cesta(body, polomery);
-    Object.assign(this, { L: this.c.delka, xKonec, kMin, sPlne, prechod, vyska, spad });
+    Object.assign(this, { L: this.c.delka, xKonec, kMin, sPlne, prechod, vyska, spad, tuhe });
   }
   s(x) { return x - this.xKonec + this.L; }
   k(s) { return this.kMin + (1 - this.kMin) * plynule((s - this.sPlne + this.prechod) / this.prechod); }
   dk(s) { const u = (s - this.sPlne + this.prechod) / this.prechod; return u <= 0 || u >= 1 ? 0 : ((1 - this.kMin) * 6 * u * (1 - u)) / this.prechod; }
-  svet(x, z, rot = 0, pas = z) {
+  svet(x, z, rot = 0, pas = z, k = null) {
     const s = this.s(x), [cx, cz, tx, tz] = this.c.poz(s), th = Math.atan2(-tz, tx), zz = this.k(s) * pas + (z - pas);
-    return [cx - zz * tz, cz + zz * tx, rot + th - Math.atan(pas * this.dk(s))];
+    const P = [cx - zz * tz, cz + zz * tx, rot + th - Math.atan(pas * this.dk(s))];
+    const a = this.tuhe && k?.kotva;
+    if (!a || a.mx === undefined) return P;
+    // (v plné šíři na rovném úseku je mapa shodnost – tuze kolem kotvy vyjde totéž)
+    const c = Math.cos(a.mrot), sn = Math.sin(a.mrot), dx = x - a.mx, dz = z - a.mz, u = dx * c - dz * sn, w = dx * sn + dz * c;
+    const C = Math.cos(a.prot), S = Math.sin(a.prot);
+    return [a.px + u * C + w * S, a.pz - u * S + w * C, rot - a.mrot + a.prot];
   }
   poloz(k) { polozNaTeren(k, this.vyska, this.spad); }
 }

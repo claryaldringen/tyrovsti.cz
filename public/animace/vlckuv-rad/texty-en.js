@@ -90,7 +90,7 @@ export default {
     },
     vrch: {
       nazev: "Positioned by a hill",
-      titulek: "“The side wagons on the top and then the rest of the army downhill” – 200 wagons on the hill against 250 from below, and when they want to go around, move around the hill",
+      titulek: "“The side wagons on the top and then the rest of the army downhill” – 200 wagons on the Vydřiduch ridge against 250 from below",
       citat: "If the enemies will march against you, and armies will be set against each other, this way, God give, you'll fool them: always find a better place, a hill or at least a slope, so you can put your army so you have the side wagons on the top and then the rest of the army downhill. If they are marching against you, feed them properly from your cannons. So then you can strike against them, but they against you can not. And the same in a flat valley. If they are more numerous, and want to go around you, you can march with your army around the hill, same as the first, just on the other side, with the side wagons on the top again. Again, you'll be able to strike at them, but they won't be able to strike you. Do this as many times as necessary. … But always see that you have one row of wagons at the top, and as many times as necessary, and the rest behind the hill.",
     },
   },
@@ -200,30 +200,20 @@ export default {
     "praporec sv. Adriána": "pennon of St Adrian",
     "<b>krajní vozy</b> na vrchu": "<b>side wagons</b> on the top",
     "<b>vojsko</b> při stráni": "<b>army</b> downhill",
+    'Výškopis © <a href="https://geoportal.cuzk.cz/" target="_blank" rel="noopener">ČÚZK</a> (DMR 5G), cesta a potok © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">přispěvatelé OpenStreetMap</a>':
+      'Elevation © <a href="https://geoportal.cuzk.cz/" target="_blank" rel="noopener">ČÚZK</a> (DMR 5G), road and stream © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>',
 
     // popisy kroků scén (na stránce se neukazují)
-    "Naše vojsko táhne ve čtyřech řadách na vrch, nepřítel stojí asi kilometr na východě.":
-      "Our army marches up the hill in four rows, the enemy stands about a kilometre to the east.",
-    "„Aby krajné vozy nahoře na vrchu byly a vojsko při strani doluov“ – čelo naší hradby se zavírá na vrcholu, zbytek za vrchem po stráni dolů. Vozy zavírají jako ve Vozech k boji: vůz dojede se zápřahem, koně jdou na plac a vůz dotlačí jeho lidé.":
-      "“So you have the side wagons on the top and then the rest of the army downhill” – the front of our wagon fort closes on the summit, the rest lies behind the hill down the slope. The wagons close as in Wagons for battle: a wagon drives up with its team, the horses go to the square and its people push the wagon into place.",
-    "Naše čelo stojí na vrcholu. Nepřítel vyráží a táhne zdola proti vrchu.":
-      "Our front stands on the summit. The enemy sets off and marches up towards the hill from below.",
-    "„Jest-li žeby proti vám táhli, poživete jich dobře z děl; vy budete moci k nim bíti, ale oni k vám nic.“ Naše houfnice z vrchu dostřelí asi 112 m, nepřátelské zdola jen 86 m.":
-      "“If they march against you, feed them well from cannons; you'll be able to strike at them, but they won't at you.” From the hill our howitzers reach about 112 m, the enemy's from below only 86 m.",
-    "Nepřítel se položil čelem asi 100 m pod naším čelem – jeho koule padají do stráně pod naše vozy, naše do jeho hradby.":
-      "The enemy has set up its front about 100 m below ours – its balls fall into the slope below our wagons, ours into its wagon fort.",
-    "Nepřítel otevírá hradbu: lidé vytlačí zadek placu za roh a rohové vozy zadku za roh – v obou zadních rozích vznikne mezera a každá strana vyjíždí svou, ve dvou řadách vedle sebe. Koně jdou zadkem placu k vozům; napřed vyjede zadek, pak boky od zadku, rohy, čelo placu a nakonec čelo.":
-      "The enemy opens its wagon fort: the people push the rear of the square back round the corner and the corner wagons of the rear round the corner – a gap opens in both rear corners and each side drives out through its own, in two rows side by side. The horses go out through the rear of the square to the wagons; the rear leaves first, then the sides from the rear, the corners, the front of the square and finally the front.",
-    "„Pakli by byli vám silní, a chtěli okolo k vám, tehdy muožte hned odtáhnúti okolo toho vrchu“ – i naše hradba se otevírá a vozy se za ní řadí k odtahu.":
-      "“If they are more numerous and want to go around you, you can withdraw around the hill right away” – our wagon fort opens too and the wagons line up behind it to move off.",
-    "Táhneme kolem vrchu jihem, nepřítel se ještě řadí – potáhne severem.":
-      "We march around the hill by the south, the enemy is still lining up – it will go by the north.",
-    "Nepřítel táhne kolem vrchu severem, my jihem – stejným směrem, kolony se nepotkají.":
-      "The enemy marches around the hill by the north, we by the south – in the same direction, so the columns never meet.",
-    "„A též se opet položiti jako prvé okolo vrchu a krajné vozy na vrch“ – naše čelo je zase na vrcholu, zbytek na druhé, východní stráni.":
-      "“And set up again as before, by the hill, with the side wagons on the top” – our front is on the summit again, the rest on the other, eastern slope.",
-    "Nepřítel došel na západě dole do dosahu: „a vy k nim budete opět moci bíti, ale oni k vám nic. Tak vždy, kolikkrát by vám potřebí bylo.“":
-      "The enemy has come within range below on the west: “again, you'll be able to strike at them, but they won't be able to strike you. Do this as many times as necessary.”",
+    "Naše vojsko přitáhlo od Mýta ve čtyřech řadách po cestě podél jihovýchodní paty Vydřiduchu; vozy sjíždějí z cesty, stoupají šikmo po stráni na jihozápadní rameno hřbetu a táhnou po něm k vrcholu.":
+      "Our army has come from Mýto in four rows along the road at the south-eastern foot of Vydřiduch; the wagons leave the road, climb the slope at an angle to the south-western shoulder of the ridge and march along it towards the summit.",
+    "„Aby krajné vozy nahoře na vrchu byly a vojsko při strani doluov“ – hradba se zavírá podél hřbetu: severozápadní krajní řada stojí na hřebeni, plac s koňmi a jihovýchodní řada za hřebenem po stráni dolů. Vozy zavírají jako ve Vozech k boji: vůz dojede se zápřahem, koně jdou na plac a vůz dotlačí jeho lidé.":
+      "“So you have the side wagons on the top and then the rest of the army downhill” – the wagon fort closes along the ridge: the north-western side row stands on the crest, the square with the horses and the south-eastern row behind the crest down the slope. The wagons close as in Wagons for battle: a wagon drives up with its team, the horses go to the square and its people push the wagon into place.",
+    "Nepřítel táhne od Rokycan, přebrodí Chejlavu u jihozápadního konce hřbetu a jde jejím údolím podél severozápadní paty.":
+      "The enemy marches from Rokycany, fords the Chejlava at the south-western end of the ridge and follows its valley along the north-western foot.",
+    "„Jest-li žeby proti vám táhli, poživete jich dobře z děl; vy budete moci k nim bíti, ale oni k vám nic.“ Naše houfnice z hřebene dostřelí asi 140 m, nepřátelské zdola jen asi 40 m.":
+      "“If they march against you, feed them well from cannons; you'll be able to strike at them, but they won't at you.” From the crest our howitzers reach about 140 m, the enemy's from below only about 40 m.",
+    "Nepřítel se položil pod námi na stráni, asi 120 m od naší hřebenové řady a asi 45 m níž – jeho koule padají do stráně pod naše vozy, naše do jeho hradby.":
+      "The enemy has set up below us on the slope, about 120 m from our row on the crest and about 45 m lower – its balls fall into the slope below our wagons, ours into its wagon fort.",
     "Velké vojsko táhne: dvě stě napřed s koněberci, za nimi 250 v honcích, 500 v posilcích, tisíc a za jeho stracenci dvě kolony pěších, celkem 16 šiků se 40 děly. Proti nim táhnou Švýcaři ve třech šicích, před nimi jejich jízda: korouhev předvoje se 400 koňmi a daleko v poli vedle ní praporec sv. Adriána se 200.":
       "A large army on the march: 200 in front with outriders, behind them 250 in the vanguard, 500 as reinforcements, a thousand and behind its side squads two columns of infantry, 16 ranks with 40 cannons in all. The Swiss march against them in three ranks, their riders in front: the vanguard banner with 400 horses and, far out in the field beside it, the pennon of St Adrian with 200.",
     "Koněberci Švýcary našli. Dvě stě – samí jízdní střelci – se rozjedou proti oběma švýcarským houfům, honci se stahují do chumlu, posilci jdou klusem za nimi.":

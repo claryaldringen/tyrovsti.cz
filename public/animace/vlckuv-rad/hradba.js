@@ -969,14 +969,16 @@ export class Zavirani {
   restart() {
     this.t = 0;
     this.vystrely = [];
-    for (const k of this.kusy) {
-      k.ujeto = 0; k.stoji = false;
+    if (this.mapa) for (const k of this.kusy) { k.mx = k.mx0; k.mz = k.mz0; k.mrot = k.mrot0; }   // (kotvy dřív než kusy u nich)
+    for (const kotvy of this.mapa ? [true, false] : [true]) for (const k of this.kusy) {
       if (this.mapa) {                                    // vrch.js: výchozí místní poloha v mx0, mz0, mrot0
-        k.mx = k.mx0; k.mz = k.mz0; k.mrot = k.mrot0;
-        [k.px, k.pz, k.prot] = this.mapa.svet(k.mx, k.mz, k.mrot, k.pas);
+        if (!k.kotva !== kotvy) continue;
+        k.ujeto = 0; k.stoji = false;
+        [k.px, k.pz, k.prot] = this.mapa.svet(k.mx, k.mz, k.mrot, k.pas, k);
         this.mapa.poloz(k);
         continue;
       }
+      k.ujeto = 0; k.stoji = false;
       k.mx = k.x; k.mz = k.z; k.mrot = k.rot;
       k.px = k.x; k.pz = k.z; k.prot = k.rot; k.py = this.vyska ? this.vyska(k.x, k.z) : 0;
     }
@@ -1479,7 +1481,7 @@ export class Zavirani {
   posun(k, x, z, rot) {
     k.mx = x; k.mz = z; k.mrot = rot;                     // místní souřadnice hradby (z nich počítá zbytek)
     if (this.mapa) {                                      // vrch.js: do světa (otočení, příjezd po cestě), na terén
-      const [X, Z, ROT] = this.mapa.svet(x, z, rot, k.pas), d = Math.hypot(X - k.px, Z - k.pz);   // pas: řada (vrch.js)
+      const [X, Z, ROT] = this.mapa.svet(x, z, rot, k.pas, k), d = Math.hypot(X - k.px, Z - k.pz);   // pas: řada, k.kotva (vrch.js)
       k.ujeto += k.vzad ? -d : d;
       k.px = X; k.pz = Z; k.prot = ROT;
       k.stoji = d < 1e-6;

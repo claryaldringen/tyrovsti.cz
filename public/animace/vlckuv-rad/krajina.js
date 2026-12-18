@@ -72,6 +72,9 @@ const krok01 = (a, b, x) => hladce(Math.min(1, Math.max(0, (x - a) / (b - a))));
 export const ZVLNENI = 130;
 // volitelný kopec pro situaci (Vlčkův řád – položení u vrchu): { x, z, h, sigma, volno? }. Martin 2026-12-16: jen jeden
 // (dřív se opakoval s dílem po L) – díl terénu, na který kopec sahá, má vlastní síť; volno: m od vrcholu bez keřů a kamenů
+// Martin 2026-12-18: místo kopce skutečný reliéf { teren: Relief (relief.js, načtený), volno, osa } – nahradí základní
+// krajinu (k okraji plynule přejde zpátky do ní), díly, na které sahá, mají síť po krocích reliéfu (uzly = uzly
+// reliéfu); volno: m od osy hřbetu (úsečka osa) bez keřů a kamenů; cesta a potoky jako pásy na terénu (postavCesty)
 let kopec = null;
 const DOSAH_KOPCE = 5;                                             // σ – dál je kopec pod milimetr
 function vyskaKopce(x, z) {
@@ -79,7 +82,15 @@ function vyskaKopce(x, z) {
   const dx = x - kopec.x, dz = z - kopec.z;
   return kopec.h * Math.exp(-(dx * dx + dz * dz) / (2 * kopec.sigma * kopec.sigma));
 }
+// reliéf: x pro periodický základ (v dílu), X skutečné x; uvnitř reliéfu jen reliéf, u okraje přechod do základu
+function vyskaReliefu(x, z, X) {
+  const t = kopec.teren, w = t.vaha(X, z);
+  if (w >= 1) return t.vyska(X, z);
+  const zaklad = vyskaZaklad(x, z);
+  return w > 0 ? zaklad + w * (t.vyska(X, z) - zaklad) : zaklad;
+}
 export function vyska(x, z) {
+  if (kopec?.teren) return vyskaReliefu(x, z, x);
   return vyskaZaklad(x, z) + vyskaKopce(x, z);
 }
 function vyskaZaklad(x, z) {
@@ -187,7 +198,8 @@ function materialHor(kresba) {
 }
 
 // --- síť terénu jednoho dílu ----------------------------------------------------------------------------
-function radkyZ() {
+// teren: reliéf – v jeho rozsahu řádky po jeho kroku na jeho uzlech (sloupce po KX = 8 m na uzlech už jsou)
+function radkyZ(teren = null) {
   const z = [];
   for (let v = Z_OD; v < -400; v += 50) z.push(v);
   for (let v = -400; v < -130; v += 10) z.push(v);
@@ -195,12 +207,18 @@ function radkyZ() {
   for (let v = 130; v < 600; v += 10) z.push(v);
   for (let v = 600; v < 1400; v += 20) z.push(v);
   for (let v = 1400; v <= Z_DO; v += 40) z.push(v);
-  return z;
+  if (!teren) return z;
+  const jemne = [];
+  for (let v = teren.z0 + Math.ceil((Z_OD - teren.z0) / teren.krok) * teren.krok; v <= Math.min(Z_DO, teren.z1) + 1e-6; v += teren.krok) {
+    if (v >= teren.z0 - 1e-6) jemne.push(v);
+  }
+  return [...z.filter((v) => v < jemne[0] - 1e-6 || v > jemne[jemne.length - 1] + 1e-6), ...jemne].sort((a, b) => a - b);
 }
 // síť jednoho dílu (x od 0 do L); posunX: kde díl leží – s kopcem (jen díl, na který kopec sahá), bez něj periodická
 function sitTerenu(posunX = null) {
-  const vyska = posunX === null ? vyskaZaklad : (x, z) => vyskaZaklad(x, z) + vyskaKopce(x + posunX, z);
-  const KX = 8, nx = L / KX + 1, zs = radkyZ(), nz = zs.length;
+  const teren = posunX !== null && kopec?.teren ? kopec.teren : null;
+  const vyska = posunX === null ? vyskaZaklad : teren ? (x, z) => vyskaReliefu(x, z, x + posunX) : (x, z) => vyskaZaklad(x, z) + vyskaKopce(x + posunX, z);
+  const KX = 8, nx = L / KX + 1, zs = radkyZ(teren), nz = zs.length;
   const pos = new Float32Array(nx * nz * 3), nor = new Float32Array(nx * nz * 3);
   const les = new Float32Array(nx * nz), skala = new Float32Array(nx * nz);
   const d = 1.5;
@@ -356,8 +374,10 @@ function nactiDruh(gltf) {        // {varianty: [[{g, klic}]], materialy: klic �
 const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _s = new THREE.Vector3(), _p = new THREE.Vector3();
 const _osa = new THREE.Vector3(0, 1, 0);
 function prepocitatVysky(group, posunX, volno = false) {   // záplata trávy se přesunula – trsy na terén v novém místě
-  // volno: kolem kopce bez keřů a kamenů (vozy tudy táhnou kolem vrchu)
-  const pryc = volno && kopec?.volno ? (x, z) => Math.hypot(x + posunX - kopec.x, z - kopec.z) < kopec.volno : null;
+  // volno: kolem kopce bez keřů a kamenů (vozy tudy táhnou kolem vrchu); reliéf: kolem hřbetu, na cestě a v potoce
+  const pryc = !volno || !kopec?.volno ? null
+    : kopec.teren ? (x, z) => kopec.teren.volno(x + posunX, z, kopec.volno, kopec.osa)
+    : (x, z) => Math.hypot(x + posunX - kopec.x, z - kopec.z) < kopec.volno;
   group.traverse((o) => {
     if (!o.isBatchedMesh) return;
     o.userData.polozky.forEach((p, k) => o.setMatrixAt(k, matice(p, (x, z) => vyska(x + posunX, z), pryc?.(p[0], p[1]))));
@@ -396,6 +416,61 @@ function davka(D, polozky, stin, vyskaFn = vyska) {
   }
   return group;
 }
+// --- cesta a potoky reliéfu: pásy položené na síť terénu -----------------------------------------------------
+// výška vykreslené sítě v místě (x, z) – trojúhelníky jako v sitTerenu (uzly po kroku reliéfu), pás leží přesně na ní
+function vyskaSite(x, z) {
+  const t = kopec.teren, k = t.krok;
+  const fx = (x - t.x0) / k, fz = (z - t.z0) / k, i = Math.floor(fx), j = Math.floor(fz), u = fx - i, v = fz - j;
+  const X = t.x0 + i * k, Z = t.z0 + j * k;
+  const a = vyska(X, Z), b = vyska(X + k, Z), c = vyska(X, Z + k), e = vyska(X + k, Z + k);
+  return u + v <= 1 ? a + u * (b - a) + v * (c - a) : e + (1 - u) * (c - e) + (1 - v) * (b - e);
+}
+// pás podél bodů [[x, z]…] (převzorkovaný po 2 m) s příčným profilem [[odsazení, výška nad sítí]…]; uv: u přes šířku,
+// v po délce (dlazdice m na opakování textury)
+function sitPasu(body, profil, dlazdice) {
+  const P = [];
+  for (let n = 0; n + 1 < body.length; n++) {
+    const [ax, az] = body[n], [bx, bz] = body[n + 1], m = Math.max(1, Math.ceil(Math.hypot(bx - ax, bz - az) / 2));
+    for (let q = 0; q < m; q++) P.push([ax + ((bx - ax) * q) / m, az + ((bz - az) * q) / m]);
+  }
+  P.push(body[body.length - 1]);
+  const np = profil.length, pos = new Float32Array(P.length * np * 3), uv = new Float32Array(P.length * np * 2), idx = [];
+  let s = 0;
+  P.forEach((p, n) => {
+    const a = P[Math.max(0, n - 1)], b = P[Math.min(P.length - 1, n + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+    const tx = (b[0] - a[0]) / l, tz = (b[1] - a[1]) / l;
+    if (n) s += Math.hypot(p[0] - P[n - 1][0], p[1] - P[n - 1][1]);
+    profil.forEach(([o, dy], q) => {
+      const x = p[0] - tz * o, z = p[1] + tx * o, k = n * np + q;
+      pos.set([x, vyskaSite(x, z) + dy, z], k * 3);
+      uv.set([q / (np - 1), s / dlazdice], k * 2);
+    });
+    if (n) for (let q = 0; q + 1 < np; q++) { const a0 = (n - 1) * np + q, c0 = a0 + np; idx.push(a0, a0 + 1, c0, a0 + 1, c0 + 1, c0); }
+  });
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+  g.setAttribute("uv", new THREE.BufferAttribute(uv, 2));
+  g.setIndex(idx);
+  g.computeVertexNormals();
+  g.computeBoundingSphere();
+  return g;
+}
+// materiál pásu: barva (× textura), v kresbě do barvy papíru jako terén; posunutý k divákovi, ať se s terénem neprolíná
+function materialPasu(kresba, barva, mapa = null, lesk = 1) {
+  const m = new THREE.MeshStandardMaterial({ color: barva, map: mapa, roughness: lesk, metalness: 0, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 });
+  m.onBeforeCompile = (sh) => {
+    sh.uniforms.uKresba = kresba;
+    sh.fragmentShader = sh.fragmentShader
+      .replace("#include <common>", "#include <common>\nuniform float uKresba;")
+      .replace("#include <map_fragment>", `#include <map_fragment>
+        diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.93, 0.89, 0.8) * (0.8 + 0.2 * dot(diffuseColor.rgb, vec3(0.33))), 0.62 * uKresba);`);
+  };
+  return m;
+}
+const PROFIL_CESTY = [[-2.6, 0.05], [-1.3, 0.07], [0, 0.07], [1.3, 0.07], [2.6, 0.05]];      // polní cesta ~5 m
+const PROFIL_BREHU = [[-3.2, 0.04], [-1.6, 0.06], [0, 0.06], [1.6, 0.06], [3.2, 0.04]];      // mokré břehy koryta
+const PROFIL_VODY = [[-1.25, 0.11], [0, 0.11], [1.25, 0.11]];                                 // potok 2,5 m
+
 // --- krajina ------------------------------------------------------------------------------------------------
 export class Krajina {
   constructor(scene, nacti) {
@@ -463,6 +538,7 @@ export class Krajina {
     let n = 0;
     this.koren.traverse((o) => { if (o.isMesh) n++; });
     this.pocty.siti = n;
+    if (kopec?.teren) this.postavCesty();          // reliéf zvolený dřív, než byla krajina postavená
   }
 
   // cíl kamery (x jede s pochodem); pevneX: díly terénu stojí kolem pevného x situace (Vozy k boji – Turci vyjedou
@@ -492,11 +568,45 @@ export class Krajina {
     if (!this.dily.length) return;
     for (const dil of this.dily) this.terenDilu(dil);
     for (const z of this.travy) prepocitatVysky(z, z.userData.posun || 0);
+    this.postavCesty();
+  }
+  // cesta a potoky reliéfu (bez reliéfu nic): hliněný pás cesty, potok – mokré břehy a voda
+  postavCesty() {
+    if (!this.cesty) {
+      this.cesty = new THREE.Group();
+      this.cesty.name = "cesty";
+      this.koren.add(this.cesty);
+    }
+    for (const o of [...this.cesty.children]) { o.geometry.dispose(); this.cesty.remove(o); }
+    const t = kopec?.teren;
+    if (!t?.cesty) return;
+    if (!this.matCesty) {
+      const hlina = tx("temp_dirt_a.jpg");
+      this.matCesty = {
+        cesta: materialPasu(this.kresba, new THREE.Color(0.9, 0.82, 0.68), hlina),
+        breh: materialPasu(this.kresba, new THREE.Color(0.5, 0.46, 0.38), hlina),
+        voda: materialPasu(this.kresba, new THREE.Color(0.2, 0.3, 0.31), null, 0.3),
+      };
+    }
+    const pridej = (g, mat) => {
+      const o = new THREE.Mesh(g, mat);
+      o.receiveShadow = true;
+      o.userData.krajina = true;
+      this.cesty.add(o);
+    };
+    for (const c of t.cesty) {
+      if (c.druh === "cesta") pridej(sitPasu(c.body, PROFIL_CESTY, 6), this.matCesty.cesta);
+      else {
+        pridej(sitPasu(c.body, PROFIL_BREHU, 6), this.matCesty.breh);
+        pridej(sitPasu(c.body, PROFIL_VODY, 6), this.matCesty.voda);
+      }
+    }
   }
   // síť a keře dílu podle toho, kde leží: díl, na který sahá kopec, má vlastní síť (jinak společná periodická) a kolem
   // kopce nemá keře ani kameny; přepočítá se, jen když se změní kopec nebo poloha dílu s kopcem
   terenDilu(dil) {
-    const x = dil.position.x, sKopcem = !!kopec && kopec.x + DOSAH_KOPCE * kopec.sigma > x && kopec.x - DOSAH_KOPCE * kopec.sigma < x + L;
+    const x = dil.position.x, t = kopec?.teren;
+    const sKopcem = !!kopec && (t ? t.x0 < x + L && t.x1 > x : kopec.x + DOSAH_KOPCE * kopec.sigma > x && kopec.x - DOSAH_KOPCE * kopec.sigma < x + L);
     const klic = kopec ? `${JSON.stringify(kopec)}|${x}` : "";
     if (dil.userData.klic === klic) return;
     dil.userData.klic = klic;

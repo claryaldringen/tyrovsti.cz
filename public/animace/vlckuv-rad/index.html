@@ -85,8 +85,8 @@
   #citat { font-size: 13.5px; line-height: 1.3; margin: 2px 0 0; font-style: italic; }
   #citat::before { content: "„"; } #citat::after { content: "“"; }
   html[lang="en"] #citat::before { content: "“"; } html[lang="en"] #citat::after { content: "”"; }
-  #autori { font-size: 10.5px; color: var(--sepie); }
-  #autori a { color: inherit; }
+  #autori, #autori_sceny { font-size: 10.5px; color: var(--sepie); }
+  #autori a, #autori_sceny a { color: inherit; }
   #stav { font-size: 10.5px; color: var(--sepie); font-family: var(--pismo-data); font-variant-numeric: tabular-nums; }
   #nacitani { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); background: var(--pergamen);
               border: 1px solid var(--okraj); border-radius: 6px; padding: 12px 20px 14px; min-width: 240px;
@@ -127,6 +127,7 @@
   <p id="vyvoj" hidden></p>
   <p id="citat"></p>
   <div id="autori"><span data-t>Krajina:</span> <a href="https://play0ad.com/" target="_blank" rel="noopener">0 A.D.</a> © Wildfire Games, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a></div>
+  <div id="autori_sceny" hidden></div>
   <div id="stav"></div>
 </div>
 <div id="popisky"></div>
@@ -136,10 +137,10 @@ import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
-import { Krajina, PROSTREDI_0AD as P0, vyska, ZVLNENI } from "./krajina.js?v=3";
+import { Krajina, PROSTREDI_0AD as P0, vyska, ZVLNENI } from "./krajina.js?v=4";
 import { Dav, MODELY } from "../vlckuv-heerzug/dav.js?v=5";
 import { SIKY, VYCHOZI, VSE, PRED_SPICI, sikPro, postavVojsko, popiskySiku, obarviKorouhve, Pochod, NEPREBARVOVAT, RYCHLOST } from "./rad.js?v=26";
-import { SITUACE, situacePro, titulekSceny } from "./situace.js?v=83";
+import { SITUACE, situacePro, titulekSceny } from "./situace.js?v=84";
 import { VYCHOZI_JAZYK, JAZYKY, jazykZ, preklad, textySceny } from "./texty.js?v=1";
 import { Kour } from "./kour.js?v=1";
 import { Korouhve } from "./korouhve.js?v=5";
@@ -448,6 +449,9 @@ if (VYVOJ) {
 elVolba.addEventListener("change", () => zvolSik(elVolba.value));
 function vypisSik() {
   document.getElementById("citat").textContent = textySceny(sik, tr).citat;
+  const elZdroje = document.getElementById("autori_sceny");   // Martin 2026-12-18: zdroje dat scény (výškopis, cesta a potok)
+  elZdroje.innerHTML = sik.atribuce ? tr(sik.atribuce) : "";
+  elZdroje.hidden = !sik.atribuce;
   elVolba.value = String(sik.pocet);
   // součty situace (sik.celkem) se neukazují – Martin 2026-12-14: v panelu jen citát pasáže z Vlčka
   // poznámky ke scénám (odhady, odchylky od pramene) zůstávají jen v kódu – Martin 2026-12-13: na stránce rušily
@@ -506,7 +510,9 @@ async function zvolSik(pocet) {
   let nova = null;
   if (novy.postav) {                                 // situace: stavba až s připravenými modely (smyčka čte sik i stavbu)
     try {
-      krajina.nastavKopec(novy.kopec || null);      // situace u vrchu má vlastní kopec, ostatní ne
+      await novy.nacti?.();                          // data situace (reliéf Vydřiduchu u vrchu)
+      if (moje !== volba) return;
+      krajina.nastavKopec(novy.kopec || null);      // situace u vrchu má vlastní reliéf, ostatní ne
       const z = await nactiZaklad();
       if (moje !== volba) return;
       nova = novy.postav({ ...z, jezdci, vyska });   // vyska: terén (situace na kopci)
