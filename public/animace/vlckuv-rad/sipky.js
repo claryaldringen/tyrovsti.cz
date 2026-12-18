@@ -1,5 +1,6 @@
 // Šipky z kuší jízdních střelců (Martin 2026-12-12): letí po balistické dráze ve směru jezdce, kreslí se jako tenká
-// čárka podél rychlosti (šipka 0,4 m by z dálky nebyla vidět), po dopadu chvíli trčí šikmo v zemi.
+// čárka podél rychlosti, po dopadu chvíli trčí šikmo v zemi. Martin 2026-12-18: „šly by ty šipky udělat kratší
+// a subtilnější?“ – čárka v letu necelý metr, v zemi 0,35 m, světlejší a průsvitná, ať nekřičí.
 
 import * as THREE from "three";
 
@@ -7,8 +8,8 @@ const MAX = 2000;                                   // šipek najednou
 const RYCHLOST = 45;                                // m/s – odhad
 const DOLET = [25, 35];                             // m – jízdní střílejí zblízka (Martin: pěší pod 50 m, jízdní ještě blíž)
 const G = 9.81;
-const DELKA_LETU = 0.06;                            // s – délka čárky v letu (rychlost × tento čas)
-const DELKA_V_ZEMI = 0.5;                           // m
+const DELKA_LETU = 0.02;                            // s – délka čárky v letu (rychlost × tento čas: 0,9 m)
+const DELKA_V_ZEMI = 0.35;                          // m
 const V_ZEMI = 4;                                   // s – jak dlouho trčí po dopadu
 
 export class Sipky {
@@ -19,7 +20,7 @@ export class Sipky {
     const g = new THREE.BufferGeometry();
     g.setAttribute("position", new THREE.BufferAttribute(this.poz, 3).setUsage(THREE.DynamicDrawUsage));
     g.setDrawRange(0, 0);
-    this.cary = new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: 0x2b2118 }));
+    this.cary = new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: 0x6e5c46, transparent: true, opacity: 0.55, depthWrite: false }));
     this.cary.frustumCulled = false;
     scene.add(this.cary);
   }

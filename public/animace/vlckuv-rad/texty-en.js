@@ -216,28 +216,24 @@ export default {
       "The enemy has set up below us on the slope, about 120 m from our row on the crest and about 45 m lower – its balls fall into the slope below our wagons, ours into its wagon fort.",
     "Velké vojsko táhne: dvě stě napřed s koněberci, za nimi 250 v honcích, 500 v posilcích, tisíc a za jeho stracenci dvě kolony pěších, celkem 16 šiků se 40 děly. Proti nim táhnou Švýcaři ve třech šicích, před nimi jejich jízda: korouhev předvoje se 400 koňmi a daleko v poli vedle ní praporec sv. Adriána se 200.":
       "A large army on the march: 200 in front with outriders, behind them 250 in the vanguard, 500 as reinforcements, a thousand and behind its side squads two columns of infantry, 16 ranks with 40 cannons in all. The Swiss march against them in three ranks, their riders in front: the vanguard banner with 400 horses and, far out in the field beside it, the pennon of St Adrian with 200.",
-    "Koněberci Švýcary našli. Dvě stě – samí jízdní střelci – se rozjedou proti oběma švýcarským houfům, honci se stahují do chumlu, posilci jdou klusem za nimi.":
-      "The outriders have found the Swiss. The 200 – all of them mounted crossbowmen – ride out against both Swiss troops, the vanguard gathers in a cluster, the reinforcements follow them at a trot.",
+    "Koněberci Švýcary našli. Dvě stě – samí jízdní střelci – se rozjedou proti oběma švýcarským houfům, honci se stahují do chumlu, posilci jedou za nimi.":
+      "The outriders have found the Swiss. The 200 – all of them mounted crossbowmen – ride out against both Swiss troops, the vanguard gathers in a cluster, the reinforcements ride after them.",
     "Tisíc a pěší se rozvinou: stracence tisíce z sebe udělají dva šiky střelců před křídly, valný hauf jde do linie mezi ně, pěší po obou stranách a děla do mezer mezi šiky.":
       "The thousand and the infantry deploy: the side squads of the thousand form two ranks of shooters in front of the wings, the main troop moves into the line between them, the infantry on both sides and the cannons into the gaps between the ranks.",
-    "Koněberci dotírají z kuší na korouhev předvoje i na praporec: každý sám přicválá na dostřel, zpomalí do kroku a vystřelí, odcválá do bezpečí, v kroku natáhne kuši a jede znovu.":
-      "The outriders harass both the vanguard banner and the pennon with their crossbows: each of them gallops up within range on his own, slows to a walk and shoots, gallops back to safety, spans his crossbow at a walk and comes again.",
+    "Koněberci před nimi uhýbají do stran a z kuší jim dotírají do boků: každý sám přicválá na 25–35 m, zpomalí do kroku a vystřelí, odcválá do bezpečí, v kroku natáhne kuši a jede znovu.":
+      "The outriders swerve out of their way to the sides and harass their flanks with crossbows: each of them gallops up to 25–35 m on his own, slows to a walk and shoots, gallops back to safety, spans his crossbow at a walk and comes again.",
     "Střelba šiky rozvrací: po padlých zůstávají mezery, zasažení a splašení koně vybočují a vzpínají se, sousedé uhýbají, řady se vlní, šik se rozvolňuje a protahuje.":
       "The shooting breaks up the ranks: the fallen leave gaps, hit and frightened horses swerve out and rear, their neighbours shy away, the rows waver, the ranks loosen and string out.",
     "Krajní koněberci jízdu objeli a střílejí i na pěší.":
       "The outermost outriders have ridden around the riders and shoot at the infantry too.",
     "Pod střelbou se pěší Švýcaři zastaví a „zavrú … v své šiky“.":
       "Under fire, the Swiss infantry halts and “forms their infantry ranks”.",
-    "Korouhev předvoje to pod střelbou nevydrží a vyrazí cvalem na honce.":
-      "The vanguard banner cannot bear the shooting any longer and charges the vanguard at a gallop.",
-    "Honci vyrazí z chumlu cvalem naproti, aby korouhev zadrželi; koněberci před ní uhýbají do stran.":
-      "The vanguard gallops out of the cluster to meet it and hold it up; the outriders swerve out of its way to the sides.",
-    "Praporec sv. Adriána vyráží cvalem korouhvi na pomoc – široce objíždí.":
-      "The pennon of St Adrian gallops to the banner's aid – riding wide around.",
-    "Srážka: honci a korouhev se do sebe tlačí, čela se promíchají, pás srážky se přelévá sem a tam a korouhev postupuje jen pomalu.":
-      "The clash: the vanguard and the banner press into each other, their fronts intermingle, the line of the fight surges back and forth and the banner gains ground only slowly.",
-    "Praporec sv. Adriána vpadl honcům do týla – a dostal se tak přímo před posilce.":
-      "The pennon of St Adrian has struck the vanguard from behind – and so has ended up right in front of the reinforcements.",
+    "Jakmile se k ní koněberci a honci blíží, korouhev předvoje vyrazí cvalem na honce a ti jí vyrazí naproti. Praporec sv. Adriána vyráží s ní – kousek rovně a hned těsným obloukem do týla honců.":
+      "As soon as the outriders and the vanguard draw near, the vanguard banner charges the vanguard at a gallop, and the vanguard gallops out to meet it. The pennon of St Adrian sets off with it – a short way straight on, then at once in a tight curve into the vanguard's rear.",
+    "Srážka: první řady spolu bojují ve dvojicích a hloučcích – točí se, uhýbají, přešlapují, ale drží místo. Další řady je objíždějí zleva i zprava a vpadají do boje na kraji: linie střetu se roztahuje do šířky, obě strany se snaží obklíčit protivníka.":
+      "The clash: the front rows fight each other in pairs and small knots – they turn, dodge and sidestep, but hold their ground. The rows behind ride around them on the left and the right and join the fight at the ends: the line of the fight spreads out wide, both sides trying to encircle the enemy.",
+    "Praporec sv. Adriána vpadl honcům do týla a bojuje stejně – a dostal se tak přímo před posilce.":
+      "The pennon of St Adrian has struck the vanguard from behind and fights the same way – and so has ended up right in front of the reinforcements.",
     "Posilci cvalem udeří na praporec: „A vy třete jedno vždy před se na jízdné, když jste již nad nimi silní.“":
       "The reinforcements charge the pennon at a gallop: “Always attack the riders first, if you are stronger.”",
     "Praporec se rozpadne, po něm i korouhev předvoje: „Uzříte, že je od pěších odtržete a bohdá ztepete i polámete.“ Jednotliví jízdní prchají všemi směry.":

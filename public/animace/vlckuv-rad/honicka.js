@@ -1,5 +1,6 @@
-// Volní jezdci ve Velkém vojsku proti Švýcarům (tazeni.js, Martin 2026-12-17): koněberci střílejí z odstupu, honci se
-// sevřou do chumlu, švýcarští jízdní se rozprchnou a naši je honí. Každý takový jezdec jede sám za sebe. Jejich pohyb
+// Volní jezdci ve Velkém vojsku proti Švýcarům (tazeni.js, Martin 2026-12-17/18): koněberci střílejí zblízka v kruhu,
+// honci se sevřou do chumlu, v boji zblízka bojují dvojice a ostatní objíždějí, švýcarští jízdní se rozprchnou a naši je
+// honí. Každý takový jezdec jede sám za sebe. Jejich pohyb
 // spočítá jednou při stavbě jednoduchá simulace s pevným krokem (cílová rychlost podle chování, zrychlení koně,
 // odstrčení od sousedů a překážek) a zapíše ho do stopy; při přehrávání je poloha čistá funkce času (lineárně mezi
 // klíčovými snímky stopy), takže každá rychlost přehrávání dopadne stejně. Čistý JS.
@@ -13,7 +14,7 @@ const MAX_CEKA = 20;                    // vzorků mezi dvěma klíčovými sní
 const ZRYCHLENI = 3;                    // m/s² – kůň se rozjede / zastaví (výchozí)
 const OTACENI = 2.5;                    // rad/s – nejvýš tak rychle se jezdec otočí
 const POMALU = 0.7;                     // m/s – pomaleji jede-li, hledí kam chce (hCil), ne po směru pohybu
-const ITERACI = 6;                      // odstrčení: nejvýš tolik průchodů za krok
+const ITERACI = 8;                      // odstrčení: nejvýš tolik průchodů za krok
 const BUNKA = 4.5;                      // m – mřížka sousedů (≥ největší součet dvou poloměrů s rezervou: stačí 3 × 3 buňky)
 const SX0 = -3000, SZ0 = -3000, NX = Math.ceil(7000 / BUNKA), NZ = Math.ceil(6000 / BUNKA);   // kam mřížka sahá (dál = okraj)
 
@@ -83,7 +84,8 @@ export class Stopa {
 }
 
 // simulace: agent = { x, z, h, t0 (od kdy jede sám), mrtvy (od té chvíle se nepočítá), kin (polohu mu nastavuje volající), cv: [vx, vz] (cílová rychlost),
-// hCil (kam hledí, když stojí nebo jede pomaleji než pomalu – výchozí POMALU), zrych (m/s²) }; krok(t, prekazky, obdelniky) – překážky jsou kotouče { x, z, r },
+// hCil (kam hledí, když stojí nebo jede pomaleji než pomalu – výchozí POMALU), zrych (m/s²) }; krok(t, prekazky, obdelniky) – překážky jsou kotouče { x, z, r }
+// (pohyblivá může nést i px, pz – kde byla před krokem, ať se s ní nikdo nemine skrz),
 // obdélníky { x0, x1, z0, z1 } (x0 > x1 jako jinde v tazeni.js) a kolem nich drží odstup R_JEZDCE. Stojící jezdec
 // spí (nepočítá se), dokud nechce jet nebo do něj něco nevjede.
 export class Simulace {
@@ -116,7 +118,7 @@ export class Simulace {
     for (let i = 0; i < n; i++) {
       const o = i < na ? akt[i] : prekazky[i - na];
       X[i] = o.x; Z[i] = o.z; R[i] = o.r; S[i] = i < na && o.dyn ? (o.spi ? 1 : 2) : 0;
-      PX[i] = i < na ? o.px : o.x; PZ[i] = i < na ? o.pz : o.z;
+      PX[i] = i < na ? o.px : o.px ?? o.x; PZ[i] = i < na ? o.pz : o.pz ?? o.z;   // překážka může nést, kde byla před krokem
       const c = bunkaX(o.x) * NZ + bunkaZ(o.z); bunky[i] = c; dalsi[i] = M[c]; M[c] = i;
     }
     // spícího probudí, co do něj vjíždí (pohyblivá překážka, jezdec vedený volajícím)
