@@ -681,13 +681,16 @@ export class Dav {
   }
 
   // každý snímek: ořez pohledem, úroveň detailu podle vzdálenosti, matice a fáze kusů do dávek. dt = krok času scény
-  // (s; 0 při pauze) – z něj rychlost kusů pro chody; bez něj (natáčení videa) skutečný čas mezi snímky
+  // (s; 0 při pauze) – z něj rychlost kusů pro chody; bez něj (natáčení videa) skutečný čas mezi snímky.
+  // Přetáčení zpět: dt < 0 – hodiny chodů běží dál dopředu o |dt| (rychlost je velikost posunu za ten čas, chod se
+  // volí stejně jako dopředu); ujetá dráha kusů při přetáčení ubývá, takže fáze nohou i kola jdou pozpátku
   update(camera, dt) {
     if (dt === undefined) {
       const ted = performance.now() / 1000;
       dt = this._ted === undefined ? 0 : Math.min(ted - this._ted, 0.1);
       this._ted = ted;
     }
+    dt = Math.abs(dt);
     this.cas += dt;
     const alfa = 1 - Math.exp(-dt / V_TAU);          // vyhlazení rychlosti za tento snímek
     camera.updateMatrixWorld();

@@ -46,6 +46,7 @@ export const ZNAK_TURECKY = "turecko";
 export const BARVA_TURECKA = "#a8231c";
 export const DOSAH = 50;                       // m – „jakmile se kterýkoli hauf přiblíží k vozům na méně než 50 m“
 const KROK = 0.5;                              // s – pevný krok čel, palby, rozvolnění a agentů
+const SNIMEK_KROKU = 4;                        // snímek stavu po tolika krocích (přetáčení zpět)
 const V_KLUS = 4, V_OBJEZD = 5.4, V_PROUD = 5.2, V_CEKA = 3, V_ODTAH = 7;   // m/s – příjezd (klus), objíždění (cval),
 //                                                proud těsně u stracenců (klus), odtah (trysk) – odhad
 const A_CELA = 0.6;                            // m/s² – zrychlení čela haufu
@@ -159,12 +160,12 @@ class Stopa {
     this.D.push([(x - this.X[n - 1]) / l, (z - this.Z[n - 1]) / l]);
     this.X.push(x); this.Z.push(z); this.S.push(this.S[n - 1] + l);
   }
-  // zahodí stopu za s (bod v s zůstane jako poslední)
+  // zahodí stopu za s (bod v s zůstane jako poslední); nová pole – snímky stavu (přetáčení) drží ta stará
   orizni(s) {
     const [x, z] = this.poz(s);
     let n = this.S.length;
     while (n > 1 && this.S[n - 1] >= s - 1e-9) n--;
-    this.X.length = this.Z.length = this.S.length = n; this.D.length = n - 1;
+    this.X = this.X.slice(0, n); this.Z = this.Z.slice(0, n); this.S = this.S.slice(0, n); this.D = this.D.slice(0, n - 1);
     this.pridej(x, z);
   }
   poz(s) {
@@ -297,6 +298,7 @@ export class Utok {
   }
 
   restart() {
+    this.snimky ??= new Map();                 // krok → stav simulace po něm (přetáčení zpět; platí i po restartu)
     this.r = rng(4410);
     this.tKrok = 0;                            // poslední pevný krok (s od začátku útoku)
     this.tVyk = 0;                             // kdy byly naposledy spočítané polohy kusů
@@ -845,11 +847,18 @@ export class Utok {
     if (salva) this.rozdel(T);
   }
 
-  // stav v čase scénáře t; výstřely (k dýmu) přidá do vystrely
+  // stav v čase scénáře t; výstřely (k dýmu) přidá do vystrely. Čas může jít i zpátky (přetáčení, Martin 2026-12-18):
+  // obnoví se poslední snímek stavu do T a kroky se dopočítají
   update(t, vystrely) {
     const T = t - this.tA;
+    if (T < this.tKrok - 1e-9 || (T < 0 && this.tVyk > 0)) this.obnovDo(T);
     if (T < 0) return;
-    while (this.tKrok + KROK <= T + 1e-9) { this.tKrok += KROK; this.krok(this.tKrok); }
+    while (this.tKrok + KROK <= T + 1e-9) {
+      this.tKrok += KROK;
+      this.krok(this.tKrok);
+      const n = Math.round(this.tKrok / KROK);
+      if (n % SNIMEK_KROKU === 0 && !this.snimky.has(n)) this.snimky.set(n, this.ulozStav());
+    }
     while (this.udalosti.length && this.udalosti[0].t <= T) {
       const u = this.udalosti.shift();
       if (u.vystrel) vystrely.push({ ...u.vystrel, t: this.tA + u.t });
@@ -875,6 +884,95 @@ export class Utok {
       kun.skryt = jz.skryt = skryt;
     }
     this.tVyk = T;
+  }
+
+  // --- přetáčení zpět (Martin 2026-12-18): snímek stavu simulace po každých SNIMEK_KROKU krocích (deterministické,
+  // platí i po restartu). Kdo přidá do simulace nový stav (pole Utoku, skupiny g nebo jezdce q, který se mění během
+  // útoku), musí ho přidat i sem – overit_rewind.mjs porovnává stav po přetočení se stavem po přehrávání dopředu.
+  // Úspornost: stopa a dráhy čel přibývají jen na konci (stačí délka), uhýbání jezdců (F0, F1, Fc) se ukládá jen jako
+  // změny proti předchozímu snímku (celé po FULL snímcích); poslední spočítaná poloha jezdců (kT, kx, kz) se neukládá –
+  // je to jen úspora hledání cílů (mozna), po obnově se polohy jednou spočítají všem.
+  get zpet() { return true; }
+  ulozStav() {
+    const Q = (this._Q ??= this.skupiny.flatMap((g) => g.jezdci)), n = Q.length, FULL = 16;
+    const F = new Float64Array(3 * n);
+    Q.forEach((q, i) => { F[3 * i] = q.F0; F[3 * i + 1] = q.F1; F[3 * i + 2] = q.Fc; });
+    const zrc = this._zrcadloF, cislo = Math.round(this.tKrok / KROK);
+    let uh;
+    if (!zrc || ++this._odCelych >= FULL) { uh = { cele: F }; this._odCelych = 0; }
+    else {
+      const zm = [];
+      for (let i = 0; i < 3 * n; i++) if (!Object.is(F[i], zrc.F[i])) zm.push(i, F[i]);
+      uh = { pred: zrc.cislo, zmeny: Float64Array.from(zm) };
+    }
+    this._zrcadloF = { F, cislo };
+    const zas = [], ag = [], zast = [];
+    for (const q of Q) {
+      if (q.cil) zas.push([q, q.pad, q.kun.padl, q.kun.rana]);
+      if (q.ag) ag.push([q, { ...q.ag }]);       // ag se mění na místě – kopie
+      if (q.zast) zast.push([q, q.zast]);
+    }
+    return {
+      tKrok: this.tKrok, tVyk: this.tVyk, r: this.r.stav(), pocetRan: this.pocetRan, udalosti: this.udalosti.slice(), agenti: this.agenti.slice(),
+      lezici: this.lezici.length, mriz: this.mrizLez ? this.mrizLez.b.length : -1, uh, zas, ag, zast,
+      casy: [this.tSpatri, this.tSalva, this.tZadekStr, this.tOdtah], zdroje: this.zdroje.map((z) => z.pripraven),
+      skupiny: this.skupiny.map((g) => ({
+        E: g.E, f: g.f, palba: g.palba, P: g.P, rozpeti: g.rozpeti, sDel: g.sDel, rezim: g.rezim, tSp: g.tSp, dCelo: g.dCelo, dStr: g.dStr,
+        body: g.body, iBod: g.iBod, h: { ...g.h }, hs: g.hs, nhs: g.hs.length, registr: new Set(g.registr), strach: new Set(g.strach),
+        prekazky: g.prekazky.map((K) => ({ ...K, casti: K.casti.slice() })),
+        stopa: { X: g.stopa.X, Z: g.stopa.Z, S: g.stopa.S, D: g.stopa.D, n: g.stopa.X.length } })),
+    };
+  }
+  // uhýbání jezdců ve snímku (od posledních celých přes změny)
+  uhybaniVe(s) {
+    const retez = [];
+    while (!s.uh.cele) { retez.push(s.uh.zmeny); s = this.snimky.get(s.uh.pred); }
+    const F = s.uh.cele.slice();
+    for (let j = retez.length - 1; j >= 0; j--) { const z = retez[j]; for (let i = 0; i < z.length; i += 2) F[z[i]] = z[i + 1]; }
+    return F;
+  }
+  // stav po posledním snímku do času T (s od začátku útoku); před prvním snímkem jako na začátku
+  obnovDo(T) {
+    let n = Math.floor((T + 1e-9) / KROK);
+    n -= n % SNIMEK_KROKU;
+    while (n > 0 && !this.snimky.has(n)) n -= SNIMEK_KROKU;
+    const s = n > 0 ? this.snimky.get(n) : null;
+    if (!s) { this.restart(); return; }
+    const Q = (this._Q ??= this.skupiny.flatMap((g) => g.jezdci)), F = this.uhybaniVe(s);
+    const vstan = (k) => { delete k.padl; delete k.rana; delete k.naklon; delete k.sklon; k.stoji = false; };
+    const zas = new Map(s.zas.map((x) => [x[0], x])), ag = new Map(s.ag), zast = new Map(s.zast);
+    Q.forEach((q, i) => {
+      const z = zas.get(q);
+      if (z) {
+        q.cil = true; q.pad = z[1];
+        for (const k of [q.kun, q.jezdec]) { if (z[2] === undefined) vstan(k); else { k.padl = z[2]; k.rana = z[3]; } }
+      } else if (q.cil) { delete q.cil; delete q.pad; vstan(q.kun); vstan(q.jezdec); }
+      const a = ag.get(q);
+      q.ag = a ? { ...a } : null;
+      q.zast = zast.get(q) ?? null;
+      q.F0 = F[3 * i]; q.F1 = F[3 * i + 1]; q.Fc = F[3 * i + 2];
+      delete q.kT;                             // poloha z pozdějška – v dalším kroku se spočítá znovu (mozna)
+    });
+    Object.assign(this, { tKrok: s.tKrok, tVyk: s.tVyk, pocetRan: s.pocetRan, udalosti: s.udalosti.slice(), agenti: s.agenti.slice() });
+    [this.tSpatri, this.tSalva, this.tZadekStr, this.tOdtah] = s.casy;
+    this.r.nastav(s.r);
+    this.lezici.length = s.lezici;
+    const M = this.mrizLez;
+    if (s.mriz < 0) this.mrizLez = null;
+    else if (M) {                              // mřížka ležících: jen prvních s.mriz bodů, seznamy v buňkách znovu
+      M.b.length = M.dal.length = s.mriz;
+      M.hl.fill(-1);
+      M.b.forEach(([bx, bz], k) => { const c = Math.floor((bx - M.x0) / M.C) * M.nz + Math.floor((bz - M.z0) / M.C); M.dal[k] = M.hl[c]; M.hl[c] = k; });
+    }
+    this.zdroje.forEach((z, i) => { z.pripraven = s.zdroje[i]; });
+    this.krytT = undefined;                    // pokrytí dosahem nabitých zbraní se spočítá znovu
+    this.skupiny.forEach((g, i) => {
+      const x = s.skupiny[i], st = g.stopa, m = x.stopa.n;
+      Object.assign(g, { E: x.E, f: x.f, palba: x.palba, P: x.P, rozpeti: x.rozpeti, sDel: x.sDel, rezim: x.rezim, tSp: x.tSp, dCelo: x.dCelo,
+        dStr: x.dStr, body: x.body, iBod: x.iBod, h: { ...x.h }, hs: x.hs.slice(0, x.nhs), registr: new Set(x.registr), strach: new Set(x.strach),
+        prekazky: x.prekazky.map((K) => ({ ...K, casti: K.casti.slice() })) });
+      st.X = x.stopa.X.slice(0, m); st.Z = x.stopa.Z.slice(0, m); st.S = x.stopa.S.slice(0, m); st.D = x.stopa.D.slice(0, m - 1);
+    });
   }
 
   // zásah: jezdec padne v čase ts; místo pádu podle šiku v tom okamžiku

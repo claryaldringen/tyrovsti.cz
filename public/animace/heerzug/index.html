@@ -60,7 +60,7 @@
   #panel button:hover { border-color: var(--sepie); }
   #panel button:focus-visible { outline: 2px solid var(--zvyrazneni); outline-offset: 1px; }
   #panel button.aktivni { background: var(--tlacitko-aktivni); }
-  /* animace: klávesy jako na kazeťáku (na začátek, přehrát/pozastavit, rychlost) */
+  /* animace: klávesy jako na kazeťáku (na začátek, přetočit zpět, přehrát/pozastavit, rychlost) */
   #panel .kazeta { display: inline-flex; }
   #panel .kazeta[hidden] { display: none; }
   #panel .kazeta button { display: inline-flex; align-items: center; justify-content: center; gap: 3px; min-width: 34px;
@@ -108,6 +108,7 @@
   <div class="radek">
     <span id="kazeta" class="kazeta" role="group" aria-label="Přehrávání">
       <button id="k_zacatek" title="Na začátek" aria-label="Na začátek"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="3" width="2" height="10"/><path d="M13.5 3v10L5.5 8z"/></svg></button>
+      <button id="k_zpet" title="Přetočit zpět" aria-label="Přetočit zpět" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M15 3.5v9L8.5 8zM8 3.5v9L1.5 8z"/></svg></button>
       <button id="k_prehrat" title="Pozastavit" aria-label="Pozastavit"></button>
       <button id="k_rychlost" title="Rychlost přehrávání (1×, 4×, 16×, 64×)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 3.5v9L7.5 8zM8 3.5v9L14.5 8z"/></svg><span class="nasobek">1×</span></button>
     </span>
@@ -355,25 +356,29 @@ function rozdelit(klip, gesto) {
 }
 const gesta = [];
 const PROLNUTI = 0.15;                             // s – gesto vozky začíná i končí v klidové póze, prolnutí jen pro jistotu
-function gestaKrok(dt) {                           // každý švihne / mávne jednou za 4–12 s, každý jindy
-  for (const g of gesta) {
-    if (g.t < 0) {
-      if ((g.za -= dt) > 0) continue;
-      g.t = 0;
-      g.gesto.reset().play();
-    } else g.t += dt;
-    const d = g.gesto.getClip().duration;
-    if (g.t >= d) {
-      g.gesto.stop();
-      g.ruka.setEffectiveWeight(1);
-      g.t = -1;
-      g.za = 4 + 8 * Math.random();
-      continue;
-    }
-    const w = THREE.MathUtils.clamp(Math.min(g.t, d - g.t) / g.prolnuti, 0, 1);
+// Každý švihne / mávne jednou za 4–12 s, každý jindy. Martin 2026-12-18 (přetáčení zpět): gesta jsou funkce času
+// pochodu – začátky gest ze stálé náhody (podle pořadí gesta a čísla švihu), čas gesta se nastavuje přímo (akce gesta
+// sama neběží), takže pozpátku i po přetočení vypadá pochod stejně jako při přehrávání dopředu.
+function nahodaGesta(i, n) {                       // 0–1, stálá pro gesto i a jeho n-tý švih (mulberry32)
+  let a = (Math.imul(i + 1, 0x9E3779B1) ^ Math.imul(n + 7, 0x85EBCA77)) >>> 0;
+  a = (a + 0x6D2B79F5) >>> 0;
+  let t = Math.imul(a ^ (a >>> 15), a | 1);
+  t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+}
+function gestaV(cas) {                             // stav gest v čase pochodu cas (s)
+  gesta.forEach((g, i) => {
+    const d = g.gesto.getClip().duration, z = g.zacatky;
+    if (!z.length) z.push(1 + 8 * nahodaGesta(i, 0));
+    while (z[z.length - 1] <= cas) z.push(z[z.length - 1] + d + 4 + 8 * nahodaGesta(i, z.length));
+    let lo = 0, hi = z.length - 1;                 // poslední začátek do času cas (z[0] > cas: žádný)
+    while (lo < hi) { const m = (lo + hi + 1) >> 1; if (z[m] <= cas) lo = m; else hi = m - 1; }
+    const u = cas - z[lo];
+    const w = u >= 0 && u < d ? THREE.MathUtils.clamp(Math.min(u, d - u) / g.prolnuti, 0, 1) : 0;
+    g.gesto.time = u >= 0 && u < d ? u : 0;
     g.gesto.setEffectiveWeight(w);
     g.ruka.setEffectiveWeight(1 - w);
-  }
+  });
 }
 
 function pridat(gltf, poloha, rot, meritko, faze, rychlostAnimace, pestre = null, perioda = null, gesto = null) {
@@ -409,14 +414,18 @@ function pridat(gltf, poloha, rot, meritko, faze, rychlostAnimace, pestre = null
       a.timeScale = rychlostAnimace;
       return a;
     });
-    m.setTime(faze * klip.duration / rychlostAnimace);
+    m.t0 = faze * klip.duration / rychlostAnimace;   // výchozí čas (na začátek)
+    m.setTime(m.t0);
     mixery.push(m);
     if (casti) {
       const g = m.clipAction(casti.gesto);
       g.setLoop(THREE.LoopOnce, 1);
       g.clampWhenFinished = true;
       // pěšák mávne z kmitající ruky (smyčka kroku je v jiné fázi než začátek gesta) → delší prolnutí
-      gesta.push({ ruka: akce[1], gesto: g, t: -1, za: 1 + 8 * Math.random(), prolnuti: gesto.prolnuti || PROLNUTI });
+      g.timeScale = 0;                             // čas gesta nastavuje gestaV
+      g.play();
+      g.setEffectiveWeight(0);
+      gesta.push({ ruka: akce[1], gesto: g, zacatky: [], prolnuti: gesto.prolnuti || PROLNUTI });
     }
   }
   return kopie;
@@ -530,9 +539,12 @@ function nastavPohled(jm) {
   document.querySelectorAll("[data-pohled]").forEach((b) => b.classList.toggle("aktivni", b.dataset.pohled === jm));
 }
 document.querySelectorAll("[data-pohled]").forEach((b) => b.addEventListener("click", () => nastavPohled(b.dataset.pohled)));
-// Martin 2026-12-14: ovládání jako u Vozů k boji (Vlčkův řád) – na začátek, přehrát/pozastavit, rychlost
-let pauza = false, rychlost = 1;                     // rychlost přehrávání: 1×, 4×, 16×, 64×
+// Martin 2026-12-14: ovládání jako u Vozů k boji (Vlčkův řád) – na začátek, přehrát/pozastavit, rychlost.
+// Martin 2026-12-18: přetočit zpět (⏪) – pochod jde pozpátku aktuální rychlostí; přehrát/pozastavit ho pozastaví
+// (další klik zase dopředu), další klik na ⏪ ho zastaví, na začátku pochodu se zastaví samo.
+let pauza = false, rychlost = 1, zpet = false;       // rychlost přehrávání: 1×, 4×, 16×, 64×; zpet: přetáčí se
 const elPrehrat = document.getElementById("k_prehrat"), elKRychlost = document.getElementById("k_rychlost");
+const elZpet = document.getElementById("k_zpet");
 const IKONA_PREHRAT = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11L13.5 8z"/></svg>';
 const IKONA_POZASTAVIT = '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="3" width="3" height="10"/><rect x="9.5" y="3" width="3" height="10"/></svg>';
 function ukazPrehravani() {
@@ -543,19 +555,33 @@ function ukazPrehravani() {
   elKRychlost.querySelector(".nasobek").textContent = `${rychlost}×`;
   elKRychlost.setAttribute("aria-label", `Rychlost přehrávání ${rychlost}× (1×, 4×, 16×, 64×)`);
   elKRychlost.classList.toggle("aktivni", rychlost > 1);
+  const preta = zpet && !pauza;
+  elZpet.classList.toggle("aktivni", preta);
+  elZpet.setAttribute("aria-pressed", String(preta));
 }
 const prepniRychlost = () => { rychlost = rychlost >= 64 ? 1 : rychlost * 4; ukazPrehravani(); };
-const prepniPauzu = () => { pauza = !pauza; ukazPrehravani(); };
+const prepniPauzu = () => { pauza = !pauza; zpet = false; ukazPrehravani(); };   // po pauze zase dopředu
+const prepniZpet = () => {
+  if (zpet && !pauza) { zpet = false; pauza = true; }   // přetáčí se: zastavit
+  else { zpet = true; pauza = false; }
+  ukazPrehravani();
+};
 elKRychlost.addEventListener("click", prepniRychlost);
 elPrehrat.addEventListener("click", prepniPauzu);
+elZpet.addEventListener("click", prepniZpet);
 ukazPrehravani();
-// na začátek: pochod zpět na výchozí místo, kamera jede s ním (pohled zůstane)
+// čas pochodu (s) – pochod jde stálou rychlostí, takže je to jeho posun
+const casPochodu = () => pochod.position.x / RYCHLOST;
+// na začátek: pochod zpět na výchozí místo, kamera jede s ním (pohled zůstane); kroky a gesta jako po načtení
 document.getElementById("k_zacatek").addEventListener("click", () => {
   const u = pochod.position.x;
   pochod.position.x = 0;
   camera.position.x -= u;
   controls.target.x -= u;
   controls.update();
+  for (const m of mixery) m.setTime(m.t0);
+  gestaV(0);
+  if (zpet) { zpet = false; ukazPrehravani(); }
 });
 
 // --- smyčka -----------------------------------------------------------------------------------------
@@ -564,12 +590,14 @@ let fpsCas = 0, fpsSnimku = 0, fps = 0, casAnimaci = 0;
 function snimek() {
   const dt = Math.min(clock.getDelta(), 0.1);
   if (!pauza) {
-    const dtr = dt * rychlost, dx = RYCHLOST * dtr;
-    pochod.position.x += dx;
+    // přetáčení: čas jde zpátky (mixéry i kola pozpátku), nejdál na začátek pochodu – tam se zastaví
+    const dtr = zpet ? -Math.min(dt * rychlost, casPochodu()) : dt * rychlost, dx = RYCHLOST * dtr;
+    pochod.position.x = zpet && dtr === -casPochodu() ? 0 : pochod.position.x + dx;
     camera.position.x += dx;                         // kamera jede s pochodem
     controls.target.x += dx;
+    if (zpet && casPochodu() <= 1e-9) { zpet = false; pauza = true; ukazPrehravani(); }
     const t0 = performance.now();
-    gestaKrok(dtr);
+    gestaV(casPochodu());
     for (const m of mixery) m.update(dtr);
     casAnimaci = 0.95 * casAnimaci + 0.05 * (performance.now() - t0);
     for (const k of kola) k.uzel.rotation.z -= dx / k.r;

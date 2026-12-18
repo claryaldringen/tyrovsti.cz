@@ -66,7 +66,7 @@
   #panel button:hover { border-color: var(--sepie); }
   #panel button:focus-visible { outline: 2px solid var(--zvyrazneni); outline-offset: 1px; }
   #panel button.aktivni { background: var(--tlacitko-aktivni); }
-  /* animace: klávesy jako na kazeťáku (na začátek, přehrát/pozastavit, rychlost) */
+  /* animace: klávesy jako na kazeťáku (na začátek, přetočit zpět, přehrát/pozastavit, rychlost) */
   #panel .kazeta { display: inline-flex; }
   #panel .kazeta[hidden] { display: none; }
   #panel .kazeta button { display: inline-flex; align-items: center; justify-content: center; gap: 3px; min-width: 34px;
@@ -120,6 +120,7 @@
     <button data-pohled="spice" data-t>Špice</button>
     <span id="kazeta" class="kazeta" role="group" aria-label="Přehrávání" hidden>
       <button id="k_zacatek" title="Na začátek" aria-label="Na začátek"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="3" width="2" height="10"/><path d="M13.5 3v10L5.5 8z"/></svg></button>
+      <button id="k_zpet" title="Přetočit zpět" aria-label="Přetočit zpět" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M15 3.5v9L8.5 8zM8 3.5v9L1.5 8z"/></svg></button>
       <button id="k_prehrat" title="Pozastavit" aria-label="Pozastavit"></button>
       <button id="k_rychlost" title="Rychlost přehrávání (1×, 4×, 16×, 64×)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 3.5v9L7.5 8zM8 3.5v9L14.5 8z"/></svg><span class="nasobek">1×</span></button>
     </span>
@@ -138,11 +139,11 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { Krajina, PROSTREDI_0AD as P0, vyska, ZVLNENI } from "./krajina.js?v=4";
-import { Dav, MODELY } from "../vlckuv-heerzug/dav.js?v=5";
+import { Dav, MODELY } from "../vlckuv-heerzug/dav.js?v=6";
 import { SIKY, VYCHOZI, VSE, PRED_SPICI, sikPro, postavVojsko, popiskySiku, obarviKorouhve, Pochod, NEPREBARVOVAT, RYCHLOST } from "./rad.js?v=26";
-import { SITUACE, situacePro, titulekSceny } from "./situace.js?v=85";
-import { VYCHOZI_JAZYK, JAZYKY, jazykZ, preklad, textySceny } from "./texty.js?v=1";
-import { Kour } from "./kour.js?v=1";
+import { SITUACE, situacePro, titulekSceny } from "./situace.js?v=86";
+import { VYCHOZI_JAZYK, JAZYKY, jazykZ, preklad, textySceny } from "./texty.js?v=2";
+import { Kour } from "./kour.js?v=2";
 import { Korouhve } from "./korouhve.js?v=5";
 import { ustiKusu, sipkaKusu } from "./usti.js?v=2";
 import { Sipky } from "./sipky.js?v=4";
@@ -537,6 +538,7 @@ async function zvolSik(pocet) {
     if (moje !== volba) return;
   }
   sik = novy;
+  if (zpet) { zpet = false; ukazPrehravani(); }      // nová scéna nebo na začátek: přetáčení skončí
   if (!sik.postav) krajina.nastavKopec(null);
   if (nova || !stavba?.vojsko) {
     const ujeto = pochod && !pochod.vlastni ? pochod.ujeto : 0;
@@ -551,7 +553,7 @@ async function zvolSik(pocet) {
     korouhve.postav(stavba.jednotky);
     kour.vycisti();
     prach.vycisti();
-    sipky.vycisti();
+    vycistiSipky();
     if (sik.pohyb) pochod = sik.pohyb(stavba);     // vlastní pohyb situace (pochod.vlastni = true)
     else {
       pochod = new Pochod(stavba, RYCHLOST);
@@ -643,8 +645,12 @@ function nastavPohled(jm) {
   controls.update();
 }
 document.querySelectorAll("[data-pohled]").forEach((b) => b.addEventListener("click", () => nastavPohled(b.dataset.pohled)));
-let pauza = false, rychlost = 1;                     // rychlost přehrávání: 1×, 4×, 16×, 64×
+// Martin 2026-12-18: přetočit zpět (⏪) – přehrává pozpátku aktuální rychlostí; tlačítko rychlosti platí i pro ni.
+// Přehrát/pozastavit při přetáčení ukazuje pozastavit, pozastaví a další klik přehrává zase dopředu; další klik na ⏪
+// přetáčení zastaví; na začátku scény se zastaví samo.
+let pauza = false, rychlost = 1, zpet = false;       // rychlost přehrávání: 1×, 4×, 16×, 64×; zpet: přetáčí se
 const elPrehrat = document.getElementById("k_prehrat"), elKRychlost = document.getElementById("k_rychlost");
+const elZpet = document.getElementById("k_zpet");
 const IKONA_PREHRAT = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11L13.5 8z"/></svg>';
 const IKONA_POZASTAVIT = '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="3" width="3" height="10"/><rect x="9.5" y="3" width="3" height="10"/></svg>';
 function ukazPrehravani() {
@@ -655,11 +661,20 @@ function ukazPrehravani() {
   elKRychlost.querySelector(".nasobek").textContent = `${rychlost}×`;
   elKRychlost.setAttribute("aria-label", tr("Rychlost přehrávání {0}× (1×, 4×, 16×, 64×)", rychlost));
   elKRychlost.classList.toggle("aktivni", rychlost > 1);
+  const preta = zpet && !pauza;
+  elZpet.classList.toggle("aktivni", preta);
+  elZpet.setAttribute("aria-pressed", String(preta));
 }
 const prepniRychlost = () => { rychlost = rychlost >= 64 ? 1 : rychlost * 4; ukazPrehravani(); };
-const prepniPauzu = () => { pauza = !pauza; ukazPrehravani(); };
+const prepniPauzu = () => { pauza = !pauza; zpet = false; ukazPrehravani(); };   // po pauze zase dopředu
+const prepniZpet = () => {
+  if (zpet && !pauza) { zpet = false; pauza = true; }   // přetáčí se: zastavit
+  else { zpet = true; pauza = false; }
+  ukazPrehravani();
+};
 elKRychlost.addEventListener("click", prepniRychlost);
 elPrehrat.addEventListener("click", prepniPauzu);
+elZpet.addEventListener("click", prepniZpet);
 ukazPrehravani();
 document.getElementById("b_sbalit").addEventListener("click", (e) => {
   const p = document.getElementById("panel");
@@ -668,6 +683,69 @@ document.getElementById("b_sbalit").addEventListener("click", (e) => {
   e.target.setAttribute("aria-expanded", String(!sbaleny));
   nastavPohled(aktualniPohled);                    // volné místo se změnilo – šik znovu zarámovat
 });
+
+// --- čas scény: dopředu i zpátky ----------------------------------------------------------------------------
+// Čas scény je pochod.t (situace s vlastním pohybem), u pochodu šiku ujetá dráha / rychlost. Dým, prach a šipky jsou
+// funkce času scény (částice nesou čas výstřelu), takže přetočení zpět dá totéž, co přehrávání dopředu do stejného času.
+const casSceny = () => (pochod.t ?? pochod.ujeto / (pochod.rychlost || RYCHLOST));
+// umí scéna jít zpátky sama (update s dt < 0)? Pochod šiku ano (poloha = ujetá dráha); ostatní se postaví znovu
+// od začátku a dojedou do cíle (pomalé u scén s krokovou simulací – ty proto umí zpátky samy, se snímky stavu)
+const umiZpet = (p) => !p.vlastni || !!p.zpet;
+let _px = new Float64Array(0), _pz = _px, _uj = _px;
+function vystrelyDoEfektu(t) {                       // výstřely z posledního kroku scény: dým u ústí, prach, šipky
+  if (!pochod.vystrely?.length) return;
+  for (const k of pochod.vystrely.splice(0)) {
+    const t0 = k.t ?? t;                             // čas výstřelu ve scéně (bez něj čas snímku)
+    if (k.dopad) { prach.dopad(k.bod, t0); continue; }   // koule dopadla do země: obláček prachu
+    if (k.bod) {                                     // výstřel z místa (střílny vozů, houfnice): obláček, u houfnice větší
+      kour.vystrel(k.bod, k.smer, t0, k.zdroj === "houfnice" ? 3 : 1);
+      continue;
+    }
+    const q = sipkaKusu(k);                          // jezdec s kuší: šipka
+    if (q) { sipky.vystrel(q, k.prot, k.dolet); sipkyZaznam.push({ t0, q, prot: k.prot, dolet: k.dolet }); continue; }
+    const p = ustiKusu(k, dav.typy.get(k.typ)?.krok);
+    if (p) kour.vystrel(p, k.prot, t0);
+  }
+}
+// o dtr (s, < 0) zpátky: scéna do nového času, ujetá dráha kusů ubývá (nohy a kola pozpátku), výstřely se zahodí
+// (jejich dým už je), efekty vzniklé po novém čase pryč
+function zpatky(dtr) {
+  const kusy = stavba.kusy, n = kusy.length;
+  if (_px.length < n) { _px = new Float64Array(n); _pz = new Float64Array(n); _uj = new Float64Array(n); }
+  for (let i = 0; i < n; i++) { const k = kusy[i]; _px[i] = k.px; _pz[i] = k.pz; _uj[i] = k.ujeto || 0; }
+  const cil = Math.max(0, casSceny() + dtr);
+  if (umiZpet(pochod)) pochod.update(cil - casSceny());
+  else { pochod.restart(); pochod.update(cil); }
+  if (pochod.vystrely) pochod.vystrely.length = 0;
+  if (!pochod.ujetoZCasu) {
+    for (let i = 0; i < n; i++) {
+      const k = kusy[i], dx = k.px - _px[i], dz = k.pz - _pz[i], d2 = dx * dx + dz * dz;
+      if (d2 < 1e-12) { k.ujeto = _uj[i]; k.stoji = true; continue; }
+      const d = Math.sqrt(d2);
+      k.ujeto = _uj[i] - (k.vzad ? -d : d);          // dopředu přibývá o posun (houfnice ocasem napřed ubývá)
+    }
+  }
+  const t = pochod.t ?? 0;
+  kour.orizni(t); prach.orizni(t); sipkyDo(t);
+}
+// Šipky (sipky.js má vlastní let po snímcích): výstřely se pamatují s časem scény; při přetáčení se šipky posledních
+// SIPKY_ZIVOT s vystřelí znovu a doletí do nového času po krocích 1/30 s
+const SIPKY_ZIVOT = 6, SIPKY_PAMET = 120;            // s – déle šipka neletí ani netrčí; jak daleko zpátky se pamatují
+let sipkyZaznam = [];                                // { t0, q, prot, dolet } podle času
+function vycistiSipky() { sipky.vycisti(); sipkyZaznam = []; }
+function sipkyDo(t) {
+  sipkyZaznam = sipkyZaznam.filter((e) => e.t0 <= t + 1e-9);
+  sipky.vycisti();
+  const dolet = (dt) => { while (dt > 1e-9) { const h = Math.min(dt, 1 / 30); sipky.update(h); dt -= h; } };
+  let c = null;
+  for (const e of sipkyZaznam) {
+    if (e.t0 < t - SIPKY_ZIVOT) continue;
+    if (c !== null) dolet(e.t0 - c);
+    c = e.t0;
+    sipky.vystrel(e.q, e.prot, e.dolet);
+  }
+  if (c !== null) dolet(t - c);
+}
 
 // --- smyčka -----------------------------------------------------------------------------------------
 const clock = new THREE.Clock();
@@ -679,34 +757,31 @@ function snimek() {
     if (!pauza) {
       const u0 = pochod.ujeto;
       let dtr = dt * rychlost;
-      // Martin 2026-12-16: jakmile začne nepřítel vyjíždět zpoza okraje terénu (pochod.tZpomalit, čas scénáře),
-      // přehrávání se vrátí na 1× – jednou za průchod (scéna se dojede přesně do toho okamžiku); když divák pak zase
-      // zrychlí, nechá se ho. Po přetočení na začátek nebo v dalším průchodu znovu. Natáčení videa čas řídí samo.
-      const tz = pochod.tZpomalit;
-      if (tz !== undefined && !VIDEO && pochod.t < tz && pochod.t + dtr >= tz) {
-        dtr = tz - pochod.t;
-        if (rychlost !== 1) { rychlost = 1; ukazPrehravani(); }
+      if (zpet) {
+        dtr = -Math.min(dtr, casSceny());
+        if (dtr < 0) zpatky(dtr);
+        if (casSceny() <= 1e-9) { zpet = false; pauza = true; ukazPrehravani(); }   // na začátku scény se zastaví
+      } else {
+        // Martin 2026-12-16: jakmile začne nepřítel vyjíždět zpoza okraje terénu (pochod.tZpomalit, čas scénáře),
+        // přehrávání se vrátí na 1× – jednou za průchod (scéna se dojede přesně do toho okamžiku); když divák pak zase
+        // zrychlí, nechá se ho. Po přetočení na začátek nebo v dalším průchodu znovu. Natáčení videa čas řídí samo.
+        const tz = pochod.tZpomalit;
+        if (tz !== undefined && !VIDEO && pochod.t < tz && pochod.t + dtr >= tz) {
+          dtr = tz - pochod.t;
+          if (rychlost !== 1) { rychlost = 1; ukazPrehravani(); }
+        }
+        const t0 = pochod.t;
+        pochod.update(dtr);
+        if (pochod.t < t0) { kour.vycisti(); prach.vycisti(); vycistiSipky(); }   // scéna začala znovu (smyčka)
+        vystrelyDoEfektu(pochod.t ?? 0);
+        sipky.update(dtr);
+        if (sipkyZaznam.length && sipkyZaznam[0].t0 < pochod.t - SIPKY_PAMET) sipkyZaznam = sipkyZaznam.filter((e) => e.t0 >= pochod.t - SIPKY_PAMET);
       }
-      pochod.update(dtr);
       dtScena = dtr;
       if (!pochod.vlastni) for (const k of stavba.naTerenu) k.py = vyska(k.px, k.pz);
-      const dx = pochod.ujeto - u0;
-      if (pochod.vystrely?.length) {                 // výstřely pěších: obláček u ústí hlavně
-        for (const k of pochod.vystrely.splice(0)) {
-          if (k.dopad) { prach.dopad(k.bod); continue; }   // koule dopadla do země: obláček prachu
-          if (k.bod) {                               // výstřel z místa (střílny vozů, houfnice): obláček, u houfnice větší
-            for (let i = k.zdroj === "houfnice" ? 3 : 1; i > 0; i--) kour.vystrel(k.bod, k.smer);
-            continue;
-          }
-          const q = sipkaKusu(k);                    // jezdec s kuší: šipka
-          if (q) { sipky.vystrel(q, k.prot, k.dolet); continue; }
-          const p = ustiKusu(k, dav.typy.get(k.typ)?.krok);
-          if (p) kour.vystrel(p, k.prot);
-        }
-      }
-      kour.update(dtr);
-      prach.update(dtr);
-      sipky.update(dtr);
+      const dx = pochod.ujeto - u0, t = pochod.t ?? 0;
+      kour.update(t);
+      prach.update(t);
       korouhve.update();
       camera.position.x += dx;                     // kamera jede se šikem
       controls.target.x += dx;

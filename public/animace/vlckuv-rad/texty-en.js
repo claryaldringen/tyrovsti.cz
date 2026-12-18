@@ -115,6 +115,7 @@ export default {
     "Špice": "Front",
     "Přehrávání": "Playback",
     "Na začátek": "Back to start",
+    "Přetočit zpět": "Rewind",
     "Přehrát": "Play",
     "Pozastavit": "Pause",
     "Rychlost přehrávání (1×, 4×, 16×, 64×)": "Playback speed (1×, 4×, 16×, 64×)",

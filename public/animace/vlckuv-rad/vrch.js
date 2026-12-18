@@ -182,6 +182,9 @@ function postavVrch({ rozvrh, sablonyVozu, jezdci, vyska }, seed = 1490) {
 // strany do HLEDA; koule doletí nejvýš na dostřel podle převýšení. Kdo je do R_ZASAH od dopadu, padne s P_ZASAH.
 // Pevný krok (stejně při každé rychlosti přehrávání), stálá náhoda. (2026-12-18: HLEDA 160 m – hradby stojí 120 m
 // od sebe a houfnice z hřebene dostřelí až kolem 140 m; koule zdola dopadne nejméně MIN_DOPAD před ústí.)
+// Přetáčení zpět (Martin 2026-12-18): kusy, na které se míří a kam dopadá koule, stojí v čase kroku (scéna je postaví,
+// poloz) – ne v čase snímku; po každém kroku snímek stavu. Přetočí-li se zpět, obnoví se poslední snímek do toho času
+// a kdo padl až potom, vstane.
 const KROK = 0.5, HLEDA = 160, PREBITI = [100, 150], LET = 0.6, R_ZASAH = 3, P_ZASAH = 0.5, T_PAD = 0.8, MIN_DOPAD = 15;
 const plynule = (u) => (u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u));
 class Palba {
@@ -192,6 +195,7 @@ class Palba {
   restart() {
     this.t = 0;
     this.r = rng(4242);
+    this.snimky ??= new Map();                            // krok → stav po něm (deterministické, platí i po restartu)
     this.lety = [];
     this.padli = [];
     this.zaznam = [];                                     // výstřely (test overit_vrch.mjs)
@@ -200,17 +204,56 @@ class Palba {
     for (const s of this.strany) for (const z of s.zdroje) z.dalsi = z.od;
     for (const s of this.strany) for (const k of s.cile) if (k.padl) { k.padl = false; k.sklon = 0; k.stoji = false; }
   }
-  // do času t (pevným krokem); vystrely: obláčky u ústí a dopady pro index.html
-  update(t, vystrely) {
-    while (this.t + KROK <= t + 1e-9) { this.t += KROK; this.krok(this.t, vystrely); }
-    for (const k of this.padli) {                         // padlý na záda (plynule)
-      const u = plynule((t - k.tPad) / T_PAD);
-      k.sklon = (Math.PI / 2) * u;
+  // do času t (pevným krokem, i zpátky); vystrely: obláčky u ústí a dopady pro index.html; poloz(ts): kusy do času
+  // kroku, když je krok potřebuje (míří se nebo dopadá koule). Vrací čas, do kterého kusy naposledy postavila, nebo null.
+  update(t, vystrely, poloz) {
+    if (t < this.t - 1e-9) this.obnov(t);
+    let polozeno = null;
+    while (this.t + KROK <= t + 1e-9) {
+      const ts = this.t + KROK;
+      if (poloz && this.potrebuje(ts)) { poloz(ts); polozeno = ts; }
+      this.t = ts;
+      this.krok(ts, vystrely);
+      this.uloz();
     }
+    return polozeno;
+  }
+  // padlý na záda (plynule)
+  sklonPadlych(t) {
+    for (const k of this.padli) k.sklon = (Math.PI / 2) * plynule((t - k.tPad) / T_PAD);
+  }
+  // čte krok v čase ts polohy kusů? (dopad koule nebo houfnice, která může střílet)
+  potrebuje(ts) {
+    if (this.lety.some((l) => l.t <= ts)) return true;
+    return this.strany.some((s) => s.okna.some(([a, b]) => ts >= a && ts <= b) && s.zdroje.some((z) => ts >= z.dalsi));
+  }
+  // snímek stavu po kroku v čase this.t
+  uloz() {
+    const n = Math.round(this.t / KROK);
+    if (this.snimky.has(n)) return;
+    this.snimky.set(n, { t: this.t, r: this.r.stav(), lety: this.lety.slice(), padlo: this.lety.map((l) => l.zaznam.padlo.length),
+      padli: this.padli.length, zaznam: this.zaznam.length, prvni: this.prvni, sPrvni: this.strany.map((s) => s.prvni),
+      dalsi: this.strany.map((s) => s.zdroje.map((z) => z.dalsi)) });
+  }
+  // přetočeno zpět do času t: stav po posledním kroku do t (kdo padl až po něm, vstane)
+  obnov(t) {
+    let n = Math.floor((t + 1e-9) / KROK);
+    while (n > 0 && !this.snimky.has(n)) n--;
+    const s = this.snimky.get(n);
+    if (!s) { this.restart(); return; }
+    for (let i = s.padli; i < this.padli.length; i++) { const k = this.padli[i]; k.padl = false; k.sklon = 0; k.stoji = false; }
+    this.padli.length = s.padli;
+    this.zaznam.length = s.zaznam;
+    this.lety = s.lety.slice();
+    s.lety.forEach((l, i) => { l.zaznam.padlo.length = s.padlo[i]; });
+    this.r.nastav(s.r);
+    this.t = s.t;
+    this.prvni = s.prvni;
+    this.strany.forEach((q, i) => { q.prvni = s.sPrvni[i]; q.zdroje.forEach((z, j) => { z.dalsi = s.dalsi[i][j]; }); });
   }
   krok(t, vystrely) {
     for (const l of this.lety.filter((l) => l.t <= t)) {  // dopad: obláček prachu, kdo je blízko, padne
-      vystrely.push({ bod: l.bod, dopad: true });
+      vystrely.push({ t, bod: l.bod, dopad: true });
       for (const k of l.cile) {
         if (k.padl || k.naVoze || (k.px - l.bod[0]) ** 2 + (k.pz - l.bod[2]) ** 2 > R_ZASAH * R_ZASAH || this.r() > P_ZASAH) continue;
         k.padl = true; k.tPad = t; k.stoji = true;
@@ -231,7 +274,7 @@ class Palba {
       const D = dostrel(s.vyska(z.bod[0], z.bod[2]) - s.vyska(cil.px, cil.pz)), kam = Math.min(d, Math.max(D, MIN_DOPAD));
       const ux = (cil.px - z.bod[0]) / d, uz = (cil.pz - z.bod[2]) / d, bok = (this.r() - 0.5) * 3, delka = Math.min(Math.max(D, MIN_DOPAD), kam + (this.r() - 0.5) * 3);
       const X = z.bod[0] + ux * delka - uz * bok, Z = z.bod[2] + uz * delka + ux * bok;
-      vystrely.push({ bod: z.bod, smer: Math.atan2(-uz, ux), zdroj: "houfnice" });
+      vystrely.push({ t, bod: z.bod, smer: Math.atan2(-uz, ux), zdroj: "houfnice" });
       const zaznam = { t, strana: this.strany.indexOf(s), z, cil, d, D, bod: [X, s.vyska(X, Z), Z], padlo: [] };
       this.zaznam.push(zaznam);
       this.lety.push({ t: t + LET, bod: zaznam.bod, cile: s.cile, zaznam });
@@ -261,6 +304,7 @@ const PRED_DOSTRELEM = 20;                                // s – nepřítel do
 class VrchScena {
   constructor(st) {
     this.vlastni = true;
+    this.zpet = true;                                     // umí jít v čase zpátky (update s dt < 0)
     this.ujeto = 0;                                       // kamera stojí
     this.pauza = 6;
     this.vystrely = [];
@@ -416,7 +460,17 @@ class VrchScena {
     this.palba.restart();
     this.nastav(0);
   }
+  // stav v čase t (i zpátky): palba v pevném kroku (kusy v čase kroku), pak všichni do času t
   nastav(t) {
+    const polozeno = this.palba.update(t, this.vystrely, (ts) => this.poloz(ts));
+    if (polozeno === null || Math.abs(polozeno - t) > 1e-9) this.poloz(t);
+    this.palba.sklonPadlych(t);
+    let p = this.kroky[0].popis;
+    for (const k of this.kroky) if (k.t <= t) p = k.popis;
+    this.popis = p;
+  }
+  // polohy všech kusů v čase t
+  poloz(t) {
     if (!DRUHE_POLOZENI) {                                // naši a nepřítel: příchod a zavírání (nepřítel vyrazí v tE)
       this.N.krok(Math.min(t, this.N.delka));
       this.E.krok(Math.min(Math.max(0, t - this.tE), this.E.delka));
@@ -437,14 +491,10 @@ class VrchScena {
       else if (t < this.tRE) this.oE.krok(t, this.pos);
       else this.tah.krok(t, this.pos);
     }
-    this.palba.update(t, this.vystrely);
-    let p = this.kroky[0].popis;
-    for (const k of this.kroky) if (k.t <= t) p = k.popis;
-    this.popis = p;
   }
   update(dt) {
     if (this.t > this.delka + this.pauza) this.restart();
-    this.t += dt;
+    this.t = Math.max(0, this.t + dt);
     this.nastav(Math.min(this.t, this.delka));
   }
 }

@@ -2041,11 +2041,11 @@ class PohybTazeni {
     while (this.dalsi < V_.length && V_[this.dalsi].t <= this.t) {
       const v = V_[this.dalsi++];
       if (v.kuse) {                                      // šipka z kuše jezdce (stránka ji vypustí od ramene, sipky.js)
-        this.vystrely.push({ typ: v.typ, px: v.x, py: this.vyska ? this.vyska(v.x, v.z) : 0, pz: v.z, prot: v.smer, s: v.s, dolet: v.dolet });
+        this.vystrely.push({ t: v.t, typ: v.typ, px: v.x, py: this.vyska ? this.vyska(v.x, v.z) : 0, pz: v.z, prot: v.smer, s: v.s, dolet: v.dolet });
         continue;
       }
       const y = this.vyska ? this.vyska(v.bod[0], v.bod[2]) : 0;
-      this.vystrely.push({ zdroj: v.zdroj, bod: [v.bod[0], v.bod[1] + y, v.bod[2]], smer: v.smer });
+      this.vystrely.push({ t: v.t, zdroj: v.zdroj, bod: [v.bod[0], v.bod[1] + y, v.bod[2]], smer: v.smer });
     }
     if (this.vystrely.length > 500) this.vystrely.splice(0, this.vystrely.length - 500);   // stránka je čte (test ne)
     this.popis = popisKroku(this.st.plan, t);

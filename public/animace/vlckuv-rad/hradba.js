@@ -1494,11 +1494,14 @@ export class Zavirani {
     k.px = x; k.pz = z; k.prot = rot;
     k.stoji = d < 1e-6;                                   // kdo stojí, stojí v klidu (pěší nohy u sebe – Dav)
   }
+  // dt < 0: přetáčení zpět (Martin 2026-12-18) – polohy jsou z času, útok Turků (utok.js) se vrátí ze snímku stavu
   update(dt) {
     if (this.t > this.delka + this.pauza) this.restart();
-    this.t += dt;
+    this.t = Math.max(0, this.t + dt);
     this.krok(Math.min(this.t, this.delka));
   }
+  // umí jít v čase zpátky (update s dt < 0), když to umí i útok
+  get zpet() { return !this.utok || !!this.utok.zpet; }
   // polohy všech kusů v čase t (vrch.js řídí čas sám)
   krok(t) {
     const poz = this.polohy(t);
@@ -1575,6 +1578,7 @@ export class Zavirani {
       if (k.haufTr && t > k.haufTr.k[0].t) [x, z, rot] = k.haufTr.poloha(t);   // lidé od placních vozů jdou do haufu
       this.posun(k, x, z, rot);
       if (nad > 0) k.py = this.mapa ? this.mapa.vyska(k.px, k.pz) + nad : (this.vyska ? this.vyska(w.kusy.vuz.px, w.kusy.vuz.pz) : 0) + nad;
+      else if (nv && !this.mapa) k.py = this.vyska ? this.vyska(k.px, k.pz) : 0;   // přetočeno před vylezení: zase na zemi
     }
     // Martin 2026-12-16: desátník (pěšky) jde s pátým vozem úseku (o půl rozestupu za jeho koňmi, na straně jeho lidí);
     // kde vůz zastaví, zůstane (vně zadní zatáčky zaostal – dojde), otočí se a odejde za lidi, tam se postaví čelem k vozům

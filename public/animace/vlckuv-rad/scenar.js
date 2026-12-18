@@ -5,14 +5,17 @@
 // ujeté dráhy (kus otočený na začátku jinam nese zakladRot); kdo stojí, hledí, kam naposledy šel a stojí v klidu
 // (k.stoji – pěší bez stojícího modelu nohy u sebe, ne zastavení v kroku). Na konci scénář chvíli stojí a začne znovu.
 // Krok může mít strelba: { skupiny: [jména], salvy: n } – každý pěší s píšťalou (USTI) a jezdec s kuší (KUSE) z těch
-// skupin vystřelí n-krát v náhodné chvíli své salvy; výstřely se sbírají v this.vystrely (kusy), stránka k nim přidá
-// kouř u ústí, resp. šipku.
+// skupin vystřelí n-krát v náhodné chvíli své salvy; výstřely se sbírají v this.vystrely ({ t, typ, px, py, pz, prot,
+// s, ujeto, faze0, kus } – střelec v čase výstřelu), stránka k nim přidá kouř u ústí, resp. šipku.
+// Všechno je funkce času scény (poloha, natočení, dráha nohou, výstřely), takže jde přetáčet i zpět (update s dt < 0).
 
 import { USTI, KUSE } from "./usti.js";
 
 export class Scenar {
   constructor(stavba, kroky, { pauza = 4 } = {}) {
     this.vlastni = true;
+    this.zpet = true;                                 // umí jít v čase zpátky (update s dt < 0)
+    this.ujetoZCasu = true;                           // ujetou dráhu kusů počítá z času (stránka ji při přetáčení nemění)
     this.ujeto = 0;                                   // kamera stojí
     this.kroky = kroky;
     this.pauza = pauza;
@@ -34,6 +37,25 @@ export class Scenar {
       for (const [jm, cil] of Object.entries(krok.cile || {})) stav.set(jm, cil);
     }
     this.konec = stav;
+    // pro čas t napřímo (přetáčení zpět, Martin 2026-12-18): kam skupina v kroku jde (null = stojí), kam naposledy šla
+    // (smerDo) a kolik ušla do začátku kroku (drahaDo) – směr i dráha nohou jsou pak funkce času, ne dosavadních snímků
+    this.t0Kroku = [];
+    let tk = 0;
+    for (const krok of kroky) { this.t0Kroku.push(tk); tk += krok.trvani; }
+    for (const [jm, s] of this.skupiny) {
+      s.smerKroku = []; s.smerDo = []; s.drahaDo = [];
+      let smer = null, draha = 0;
+      kroky.forEach((krok, i) => {
+        const a = this.zacatky[i].get(jm), b = (krok.cile && krok.cile[jm]) || a, dx = b[0] - a[0], dz = b[1] - a[1], d = Math.hypot(dx, dz);
+        const jde = d > 1e-9 && krok.trvani > 0;
+        s.smerKroku.push(jde ? Math.atan2(-dz, dx) : null);
+        if (jde) smer = s.smerKroku[i];
+        s.smerDo.push(smer);
+        s.drahaDo.push(draha);
+        if (krok.trvani > 0) draha += d;
+      });
+      s.drahaKonec = draha;
+    }
     // plán výstřelů: { t, kus } podle času
     let a = 2024 >>> 0;
     const nahoda = () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
@@ -57,9 +79,13 @@ export class Scenar {
     this.t = 0;
     this.dalsiVystrel = 0;
     this.vystrely = [];
-    for (const s of this.skupiny.values()) s.smer = null;
     for (const k of this.kusy) { k.ujeto = 0; k.px = k.x; k.pz = k.z; k.prot = k.rot; if (this.vyska) k.py = this.vyska(k.px, k.pz); }
     this.popis = this.kroky[0]?.popis || "";
+  }
+  // index kroku v čase t (po konci poslední krok)
+  indexKroku(t) {
+    for (let i = 0; i < this.kroky.length; i++) if (t < this.t0Kroku[i] + this.kroky[i].trvani) return i;
+    return this.kroky.length - 1;
   }
   // posun skupiny v čase t → [dx, dz]
   posun(jm, t) {
@@ -74,30 +100,45 @@ export class Scenar {
     }
     return this.konec.get(jm);
   }
+  // skupina v čase t: posun, kam hledí (null = jak stála na začátku), ušlá dráha, jde-li
+  stav(jm, t) {
+    const s = this.skupiny.get(jm), [x, z] = this.posun(jm, t);
+    if (t >= this.delka) return { x, z, smer: s.smerDo[s.smerDo.length - 1] ?? null, draha: s.drahaKonec, jde: false };
+    const i = this.indexKroku(t), krok = this.kroky[i], u = krok.trvani > 0 ? Math.max(0, (t - this.t0Kroku[i]) / krok.trvani) : 1;
+    const a = this.zacatky[i].get(jm), b = (krok.cile && krok.cile[jm]) || a;
+    return { x, z, smer: s.smerDo[i], draha: s.drahaDo[i] + Math.hypot(b[0] - a[0], b[1] - a[1]) * u, jde: s.smerKroku[i] !== null };
+  }
   krokV(t) {
     let t0 = 0;
     for (const krok of this.kroky) { if (t < t0 + krok.trvani) return krok; t0 += krok.trvani; }
     return this.kroky[this.kroky.length - 1];
   }
+  // kus k skupiny ve stavu q (stav) → [x, z, natočení]; zakladRot: kam kus hledí na začátku (nepřítel π)
+  poloha(k, q) {
+    return [k.x + q.x, k.z + q.z, q.smer === null ? k.rot : q.smer + k.rot - (k.zakladRot || 0)];
+  }
+  // dt < 0: přetáčení zpět (Martin 2026-12-18) – všechno je funkce času, takže stačí jiný čas; výstřely se nevracejí
+  // (dým a šipky stránka zahodí sama), další výstřel je pak první po novém čase
   update(dt) {
     if (this.t > this.delka + this.pauza) this.restart();
-    const t1 = this.t + dt;
+    const t1 = Math.max(0, this.t + dt);
     for (const [jm, s] of this.skupiny) {
-      const [x0, z0] = this.posun(jm, this.t), [x1, z1] = this.posun(jm, t1);
-      const dx = x1 - x0, dz = z1 - z0, draha = Math.hypot(dx, dz);
-      if (draha > 1e-6) s.smer = Math.atan2(-dz, dx);
+      const q = this.stav(jm, t1);
       for (const k of s.kusy) {
-        k.px = k.x + x1;
-        k.pz = k.z + z1;
-        k.prot = s.smer === null ? k.rot : s.smer + k.rot - (k.zakladRot || 0);   // zakladRot: kam kus hledí na začátku (nepřítel π)
-        k.ujeto += draha;
-        k.stoji = draha <= 1e-6;
-        if (this.vyska && draha > 1e-6) k.py = this.vyska(k.px, k.pz);
+        const [x, z, rot] = this.poloha(k, q), pohnul = Math.abs(x - k.px) + Math.abs(z - k.pz) > 1e-9;
+        k.px = x; k.pz = z; k.prot = rot;
+        k.ujeto = q.draha;                            // dráha nohou z času (restart: 0)
+        k.stoji = !q.jde;                             // kdo stojí, stojí v klidu (pěší nohy u sebe – Dav)
+        if (this.vyska && pohnul) k.py = this.vyska(x, z);
       }
     }
     this.t = t1;
-    while (this.dalsiVystrel < this.planVystrelu.length && this.planVystrelu[this.dalsiVystrel].t <= this.t) {
-      this.vystrely.push(this.planVystrelu[this.dalsiVystrel++].kus);
+    const plan = this.planVystrelu;
+    if (dt < 0) while (this.dalsiVystrel > 0 && plan[this.dalsiVystrel - 1].t > this.t) this.dalsiVystrel--;
+    while (this.dalsiVystrel < plan.length && plan[this.dalsiVystrel].t <= this.t) {
+      // výstřel s polohou střelce v čase výstřelu (dým u ústí stejně při každé rychlosti přehrávání)
+      const { t, kus: k } = plan[this.dalsiVystrel++], q = this.stav(k.skupina || "", t), [px, pz, prot] = this.poloha(k, q);
+      this.vystrely.push({ t, typ: k.typ, s: k.s, faze0: k.faze0, px, pz, prot, py: this.vyska ? this.vyska(px, pz) : k.py, ujeto: q.draha, kus: k });
     }
     if (this.vystrely.length > 5000) this.vystrely.splice(0, this.vystrely.length - 5000);   // stránka je nečte (test)
     this.popis = this.krokV(Math.min(this.t, this.delka - 1e-6)).popis;
