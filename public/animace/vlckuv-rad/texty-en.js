@@ -239,18 +239,24 @@ export default {
       "The outermost outriders have ridden around the riders and shoot at the infantry too.",
     "Pod střelbou se pěší Švýcaři zastaví a „zavrú … v své šiky“.":
       "Under fire, the Swiss infantry halts and “forms their infantry ranks”.",
-    "Jakmile se k ní koněberci a honci blíží, korouhev předvoje vyrazí cvalem na honce a ti jí vyrazí naproti. Praporec sv. Adriána vyráží s ní – kousek rovně a hned těsným obloukem do týla honců.":
-      "As soon as the outriders and the vanguard draw near, the vanguard banner charges the vanguard at a gallop, and the vanguard gallops out to meet it. The pennon of St Adrian sets off with it – a short way straight on, then at once in a tight curve into the vanguard's rear.",
+    "Koněberci se na jízdu rozjeli – a jakmile to Švýcaři vidí, korouhev předvoje hned vyrazí cvalem na honce a ti jí vyrazí naproti. Praporec sv. Adriána vyráží s ní – kousek rovně a hned těsným obloukem do týla honců.":
+      "The outriders have ridden in at the riders – and as soon as the Swiss see it, the vanguard banner charges the vanguard at a gallop at once, and the vanguard gallops out to meet it. The pennon of St Adrian sets off with it – a short way straight on, then at once in a tight curve into the vanguard's rear.",
     "Srážka: první řady spolu bojují ve dvojicích a hloučcích – točí se, uhýbají, přešlapují, ale drží místo. Další řady je objíždějí zleva i zprava a vpadají do boje na kraji: linie střetu se roztahuje do šířky, obě strany se snaží obklíčit protivníka.":
       "The clash: the front rows fight each other in pairs and small knots – they turn, dodge and sidestep, but hold their ground. The rows behind ride around them on the left and the right and join the fight at the ends: the line of the fight spreads out wide, both sides trying to encircle the enemy.",
-    "Praporec sv. Adriána vpadl honcům do týla a bojuje stejně – a dostal se tak přímo před posilce.":
-      "The pennon of St Adrian has struck the vanguard from behind and fights the same way – and so has ended up right in front of the reinforcements.",
-    "Posilci cvalem udeří na praporec: „A vy třete jedno vždy před se na jízdné, když jste již nad nimi silní.“":
-      "The reinforcements charge the pennon at a gallop: “Always attack the riders first, if you are stronger.”",
-    "Praporec se rozpadne, po něm i korouhev předvoje: „Uzříte, že je od pěších odtržete a bohdá ztepete i polámete.“ Jednotliví jízdní prchají všemi směry.":
-      "The pennon breaks, and after it the vanguard banner too: “You'll see, you'll drive them away from the infantry, and God give, even slay them.” The riders flee one by one in all directions.",
-    "Honci a koněberci je honí, aby se znovu nesešli, pak zůstanou daleko stranou; posilci stojí. Pěší Švýcaři stojí, „takéť žádného neztepú“.":
-      "The vanguard and the outriders chase them so that they cannot rally, then stay far off to the sides; the reinforcements hold their ground. The Swiss infantry stands, “they won't hurt anyone”.",
+    "Praporec se na oblouku natočil k posilcům bokem – posilci na něj hned vyrazí cvalem.":
+      "On its curve the pennon has turned its flank to the reinforcements – they charge it at once at a gallop.",
+    "Praporec sv. Adriána vjíždí honcům do týla.":
+      "The pennon of St Adrian rides into the vanguard's rear.",
+    "Posilci mu cvalem udeří do boku: „A vy třete jedno vždy před se na jízdné, když jste již nad nimi silní.“":
+      "The reinforcements strike its flank at a gallop: “Always attack the riders first, if you are stronger.”",
+    "Praporec napadený z boku se hned rozpadne, po něm i korouhev předvoje: „Uzříte, že je od pěších odtržete a bohdá ztepete i polámete.“ Jednotliví jízdní prchají všemi směry.":
+      "Struck in the flank, the pennon breaks at once, and after it the vanguard banner too: “You'll see, you'll drive them away from the infantry, and God give, even slay them.” The riders flee one by one in all directions.",
+    "Honci a koněberci je honí, aby se znovu nesešli, pak zůstanou daleko stranou. Pěší Švýcaři stojí, „takéť žádného neztepú“.":
+      "The vanguard and the outriders chase them so that they cannot rally, then stay far off to the sides. The Swiss infantry stands, “they won't hurt anyone”.",
+    "Posilci se zase sešikují, jak byli, a krokem táhnou naproti švýcarským pěším.":
+      "The reinforcements form up in their rank again as they were and advance at a walk towards the Swiss infantry.",
+    "Posilci se zastaví naproti švýcarským pěším – mimo dosah jejich pík a kuší, mezi drahami děl a za nimi, aby jim nepřekáželi.":
+      "The reinforcements halt facing the Swiss infantry – out of reach of its pikes and crossbows, between the cannons' paths and behind them, so as not to get in their way.",
     "Střelci se „před se tiskli“ šikmo do stran – „a pěší tak budú odkryti“.":
       "The shooters “gather in front” obliquely to the sides – “infantry will be exposed so”.",
     "„A potom s pěšími naložíte, jakž sami chcete, svezúce děla na ně.“":

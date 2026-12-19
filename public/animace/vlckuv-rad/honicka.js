@@ -14,7 +14,7 @@ const MAX_CEKA = 20;                    // vzorků mezi dvěma klíčovými sní
 const ZRYCHLENI = 3;                    // m/s² – kůň se rozjede / zastaví (výchozí)
 const OTACENI = 2.5;                    // rad/s – nejvýš tak rychle se jezdec otočí
 const POMALU = 0.7;                     // m/s – pomaleji jede-li, hledí kam chce (hCil), ne po směru pohybu
-const ITERACI = 8;                      // odstrčení: nejvýš tolik průchodů za krok
+const ITERACI = 12;                     // odstrčení: nejvýš tolik průchodů za krok (v hustém boji zblízka je jich třeba víc)
 const BUNKA = 4.5;                      // m – mřížka sousedů (≥ největší součet dvou poloměrů s rezervou: stačí 3 × 3 buňky)
 const SX0 = -3000, SZ0 = -3000, NX = Math.ceil(7000 / BUNKA), NZ = Math.ceil(6000 / BUNKA);   // kam mřížka sahá (dál = okraj)
 
