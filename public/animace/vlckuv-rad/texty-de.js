@@ -95,7 +95,7 @@ export default {
     },
     vrch: {
       nazev: "Aufstellung am Hügel",
-      titulek: "„Die Seitenwagen oben auf dem Hügel und das Heer hangabwärts“ – 200 Wagen auf dem Rücken des Vydřiduch gegen 250 von unten",
+      titulek: "„Die Seitenwagen oben auf dem Hügel und das Heer hangabwärts“ – 200 Wagen auf dem Rücken des Vydřiduch gegen 226 von unten",
       citat: "Wenn die Feinde gegen Euch marschieren und die Heere einander gegenüberliegen, so werdet Ihr sie, so Gott will, folgendermaßen überlisten: Sucht stets einen vorteilhaften Platz, lagert Euch an einem Hügel oder wenigstens an einem Hang, sodass die Seitenwagen oben auf dem Hügel stehen und das Heer hangabwärts liegt. Wenn sie gegen Euch marschieren, empfangt sie tüchtig mit Euren Geschützen. Ihr könnt auf sie schießen, aber sie nicht auf Euch; und ebenso in einem flachen Tal. Wenn sie zahlreicher sind und Euch umgehen wollen, könnt Ihr um den Hügel herum abmarschieren und Euch ebenso wie zuvor auf der anderen Seite des Hügels lagern, mit den Seitenwagen wieder oben. Wieder könnt Ihr auf sie schießen, aber sie nicht auf Euch. Dies tut, so oft es nötig ist. … Achtet aber stets darauf, dass eine Reihe Wagen oben auf dem Hügel steht, und dies so oft wie nötig, und die übrigen hinter dem Hügel.",
     },
   },
@@ -212,24 +212,32 @@ export default {
     // popisy kroků scén (na stránce se neukazují)
     "Naše vojsko přitáhlo od Mýta ve čtyřech řadách po cestě podél jihovýchodní paty Vydřiduchu; u jihozápadního konce hřbetu vozy sjíždějí z cesty, stoupají na lavici nad Chejlavou a obracejí se k potoku.":
       "Unser Heer ist von Mýto in vier Reihen auf dem Weg am südöstlichen Fuß des Vydřiduch herangezogen; am südwestlichen Ende des Rückens verlassen die Wagen den Weg, steigen auf die Terrasse über der Chejlava und wenden sich zum Bach.",
-    "Hradba se zavírá čelem k Chejlavě: přední řada stojí na hraně svahu nad potokem, tělo hradby jde do svahu. Vozy zavírají jako ve Vozech k boji: vůz dojede se zápřahem, koně jdou na plac a vůz dotlačí jeho lidé.":
-      "Die Wagenburg schließt sich mit der Stirn zur Chejlava: Die vordere Reihe steht an der Hangkante über dem Bach, der Körper der Wagenburg geht den Hang hinauf. Die Wagen schließen wie in Wagen zum Kampf: Ein Wagen fährt mit seinem Gespann heran, die Pferde gehen auf den Platz, und seine Leute schieben den Wagen an seinen Platz.",
-    "Nepřítel táhne od Rokycan po cestě; před Chejlavou z ní sjede a zavírá se za potokem čelem proti našemu čelu.":
-      "Der Feind zieht von Rokycany auf dem Weg heran; vor der Chejlava verlässt er ihn und schließt sich jenseits des Bachs, die Stirn gegen unsere Stirn.",
-    "„Jest-li žeby proti vám táhli, poživete jich dobře z děl; vy budete moci k nim bíti, ale oni k vám nic.“ Naše houfnice stojí nad potokem asi o 10 m výš a dostřelí asi 110 m, nepřátelské jen asi 90 m.":
-      "„Wenn sie gegen Euch marschieren, empfangt sie tüchtig mit Euren Geschützen. Ihr könnt auf sie schießen, aber sie nicht auf Euch.“ Unsere Haufnitzen stehen über dem Bach etwa 10 m höher und reichen etwa 110 m weit, die feindlichen nur etwa 90 m.",
-    "Nepřítel se položil za potokem, asi 100 m od našeho čela – jeho koule padají před naše vozy do svahu nad potokem, naše do jeho hradby.":
-      "Der Feind hat sich jenseits des Bachs gelagert, etwa 100 m von unserer Stirn – seine Kugeln fallen vor unseren Wagen in den Hang über dem Bach, unsere in seine Wagenburg.",
-    "Nepřítel chce táhnout okolo: otevírá hradbu a řadí se za ní k pochodu.":
-      "Der Feind will uns umgehen: Er öffnet seine Wagenburg und stellt sich dahinter zum Marsch auf.",
-    "Nepřítel táhne zpátky k cestě a dál za Chejlavou podél jejího severozápadního břehu, mimo dostřel našich houfnic. Naši otevírají hradbu.":
-      "Der Feind zieht zurück zum Weg und weiter jenseits der Chejlava an ihrem nordwestlichen Ufer entlang, außer Reichweite unserer Haufnitzen. Die Unseren öffnen die Wagenburg.",
+    "„Jest-li žeby proti vám táhli, poživete jich dobře z děl; vy budete moci k nim bíti, ale oni k vám nic.“ Naše houfnice stojí nad potokem asi o 13 m výš a dostřelí asi 115 m, nepřátelské ani ne 90 m.":
+      "„Wenn sie gegen Euch marschieren, empfangt sie tüchtig mit Euren Geschützen. Ihr könnt auf sie schießen, aber sie nicht auf Euch.“ Unsere Haufnitzen stehen über dem Bach etwa 13 m höher und reichen etwa 115 m weit, die feindlichen nicht einmal 90 m.",
+    "Hradba se zavírá čelem k Chejlavě: přední řada stojí kousek nad srázem k potoku, tělo hradby jde do svahu a zadek stojí na rovné terase. Vozy zavírají jako ve Vozech k boji: vůz dojede se zápřahem, koně jdou na plac a vůz dotlačí jeho lidé.":
+      "Die Wagenburg schließt sich mit der Stirn zur Chejlava: Die vordere Reihe steht ein Stück oberhalb des Steilhangs zum Bach, der Körper der Wagenburg geht den Hang hinauf und das Ende steht auf einer ebenen Terrasse. Die Wagen schließen wie in Wagen zum Kampf: Ein Wagen fährt mit seinem Gespann heran, die Pferde gehen auf den Platz, und seine Leute schieben den Wagen an seinen Platz.",
+    "Nepřítel táhne od Rokycan po cestě; před Chejlavou z ní sjede a zavírá se za potokem, čelem rovnoběžně s naším čelem.":
+      "Der Feind zieht von Rokycany die Straße entlang; vor der Chejlava verlässt er sie und schließt sich jenseits des Baches, mit der Stirn parallel zu unserer Stirn.",
+    "Nepřítel se položil za potokem, asi 100 m od našeho čela – jeho koule padají před naše vozy do svahu nad potokem, naše do jeho hradby: tu a tam rozbijí vůz, zabijí lidi i koně.":
+      "Der Feind hat sich jenseits des Baches gelagert, etwa 100 m vor unserer Stirn – seine Kugeln fallen vor unseren Wagen in den Hang über dem Bach, unsere in seine Wagenburg: Hier und da zerschlagen sie einen Wagen und töten Leute und Pferde.",
+    "Nepřítel chce táhnout okolo: rozbitým vozům nasadí náhradní kola, otevírá hradbu a řadí se za ní k pochodu. Naše houfnice střílí, dokud je v dostřelu.":
+      "Der Feind will uns umgehen: Den zerschlagenen Wagen setzt er Ersatzräder auf, öffnet die Wagenburg und stellt sich dahinter zum Marsch auf. Unsere Haufnitzen schießen, solange er in Reichweite ist.",
+    "Nepřítel táhne kolem po druhém břehu Chejlavy, podél potoka a mimo dostřel naší hradby. Naši otevírají hradbu.":
+      "Der Feind zieht am anderen Ufer der Chejlava herum, den Bach entlang und außer Reichweite unserer Wagenburg. Die Unseren öffnen die Wagenburg.",
+    "Nepřítel naproti nám přebrodí Chejlavu a zavírá se pod námi mezi úpatím a potokem, čelem rovnoběžně s naším čelem.":
+      "Uns gegenüber durchwatet der Feind die Chejlava und schließt sich unter uns zwischen dem Hangfuß und dem Bach, mit der Stirn parallel zu unserer Stirn.",
+    "„… a vy k nim budete opět moci bíti, ale oni k vám nic.“ Z hřebene stojí naše houfnice asi o 30 m výš a dostřelí asi 125 m, nepřátelské jen asi 65 m.":
+      "„Wieder könnt Ihr auf sie schießen, aber sie nicht auf Euch.“ Auf dem Kamm stehen unsere Haufnitzen etwa 30 m höher und reichen etwa 125 m weit, die feindlichen nur etwa 65 m.",
+    "Nepřítel se položil asi 100 m pod naším čelem – jeho koule padají do svahu pod námi, naše mu zase rozbíjejí vozy a zabíjejí lidi i koně.":
+      "Der Feind hat sich etwa 100 m unter unserer Stirn gelagert – seine Kugeln fallen in den Hang unter uns, unsere zerschlagen ihm wieder Wagen und töten Leute und Pferde.",
+    "Nepřítel to vzdává: rozbitým vozům nasadí náhradní kola, otevírá hradbu a řadí se za ní k odtahu.":
+      "Der Feind gibt auf: Den zerschlagenen Wagen setzt er Ersatzräder auf, öffnet die Wagenburg und stellt sich dahinter zum Abzug auf.",
+    "Nepřítel odtahuje zpátky přes brod a podél Chejlavy k cestě na Rokycany a k Plzni. Naše hradba stojí zavřená na hřebeni.":
+      "Der Feind zieht zurück über die Furt und die Chejlava entlang zur Straße nach Rokycany und Pilsen. Unsere Wagenburg steht geschlossen auf dem Kamm.",
     "„Pakli by byli vám silní, a chtěli okolo k vám, tehdy muožte hned odtáhnúti okolo toho vrchu“ – naši táhnou po lavici pod jihovýchodní stranou hřbetu k druhému vršku.":
       "„Wenn sie zahlreicher sind und Euch umgehen wollen, könnt Ihr um den Hügel herum abmarschieren“ – die Unseren ziehen auf der Terrasse unter der Südostseite des Rückens zur zweiten Kuppe.",
     "„… a též se opet položiti jako prvé okolo vrchu a krajné vozy na vrch“ – hradba se zavírá s čelem na hřebeni u druhého vršku, tělo jde dolů po jihovýchodní stráni.":
       "„… und Euch ebenso wie zuvor auf der anderen Seite des Hügels lagern, mit den Seitenwagen wieder oben“ – die Wagenburg schließt sich mit der Stirn auf dem Kamm bei der zweiten Kuppe, ihr Körper geht den südöstlichen Hang hinab.",
-    "Nepřítel došel za potokem naproti nám a zastavil se – na dostřel našich houfnic nepřišel.":
-      "Der Feind ist jenseits des Bachs uns gegenüber angekommen und hat angehalten – in die Reichweite unserer Haufnitzen ist er nicht gekommen.",
     "Velké vojsko táhne: dvě stě napřed s koněberci, za nimi 250 v honcích, 500 v posilcích, tisíc a za jeho stracenci dvě kolony pěších, celkem 16 šiků se 40 děly. Proti nim táhnou Švýcaři ve třech šicích, před nimi jejich jízda: korouhev předvoje se 400 koňmi a daleko v poli vedle ní praporec sv. Adriána se 200.":
       "Ein großes Heer marschiert: zweihundert vorweg mit den Streifreitern, hinter ihnen 250 in der Vorhut, 500 als Verstärkung, tausend und hinter dessen Flankenabteilungen zwei Kolonnen Fußvolk, insgesamt 16 Formationen mit 40 Geschützen. Gegen sie ziehen die Schweizer in drei Formationen, vor ihnen ihre Reiterei: die Fahne der Vorhut mit 400 Pferden und weit draußen im Feld neben ihr das Fähnlein des hl. Adrian mit 200.",
     "Koněberci Švýcary našli. Dvě stě – samí jízdní střelci – se rozjedou proti oběma švýcarským houfům, honci se stahují do chumlu, posilci jedou za nimi.":

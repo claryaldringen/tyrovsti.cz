@@ -90,7 +90,7 @@ export default {
     },
     vrch: {
       nazev: "Positioned by a hill",
-      titulek: "“The side wagons on the top and then the rest of the army downhill” – 200 wagons on the Vydřiduch ridge against 250 from below",
+      titulek: "“The side wagons on the top and then the rest of the army downhill” – 200 wagons on the Vydřiduch ridge against 226 from below",
       citat: "If the enemies will march against you, and armies will be set against each other, this way, God give, you'll fool them: always find a better place, a hill or at least a slope, so you can put your army so you have the side wagons on the top and then the rest of the army downhill. If they are marching against you, feed them properly from your cannons. So then you can strike against them, but they against you can not. And the same in a flat valley. If they are more numerous, and want to go around you, you can march with your army around the hill, same as the first, just on the other side, with the side wagons on the top again. Again, you'll be able to strike at them, but they won't be able to strike you. Do this as many times as necessary. … But always see that you have one row of wagons at the top, and as many times as necessary, and the rest behind the hill.",
     },
   },
@@ -207,24 +207,32 @@ export default {
     // popisy kroků scén (na stránce se neukazují)
     "Naše vojsko přitáhlo od Mýta ve čtyřech řadách po cestě podél jihovýchodní paty Vydřiduchu; u jihozápadního konce hřbetu vozy sjíždějí z cesty, stoupají na lavici nad Chejlavou a obracejí se k potoku.":
       "Our army has come from Mýto in four rows along the road at the south-eastern foot of Vydřiduch; at the south-western end of the ridge the wagons leave the road, climb onto the terrace above the Chejlava and turn to face the stream.",
-    "Hradba se zavírá čelem k Chejlavě: přední řada stojí na hraně svahu nad potokem, tělo hradby jde do svahu. Vozy zavírají jako ve Vozech k boji: vůz dojede se zápřahem, koně jdou na plac a vůz dotlačí jeho lidé.":
-      "The wagon fort closes facing the Chejlava: the front row stands on the edge of the slope above the stream, the body of the fort runs up the slope. The wagons close as in Wagons for battle: a wagon drives up with its team, the horses go to the square and its people push the wagon into place.",
-    "Nepřítel táhne od Rokycan po cestě; před Chejlavou z ní sjede a zavírá se za potokem čelem proti našemu čelu.":
-      "The enemy marches from Rokycany along the road; before the Chejlava it leaves the road and closes beyond the stream, its front facing ours.",
-    "„Jest-li žeby proti vám táhli, poživete jich dobře z děl; vy budete moci k nim bíti, ale oni k vám nic.“ Naše houfnice stojí nad potokem asi o 10 m výš a dostřelí asi 110 m, nepřátelské jen asi 90 m.":
-      "“If they march against you, feed them well from cannons; you'll be able to strike at them, but they won't at you.” Above the stream our howitzers stand about 10 m higher and reach about 110 m, the enemy's only about 90 m.",
-    "Nepřítel se položil za potokem, asi 100 m od našeho čela – jeho koule padají před naše vozy do svahu nad potokem, naše do jeho hradby.":
-      "The enemy has set up beyond the stream, about 100 m from our front – its balls fall short of our wagons into the slope above the stream, ours into its wagon fort.",
-    "Nepřítel chce táhnout okolo: otevírá hradbu a řadí se za ní k pochodu.":
-      "The enemy wants to go around: it opens its wagon fort and forms up behind it for the march.",
-    "Nepřítel táhne zpátky k cestě a dál za Chejlavou podél jejího severozápadního břehu, mimo dostřel našich houfnic. Naši otevírají hradbu.":
-      "The enemy marches back to the road and on beyond the Chejlava along its north-western bank, out of range of our howitzers. Our army opens its wagon fort.",
+    "„Jest-li žeby proti vám táhli, poživete jich dobře z děl; vy budete moci k nim bíti, ale oni k vám nic.“ Naše houfnice stojí nad potokem asi o 13 m výš a dostřelí asi 115 m, nepřátelské ani ne 90 m.":
+      "“If they march against you, feed them well from cannons; you'll be able to strike at them, but they won't at you.” Above the stream our howitzers stand about 13 m higher and reach about 115 m, the enemy's not even 90 m.",
+    "Hradba se zavírá čelem k Chejlavě: přední řada stojí kousek nad srázem k potoku, tělo hradby jde do svahu a zadek stojí na rovné terase. Vozy zavírají jako ve Vozech k boji: vůz dojede se zápřahem, koně jdou na plac a vůz dotlačí jeho lidé.":
+      "The wagon fort closes facing the Chejlava: the front row stands a little above the steep bank down to the stream, the body of the fort runs up the slope and the rear stands on a level terrace. The wagons close as in Wagons for battle: a wagon drives up with its team, the horses go to the square and its people push the wagon into place.",
+    "Nepřítel táhne od Rokycan po cestě; před Chejlavou z ní sjede a zavírá se za potokem, čelem rovnoběžně s naším čelem.":
+      "The enemy marches from Rokycany along the road; before the Chejlava it leaves the road and closes beyond the stream, its front parallel to ours.",
+    "Nepřítel se položil za potokem, asi 100 m od našeho čela – jeho koule padají před naše vozy do svahu nad potokem, naše do jeho hradby: tu a tam rozbijí vůz, zabijí lidi i koně.":
+      "The enemy has set up beyond the stream, about 100 m from our front – its balls fall short of our wagons into the slope above the stream, ours into its wagon fort: here and there they smash a wagon and kill men and horses.",
+    "Nepřítel chce táhnout okolo: rozbitým vozům nasadí náhradní kola, otevírá hradbu a řadí se za ní k pochodu. Naše houfnice střílí, dokud je v dostřelu.":
+      "The enemy wants to go around: it fits spare wheels to its smashed wagons, opens its wagon fort and forms up behind it for the march. Our howitzers keep firing as long as it is within range.",
+    "Nepřítel táhne kolem po druhém břehu Chejlavy, podél potoka a mimo dostřel naší hradby. Naši otevírají hradbu.":
+      "The enemy marches around along the far bank of the Chejlava, following the stream and out of range of our wagon fort. Our army opens its wagon fort.",
+    "Nepřítel naproti nám přebrodí Chejlavu a zavírá se pod námi mezi úpatím a potokem, čelem rovnoběžně s naším čelem.":
+      "Opposite us the enemy fords the Chejlava and closes below us between the foot of the slope and the stream, its front parallel to ours.",
+    "„… a vy k nim budete opět moci bíti, ale oni k vám nic.“ Z hřebene stojí naše houfnice asi o 30 m výš a dostřelí asi 125 m, nepřátelské jen asi 65 m.":
+      "“Again, you'll be able to strike at them, but they won't be able to strike you.” On the crest our howitzers stand about 30 m higher and reach about 125 m, the enemy's only about 65 m.",
+    "Nepřítel se položil asi 100 m pod naším čelem – jeho koule padají do svahu pod námi, naše mu zase rozbíjejí vozy a zabíjejí lidi i koně.":
+      "The enemy has set up about 100 m below our front – its balls fall into the slope below us, ours again smash its wagons and kill men and horses.",
+    "Nepřítel to vzdává: rozbitým vozům nasadí náhradní kola, otevírá hradbu a řadí se za ní k odtahu.":
+      "The enemy gives up: it fits spare wheels to its smashed wagons, opens its wagon fort and forms up behind it to withdraw.",
+    "Nepřítel odtahuje zpátky přes brod a podél Chejlavy k cestě na Rokycany a k Plzni. Naše hradba stojí zavřená na hřebeni.":
+      "The enemy withdraws back across the ford and along the Chejlava to the road to Rokycany and Pilsen. Our wagon fort stands closed on the crest.",
     "„Pakli by byli vám silní, a chtěli okolo k vám, tehdy muožte hned odtáhnúti okolo toho vrchu“ – naši táhnou po lavici pod jihovýchodní stranou hřbetu k druhému vršku.":
       "“If they are more numerous, and want to go around you, you can march with your army around the hill” – our army marches along the terrace below the south-eastern side of the ridge to the second hump.",
     "„… a též se opet položiti jako prvé okolo vrchu a krajné vozy na vrch“ – hradba se zavírá s čelem na hřebeni u druhého vršku, tělo jde dolů po jihovýchodní stráni.":
       "“… same as the first, just on the other side, with the side wagons on the top again” – the wagon fort closes with its front on the crest by the second hump, its body runs down the south-eastern slope.",
-    "Nepřítel došel za potokem naproti nám a zastavil se – na dostřel našich houfnic nepřišel.":
-      "The enemy has come beyond the stream opposite us and halted – it never came within range of our howitzers.",
     "Velké vojsko táhne: dvě stě napřed s koněberci, za nimi 250 v honcích, 500 v posilcích, tisíc a za jeho stracenci dvě kolony pěších, celkem 16 šiků se 40 děly. Proti nim táhnou Švýcaři ve třech šicích, před nimi jejich jízda: korouhev předvoje se 400 koňmi a daleko v poli vedle ní praporec sv. Adriána se 200.":
       "A large army on the march: 200 in front with outriders, behind them 250 in the vanguard, 500 as reinforcements, a thousand and behind its side squads two columns of infantry, 16 ranks with 40 cannons in all. The Swiss march against them in three ranks, their riders in front: the vanguard banner with 400 horses and, far out in the field beside it, the pennon of St Adrian with 200.",
     "Koněberci Švýcary našli. Dvě stě – samí jízdní střelci – se rozjedou proti oběma švýcarským houfům, honci se stahují do chumlu, posilci jedou za nimi.":

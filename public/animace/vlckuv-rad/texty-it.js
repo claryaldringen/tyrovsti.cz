@@ -94,7 +94,7 @@ export default {
     },
     vrch: {
       nazev: "Schieramento presso una collina",
-      titulek: "“I carri laterali sulla cima e poi il resto dell’esercito in discesa” – 200 carri sul crinale del Vydřiduch contro 250 dal basso",
+      titulek: "“I carri laterali sulla cima e poi il resto dell’esercito in discesa” – 200 carri sul crinale del Vydřiduch contro 226 dal basso",
       citat: "Se i nemici marceranno contro di voi, e gli eserciti si disporranno l'uno contro l'altro, in questo modo, Dio conceda, li ingannerete: cercate sempre una posizione migliore, una collina o almeno un pendio, cosicché possiate disporre il vostro esercito con i carri laterali sulla cima e poi il resto dell'esercito in discesa. Se marciano contro di voi, nutriteli a dovere con i vostri cannoni. Così potrete colpirli, ma essi non potranno colpire voi. E lo stesso in una valle pianeggiante. Se sono più numerosi e vogliono girarvi intorno, potete marciare con il vostro esercito attorno alla collina, come la prima volta, solo sull'altro versante, con i carri laterali nuovamente in cima. Di nuovo, potrete colpirli, ma essi non potranno colpire voi. Fate questo quante volte sia necessario. … Ma curate sempre che vi sia una fila di carri in cima, e quante volte sia necessario, e il resto dietro la collina.",
     },
   },
@@ -211,24 +211,32 @@ export default {
     // popisy kroků scén (na stránce se neukazují)
     "Naše vojsko přitáhlo od Mýta ve čtyřech řadách po cestě podél jihovýchodní paty Vydřiduchu; u jihozápadního konce hřbetu vozy sjíždějí z cesty, stoupají na lavici nad Chejlavou a obracejí se k potoku.":
       "Il nostro esercito è giunto da Mýto in quattro file lungo la strada ai piedi sud-orientali del Vydřiduch; all'estremità sud-occidentale del crinale i carri lasciano la strada, salgono sul ripiano sopra la Chejlava e si voltano verso il torrente.",
-    "Hradba se zavírá čelem k Chejlavě: přední řada stojí na hraně svahu nad potokem, tělo hradby jde do svahu. Vozy zavírají jako ve Vozech k boji: vůz dojede se zápřahem, koně jdou na plac a vůz dotlačí jeho lidé.":
-      "La fortezza di carri si chiude con la fronte verso la Chejlava: la fila anteriore sta sul ciglio del pendio sopra il torrente, il corpo della fortezza sale lungo il pendio. I carri si chiudono come in Carri per la battaglia: un carro arriva con il suo tiro, i cavalli vanno nella piazza e la sua gente spinge il carro al suo posto.",
-    "Nepřítel táhne od Rokycan po cestě; před Chejlavou z ní sjede a zavírá se za potokem čelem proti našemu čelu.":
-      "Il nemico marcia da Rokycany lungo la strada; prima della Chejlava la lascia e si chiude oltre il torrente, con la fronte contro la nostra fronte.",
-    "„Jest-li žeby proti vám táhli, poživete jich dobře z děl; vy budete moci k nim bíti, ale oni k vám nic.“ Naše houfnice stojí nad potokem asi o 10 m výš a dostřelí asi 110 m, nepřátelské jen asi 90 m.":
-      "“Se marciano contro di voi, nutriteli a dovere con i vostri cannoni. Così potrete colpirli, ma essi non potranno colpire voi.” Sopra il torrente i nostri obici stanno circa 10 m più in alto e tirano a circa 110 m, quelli nemici solo a circa 90 m.",
-    "Nepřítel se položil za potokem, asi 100 m od našeho čela – jeho koule padají před naše vozy do svahu nad potokem, naše do jeho hradby.":
-      "Il nemico si è accampato oltre il torrente, a circa 100 m dalla nostra fronte – le sue palle cadono davanti ai nostri carri nel pendio sopra il torrente, le nostre nella sua fortezza di carri.",
-    "Nepřítel chce táhnout okolo: otevírá hradbu a řadí se za ní k pochodu.":
-      "Il nemico vuole aggirarci: apre la sua fortezza di carri e si schiera dietro di essa per la marcia.",
-    "Nepřítel táhne zpátky k cestě a dál za Chejlavou podél jejího severozápadního břehu, mimo dostřel našich houfnic. Naši otevírají hradbu.":
-      "Il nemico marcia indietro verso la strada e oltre la Chejlava lungo la sua riva nord-occidentale, fuori dalla gittata dei nostri obici. I nostri aprono la fortezza di carri.",
+    "„Jest-li žeby proti vám táhli, poživete jich dobře z děl; vy budete moci k nim bíti, ale oni k vám nic.“ Naše houfnice stojí nad potokem asi o 13 m výš a dostřelí asi 115 m, nepřátelské ani ne 90 m.":
+      "“Se marciano contro di voi, nutriteli a dovere con i vostri cannoni. Così potrete colpirli, ma essi non potranno colpire voi.” Sopra il torrente i nostri obici stanno circa 13 m più in alto e tirano a circa 115 m, quelli nemici nemmeno a 90 m.",
+    "Hradba se zavírá čelem k Chejlavě: přední řada stojí kousek nad srázem k potoku, tělo hradby jde do svahu a zadek stojí na rovné terase. Vozy zavírají jako ve Vozech k boji: vůz dojede se zápřahem, koně jdou na plac a vůz dotlačí jeho lidé.":
+      "La fortezza di carri si chiude con la fronte verso la Chejlava: la fila anteriore sta poco sopra la scarpata verso il torrente, il corpo della fortezza sale lungo il pendio e la retroguardia sta su un ripiano pianeggiante. I carri si chiudono come in Carri per la battaglia: un carro arriva con il suo tiro, i cavalli vanno nella piazza e la sua gente spinge il carro al suo posto.",
+    "Nepřítel táhne od Rokycan po cestě; před Chejlavou z ní sjede a zavírá se za potokem, čelem rovnoběžně s naším čelem.":
+      "Il nemico marcia da Rokycany lungo la strada; prima della Chejlava la lascia e si chiude oltre il torrente, con la fronte parallela alla nostra.",
+    "Nepřítel se položil za potokem, asi 100 m od našeho čela – jeho koule padají před naše vozy do svahu nad potokem, naše do jeho hradby: tu a tam rozbijí vůz, zabijí lidi i koně.":
+      "Il nemico si è accampato oltre il torrente, a circa 100 m dalla nostra fronte – le sue palle cadono davanti ai nostri carri nel pendio sopra il torrente, le nostre nella sua fortezza di carri: qua e là sfasciano un carro e uccidono uomini e cavalli.",
+    "Nepřítel chce táhnout okolo: rozbitým vozům nasadí náhradní kola, otevírá hradbu a řadí se za ní k pochodu. Naše houfnice střílí, dokud je v dostřelu.":
+      "Il nemico vuole girarci intorno: monta ruote di ricambio ai carri sfasciati, apre la fortezza di carri e si schiera dietro di essa per la marcia. I nostri obici sparano finché è a tiro.",
+    "Nepřítel táhne kolem po druhém břehu Chejlavy, podél potoka a mimo dostřel naší hradby. Naši otevírají hradbu.":
+      "Il nemico gira intorno lungo l'altra sponda della Chejlava, seguendo il torrente e fuori tiro dalla nostra fortezza di carri. I nostri aprono la fortezza di carri.",
+    "Nepřítel naproti nám přebrodí Chejlavu a zavírá se pod námi mezi úpatím a potokem, čelem rovnoběžně s naším čelem.":
+      "Di fronte a noi il nemico guada la Chejlava e si chiude sotto di noi tra il piede del pendio e il torrente, con la fronte parallela alla nostra.",
+    "„… a vy k nim budete opět moci bíti, ale oni k vám nic.“ Z hřebene stojí naše houfnice asi o 30 m výš a dostřelí asi 125 m, nepřátelské jen asi 65 m.":
+      "“Di nuovo, potrete colpirli, ma essi non potranno colpire voi.” Sulla cresta i nostri obici stanno circa 30 m più in alto e tirano a circa 125 m, quelli nemici solo a circa 65 m.",
+    "Nepřítel se položil asi 100 m pod naším čelem – jeho koule padají do svahu pod námi, naše mu zase rozbíjejí vozy a zabíjejí lidi i koně.":
+      "Il nemico si è accampato circa 100 m sotto la nostra fronte – le sue palle cadono nel pendio sotto di noi, le nostre di nuovo gli sfasciano carri e uccidono uomini e cavalli.",
+    "Nepřítel to vzdává: rozbitým vozům nasadí náhradní kola, otevírá hradbu a řadí se za ní k odtahu.":
+      "Il nemico desiste: monta ruote di ricambio ai carri sfasciati, apre la fortezza di carri e si schiera dietro di essa per ritirarsi.",
+    "Nepřítel odtahuje zpátky přes brod a podél Chejlavy k cestě na Rokycany a k Plzni. Naše hradba stojí zavřená na hřebeni.":
+      "Il nemico si ritira di nuovo attraverso il guado e lungo la Chejlava verso la strada per Rokycany e Pilsen. La nostra fortezza di carri resta chiusa sulla cresta.",
     "„Pakli by byli vám silní, a chtěli okolo k vám, tehdy muožte hned odtáhnúti okolo toho vrchu“ – naši táhnou po lavici pod jihovýchodní stranou hřbetu k druhému vršku.":
       "“Se sono più numerosi e vogliono girarvi intorno, potete marciare con il vostro esercito attorno alla collina” – i nostri marciano lungo il ripiano sotto il lato sud-orientale del crinale verso la seconda gobba.",
     "„… a též se opet položiti jako prvé okolo vrchu a krajné vozy na vrch“ – hradba se zavírá s čelem na hřebeni u druhého vršku, tělo jde dolů po jihovýchodní stráni.":
       "“… come la prima volta, solo sull'altro versante, con i carri laterali nuovamente in cima” – la fortezza di carri si chiude con la fronte sulla cresta presso la seconda gobba, il suo corpo scende lungo il pendio sud-orientale.",
-    "Nepřítel došel za potokem naproti nám a zastavil se – na dostřel našich houfnic nepřišel.":
-      "Il nemico è giunto oltre il torrente di fronte a noi e si è fermato – non è mai entrato nella gittata dei nostri obici.",
     "Velké vojsko táhne: dvě stě napřed s koněberci, za nimi 250 v honcích, 500 v posilcích, tisíc a za jeho stracenci dvě kolony pěších, celkem 16 šiků se 40 děly. Proti nim táhnou Švýcaři ve třech šicích, před nimi jejich jízda: korouhev předvoje se 400 koňmi a daleko v poli vedle ní praporec sv. Adriána se 200.":
       "Un grande esercito in marcia: duecento in testa con gli esploratori, dietro di loro 250 nell’avanguardia, 500 come rinforzi, mille e, dietro le sue squadre laterali, due colonne di fanteria, in tutto 16 schiere con 40 cannoni. Contro di loro marciano gli Svizzeri in tre schiere, davanti a loro la loro cavalleria: lo stendardo dell’avanguardia con 400 cavalli e, lontano nel campo accanto a esso, il pennone di Sant’Adriano con 200.",
     "Koněberci Švýcary našli. Dvě stě – samí jízdní střelci – se rozjedou proti oběma švýcarským houfům, honci se stahují do chumlu, posilci jedou za nimi.":
