@@ -240,8 +240,8 @@ export default {
       "„… und Euch ebenso wie zuvor auf der anderen Seite des Hügels lagern, mit den Seitenwagen wieder oben“ – die Wagenburg schließt sich mit der Stirn auf dem Kamm bei der zweiten Kuppe, ihr Körper geht den südöstlichen Hang hinab.",
     "Velké vojsko táhne: dvě stě napřed s koněberci, za nimi 250 v honcích, 500 v posilcích, tisíc a za jeho stracenci dvě kolony pěších, celkem 16 šiků se 40 děly. Proti nim táhnou Švýcaři ve třech šicích, před nimi jejich jízda: korouhev předvoje se 400 koňmi a daleko v poli vedle ní praporec sv. Adriána se 200.":
       "Ein großes Heer marschiert: zweihundert vorweg mit den Streifreitern, hinter ihnen 250 in der Vorhut, 500 als Verstärkung, tausend und hinter dessen Flankenabteilungen zwei Kolonnen Fußvolk, insgesamt 16 Formationen mit 40 Geschützen. Gegen sie ziehen die Schweizer in drei Formationen, vor ihnen ihre Reiterei: die Fahne der Vorhut mit 400 Pferden und weit draußen im Feld neben ihr das Fähnlein des hl. Adrian mit 200.",
-    "Koněberci Švýcary našli. Dvě stě – samí jízdní střelci – se rozjedou proti oběma švýcarským houfům, honci se stahují do chumlu, posilci jedou za nimi.":
-      "Die Streifreiter haben die Schweizer gefunden. Die Zweihundert – lauter berittene Schützen – schwärmen gegen beide Schweizer Haufen aus, die Vorhut zieht sich zu einem Pulk zusammen, die Verstärkung reitet hinter ihr her.",
+    "Koněberci Švýcary našli. Dvě stě – samí jízdní střelci – se rozjedou proti oběma švýcarským houfům, honci se stahují do chumlu, posilci jdou krokem za nimi.":
+      "Die Streifreiter haben die Schweizer gefunden. Die Zweihundert – lauter berittene Schützen – schwärmen gegen beide Schweizer Haufen aus, die Vorhut zieht sich zu einem Pulk zusammen, die Verstärkung folgt ihr im Schritt.",
     "Tisíc a pěší se rozvinou: stracence tisíce z sebe udělají dva šiky střelců před křídly, valný hauf jde do linie mezi ně, pěší po obou stranách a děla do mezer mezi šiky.":
       "Die Tausend und das Fußvolk entfalten sich: die Flankenabteilungen der Tausend bilden zwei Formationen von Schützen vor den Flügeln, der Haupthaufen rückt zwischen sie in die Linie, das Fußvolk auf beiden Seiten und die Geschütze in die Lücken zwischen den Formationen.",
     "Koněberci před nimi uhýbají do stran a z kuší jim dotírají do boků: každý sám přicválá na 25–35 m, zpomalí do kroku a vystřelí, odcválá do bezpečí, v kroku natáhne kuši a jede znovu.":
@@ -252,22 +252,28 @@ export default {
       "Die äußersten Streifreiter haben die Reiterei umritten und schießen auch auf das Fußvolk.",
     "Pod střelbou se pěší Švýcaři zastaví a „zavrú … v své šiky“.":
       "Unter Beschuss bleiben die Schweizer Fußsoldaten stehen und schließen „ihre Fußvolk-Reihen“.",
-    "Koněberci se na jízdu rozjeli – a jakmile to Švýcaři vidí, korouhev předvoje hned vyrazí cvalem na honce a ti jí vyrazí naproti. Praporec sv. Adriána vyráží s ní – kousek rovně a hned těsným obloukem do týla honců.":
-      "Die Streifreiter sind auf die Reiter losgeritten – und sobald die Schweizer das sehen, stürmt die Fahne der Vorhut sofort im Galopp auf unsere Vorhut los, und diese galoppiert ihr entgegen. Das Fähnlein des hl. Adrian bricht mit ihr auf – ein kurzes Stück geradeaus und sofort in engem Bogen in den Rücken der Vorhut.",
+    "Koněberci se na jízdu rozjeli – a jakmile to Švýcaři vidí, korouhev předvoje i praporec sv. Adriána hned vyrazí cvalem a vzdalují se od svých pěších: korouhev jede na honce, praporec daleko v poli kolem nich k jejich týlu.":
+      "Die Streifreiter sind auf die Reiter losgeritten – und sobald die Schweizer das sehen, brechen die Fahne der Vorhut und das Fähnlein des hl. Adrian sofort im Galopp auf und entfernen sich von ihrem Fußvolk: die Fahne reitet auf unsere Vorhut los, das Fähnlein weit draußen im Feld um sie herum in ihren Rücken.",
+    "Honci jdou v chumlu krokem korouhvi naproti, a když je blízko, vyrazí na ni cvalem.":
+      "Die Vorhut zieht im Pulk im Schritt der Fahne entgegen und greift sie im Galopp an, sobald sie nahe ist.",
     "Srážka: první řady spolu bojují ve dvojicích a hloučcích – točí se, uhýbají, přešlapují, ale drží místo. Další řady je objíždějí zleva i zprava a vpadají do boje na kraji: linie střetu se roztahuje do šířky, obě strany se snaží obklíčit protivníka.":
       "Der Zusammenstoß: die vorderen Reihen kämpfen paarweise und in kleinen Gruppen – sie drehen sich, weichen aus, treten auf der Stelle, halten aber ihren Platz. Die folgenden Reihen umreiten sie links und rechts und greifen an den Rändern in den Kampf ein: die Kampflinie zieht sich in die Breite, beide Seiten versuchen, den Gegner zu umfassen.",
-    "Praporec se na oblouku natočil k posilcům bokem – posilci na něj hned vyrazí cvalem.":
-      "Im Bogen hat das Fähnlein der Verstärkung die Flanke zugekehrt – sie greift es sofort im Galopp an.",
+    "Posilci jdou za honci krokem. Praporec se na oblouku natočil k nim bokem – hned na něj vyrazí cvalem, ve cvalu se jim řady rozvolní.":
+      "Die Verstärkung folgt der Vorhut im Schritt. Im Bogen hat ihr das Fähnlein die Flanke zugekehrt – sie greift es sofort im Galopp an, im Galopp lockern sich ihre Reihen.",
     "Praporec sv. Adriána vjíždí honcům do týla.":
       "Das Fähnlein des hl. Adrian reitet der Vorhut in den Rücken.",
-    "Posilci mu cvalem udeří do boku: „A vy třete jedno vždy před se na jízdné, když jste již nad nimi silní.“":
-      "Die Verstärkung fällt ihm im Galopp in die Flanke: „Greift stets zuerst die Reiter an, wenn Ihr stärker seid.“",
-    "Praporec napadený z boku se hned rozpadne, po něm i korouhev předvoje: „Uzříte, že je od pěších odtržete a bohdá ztepete i polámete.“ Jednotliví jízdní prchají všemi směry.":
-      "In der Flanke getroffen, zerfällt das Fähnlein sofort, nach ihm auch die Fahne der Vorhut: „Ihr werdet sehen, dass Ihr sie vom Fußvolk trennt und, so Gott will, sie schlagt und brecht.“ Einzelne Reiter fliehen in alle Richtungen.",
+    "Posilci mu cvalem udeří do boku: „A vy třete jedno vždy před se na jízdné, když jste již nad nimi silní.“ Při nárazu se jim šik rozpadne: první řady se s praporcem srazí a bojují, zadní je objíždějí a každý si jde pro svého Švýcara.":
+      "Die Verstärkung fällt ihm im Galopp in die Flanke: „Greift stets zuerst die Reiter an, wenn Ihr stärker seid.“ Beim Aufprall löst sich ihre Formation auf: die vorderen Reihen prallen auf das Fähnlein und kämpfen, die hinteren reiten um sie herum, und jeder sucht sich seinen Schweizer.",
+    "Praporec napadený z boku se brzy rozpadne. Posilci objíždějí za honci a obkličují korouhev předvoje.":
+      "In der Flanke getroffen, zerfällt das Fähnlein bald. Die Verstärkung reitet hinter der Vorhut herum und umfasst die Fahne der Vorhut.",
+    "Rozpadne se i korouhev předvoje: „Uzříte, že je od pěších odtržete a bohdá ztepete i polámete.“ Jednotliví jízdní prchají všemi směry.":
+      "Auch die Fahne der Vorhut zerfällt: „Ihr werdet sehen, dass Ihr sie vom Fußvolk trennt und, so Gott will, sie schlagt und brecht.“ Einzelne Reiter fliehen in alle Richtungen.",
+    "Posilci se sbírají: každý se vrací na své místo v šiku tam, kde udeřili.":
+      "Die Verstärkung sammelt sich: jeder reitet zurück an seinen Platz in der Formation, dort, wo sie angegriffen hat.",
     "Honci a koněberci je honí, aby se znovu nesešli, pak zůstanou daleko stranou. Pěší Švýcaři stojí, „takéť žádného neztepú“.":
       "Die Vorhut und die Streifreiter jagen ihnen nach, damit sie sich nicht wieder sammeln, und bleiben dann weit abseits. Das Schweizer Fußvolk steht, „sie werden niemanden besiegen“.",
-    "Posilci se zase sešikují, jak byli, a krokem táhnou naproti švýcarským pěším.":
-      "Die Verstärkung ordnet sich wieder in ihre Formation wie zuvor und zieht im Schritt dem Schweizer Fußvolk entgegen.",
+    "Všichni jsou na místě, řady se dorazí a posilci, zase v šiku jako na začátku, krokem táhnou naproti švýcarským pěším.":
+      "Alle sind an ihrem Platz, die Reihen schließen auf, und die Verstärkung zieht, wieder in ihrer Formation wie am Anfang, im Schritt dem Schweizer Fußvolk entgegen.",
     "Posilci se zastaví naproti švýcarským pěším – mimo dosah jejich pík a kuší, mezi drahami děl a za nimi, aby jim nepřekáželi.":
       "Die Verstärkung hält dem Schweizer Fußvolk gegenüber – außer Reichweite seiner Spieße und Armbrüste, zwischen den Wegen der Geschütze und hinter ihnen, um ihnen nicht im Weg zu sein.",
     "Střelci se „před se tiskli“ šikmo do stran – „a pěší tak budú odkryti“.":

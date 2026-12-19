@@ -239,8 +239,8 @@ export default {
       "“… come la prima volta, solo sull'altro versante, con i carri laterali nuovamente in cima” – la fortezza di carri si chiude con la fronte sulla cresta presso la seconda gobba, il suo corpo scende lungo il pendio sud-orientale.",
     "Velké vojsko táhne: dvě stě napřed s koněberci, za nimi 250 v honcích, 500 v posilcích, tisíc a za jeho stracenci dvě kolony pěších, celkem 16 šiků se 40 děly. Proti nim táhnou Švýcaři ve třech šicích, před nimi jejich jízda: korouhev předvoje se 400 koňmi a daleko v poli vedle ní praporec sv. Adriána se 200.":
       "Un grande esercito in marcia: duecento in testa con gli esploratori, dietro di loro 250 nell’avanguardia, 500 come rinforzi, mille e, dietro le sue squadre laterali, due colonne di fanteria, in tutto 16 schiere con 40 cannoni. Contro di loro marciano gli Svizzeri in tre schiere, davanti a loro la loro cavalleria: lo stendardo dell’avanguardia con 400 cavalli e, lontano nel campo accanto a esso, il pennone di Sant’Adriano con 200.",
-    "Koněberci Švýcary našli. Dvě stě – samí jízdní střelci – se rozjedou proti oběma švýcarským houfům, honci se stahují do chumlu, posilci jedou za nimi.":
-      "Gli esploratori hanno trovato gli Svizzeri. I duecento – tutti tiratori a cavallo – si lanciano contro entrambi i corpi svizzeri, l’avanguardia si raccoglie in un gruppo compatto, i rinforzi la seguono.",
+    "Koněberci Švýcary našli. Dvě stě – samí jízdní střelci – se rozjedou proti oběma švýcarským houfům, honci se stahují do chumlu, posilci jdou krokem za nimi.":
+      "Gli esploratori hanno trovato gli Svizzeri. I duecento – tutti tiratori a cavallo – si lanciano contro entrambi i corpi svizzeri, l’avanguardia si raccoglie in un gruppo compatto, i rinforzi la seguono al passo.",
     "Tisíc a pěší se rozvinou: stracence tisíce z sebe udělají dva šiky střelců před křídly, valný hauf jde do linie mezi ně, pěší po obou stranách a děla do mezer mezi šiky.":
       "Il mille e la fanteria si dispiegano: le squadre laterali del mille formano due schiere di tiratori davanti alle ali, il corpo principale si dispone in linea tra di esse, la fanteria su entrambi i lati e i cannoni negli intervalli tra le schiere.",
     "Koněberci před nimi uhýbají do stran a z kuší jim dotírají do boků: každý sám přicválá na 25–35 m, zpomalí do kroku a vystřelí, odcválá do bezpečí, v kroku natáhne kuši a jede znovu.":
@@ -251,22 +251,28 @@ export default {
       "Gli esploratori più esterni hanno aggirato la cavalleria e tirano anche sulla fanteria.",
     "Pod střelbou se pěší Švýcaři zastaví a „zavrú … v své šiky“.":
       "Sotto il tiro gli Svizzeri a piedi si fermano e “formano le loro file di fanteria”.",
-    "Koněberci se na jízdu rozjeli – a jakmile to Švýcaři vidí, korouhev předvoje hned vyrazí cvalem na honce a ti jí vyrazí naproti. Praporec sv. Adriána vyráží s ní – kousek rovně a hned těsným obloukem do týla honců.":
-      "Gli esploratori si sono lanciati contro i cavalieri – e appena gli Svizzeri lo vedono, lo stendardo dell’avanguardia carica subito al galoppo la nostra avanguardia, che gli si lancia incontro. Il pennone di Sant’Adriano parte con esso – un breve tratto dritto e subito con una stretta curva alle spalle dell’avanguardia.",
+    "Koněberci se na jízdu rozjeli – a jakmile to Švýcaři vidí, korouhev předvoje i praporec sv. Adriána hned vyrazí cvalem a vzdalují se od svých pěších: korouhev jede na honce, praporec daleko v poli kolem nich k jejich týlu.":
+      "Gli esploratori si sono lanciati contro i cavalieri – e appena gli Svizzeri lo vedono, lo stendardo dell’avanguardia e il pennone di Sant’Adriano partono subito al galoppo e si allontanano dalla loro fanteria: lo stendardo carica la nostra avanguardia, il pennone, lontano nel campo, le gira intorno verso le sue spalle.",
+    "Honci jdou v chumlu krokem korouhvi naproti, a když je blízko, vyrazí na ni cvalem.":
+      "L’avanguardia avanza nel suo gruppo al passo incontro allo stendardo e, quando è vicino, lo carica al galoppo.",
     "Srážka: první řady spolu bojují ve dvojicích a hloučcích – točí se, uhýbají, přešlapují, ale drží místo. Další řady je objíždějí zleva i zprava a vpadají do boje na kraji: linie střetu se roztahuje do šířky, obě strany se snaží obklíčit protivníka.":
       "Lo scontro: le prime file combattono tra loro a coppie e in piccoli gruppi – girano, schivano, si spostano, ma tengono la posizione. Le file successive le aggirano a sinistra e a destra e si gettano nella mischia ai margini: la linea dello scontro si allarga, entrambe le parti cercano di accerchiare l’avversario.",
-    "Praporec se na oblouku natočil k posilcům bokem – posilci na něj hned vyrazí cvalem.":
-      "Nella curva il pennone ha offerto il fianco ai rinforzi – che lo caricano subito al galoppo.",
+    "Posilci jdou za honci krokem. Praporec se na oblouku natočil k nim bokem – hned na něj vyrazí cvalem, ve cvalu se jim řady rozvolní.":
+      "I rinforzi seguono l’avanguardia al passo. Nella curva il pennone ha offerto loro il fianco – lo caricano subito al galoppo, e al galoppo le loro file si allargano.",
     "Praporec sv. Adriána vjíždí honcům do týla.":
       "Il pennone di Sant’Adriano piomba alle spalle dell’avanguardia.",
-    "Posilci mu cvalem udeří do boku: „A vy třete jedno vždy před se na jízdné, když jste již nad nimi silní.“":
-      "I rinforzi lo colpiscono al galoppo sul fianco: “Attaccate sempre prima i cavalieri, se siete più forti.”",
-    "Praporec napadený z boku se hned rozpadne, po něm i korouhev předvoje: „Uzříte, že je od pěších odtržete a bohdá ztepete i polámete.“ Jednotliví jízdní prchají všemi směry.":
-      "Colpito sul fianco, il pennone si sfalda subito, e dopo di esso anche lo stendardo dell’avanguardia: “Vedrete, li separerete dalla fanteria, e Dio conceda, li abbatterete.” I cavalieri fuggono uno per uno in tutte le direzioni.",
+    "Posilci mu cvalem udeří do boku: „A vy třete jedno vždy před se na jízdné, když jste již nad nimi silní.“ Při nárazu se jim šik rozpadne: první řady se s praporcem srazí a bojují, zadní je objíždějí a každý si jde pro svého Švýcara.":
+      "I rinforzi lo colpiscono al galoppo sul fianco: “Attaccate sempre prima i cavalieri, se siete più forti.” All’urto la loro schiera si scompone: le prime file si scontrano con il pennone e combattono, quelle dietro le aggirano e ognuno cerca il suo Svizzero.",
+    "Praporec napadený z boku se brzy rozpadne. Posilci objíždějí za honci a obkličují korouhev předvoje.":
+      "Colpito sul fianco, il pennone presto si sfalda. I rinforzi aggirano l’avanguardia alle spalle e stringono lo stendardo dell’avanguardia.",
+    "Rozpadne se i korouhev předvoje: „Uzříte, že je od pěších odtržete a bohdá ztepete i polámete.“ Jednotliví jízdní prchají všemi směry.":
+      "Si sfalda anche lo stendardo dell’avanguardia: “Vedrete, li separerete dalla fanteria, e Dio conceda, li abbatterete.” I cavalieri fuggono uno per uno in tutte le direzioni.",
+    "Posilci se sbírají: každý se vrací na své místo v šiku tam, kde udeřili.":
+      "I rinforzi si radunano: ognuno torna al suo posto nella schiera, là dove hanno colpito.",
     "Honci a koněberci je honí, aby se znovu nesešli, pak zůstanou daleko stranou. Pěší Švýcaři stojí, „takéť žádného neztepú“.":
       "L’avanguardia e gli esploratori li inseguono perché non si riuniscano, poi restano lontano ai lati. Gli Svizzeri a piedi restano fermi, “non faranno male a nessuno”.",
-    "Posilci se zase sešikují, jak byli, a krokem táhnou naproti švýcarským pěším.":
-      "I rinforzi si riordinano nella loro schiera come prima e avanzano al passo verso la fanteria svizzera.",
+    "Všichni jsou na místě, řady se dorazí a posilci, zase v šiku jako na začátku, krokem táhnou naproti švýcarským pěším.":
+      "Tutti sono al loro posto, le file si serrano e i rinforzi, di nuovo nella loro schiera come all’inizio, avanzano al passo verso la fanteria svizzera.",
     "Posilci se zastaví naproti švýcarským pěším – mimo dosah jejich pík a kuší, mezi drahami děl a za nimi, aby jim nepřekáželi.":
       "I rinforzi si fermano di fronte alla fanteria svizzera – fuori dalla portata delle sue picche e balestre, tra i percorsi dei cannoni e dietro di essi, per non intralciarli.",
     "Střelci se „před se tiskli“ šikmo do stran – „a pěší tak budú odkryti“.":

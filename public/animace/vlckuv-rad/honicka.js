@@ -14,7 +14,7 @@ const MAX_CEKA = 20;                    // vzorků mezi dvěma klíčovými sní
 const ZRYCHLENI = 3;                    // m/s² – kůň se rozjede / zastaví (výchozí)
 const OTACENI = 2.5;                    // rad/s – nejvýš tak rychle se jezdec otočí
 const POMALU = 0.7;                     // m/s – pomaleji jede-li, hledí kam chce (hCil), ne po směru pohybu
-const ITERACI = 12;                     // odstrčení: nejvýš tolik průchodů za krok (v hustém boji zblízka je jich třeba víc)
+const ITERACI = 20;                     // odstrčení: nejvýš tolik průchodů za krok (v hustém boji zblízka je jich třeba víc – i s posilci)
 const BUNKA = 4.5;                      // m – mřížka sousedů (≥ největší součet dvou poloměrů s rezervou: stačí 3 × 3 buňky)
 const SX0 = -3000, SZ0 = -3000, NX = Math.ceil(7000 / BUNKA), NZ = Math.ceil(6000 / BUNKA);   // kam mřížka sahá (dál = okraj)
 
@@ -84,7 +84,8 @@ export class Stopa {
 }
 
 // simulace: agent = { x, z, h, t0 (od kdy jede sám), mrtvy (od té chvíle se nepočítá), kin (polohu mu nastavuje volající), cv: [vx, vz] (cílová rychlost),
-// hCil (kam hledí, když stojí nebo jede pomaleji než pomalu – výchozí POMALU), zrych (m/s²) }; krok(t, prekazky, obdelniky) – překážky jsou kotouče { x, z, r }
+// hCil (kam hledí, když stojí nebo jede pomaleji než pomalu – výchozí POMALU), zrych (m/s²), bezObd (obdélníky ho nevytlačují),
+// hmota (výchozí 1 – při odstrčení se těžší pohne méně) }; krok(t, prekazky, obdelniky) – překážky jsou kotouče { x, z, r }
 // (pohyblivá může nést i px, pz – kde byla před krokem, ať se s ní nikdo nemine skrz),
 // obdélníky { x0, x1, z0, z1 } (x0 > x1 jako jinde v tazeni.js) a kolem nich drží odstup R_JEZDCE. Stojící jezdec
 // spí (nepočítá se), dokud nechce jet nebo do něj něco nevjede.
@@ -114,10 +115,11 @@ export class Simulace {
     // mřížky seznam přes M (hlava) a dalsi; mimo mřížku je M[…] undefined
     const na = akt.length, n = na + prekazky.length, M = (this.M ??= new Int32Array(NX * NZ).fill(-1));
     const X = new Float64Array(n), Z = new Float64Array(n), R = new Float64Array(n), S = new Uint8Array(n), dalsi = new Int32Array(n), bunky = new Int32Array(n);
+    const H = new Float64Array(n);                           // hmota – kdo je těžší, odstrčí lehčího víc
     const PX = new Float64Array(n), PZ = new Float64Array(n);   // poloha před krokem (kdo se za krok minul, nesmí skrz)
     for (let i = 0; i < n; i++) {
       const o = i < na ? akt[i] : prekazky[i - na];
-      X[i] = o.x; Z[i] = o.z; R[i] = o.r; S[i] = i < na && o.dyn ? (o.spi ? 1 : 2) : 0;
+      X[i] = o.x; Z[i] = o.z; R[i] = o.r; S[i] = i < na && o.dyn ? (o.spi ? 1 : 2) : 0; H[i] = (i < na && o.hmota) || 1;
       PX[i] = i < na ? o.px : o.px ?? o.x; PZ[i] = i < na ? o.pz : o.pz ?? o.z;   // překážka může nést, kde byla před krokem
       const c = bunkaX(o.x) * NZ + bunkaZ(o.z); bunky[i] = c; dalsi[i] = M[c]; M[c] = i;
     }
@@ -134,7 +136,7 @@ export class Simulace {
     }
     // kdo je blízko obdélníku (jen ty se s ním pak porovnávají)
     const uObd = new Uint8Array(na);
-    if (obdelniky.length) for (let i = 0; i < na; i++) if (S[i] === 2) uObd[i] = obdelniky.some((q) => X[i] < q.x0 + R[i] + 6 && X[i] > q.x1 - R[i] - 6 && Z[i] > q.z0 - R[i] - 6 && Z[i] < q.z1 + R[i] + 6) ? 1 : 0;
+    if (obdelniky.length) for (let i = 0; i < na; i++) if (S[i] === 2 && !akt[i].bezObd) uObd[i] = obdelniky.some((q) => X[i] < q.x0 + R[i] + 6 && X[i] > q.x1 - R[i] - 6 && Z[i] > q.z0 - R[i] - 6 && Z[i] < q.z1 + R[i] + 6) ? 1 : 0;
     // dvojici bdělých řeší ten z nich, kdo je dřív (za průchod jednou)
     for (let it = 0, posun = true; it < ITERACI && posun; it++) {
       posun = false;
@@ -151,7 +153,7 @@ export class Simulace {
             const qx = PX[a] - PX[e], qz = PZ[a] - PZ[e], q = Math.sqrt(qx * qx + qz * qz);
             if (q > 1e-9 && dx * qx + dz * qz < 0) { nx = qx / q; nz = qz / q; d = dx * nx + dz * nz; }
             const pr = rr - d + 0.005;                       // o kousek dál, ať se to usadí
-            if (S[e]) { S[e] = 2; X[a] += (nx * pr) / 2; Z[a] += (nz * pr) / 2; X[e] -= (nx * pr) / 2; Z[e] -= (nz * pr) / 2; }
+            if (S[e]) { S[e] = 2; const w = H[e] / (H[a] + H[e]); X[a] += nx * pr * w; Z[a] += nz * pr * w; X[e] -= nx * pr * (1 - w); Z[e] -= nz * pr * (1 - w); }
             else { X[a] += nx * pr; Z[a] += nz * pr; }
             if (pr > 0.05) posun = true;                      // drobné zbytky (kotouč má rezervu) další průchod nepotřebují
           }
