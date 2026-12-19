@@ -118,6 +118,8 @@ export default {
     "Přetočit zpět {0}× (1×, 4×, 16×, 64×)": "Rewind {0}× (1×, 4×, 16×, 64×)",
     "Přehrát": "Play",
     "Pozastavit": "Pause",
+    "Vypnout zvuk": "Mute",
+    "Zapnout zvuk": "Unmute",
     "Rychlost přehrávání (1×, 4×, 16×, 64×)": "Playback speed (1×, 4×, 16×, 64×)",
     "Rychlost přehrávání {0}× (1×, 4×, 16×, 64×)": "Playback speed {0}× (1×, 4×, 16×, 64×)",
     "Vývojový režim: ✓ schválené (vidí je návštěvníci), ✎ rozpracované (jen ty). Vypnout: ?vse=0":

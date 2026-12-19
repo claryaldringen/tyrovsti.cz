@@ -129,6 +129,7 @@
       <button id="k_zpet" title="Přetočit zpět (1×, 4×, 16×, 64×)" aria-label="Přetočit zpět (1×, 4×, 16×, 64×)" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M15 3.5v9L8.5 8zM8 3.5v9L1.5 8z"/></svg><span class="nasobek">1×</span></button>
       <button id="k_prehrat" title="Pozastavit" aria-label="Pozastavit"></button>
       <button id="k_rychlost" title="Rychlost přehrávání (1×, 4×, 16×, 64×)" aria-pressed="true" class="aktivni"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 3.5v9L7.5 8zM8 3.5v9L14.5 8z"/></svg><span class="nasobek">1×</span></button>
+      <button id="k_zvuk" title="Vypnout zvuk" aria-label="Vypnout zvuk"></button>
     </span>
   </div>
   <p id="vyvoj" hidden></p>
@@ -147,13 +148,14 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { Krajina, PROSTREDI_0AD as P0, vyska, ZVLNENI } from "./krajina.js?v=4";
 import { Dav, MODELY } from "../vlckuv-heerzug/dav.js?v=6";
 import { VYCHOZI, PRED_SPICI, sikPro, postavVojsko, popiskySiku, obarviKorouhve, Pochod, NEPREBARVOVAT, RYCHLOST } from "./rad.js?v=26";
-import { situacePro, titulekSceny } from "./situace.js?v=89";
+import { situacePro, titulekSceny } from "./situace.js?v=90";
 import { VYCHOZI_JAZYK, JAZYKY, jazykZ, preklad, textySceny } from "./texty.js?v=5";
 import { SCENY as SCENY_ADRES, adresaSceny, scenaAdresy, scenaZAdresy } from "./adresy.js?v=2";
 import { Kour } from "./kour.js?v=2";
 import { Korouhve } from "./korouhve.js?v=5";
 import { ustiKusu, sipkaKusu } from "./usti.js?v=2";
 import { Sipky } from "./sipky.js?v=4";
+import { Zvuky } from "./zvuky.js?v=1";
 
 const KROK_KONE = 1.09;          // m za cyklus chůze koně (jako /heerzug)
 const CYKLUS_KONE = 40 / 24;
@@ -335,9 +337,21 @@ const kour = new Kour(scene);                        // dým výstřelů pěší
 const prach = new Kour(scene, 2000, [0.56, 0.48, 0.38]);   // prach dopadů koulí (Položení u vrchu)
 const korouhve = new Korouhve(scene, renderer);      // korouhve 3 × 3 m se znaky
 const sipky = new Sipky(scene, vyska);               // šipky z kuší jízdních střelců
+// Martin 2026-12-19: zvuky střelby (zvuky.js) – ruční zbraně vyšší štěknutí, houfnice hlubší, cvaknutí kuší; podle
+// vzdálenosti a směru od kamery. AudioContext až po prvním gestu (klik, klávesa kdekoli), jinak ho prohlížeč nepustí.
+// Při natáčení videa bez zvuku.
+const zvuky = VIDEO ? null : new Zvuky({ kamera: camera, uloziste: (() => { try { return localStorage; } catch { return null; } })() });
+if (zvuky) {
+  const GESTA = ["pointerdown", "keydown", "click", "touchend"];
+  const odemkni = () => {
+    zvuky.odemkni();
+    if (zvuky.bezi || !zvuky.zapnuto) for (const g of GESTA) removeEventListener(g, odemkni, true);
+  };
+  for (const g of GESTA) addEventListener(g, odemkni, true);
+}
 if (MOBIL) { dav.lodNasobek = 0.6; dav.stiny = false; }
 let jezdci = null, sik = null, stavba = null, pochod = null;
-window.LADENI = { camera, controls, renderer, dav, get sipky() { return sipky; }, get sik() { return sik; }, get stavba() { return stavba; }, get pochod() { return pochod; } };
+window.LADENI = { camera, controls, renderer, dav, zvuky, get sipky() { return sipky; }, get sik() { return sik; }, get stavba() { return stavba; }, get pochod() { return pochod; } };
 
 const nacitani = document.getElementById("nacitani");
 const postup = (text, podil) => {
@@ -586,6 +600,7 @@ async function zvolSik(pocet) {
     kour.vycisti();
     prach.vycisti();
     vycistiSipky();
+    zvuky?.vycisti();                                // skok v čase: nic dávkově, co zní, ztichne
     if (sik.pohyb) pochod = sik.pohyb(stavba);     // vlastní pohyb situace (pochod.vlastni = true)
     else {
       pochod = new Pochod(stavba, RYCHLOST);
@@ -718,6 +733,20 @@ elKRychlost.addEventListener("click", () => prepniSmer(false));
 elPrehrat.addEventListener("click", prepniPauzu);
 elZpet.addEventListener("click", () => prepniSmer(true));
 ukazPrehravani();
+// zvuk střelby zapnout / vypnout (volba se pamatuje v prohlížeči)
+const elZvuk = document.getElementById("k_zvuk");
+const REPRO = '<path d="M1.5 5.5h3L8.5 2v12l-4-3.5h-3z"/>';
+const IKONA_ZVUK = `<svg viewBox="0 0 16 16" aria-hidden="true">${REPRO}<path d="M10.5 5.5a3.5 3.5 0 0 1 0 5M12.5 3.5a6.3 6.3 0 0 1 0 9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>`;
+const IKONA_TICHO = `<svg viewBox="0 0 16 16" aria-hidden="true">${REPRO}<path d="M10.5 5.5l4 5m0-5l-4 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>`;
+function ukazZvuk() {
+  if (!zvuky?.podporovano) { elZvuk.hidden = true; return; }
+  const akce = zvuky.zapnuto ? tr("Vypnout zvuk") : tr("Zapnout zvuk");
+  elZvuk.innerHTML = zvuky.zapnuto ? IKONA_ZVUK : IKONA_TICHO;
+  elZvuk.title = akce;
+  elZvuk.setAttribute("aria-label", akce);
+}
+elZvuk.addEventListener("click", () => { zvuky?.nastav(!zvuky.zapnuto); ukazZvuk(); });
+ukazZvuk();
 document.getElementById("b_sbalit").addEventListener("click", (e) => {
   const p = document.getElementById("panel");
   const sbaleny = p.classList.toggle("sbaleny");
@@ -741,12 +770,13 @@ function vystrelyDoEfektu(t) {                       // výstřely z posledního
     if (k.dopad) { prach.dopad(k.bod, t0); continue; }   // koule dopadla do země: obláček prachu
     if (k.bod) {                                     // výstřel z místa (střílny vozů, houfnice): obláček, u houfnice větší
       kour.vystrel(k.bod, k.smer, t0, k.zdroj === "houfnice" ? 3 : 1);
+      zvuky?.vystrel(k.zdroj, k.bod, t0);            // ručnice, hákovnice, houfnice
       continue;
     }
     const q = sipkaKusu(k);                          // jezdec s kuší: šipka
-    if (q) { sipky.vystrel(q, k.prot, k.dolet); sipkyZaznam.push({ t0, q, prot: k.prot, dolet: k.dolet }); continue; }
+    if (q) { sipky.vystrel(q, k.prot, k.dolet); sipkyZaznam.push({ t0, q, prot: k.prot, dolet: k.dolet }); zvuky?.vystrel("kuše", q, t0); continue; }
     const p = ustiKusu(k, dav.typy.get(k.typ)?.krok);
-    if (p) kour.vystrel(p, k.prot, t0);
+    if (p) { kour.vystrel(p, k.prot, t0); zvuky?.vystrel("ručnice", p, t0); }   // pěší s píšťalou (ručnicí)
   }
 }
 // o dtr (s, < 0) zpátky: scéna do nového času, ujetá dráha kusů ubývá (nohy a kola pozpátku), výstřely se zahodí
@@ -802,6 +832,7 @@ function snimek() {
       if (zpet) {
         dtr = -Math.min(dtr, casSceny());
         if (dtr < 0) zpatky(dtr);
+        zvuky?.ticho();                              // přetáčení: ticho
         if (casSceny() <= 1e-9) { zpet = false; rychlost = 1; pauza = true; ukazPrehravani(); }   // na začátku scény se zastaví
       } else {
         // Martin 2026-12-16: jakmile začne nepřítel vyjíždět zpoza okraje terénu (pochod.tZpomalit, čas scénáře),
@@ -814,8 +845,10 @@ function snimek() {
         }
         const t0 = pochod.t;
         pochod.update(dtr);
-        if (pochod.t < t0) { kour.vycisti(); prach.vycisti(); vycistiSipky(); }   // scéna začala znovu (smyčka)
+        const smycka = pochod.t < t0;
+        if (smycka) { kour.vycisti(); prach.vycisti(); vycistiSipky(); zvuky?.vycisti(true); }   // scéna začala znovu (smyčka)
         vystrelyDoEfektu(pochod.t ?? 0);
+        zvuky?.krok(smycka ? 0 : t0, pochod.t, dt, rychlost);   // zvuky výstřelů, které k divákovi dorazí v tomto úseku
         sipky.update(dtr);
         if (sipkyZaznam.length && sipkyZaznam[0].t0 < pochod.t - SIPKY_PAMET) sipkyZaznam = sipkyZaznam.filter((e) => e.t0 >= pochod.t - SIPKY_PAMET);
       }

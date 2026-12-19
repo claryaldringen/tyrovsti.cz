@@ -122,6 +122,8 @@ export default {
     "Přetočit zpět {0}× (1×, 4×, 16×, 64×)": "Riavvolgi {0}× (1×, 4×, 16×, 64×)",
     "Přehrát": "Riproduci",
     "Pozastavit": "Pausa",
+    "Vypnout zvuk": "Disattiva l’audio",
+    "Zapnout zvuk": "Attiva l’audio",
     "Rychlost přehrávání (1×, 4×, 16×, 64×)": "Velocità di riproduzione (1×, 4×, 16×, 64×)",
     "Rychlost přehrávání {0}× (1×, 4×, 16×, 64×)": "Velocità di riproduzione {0}× (1×, 4×, 16×, 64×)",
     "Vývojový režim: ✓ schválené (vidí je návštěvníci), ✎ rozpracované (jen ty). Vypnout: ?vse=0":
