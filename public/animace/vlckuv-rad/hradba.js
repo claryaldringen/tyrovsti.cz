@@ -1725,7 +1725,8 @@ export function postavHradbu({ rozvrh, sablonyVozu, jezdci }, seed = 1490, G = G
       // dva střelci na voze krajní řady (Martin 2026-12-14; Vlček: „na každém krajním voze ať jsú dvě hákovnice“) –
       // napřed střelci s ručnicí z hloučku, chybí-li, vezme ručnici jiný; na voze nejvýš velikost 1 (stříška nad stěnou)
       if (rada.druh === "delovy") {
-        const strelci = lidi.filter((k) => USTI[k.typ]).slice(0, 2);
+        // strelec_B má kuši (USTI ho vede kvůli pěším mezi jízdou) – na vůz jen střelci s píšťalou (Martin 2026-12-19)
+        const strelci = lidi.filter((k) => USTI[k.typ] && k.typ !== "pechota_strelec_B").slice(0, 2);
         for (const k of lidi) { if (strelci.length >= 2) break; if (!strelci.includes(k)) { k.typ = RUCNICE[Math.floor(r2() * RUCNICE.length)]; k.barvy = null; strelci.push(k); } }
         strelci.forEach((k, slot) => { k.naVuz = slot; k.s = Math.min(k.s, 1); });
       }
