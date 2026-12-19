@@ -172,6 +172,8 @@ export default {
     "<b>hauf jízdy</b> {0}": "<b>cavalry troop</b> {0}",
     "<b>pěší</b> vlevo": "<b>infantry</b> left",
     "<b>pěší</b> vpravo": "<b>infantry</b> right",
+    "<b>pěší</b> u posilců": "<b>infantry</b> with the reinforcements",
+    "<b>pěší</b> u valného haufu": "<b>infantry</b> with the main troop",
     "<b>pěší</b> uprostřed": "<b>infantry</b> in the middle",
     "<b>hauf</b> {0}": "<b>troop</b> {0}",
     "<b>střelci</b> na koních": "<b>shooters</b> on horseback",
@@ -233,10 +235,10 @@ export default {
       "“If they are more numerous, and want to go around you, you can march with your army around the hill” – our army marches along the terrace below the south-eastern side of the ridge to the second hump.",
     "„… a též se opet položiti jako prvé okolo vrchu a krajné vozy na vrch“ – hradba se zavírá s čelem na hřebeni u druhého vršku, tělo jde dolů po jihovýchodní stráni.":
       "“… same as the first, just on the other side, with the side wagons on the top again” – the wagon fort closes with its front on the crest by the second hump, its body runs down the south-eastern slope.",
-    "Velké vojsko táhne: dvě stě napřed s koněberci, za nimi 250 v honcích, 500 v posilcích, tisíc a za jeho stracenci dvě kolony pěších, celkem 16 šiků se 40 děly. Proti nim táhnou Švýcaři ve třech šicích, před nimi jejich jízda: korouhev předvoje se 400 koňmi a daleko v poli vedle ní praporec sv. Adriána se 200.":
-      "A large army on the march: 200 in front with outriders, behind them 250 in the vanguard, 500 as reinforcements, a thousand and behind its side squads two columns of infantry, 16 ranks with 40 cannons in all. The Swiss march against them in three ranks, their riders in front: the vanguard banner with 400 horses and, far out in the field beside it, the pennon of St Adrian with 200.",
-    "Koněberci Švýcary našli. Dvě stě – samí jízdní střelci – se rozjedou proti oběma švýcarským houfům, honci se stahují do chumlu, posilci jdou krokem za nimi.":
-      "The outriders have found the Swiss. The 200 – all of them mounted crossbowmen – ride out against both Swiss troops, the vanguard gathers in a cluster, the reinforcements follow them at a walk.",
+    "Velké vojsko táhne: dvě stě napřed s koněberci, za nimi 250 v honcích, 500 v posilcích a vedle nich polovina pěších, za nimi tisíc a za jeho stracenci druhá polovina – celkem 16 šiků se 40 děly. Proti nim táhnou Švýcaři ve třech šicích, před nimi jejich jízda: korouhev předvoje se 400 koňmi a daleko v poli vedle ní praporec sv. Adriána se 200.":
+      "A large army on the march: 200 in front with outriders, behind them 250 in the vanguard, 500 as reinforcements with half of the infantry beside them, then a thousand with the other half behind its side squads – 16 ranks with 40 cannons in all. The Swiss march against them in three ranks, their riders in front: the vanguard banner with 400 horses and, far out in the field beside it, the pennon of St Adrian with 200.",
+    "Koněberci Švýcary našli. Dvě stě – samí jízdní střelci – se rozjedou proti oběma švýcarským houfům, honci se stahují do chumlu, posilci jdou krokem za nimi. Pěší u posilců se zastaví, tisíc s druhou polovinou pěších ještě kus táhne a zastaví se za bojem.":
+      "The outriders have found the Swiss. The 200 – all of them mounted crossbowmen – ride out against both Swiss troops, the vanguard gathers in a cluster, the reinforcements follow them at a walk. The infantry with the reinforcements halts; the thousand with the other half of the infantry marches on a little and halts behind the fight.",
     "Tisíc a pěší se rozvinou: stracence tisíce z sebe udělají dva šiky střelců před křídly, valný hauf jde do linie mezi ně, pěší po obou stranách a děla do mezer mezi šiky.":
       "The thousand and the infantry deploy: the side squads of the thousand form two ranks of shooters in front of the wings, the main troop moves into the line between them, the infantry on both sides and the cannons into the gaps between the ranks.",
     "Koněberci před nimi uhýbají do stran a z kuší jim dotírají do boků: každý sám přicválá na 25–35 m, zpomalí do kroku a vystřelí, odcválá do bezpečí, v kroku natáhne kuši a jede znovu.":
@@ -263,14 +265,22 @@ export default {
       "Struck in the flank, the pennon soon breaks. The reinforcements ride around behind the vanguard and close in on the vanguard banner.",
     "Rozpadne se i korouhev předvoje: „Uzříte, že je od pěších odtržete a bohdá ztepete i polámete.“ Jednotliví jízdní prchají všemi směry.":
       "The vanguard banner breaks too: “You'll see, you'll drive them away from the infantry, and God give, even slay them.” The riders flee one by one in all directions.",
-    "Posilci se sbírají: každý se vrací na své místo v šiku tam, kde udeřili.":
-      "The reinforcements rally: each rides back to his place in the rank where they struck.",
+    "Posilci se sbírají: každý se vrací na své místo v šiku tam, kde udeřili. Tisíc s pěšími za svými stracenci mezitím vyráží po traverzále – šikmo dopředu na sever, aby se postavil vedle posilců.":
+      "The reinforcements rally: each rides back to his place in the rank where they struck. Meanwhile the thousand, with the infantry behind its side squads, sets off on a traverse – obliquely forward to the north – to draw up beside the reinforcements.",
     "Honci a koněberci je honí, aby se znovu nesešli, pak zůstanou daleko stranou. Pěší Švýcaři stojí, „takéť žádného neztepú“.":
       "The vanguard and the outriders chase them so that they cannot rally, then stay far off to the sides. The Swiss infantry stands, “they won't hurt anyone”.",
-    "Všichni jsou na místě, řady se dorazí a posilci, zase v šiku jako na začátku, krokem táhnou naproti švýcarským pěším.":
-      "Everyone is in place, the rows close up and the reinforcements, in their rank again as at the start, advance at a walk towards the Swiss infantry.",
-    "Posilci se zastaví naproti švýcarským pěším – mimo dosah jejich pík a kuší, mezi drahami děl a za nimi, aby jim nepřekáželi.":
-      "The reinforcements halt facing the Swiss infantry – out of reach of its pikes and crossbows, between the cannons' paths and behind them, so as not to get in their way.",
+    "Všichni jsou na místě, řady se dorazí a posilci stojí zase v šiku jako na začátku, jen jižněji – severně od nich zbude místo pro tisíc.":
+      "Everyone is in place, the rows close up and the reinforcements stand in their rank again as at the start, only further south – leaving room for the thousand to the north of them.",
+    "Pěší u posilců jdou k nim a postaví se po jejich jižní straně.":
+      "The infantry assigned to the reinforcements marches up and draws up along their southern side.",
+    "Tisíc došel po traverzále na sever od posilců. Oba haufy se svými polovinami pěších jdou spolu krokem ke švýcarským pěším.":
+      "Having marched on the traverse, the thousand is now north of the reinforcements. Both troops, each with its half of the infantry, advance together at a walk towards the Swiss infantry.",
+    "220 m od švýcarských pěších – mimo dosah jejich pík a kuší – se haufy zastaví a čekají, až se kolony pěších rozvinou do linie: polovina u posilců na jih od nich, druhá na sever od tisíce, děla do mezer mezi šiky.":
+      "220 m from the Swiss infantry – out of reach of its pikes and crossbows – the troops halt and wait for the infantry columns to deploy into line: one half south of the reinforcements, the other north of the thousand, the cannons into the gaps between the ranks.",
+    "Celá řada stojí – od jihu pěší, posilci, tisíc a pěší – a spolu krokem jde dál ke švýcarským pěším.":
+      "The whole line is formed – from the south: infantry, the reinforcements, the thousand and infantry – and advances together at a walk towards the Swiss infantry.",
+    "Oba haufy se svými pěšími stojí 100 m od švýcarských šiků. Tady scéna zatím končí.":
+      "Both troops and their infantry stand 100 m from the Swiss ranks. This is where the scene ends for now.",
     "Střelci se „před se tiskli“ šikmo do stran – „a pěší tak budú odkryti“.":
       "The shooters “gather in front” obliquely to the sides – “infantry will be exposed so”.",
     "„A potom s pěšími naložíte, jakž sami chcete, svezúce děla na ně.“":
