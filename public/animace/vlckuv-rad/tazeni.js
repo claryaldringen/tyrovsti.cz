@@ -98,10 +98,33 @@
 // k posilcům na obě strany voje za stracence (dojdou, až jsou posilci v šiku) a tisíc se svými pěšími po traverzále (20°)
 // na sever – tak daleko, aby se mezi něj a posilce vešli severní pěší posilců a jižní pěší tisíce. Na konci od jihu:
 // A | posilci | A | B | tisíc | B (pěší 8 m od haufu, mezi křídly A a B 16 m).
+// Martin 2026-12-19 (5): „Nech je vyrazit dřív. Nemají jít k tomu švýcarskému 200 praporci krokem, ale mají se rozběhnout
+// ve chvíli, kdy uvidí šanci, že by mohli tomu houfku vpadnout do boku nebo do zad.“ Výklad: šance je vidět, jakmile čelo
+// praporce zahájí oblouk do týla honců – stočí se z přímého směru o 10° (ODKLON_P); je jasné, kam jede, a bok i týl
+// ukáže k posilcům. Posilci, kteří do té chvíle jdou krokem po své ose za honci (k praporci se nestáčejí), hned vyrazí
+// cvalem (trysk 10,5 m/s, mají daleko) rovnou tam, kde praporec bude (předsazení až 15 s), a udeří mu do boku, právě
+// když vjíždí honcům do týla. Praporec vidí na 600 m (rovné pole). Spoušť je asi o 20 s dřív než dřív (102 s místo
+// 122 s), úder o 23 s dřív (125 s místo 148 s).
+// Martin 2026-12-19 (6): konečná řada stála tisícem 290 m severně od posilců a švýcarský předvoj měl proti sobě jen
+// posilce – „ano, posuň to tak, aby to bylo na středu“: celá řada (pořadí i mezery stejné) je posunutá v z tak, že
+// mezera mezi křídly A a B leží na ose švýcarských čtverců. A dál: „To že posilce útočí neznamená, že se zbytek vojska
+// zastaví. Ať pochodují na pozice.“ Výklad: tisíc a pěší se po nalezení nezastaví. Kolony pěších jdou s rozestupem od
+// svého haufu (A 20 m – z cesty posilcům, až vyrazí a ve cvalu se rozvolní; posilci jedou rovně, dokud své pěší zadkem
+// nepředjedou; B 16 m – mimo stracence tisíce, které zadní prvky předcházejí). Tisíc s pěšími B táhne rychlým krokem
+// rovnou po traverzále (šikmo dopředu na sever) na své místo v řadě. Pěší A jdou k posilcům; ti se po boji sešikují,
+// kde udeřili (nebo kus blíž ke svým pěším – A k nim nesmí dojít, dokud se posilci sbírají), pak pomalu popojdou, než
+// k nim pěší dojdou (A jsou na začátku boje ~300 m za nimi), a spolu táhnou šikmo k jihu na své místo. Šikmo jde každý
+// haufu se svými pěšími stejným krokem (vedle sebe se neposunou do strany), pak rovně; kolony se rozvinou a všechny
+// prvky jdou stejně rychle až 220 m od předvoje (kdo by zpomalil dřív, do toho by vjel prvek za ním); kdo tam je dřív,
+// jde svou řadou pomaleji dál, aby byli na 100 m všichni naráz – nikdo nestojí. Nejdelší cestu mají zadní prvky kolon
+// B (asi 1,2 km) – podle nich je scéna o 117 s kratší. Před čelem pochodujícího vojska nejezdí nikdo z volných jezdců
+// (ZONA_VOJSKA), kudy vojsko půjde, tam od úderu posilců nikdo nepadne; kde by rozvinutí pěších vedlo přes dřív padlé,
+// odbočí prvek dřív (a do linie jde rovně déle). Koněberci dotírají na pěší Švýcary po rozpadu jízdy déle (PESI_PO),
+// aby jejich střelba trvala jako dřív, když je jízdní boj o 23 s kratší.
 //
 // Průběh: 1. pochod obou vojsk proti sobě, švýcarská jízda před předvojem – korouhev předvoje na ose, praporec
 // sv. Adriána daleko v poli u diváka, pěší po obou stranách voje posilců i tisíce za jejich stracenci; 2. koněberci
-// Švýcary najdou – pěší i tisíc se zastaví; dvě stě se rozjedou proti oběma švýcarským houfům, Švýcaři
+// Švýcary najdou – pěší i tisíc pochodují dál na svá místa; dvě stě se rozjedou proti oběma švýcarským houfům, Švýcaři
 // to vidí a korouhev i praporec hned vyrazí cvalem – daleko od svých pěších; honci se sevřou do chumlu na ose a hned
 // z něj vyrazí cvalem na korouhev, posilci krokem za nimi; 3. praporec cválá daleko v poli kolem honců, pak obloukem šikmo do
 // jejich týla; korouhev cválá na honce; koněberci před nimi uhnou do stran a z kuší jim dotírají do boků
@@ -110,16 +133,16 @@
 // a vzepnou se, zasažení vyrazí ven a padnou); krajní koněberci objedou jízdu a stejně dotírají na pěší, ti se pod
 // střelbou zastaví a „zavrú … v své šiky“; 4. srážka: první řady spolu bojují v dvojicích a hloučcích – točí se,
 // uhýbají, přešlapují, ale drží místo; další řady je objíždějí zleva i zprava a vpadnou do boje na kraji, linie střetu
-// se roztahuje do šířky a křídla se ohýbají kolem (obě strany chtějí obklíčit); praporec se na oblouku natočí
-// k posilcům bokem – ti na něj hned vyrazí cvalem a udeří mu do boku, když vjíždí honcům do týla (ve cvalu se jim řady
+// se roztahuje do šířky a křídla se ohýbají kolem (obě strany chtějí obklíčit); praporec zahájí oblouk
+// do týla honců – posilci vidí šanci, hned vyrazí cvalem a udeří mu do boku, když vjíždí honcům do týla (ve cvalu se jim řady
 // natáhnou a rozvolní); šik posilců se při nárazu rozpadne do boje zblízka (jako honci), praporec se brzy rozpadne,
 // posilci objedou za honci a obklíčí korouhev, ta se rozpadne taky, jednotliví jízdní prchají všemi směry (kolem
 // svých pěších, ne skrz ně); koněberci od srážky střílejí na okraj boje (na švýcarské jízdné, kteří nemají žádného našeho do 15 m)
 // a na pěší (ti na pěší ještě chvíli po rozpadu jízdy); honci a koněberci jízdní honí, pak zůstanou daleko stranou
 // (za křídla budoucí řady); posilci se vrátí na svá místa ve volném šiku a řady se dorazí; 5. pěší A dojdou
-// k posilcům na obě strany voje, tisíc s pěšími B po traverzále daleko na jejich sever, pak všichni krokem ke Švýcarům –
-// 220 m od předvoje se kolony pěších rozvinou do linie po obou stranách svého haufu a haufy na ně počkají, celá řada
-// dojde na 100 m a scéna skončí.
+// k posilcům a spolu táhnou šikmo k jihu, tisíc s pěšími B po traverzále na sever; kolony pěších se cestou rozvinou
+// do linie po obou stranách svého haufu, 220 m od předvoje jsou v řadě i poslední prvky (střed proti švýcarským
+// čtvercům) a celá řada dojde na 100 m; tam scéna skončí.
 // (Zatím vypnuté, PALBA_DEL: střelci se „před se tiskli“ šikmo do stran, děla se svezou na předvoj, koně se vypřáhnou
 // a odejdou mezerami dozadu, děla se otočí a střílejí na nejbližší čtverec, dokud je v dostřelu (Martin 2026-12-19:
 // „Ve všech scénách ať děla střílí na nepřítele, dokud je v dostřelu.“) – pořád dokola s přebíjením, scéna skončí po
@@ -190,7 +213,7 @@ const MIRENI = 1.2;                    // s – zamíří a vystřelí (krokem)
 const V_SIPKY = 45;                    // m/s – šipka letí (jako sipky.js)
 const DT_SP = 62;                      // s po nalezení: koněberci začnou střílet na pěší
 const T_REAKCE_PESI = 6;               // s – pěší se pod střelbou zastaví
-const PESI_PO = 25;                    // s – koněberci na pěší po rozpadu jízdy ještě chvíli dotírají na pěší, pak honí
+const PESI_PO = 47;                    // s – koněberci na pěší po rozpadu jízdy ještě chvíli dotírají na pěší, pak honí
 const ZASAH_J = { 400: 0.07, 200: 0.12 }, ZASAH_P = 0.06;   // šance, že šipka srazí jízdného / pěšího
 const ZASAH_OKRAJ = 0.08, PADNE_OKRAJ = 6;   // … jízdného na okraji boje (nejvýš tolik)
 const PADNE_J = { 400: 8, 200: 7 }, PADNE_P = 10;            // nejvýš tolik jich od šipek padne
@@ -263,9 +286,14 @@ const T_PRED_ADRIANEM = 10, PO_HK_A = 24;   // s – boj trvá aspoň tolik, ne�
 const V_PK = [1.1, 2.3];               // m/s – posilci za honci krokem (klus je od 2,5 m/s)
 const PRED_DRAHOU = 15, PO_AK_P = 8;   // m, s – krokem k místu tolik před dráhou praporce, dojdou tam tolik po jeho příjezdu
 const ZA_CHUMLEM = 12;                 // m – posilci jdou nejblíž tak daleko za chumlem honců
-const BOKEM = [62, 118];               // ° – praporec je k posilcům bokem: úhel mezi jeho směrem a směrem od něj k nim (60–120 s rezervou)
-const VIDI_P = 400;                    // m – na tolik posilci praporec vidí (rovné pole; v boji jsou od nich daleko)
-const V_UTOK = 9, A_UTOK = 4;          // m/s, m/s² – posilci cvalem
+// Martin 2026-12-19 (5): „Nech je vyrazit dřív. Nemají jít k tomu švýcarskému 200 praporci krokem, ale mají se rozběhnout
+// ve chvíli, kdy uvidí šanci, že by mohli tomu houfku vpadnout do boku nebo do zad.“ Šance je vidět, jakmile čelo
+// praporce zahájí oblouk do týla honců (stočí se z přímého směru o ODKLON_P) – praporec tím ukáže, kam jede, a jeho
+// bok a týl se k posilcům otočí; posilci cválají rovnou tam, kde praporec bude (předsazení), krokem k němu nejdou
+const ODKLON_P = 10;                   // ° – čelo praporce se na oblouku stočilo z přímého směru o tolik: posilci vyrazí
+const PREDSTIH_P = 15;                 // s – posilci míří tam, kde bude těžiště praporce nejvýš za tolik (až k němu dojedou)
+const VIDI_P = 600;                    // m – na tolik posilci praporec vidí (rovné pole, 200 koní ve cvalu – vidí ho, jakmile začne oblouk)
+const V_UTOK = 10.5, A_UTOK = 5;       // m/s, m/s² – posilci cvalem (trysk – mají daleko)
 const NARAZ_P = 1.8;                   // m – náraz: dojeli na tolik k prvnímu, koho mají v cestě (pak už jede každý sám)
 const SIKMO_P = (30 * Math.PI) / 180;  // šik jede nejvýš tolik šikmo od čela (viz SIKMO – v řadách po 1,7 m)
 const OTOC_P = (25 * Math.PI) / 180;   // rad/s – směr útoku mění nejvýš tak rychle
@@ -349,6 +377,13 @@ const D_ROZVINUTI = 220;               // m od předvoje – kolony se rozvinou 
 const D_KONEC = 100;                   // m od předvoje – Martin: „oba haufy dojdou ke švýcarské pěchotě na 100 m“
 const V_POSTUP = V_PESI;               // m/s – všichni spolu krokem (pěší rychlým, jízda s nimi)
 const DOJITI = 6;                      // s – scéna skončí tolik po příchodu na 100 m
+// Martin 2026-12-19 (6): „To že posilce útočí neznamená, že se zbytek vojska zastaví. Ať pochodují na pozice.“
+const ROZESTUP_A = 20;                 // m – pěší A jdou kolem posilců (za jejich výpadu a rozvolnění) o tolik dál od voje
+const L0_P = 60;                       // m – posilci od sešikování popojdou, než k nim dojdou jejich pěší (nestojí)
+const V_D = 1.1;                       // m/s – posilci se svými pěšími šikmo na své místo v řadě (krokem)
+const ROZESTUP_B = 16;                 // m – pěší B jdou o tolik dál od voje tisíce (mimo jeho stracence – zadní prvky je předcházejí)
+const W_DOZADU = 160;                  // m – posilci se sešikují nejvýš tolik za místem úderu (blíž ke svým pěším, kteří k nim jdou)
+const ZONA_VOJSKA = 45;                // m – před čelem pochodujícího vojska nejezdí nikdo z volných jezdců (prchající, honci)
 const ODSTUP_PADLYCH = 4;              // m – rám (středy koní a pěších) na cestě nejblíž tak daleko od středu kotouče padlého (2,2 m)
 
 const vzd = (dx, dz) => Math.sqrt(dx * dx + dz * dz);             // rychlejší než Math.hypot
@@ -1556,7 +1591,13 @@ function postavTazeni({ jezdci, rozvrh, sablonyVozu }, seed = 1490) {
     const q = ramCtverce[i], dx = -V * Math.min(t, T_STOP);
     return { x0: q.x0 + dx + 3, x1: q.x1 + dx - 3, z0: q.z0 - 3, z1: q.z1 + 3 };
   });
-  const prekazkyPo = (t) => [...ramCtvercu(t), ...(PL.hotovo && t >= PL.T_PK ? [ramLinie, ...(posilciVolni(t) ? [] : [ramPosilcu(t)]), ...ramyVojska(t)] : [])];
+  // (Martin 2026-12-19 (6): vojsko za jízdního boje pochoduje – před jeho čelem, ZONA_VOJSKA daleko, nejezdí nikdo z volných
+  // jezdců, ani prchající ani honci; dřív stálo za linií ramLinie)
+  const prekazkyPo = (t) => {
+    if (!(PL.hotovo && t >= PL.T_PK)) return ramCtvercu(t);
+    const rv = ramyVojska(t), celo = rv.reduce((m, q) => Math.max(m, q.x0), -Infinity);
+    return [...ramCtvercu(t), { ...ramLinie, x0: Math.max(ramLinie.x0, celo + ZONA_VOJSKA) }, ...(posilciVolni(t) ? [] : [ramPosilcu(t)]), ...rv];
+  };
   // od kraje pryč a podél něj – na tu stranu, kam jede (jede-li proti kraji, k bližšímu rohu)
   const odpuzuj = (a, obd, fx = a.vx, fz = a.vz) => {
     let vx = 0, vz = 0;
@@ -1855,9 +1896,8 @@ function postavTazeni({ jezdci, rozvrh, sablonyVozu }, seed = 1490) {
     }
     return false;
   };
-  // posilci (Martin 2026-12-19) vyrazí, jakmile je k nim praporec natočený bokem: úhel mezi směrem jeho jízdy a směrem od
-  // něj k nim je BOKEM (na oblouku do týla honců se k nim natočí bokem), praporec je na dohled. Těžiště a směr praporce:
-  // dokud jede v houfu, z času, od srážky z volných jezdců
+  // těžiště a směr praporce (kam posilci míří; úhel jeho směru a směru k posilcům se jen zapisuje – Martin 2026-12-19 (5):
+  // posilci vyrazí už na začátku jeho oblouku, viz odklonA): dokud jede v houfu, z času, od srážky z volných jezdců
   const stredA = (t) => {
     let sx = 0, sz = 0, n = 0;
     if (PL.T_AK < Infinity) { for (const a of AA) if (a.mrtvy === undefined && a.role !== "S") { sx += a.x; sz += a.z; n++; } }
@@ -1900,20 +1940,34 @@ function postavTazeni({ jezdci, rozvrh, sablonyVozu }, seed = 1490) {
   // posilci vyrazí cvalem na praporec: šik jede šikmo (nejvýš SIKMO_P od čela) tam, kde praporec bude, rozjede se do
   // cvalu a jede, dokud nenarazí na prvního Švýcara v cestě (před svými honci a padlými zastaví); trasu dopisují krok
   // po kroku
-  const posilciVyrazi = (t, u) => {
+  // Martin 2026-12-19 (5): posilci vyrazí, jakmile vidí šanci vpadnout praporci do boku nebo do zad – jakmile se jeho čelo
+  // na oblouku do týla honců stočí z přímého směru o ODKLON_P (je jasné, kam jede, a bok i týl ukáže k nim). Jak daleko
+  // se čelo stočilo (°), z jeho místa na dráze; praporec je na dohled (těžiště do VIDI_P od posilců)
+  const odklonA = (t) => {
+    const d = PL.drahaA, oblouk = d && d.u.find((q) => q.R);
+    if (!oblouk) return 0;
+    const sF = sigmaA(t), sH = sF - dHlava * (1 + natazeni(sF));
+    return (Math.max(0, Math.min(oblouk.l, sH - oblouk.d0)) / oblouk.R) * (180 / Math.PI);
+  };
+  const dohledA = (t) => { const c = stredA(t); if (!c) return false; const pc = stredPosilcu(stavP(t)); return vzd(pc[0] - c[0], pc[1] - c[1]) <= VIDI_P; };
+  const posilciVyrazi = (t, u, o) => {
     const k = trP.k, [px, pz] = trP.stav(t), [qx, qz] = trP.stav(t - 0.25);
     while (k.length > 1 && k[k.length - 1].t > t) k.pop();
     k.push({ t, p: [px, pz], smer: 0 });
-    PL.T_P0 = t; PL.bokem = u ?? null; PL.uP = { p: [px, pz], v: vzd(px - qx, pz - qz) / 0.25, psi: 0 };
+    PL.T_P0 = t; PL.bokem = u ?? null; PL.odklonA = o ?? null; PL.uP = { p: [px, pz], v: vzd(px - qx, pz - qz) / 0.25, psi: 0 };
   };
+  const A_CELO = Math.max(...kolonaA.map((pr) => pr.celoN));    // čelo kolon A na začátku (x)
   const posilciKrok = (t, dt) => {
     const U = PL.uP, s0 = stavP(t);
     // kam: kde bude těžiště praporce, až k němu dojedou (v boji tam, kde je)
     const pc = [o500.x0 + U.p[0], zcP + U.p[1]];
     let c = stredA(t);
-    if (c && PL.T_AK === Infinity) { const tau = Math.min(6, vzd(c[0] - pc[0], c[1] - pc[1]) / Math.max(U.v, 6)); c = stredA(t + tau) || c; }
+    if (c && PL.T_AK === Infinity) { const tau = Math.min(PREDSTIH_P, vzd(c[0] - pc[0], c[1] - pc[1]) / Math.max(U.v, 6)); c = stredA(t + tau) || c; }
     if (c) {
-      const chce = Math.max(-SIKMO_P, Math.min(SIKMO_P, Math.atan2(c[1] - pc[1], c[0] - pc[0]))), m = OTOC_P * dt;
+      // (Martin 2026-12-19 (6): vedle posilců pochodují jejich pěší – dokud je posilci zadkem nepředjedou, jedou rovně, šikmo
+      // by šik rozvolněný ve cvalu vjel do pěších)
+      const predA = ramPosilcu(t, [0, 0, 0]).x1 > A_CELO + V * T_NAJ + V_POSTUP * Math.max(0, t - T_NAJ) + 12;
+      const chce = predA ? Math.max(-SIKMO_P, Math.min(SIKMO_P, Math.atan2(c[1] - pc[1], c[0] - pc[0]))) : 0, m = OTOC_P * dt;
       U.psi += Math.max(-m, Math.min(m, chce - U.psi));
     }
     const ux = Math.cos(U.psi), uz = Math.sin(U.psi);
@@ -1931,7 +1985,7 @@ function postavTazeni({ jezdci, rozvrh, sablonyVozu }, seed = 1490) {
     for (const o of padli) if (o.pad.ts <= t + 2) { const [x, z] = kotoucPadu([o.pad.x, o.pad.z, o.pad.rot], o.pad.strana); if (blizko(x, z)) nasi.push([x, z, 2.2 + 1.6]); }
     // před Švýcary a padlými zastaví až těsně (náraz); kvůli svým honcům nebrzdí – dojedou-li k nim, šik se rozpadne do
     // boje (praporec je mezi honci)
-    const mez = Math.min(dojezdU(pS, sv, ux, uz), dojezdU(pS, nasi, ux, uz)), mezH = dojezdU(pS, honci, ux, uz), B_ = 7;   // m/s²
+    const mez = Math.min(dojezdU(pS, sv, ux, uz), dojezdU(pS, nasi, ux, uz)), mezH = dojezdU(pS, honci, ux, uz), B_ = 20;   // m/s² (do Švýcarů vrazí skoro plnou rychlostí)
     let v = U.v;
     v = mez <= (v * v) / (2 * B_) + v * dt ? Math.max(0, v - B_ * dt) : Math.min(V_UTOK, v + A_UTOK * dt);
     const ds = Math.max(0, Math.min(v * dt, mez - 0.3, mezH - 0.3));
@@ -2035,110 +2089,220 @@ function postavTazeni({ jezdci, rozvrh, sablonyVozu }, seed = 1490) {
     }
     return true;
   };
+  // Martin 2026-12-19 (6): konečná řada vycentrovaná – mezera mezi křídly A a B leží na ose švýcarských čtverců
+  const Z_OSA = (ramCtverce[0].z0 + ramCtverce[0].z1) / 2;
+  const KRIDLO = MEZERA_PESICH + 2 * PUL_SIKU + (2 * DELA_KOLONY.length - 1) * SLOT;   // od haufu po vnější kraj křídla
+  // místa v linii od haufu ven (děla, šik, děla …): A u posilců, B u tisíce; tisíc tak daleko na sever, aby mezi
+  // severními pěšími posilců a jižními pěšími tisíce zbylo MEZI_KRIDLY
+  const linie = (pzK) => {
+    const dzT = o500.z1 + pzK + 2 * KRIDLO + MEZI_KRIDLY - o1000.z0;
+    const kraj = { [-1]: { [-1]: o500.z0 + pzK, 1: o500.z1 + pzK }, 1: { [-1]: o1000.z0 + dzT, 1: o1000.z1 + dzT } };
+    return { dzT, slot: (pr) => kraj[pr.strana][pr.bok] + pr.bok * (MEZERA_PESICH + PUL_SIKU + pr.k * SLOT) };
+  };
+  const PZK0 = Z_OSA - MEZI_KRIDLY / 2 - KRIDLO - o500.z1;   // posun posilců v z na konci: střed řady na ose
+  const delkaUseku = (a, body, n = body.length) => { let s = 0, p = a; for (let i = 0; i < n; i++) { s += vzd(body[i][0] - p[0], body[i][1] - p[1]); p = body[i]; } return s; };
+  // cesta prvku od start (posuny): po posunech domov svého haufu až k odbočce, šikmo pod 30° na své místo, rovně do linie;
+  // nD – kolik bodů J2 leží na cestě haufu (s odbočkou)
+  const rozvin = (pr, start, domov, dzKonec, slot, X_D, X_K, dx = 0) => {
+    const ven = slot - (pr.zColN + dzKonec), R = zbytekRovne(pr, ven) + dx, xe = X_D - R - pr.celoN, xb = xe - Math.abs(ven) * COT;
+    if (xb < start[0] - 1e-6) chybaStavby(`tazeni: prvek ${pr.strana < 0 ? "A" : "B"}${pr.bok} ${pr.k} nestihne odbočit`);
+    const J2 = [];
+    let a = start;
+    for (const b of domov) { if (b[0] >= xb) break; J2.push(b); a = b; }
+    const nb = domov.find((b) => b[0] >= xb), zS = slot - pr.zColN;
+    if (xb > a[0] + 1e-9) J2.push([xb, nb ? a[1] + ((nb[1] - a[1]) * (xb - a[0])) / (nb[0] - a[0]) : a[1]]);
+    const nD = J2.length;
+    J2.push([xe, zS], [X_D - pr.celoN, zS]);
+    return { J2, nD, J3: [[X_K - pr.celoN, zS]], ram: ramPrvku(pr, ven), xb };
+  };
+  // cesta haufu: od start šikmo (aspoň pod uMin) na konečné z, odbočka pěších až za koncem šikmé části, pak rovně k X_D
+  const cestaHaufu = (start, zK, xKon, xD, uMin) => {
+    const dz = zK - start[1], u = Math.max(uMin, Math.atan2(Math.abs(dz), Math.max(1, xKon - start[0])));
+    if (u > SIKMO_T_MAX + 1e-6) chybaStavby(`tazeni: haufu jde moc šikmo (${((u * 180) / Math.PI).toFixed(0)}°)`);
+    const xS = start[0] + Math.abs(dz) / Math.tan(u);
+    return { u, domov: Math.abs(dz) < 1e-6 ? [[xD, zK]] : [[xS, zK], [xD, zK]] };
+  };
+  // rozvrh kolony (Martin 2026-12-19 (6): nikdo nestojí): prvky jdou po cestě kolony (domov) – úvodní část v daných
+  // časech (pred: [{ s, t }] – souběžně s haufem, do konce šikmé části), dál všichni stejně rychle (v1) každý po své cestě
+  // až 220 m od předvoje (kdo by zpomalil dřív, do toho by vjel prvek za ním); kdo tam je dřív, jde svou řadou (už vedle
+  // sebe) pomaleji na 100 m, aby tam byli všichni v tKon. tMin – kdy jsou 220 m od předvoje všichni nejdřív (V_POSTUP)
+  const blok = (start, domov, prvky, pred) => {
+    const sD = prvky.map((q) => delkaUseku(start, q.J2)), sP = pred[pred.length - 1].s, tP = pred[pred.length - 1].t;
+    const tMin = tP + (Math.max(...sD) - sP) / V_POSTUP;
+    const rozvrh = (tLin, tKon) => {
+      const v1 = (V_POSTUP * (tMin - tP)) / Math.max(1e-6, tLin - tP);
+      const kdy = (s) => {
+        if (s > sP) return tP + (s - sP) / v1;
+        for (let i = 1; i < pred.length; i++) if (s <= pred[i].s + 1e-9) { const a = pred[i - 1], b = pred[i]; return a.t + ((b.t - a.t) * (s - a.s)) / Math.max(1e-9, b.s - a.s); }
+        return tP;
+      };
+      return prvky.map((q) => {
+        const k = [];
+        let s = 0, p = start;
+        for (const b of q.J2) { s += vzd(b[0] - p[0], b[1] - p[1]); p = b; k.push({ t: kdy(s), p: [...b], smer: 0 }); }
+        for (const b of q.J3) k.push({ t: tKon, p: [...b], smer: 0 });
+        return k;
+      });
+    };
+    return { tMin, rozvrh };
+  };
+  // odbočky prvků (posun dřív): kde by šikmá cesta rozvinutí vedla přes padlé, odbočí prvek dřív (do linie jde pak rovně
+  // déle); prvek dál od haufu odbočí nejpozději spolu s tím před ním – šikmé cesty se nekříží
+  const odbocky = (prvky, dzKonec, slotPr, X_D, X_K, x0h, kot) => {
+    const dx = new Map(), poKolonach = new Map();
+    for (const pr of prvky) { if (!poKolonach.has(pr.kol)) poKolonach.set(pr.kol, []); poKolonach.get(pr.kol).push(pr); }
+    for (const ps of poKolonach.values()) {
+      let d = 0;
+      for (const pr of ps.sort((a, b) => a.k - b.k)) {
+        for (; d <= 240; d += 6) {
+          const q = rozvin(pr, [-1e4, dzKonec], [[X_D - x0h, dzKonec]], dzKonec, slotPr(pr), X_D, X_K, d);
+          const b0 = q.J2[q.nD - 1];
+          if (q.xb <= X_D - x0h - 2 && volnaCesta(q.ram, [[b0[0] - 30, b0[1]], ...q.J2.slice(q.nD - 1)], kot)) break;
+        }
+        dx.set(pr, Math.min(d, 240));
+      }
+    }
+    return dx;
+  };
+  const bodNa = (a, body, s0) => { let p = a, s = s0; for (const q of body) { const l = vzd(q[0] - p[0], q[1] - p[1]); if (s <= l) return l > 1e-9 ? [p[0] + ((q[0] - p[0]) * s) / l, p[1] + ((q[1] - p[1]) * s) / l] : [...q]; s -= l; p = q; } return [...p]; };
   const planujPostup = () => {
-    const p0 = [...trP.posledni.p], dH = V * T_NAJ;            // pěší i tisíc stojí od nalezení
+    const pU = [...trP.posledni.p], dH = V * T_NAJ;            // pU – kde posilci udeřili; pěší i tisíc v nalezení
     const kot = padli.map((q) => kotoucPadu([q.pad.x, q.pad.z, q.pad.rot], q.pad.strana));
     const predvoj = rozsah(ctverce[0].kusy.map((k) => ({ x: k.x - V * T_STOP + k.zav[0], z: k.z + k.zav[1] })));
-    const X_D = predvoj.x1 - D_ROZVINUTI, X_K = predvoj.x1 - D_KONEC, xAs = o500.x0 + p0[0];   // čela: rozvinutí, konec, u posilců
-    // místa v linii od haufu ven (děla, šik, děla …): A u posilců, B u tisíce; tisíc tak daleko na sever, aby mezi
-    // severními pěšími posilců a jižními pěšími tisíce zbylo MEZI_KRIDLY
-    const KRIDLO = MEZERA_PESICH + 2 * PUL_SIKU + (2 * DELA_KOLONY.length - 1) * SLOT;   // od haufu po vnější kraj křídla
-    const linie = (pzK) => {
-      const dzT = o500.z1 + pzK + 2 * KRIDLO + MEZI_KRIDLY - o1000.z0;
-      const kraj = { [-1]: { [-1]: o500.z0 + pzK, 1: o500.z1 + pzK }, 1: { [-1]: o1000.z0 + dzT, 1: o1000.z1 + dzT } };
-      return { dzT, slot: (pr) => kraj[pr.strana][pr.bok] + pr.bok * (MEZERA_PESICH + PUL_SIKU + pr.k * SLOT) };
+    const X_D = predvoj.x1 - D_ROZVINUTI, X_K = predvoj.x1 - D_KONEC;   // čela: rozvinutí, konec
+    const tSiklMax = PL.T_SIK0 + SBER_MAX + 1, T_S = PL.T_PR + 5, P0 = [dH, 0];
+    // kolony pěších (posuny prvku) jdou od nalezení s rozestupem od svého haufu (ROZESTUP – z cesty posilcům, až vyrazí
+    // a rozvolní se, a mimo stracence haufu, které zadní prvky předcházejí); šikmo souběžně se svým haufem (stejným krokem –
+    // vedle sebe se neposunou do strany), pak rovně, odbočí a šikmo pod 30° do linie
+    const kolonyP = kolony.map((kol) => ({ kol, prvky: pesi.filter((pr) => pr.kol === kol), b: kol.bok, A: kol.pol < 0, roz: kol.pol < 0 ? ROZESTUP_A : ROZESTUP_B }));
+    for (const c of kolonyP) { c.p1 = [dH + c.roz * COT, c.b * c.roz]; c.ext = X_D - Math.min(...c.prvky.map((pr) => pr.celoN)) + 60; c.celo = Math.max(...c.prvky.map((pr) => pr.celoN)); }
+    const kA = kolonyP.filter((c) => c.A), kB = kolonyP.filter((c) => !c.A);
+    // A k posilcům: rozestoupí se a jdou za nimi – pomalu (vS), dokud posilci nevyrazí a neodcválají (do T_S), pak V_POSTUP;
+    // k posilcům (Wl – W o L0_P dál, kam mezitím posilci popojdou) dojdou v T_J
+    // (posilci popojdou L0 – nejvýš L0_P, aby jejich šikmá cesta k místu v řadě nebyla strmější než 34°)
+    let L0 = L0_P;
+    const priblizeni = (c, w) => [c.p1, [w[0] + L0, w[1] + c.b * c.roz]];
+    const sA = (vS, t) => (t <= T_NAJ ? 0 : t <= T_S ? vS * (t - T_NAJ) : vS * (T_S - T_NAJ) + V_POSTUP * (t - T_S));
+    const tA = (vS, s) => (s <= vS * (T_S - T_NAJ) ? T_NAJ + s / vS : T_S + (s - vS * (T_S - T_NAJ)) / V_POSTUP);
+    const kusyP = voj500.flatMap((T) => T.jednotky.map((u) => kun(u)));
+    const vS = [1.4, 1.2, 1, 0.8, 0.65, 0.5, 0.4, 0.3].find((v) => {
+      for (let t = T_NAJ; t <= PL.T_PR; t += 0.5) {
+        const sP = stavP(t), body = kusyP.filter((k) => !(k.padTs <= t)).map((k) => polohaPosilce(k, sP));
+        for (const c of kA) {
+          const off = bodNa(P0, priblizeni(c, pU), sA(v, t));
+          for (const pr of c.prvky) { const q = posun(ramPrvku(pr), off); if (body.some(([x, z]) => odObd(q, x, z) < 2.5)) return false; }
+        }
+      }
+      return true;
+    }) ?? 0.3;
+    // kde se posilci sešikují (W): kde udeřili, nebo blíž ke svým pěším – ale tak daleko, aby A nedošli k volnému šiku
+    // (10 m od jeho zadku) dřív, než se sešikuje (sbírání nejdéle SBER_MAX)
+    const aVcas = (w) => { const r = ramVolneho(w).x1 - 10; return kA.every((c) => c.celo + bodNa(P0, priblizeni(c, w), sA(vS, tSiklMax))[0] <= r); };
+    const volnyW = (w) => kot.every((k) => odObd(ramSikuP(w), k[0], k[1]) >= ODSTUP_PADLYCH);
+    const odbK = (c, zK, slot) => { const dx = odbocky(c.prvky, zK, slot, X_D, X_K, X_D - c.ext, kot); return { dx, xb: Math.min(...c.prvky.map((pr) => rozvin(pr, P0, [[c.ext, zK]], zK, slot(pr), X_D, X_K, dx.get(pr)).xb)) }; };
+    const cestyVsech = (L, pzK, W) => {
+      const dzT = L.dzT, zK = (c) => (c.A ? pzK : dzT) + c.b * c.roz, oK = new Map(kolonyP.map((c) => [c, odbK(c, zK(c), L.slot)]));
+      const xKonA = Math.min(...kA.map((c) => oK.get(c).xb)) - 5, xKonB = Math.min(...kB.map((c) => oK.get(c).xb)) - 5;
+      const cK = new Map();
+      for (const c of kolonyP) {
+        const pred = c.A ? priblizeni(c, W) : [c.p1], h = cestaHaufu(pred[pred.length - 1], zK(c), c.A ? xKonA : xKonB, c.ext, c.A ? 0 : SIKMO_T);
+        const domov = [...pred, ...h.domov];
+        cK.set(c, { domov, nPred: pred.length + 1, cesty: c.prvky.map((pr) => rozvin(pr, P0, domov, zK(c), L.slot(pr), X_D, X_K, oK.get(c).dx.get(pr))) });
+      }
+      const Wl = [W[0] + L0, W[1]], hP = cestaHaufu(Wl, pzK, xKonA, X_D - o500.x0, 0);
+      const tS = [dH + ROZESTUP_B * COT, 0], hT = cestaHaufu(tS, dzT, xKonB, X_D - o1000.x0, SIKMO_T);
+      return { cK, cP: { u: hP.u, domov: [Wl, ...hP.domov] }, cT: { u: hT.u, domov: [tS, ...hT.domov] } };
     };
-    // cesta prvku od start (posuny): po posunech domov svého haufu až k odbočce, šikmo pod 30° na své místo, rovně do linie
-    const rozvin = (pr, start, domov, dzKonec, slot) => {
-      const ven = slot - (pr.zColN + dzKonec), R = zbytekRovne(pr, ven), xe = X_D - R - pr.celoN, xb = xe - Math.abs(ven) * COT;
-      if (xb < start[0] - 1e-6) chybaStavby(`tazeni: prvek ${pr.strana < 0 ? "A" : "B"}${pr.bok} ${pr.k} nestihne odbočit`);
-      const J2 = [];
-      let a = start;
-      for (const b of domov) { if (b[0] >= xb) break; J2.push(b); a = b; }
-      const nb = domov.find((b) => b[0] >= xb), zS = slot - pr.zColN;
-      if (xb > a[0] + 1e-9) J2.push([xb, nb ? a[1] + ((nb[1] - a[1]) * (xb - a[0])) / (nb[0] - a[0]) : a[1]]);
-      J2.push([xe, zS], [X_D - pr.celoN, zS]);
-      return { J2, J3: [[X_K - pr.celoN, zS]], ram: ramPrvku(pr, ven) };
-    };
-    // posilci: odkud se sešikují, krokem k rozvinutí – k severu nebo k jihu jen tolik, aby se oni i jejich pěší (po obou
-    // stranách voje) vyhnuli padlým
     let vyber = null;
-    for (let n = 0; n <= 160 && !vyber; n++) {
-      const dz = (n % 2 ? 1 : -1) * Math.ceil(n / 2) * 0.5;   // 0, +0,5, −0,5, +1 … ±40 m
-      const c = cestaP(p0, [X_D - o500.x0, p0[1] + dz], V_POSTUP);
-      if (!c || !c.every(([, p], i) => i % 2 || kot.every((k) => odObd(ramSikuP(p), k[0], k[1]) >= ODSTUP_PADLYCH))) continue;
-      const pzK = p0[1] + dz, L = linie(pzK), domov = c.slice(1).map(([, p]) => p);
-      const cA = kolonaA.map((pr) => rozvin(pr, p0, domov, pzK, L.slot(pr)));
-      if (cA.every((q) => volnaCesta(q.ram, [p0, ...q.J2], kot))) vyber = { c, pzK, L, cA };
+    for (const dzK of [0, -2, 2, -4, 4, -6, 6, -8, 8]) {
+      const pzK = PZK0 + dzK, L = linie(pzK);
+      const ladit = (m) => { if (globalThis.LADIT_TAZENI) globalThis.LADIT_TAZENI.push(`postup dzK ${dzK}: ${m}`); };
+      let W = null;
+      for (let dx = 0; dx <= W_DOZADU; dx += 2) {
+        let w1 = null;
+        for (const dzW of [0, -5, 5, -10, 10, -15, 15]) { const w = [pU[0] - dx, pU[1] + dzW]; if (aVcas(w) && volnyW(w)) { w1 = w; break; } }
+        if (w1) W = w1;
+        else if (!aVcas([pU[0] - dx, pU[1]])) break;          // dál dozadu by A došli k volnému šiku moc brzo
+      }
+      if (!W) { ladit(`bez W (pU ${pU.map(Math.round)})`); continue; }
+      {
+        const xKonA = Math.min(...kA.map((c) => odbK(c, pzK + c.b * c.roz, L.slot).xb)) - 5;
+        L0 = Math.max(0, Math.min(L0_P, xKonA - W[0] - Math.abs(pzK - W[1]) / Math.tan((34 * Math.PI) / 180)));
+      }
+      const { cK, cP, cT } = cestyVsech(L, pzK, W);
+      if (!volnaCesta(o500, [W, ...cP.domov], kot)) { ladit(`posilci přes padlé (W ${W.map(Math.round)})`); continue; }
+      if (!volnaCesta(oVoj, [P0, ...cT.domov], kot)) { ladit("tisíc přes padlé"); continue; }
+      const zle = kolonyP.flatMap((c) => c.prvky.filter((pr, i) => !volnaCesta(cK.get(c).cesty[i].ram, [P0, ...cK.get(c).cesty[i].J2], kot)).map((pr) => `${c.A ? "A" : "B"}${c.b} ${pr.k}`));
+      if (zle.length) { ladit(`pěší přes padlé: ${zle.join(", ")}`); continue; }
+      vyber = { pzK, L, W, cK, cP, cT };
+      break;
     }
-    if (!vyber) {
-      chybaStavby("tazeni: posilci a jejich pěší nemají kudy ke Švýcarům");
-      const c = cestaP(p0, [X_D - o500.x0, p0[1]], V_POSTUP) || [[0, p0], [(X_D - o500.x0 - p0[0]) / V_POSTUP, [X_D - o500.x0, p0[1]]]], L = linie(p0[1]), domov = c.slice(1).map(([, p]) => p);
-      vyber = { c, pzK: p0[1], L, cA: kolonaA.map((pr) => rozvin(pr, p0, domov, p0[1], L.slot(pr))) };
+    if (!vyber) { chybaStavby("tazeni: vojsko po boji nemá kudy na svá místa (padlí)"); const L = linie(PZK0); vyber = { pzK: PZK0, L, W: [...pU], ...cestyVsech(L, PZK0, [...pU]) }; }
+    const { pzK, L, W, cK, cP, cT } = vyber, dzT = L.dzT, pK = [X_K - o500.x0, pzK];
+    // časy: A dojdou k posilcům v T_J (posilci mezitím popojdou L0_P – nejdřív, až jsou v šiku), šikmo spolu V_D; tisíc
+    // a B šikmo spolu V_POSTUP; všichni jsou 220 m od předvoje v řadě naráz (T_LIN) – kolony podle svých zadních prvků
+    const lenA = new Map(kA.map((c) => [c, delkaUseku(P0, priblizeni(c, W))])), maxA = Math.max(...lenA.values());
+    const T_J = Math.max(tA(vS, maxA), tSiklMax + T_SESIK + L0 / V_POSTUP);
+    const sTJ = sA(vS, T_J);                                   // (kolona s kratší cestou jde úměrně pomaleji)
+    const diagP = delkaUseku(cP.domov[0], cP.domov.slice(1, 2)), T_DA = T_J + diagP / V_D;
+    const T1 = T_NAJ + (2 * ROZESTUP_B) / V_POSTUP, diagT = delkaUseku(cT.domov[0], cT.domov.slice(1, 2)), T_DB = T1 + diagT / V_POSTUP;
+    const predK = new Map();
+    for (const c of kolonyP) {
+      const d = cK.get(c).domov, pr = [{ s: 0, t: T_NAJ }];
+      let s = 0, p = P0;
+      for (let i = 0; i < cK.get(c).nPred; i++) {
+        s += vzd(d[i][0] - p[0], d[i][1] - p[1]); p = d[i];
+        if (c.A) pr.push({ s, t: i < cK.get(c).nPred - 1 ? (i === cK.get(c).nPred - 2 ? T_J : tA(vS, (s * sTJ) / lenA.get(c))) : T_DA });
+        else pr.push({ s, t: i === 0 ? T1 : T_DB });
+      }
+      predK.set(c, pr);
     }
-    const { c: cP, pzK, L } = vyber, dzT = L.dzT, pK = [X_K - o500.x0, pzK];
-    kolonaA.forEach((pr, i) => { pr.zSlot = L.slot(pr); pr.cesta = { dH, J1: [p0], ...vyber.cA[i] }; });
-    // tisíc s B: od nalezení stojí, pak po traverzále šikmo dopředu na sever (SIKMO_T; nestačí-li místo, strměji), čelem
-    // u čela posilců počká (T_J), pak dál po traverzále a rovně k rozvinutí; traverzála skončí před první odbočkou B
-    const frontT = o1000.x0 + dH;
-    let xKon = Infinity;
-    for (const pr of kolonaB) { const ven = L.slot(pr) - (pr.zColN + dzT); xKon = Math.min(xKon, X_D - zbytekRovne(pr, ven) - Math.abs(ven) * COT - pr.celoN + o1000.x0 - 5); }
-    const uT = Math.max(SIKMO_T, Math.atan2(dzT, xKon - frontT));
-    if (uT > SIKMO_T_MAX + 1e-6) chybaStavby(`tazeni: traverzála tisíce moc strmá (${((uT * 180) / Math.PI).toFixed(0)}°)`);
-    const xTr = dH + dzT / Math.tan(uT), xJ = xAs - o1000.x0;
-    const J1T = xJ < xTr ? [[xJ, (xJ - dH) * Math.tan(uT)]] : [[xTr, dzT], [xJ, dzT]];
-    const J2T = [...(xJ < xTr ? [[xTr, dzT]] : []), [X_D - o1000.x0, dzT]];
-    const cT = { dH, J1: J1T, J2: J2T, J3: [[X_K - o1000.x0, dzT]] };
-    for (const pr of kolonaB) { pr.zSlot = L.slot(pr); pr.cesta = { dH, J1: J1T, ...rozvin(pr, J1T[J1T.length - 1], J2T, dzT, pr.zSlot) }; }
-    // kdy vyrazí: A, tisíc a B naráz (tisíc je za A – dřív nemůže), po rozpadu švýcarské jízdy, ale A nedojde k voji
-    // posilců (10 m od jeho zadku), dokud se nesešikují (sbírání nejdéle SBER_MAX, pak T_SESIK)
-    const dA = Math.max(0, Math.min(...kolonaA.map((pr) => o500.x1 + p0[0] - 10 - pr.celoN - dH)));
-    const t1 = Math.max(PL.T_SIK0, PL.T_SIK0 + SBER_MAX + T_SESIK + 1 - dA / V_POSTUP);
-    // koridor: kudy kdo po boji projde (od místa, kde během boje stojí) – a nikdo z nich přes padlé z dřívějška
+    // (A: zlom rychlosti v T_S je v bodě cesty – vloží se do přiblížení)
+    const bloky = new Map(kolonyP.map((c) => [c, blok(P0, cK.get(c).domov, cK.get(c).cesty, predK.get(c))]));
+    const strT = delkaUseku(cT.domov[1], cT.domov.slice(2)), strP = delkaUseku(cP.domov[1], cP.domov.slice(2));
+    const T_LIN = Math.max(...[...bloky.values()].map((q) => q.tMin), T_DB + strT / V_POSTUP, T_DA + strP / V_POSTUP) + 1;   // (poslední 220 m od předvoje)
+    const T_PRICHOD = T_LIN + (X_K - X_D) / V_POSTUP;
+    const zacatek = [{ t: 0, p: [0, 0], smer: 0 }, { t: T_NAJ, p: [...P0], smer: 0 }];
+    const stejnomerne = (a, body, t0, t1) => { const l = delkaUseku(a, body), k = []; let s = 0, p = a; for (const q of body) { s += vzd(q[0] - p[0], q[1] - p[1]); p = q; k.push({ t: t0 + ((t1 - t0) * s) / l, p: [...q], smer: 0 }); } return k; };
+    const konec = (k, J3) => { let a = k[k.length - 1]; for (const p of J3) { const d = vzd(p[0] - a.p[0], p[1] - a.p[1]); if (d > 1e-9) { a = { t: a.t + d / V_POSTUP, p: [...p], smer: 0 }; k.push(a); } } return k; };
+    for (const c of kolonyP) {
+      const ks = bloky.get(c).rozvrh(T_LIN, T_PRICHOD), cs = cK.get(c).cesty;
+      c.prvky.forEach((pr, i) => {
+        let k = [...zacatek, ...ks[i]];
+        if (c.A) {                                           // zlom rychlosti A v T_S (bod na přiblížení)
+          const sS = (sA(vS, T_S) * lenA.get(c)) / sTJ, bS = bodNa(P0, priblizeni(c, W), sS);
+          if (T_S > T_NAJ && T_S < k[2].t) k.splice(2, 0, { t: T_S, p: bS, smer: 0 });
+          else if (T_S >= k[2].t && T_S < k[3].t) k.splice(3, 0, { t: T_S, p: bS, smer: 0 });
+        }
+        pr.zSlot = L.slot(pr); pr.cesta = cs[i]; pr.kf = k;
+      });
+    }
+    const kfT = [...zacatek, { t: T1, p: [...cT.domov[0]], smer: 0 }, { t: T_DB, p: [...cT.domov[1]], smer: 0 }, ...stejnomerne(cT.domov[1], [...cT.domov.slice(2), [X_K - o1000.x0, dzT]], T_DB, T_PRICHOD)];
+    // koridor: kudy kdo projde (od nalezení) a kde se posilci sbírají – tam od úderu nikdo nepadne; nikdo přes padlé z dřívějška
     koridor.fill(0); kolize.length = 0;
-    const body = (c) => [[c.dH, 0], ...c.J1, ...c.J2, ...c.J3];
-    projdi("tisíc", oVoj, body(cT), kot); projdi("stracence tisíce", oStrac, body(cT), kot);
-    for (const pr of pesi) projdi(`${pr.strana < 0 ? "A" : "B"}${pr.bok} ${pr.k}`, pr.cesta.ram, body(pr.cesta), kot);
-    projdi("posilci", o500, [...cP.filter((q, i) => i % 3 === 0).map(([, p]) => p), cP[cP.length - 1][1], pK], kot);
-    oznac(ramVolneho(p0), 10, 1); oznac(ramVolneho(p0), 2.2 + 1.6, 2);
+    const bodyK = (k) => k.slice(1).map((q) => q.p);
+    projdi("tisíc", oVoj, bodyK(kfT), kot); projdi("stracence tisíce", oStrac, bodyK(kfT), kot);
+    for (const pr of pesi) projdi(`${pr.strana < 0 ? "A" : "B"}${pr.bok} ${pr.k}`, pr.cesta.ram, bodyK(pr.kf), kot);
+    projdi("posilci", o500, [W, ...cP.domov, pK], kot);
+    oznac(ramVolneho(W), 10, 1); oznac(ramVolneho(W), 2.2 + 1.6, 2);
     if (kolize.length) chybaStavby(`tazeni: cesta po boji vede přes padlé (${JSON.stringify(kolize.slice(0, 6))})`);
     const zRady = pesi.flatMap((pr) => [pr.zSlot - PUL_SIKU - 5, pr.zSlot + PUL_SIKU + 5]);
     if (Math.min(...zRady) < Z_STRANOU[0] + 10 || Math.max(...zRady) > Z_STRANOU[1] - 10) chybaStavby("tazeni: řada sahá tam, kde zůstanou honci a koněberci");
-    PL.postup = { p0, cP, pK, pzK, X_D, X_K, xAs, dzT, dH, cT, uT, t1, dA, predvoj, T_VOJ: t1 };
+    PL.pImp = [...W];                                          // posilci se sbírají u W
+    trP.k.push({ t: PL.T_PR + 0.01, p: [...W], smer: 0 });
+    PL.postup = { pU, W, cP, pK, pzK, X_D, X_K, xAs: o500.x0 + W[0], dzT, dH, uT: cT.u, uP: cP.u, predvoj, kfT, vS, L0, stejnomerne,
+      T_VOJ: T_NAJ, T_J, T_DA, T_LIN, T_PRICHOD };
     PL.koridorP = true;
     zapisCesty();
   };
-  // časy: chůze V do zastavení (dH), stát do t1, k haufu (J1), stát do T_J, rozvinutí (J2), stát do T_LIN, na konec (J3)
-  const rozvrhni = (c, t1, tJ, tLin) => {
-    const k = [{ t: 0, p: [0, 0], smer: 0 }, { t: c.dH / V, p: [c.dH, 0], smer: 0 }];
-    const stuj = (t) => { const a = k[k.length - 1]; if (t > a.t + 1e-9) k.push({ t, p: [...a.p], smer: 0 }); };
-    const jdi = (body) => { for (const p of body) { const a = k[k.length - 1], d = vzd(p[0] - a.p[0], p[1] - a.p[1]); if (d > 1e-9) k.push({ t: a.t + d / V_POSTUP, p: [...p], smer: 0 }); } };
-    if (t1 === undefined) return k;
-    stuj(t1); jdi(c.J1);
-    if (tJ === undefined) return k;
-    stuj(tJ); jdi(c.J2); stuj(tLin); jdi(c.J3);
-    return k;
-  };
   const trasaZ = (k) => { const tr = new Trasa(0); tr.k = k; return tr; };
-  // zapíše trasy tisíce, prvků (děla po své dráze) a posilců; dokud posilci nejsou v šiku, jdou A, tisíc a B k místu
-  // u posilců (T_J) a stojí
+  // zapíše trasy tisíce, prvků pěších (děla po své dráze) a – až jsou v šiku – posilců: od sešikování popojdou L0_P, kde
+  // k nim v T_J dojdou jejich pěší, šikmo s nimi V_D, rovně do řady (T_LIN), spolu na 100 m
   const zapisCesty = () => {
     const Q = PL.postup, sik = PL.T_SIK !== undefined;
-    let tJ, tLin;
-    if (sik) {
-      if (PL.T_SIK > Q.t1 + Q.dA / V_POSTUP + 1e-6) chybaStavby("tazeni: pěší dojdou k posilcům dřív, než jsou v šiku");
-      tJ = Math.max(Q.t1 + delkaCesty([Q.dH, 0], Q.cT.J1) / V_POSTUP, PL.T_SIK);
-      for (const pr of kolonaA) tJ = Math.max(tJ, Q.t1 + delkaCesty([Q.dH, 0], pr.cesta.J1) / V_POSTUP);
-      tJ += 1;
-      let e2 = Math.max(tJ + Q.cP[Q.cP.length - 1][0], tJ + delkaCesty(Q.cT.J1[Q.cT.J1.length - 1], Q.cT.J2) / V_POSTUP);
-      for (const pr of pesi) e2 = Math.max(e2, tJ + delkaCesty(pr.cesta.J1[pr.cesta.J1.length - 1], pr.cesta.J2) / V_POSTUP);
-      tLin = e2 + 1;
-      Object.assign(Q, { T_J: tJ, T_LIN: tLin, T_PRICHOD: tLin + (Q.X_K - Q.X_D) / V_POSTUP });
-    }
-    const kT = rozvrhni(Q.cT, Q.t1, tJ, tLin);
-    for (const T of telesaT) T.trasa = trasaZ(kT);
+    for (const T of telesaT) T.trasa = trasaZ(Q.kfT.map((q) => ({ ...q, p: [...q.p] })));
     for (const pr of pesi) {
-      const k = rozvrhni(pr.cesta, Q.t1, tJ, tLin);
+      const k = pr.kf.map((q) => ({ ...q, p: [...q.p] }));
       pr.tr = trasaZ(k);
       if (pr.druh === "sik") { pr.T.trasa = pr.tr; continue; }
       for (const d of pr.dela) {                             // dělo po lomené čáře svých bodů (zaoblené rohy), dráha v čase podle bodů
@@ -2149,10 +2313,10 @@ function postavTazeni({ jezdci, rozvrh, sablonyVozu }, seed = 1490) {
       }
     }
     if (!sik) return;
-    trP.stuj(tJ, 0);
-    for (const [tt, p] of Q.cP.slice(1)) trP.k.push({ t: tJ + tt, p, smer: 0 });
-    trP.stuj(tLin, 0);
-    trP.jed(Q.pK, V_POSTUP, 0);
+    if (PL.T_SIK > Q.T_J - Q.L0 / V_POSTUP + 1e-6) chybaStavby("tazeni: posilci nejsou v šiku včas – pěší k nim dojdou dřív");
+    trP.stuj(PL.T_SIK, 0);
+    const d = Q.cP.domov;
+    trP.k.push({ t: Q.T_J, p: [...d[0]], smer: 0 }, { t: Q.T_DA, p: [...d[1]], smer: 0 }, ...Q.stejnomerne(d[1], [...d.slice(2), Q.pK], Q.T_DA, Q.T_PRICHOD));
     PL.T_STAN = trP.konec;
   };
   // rámy tisíce a prvků pěších v čase t (od úderu posilců překážka pro volné jezdce)
@@ -2301,8 +2465,9 @@ function postavTazeni({ jezdci, rozvrh, sablonyVozu }, seed = 1490) {
     if (PL.hotovo && !PL.tlac && t >= T_H0 && mezeraHK(t + dt) <= 0) srazkaHK(t);
     // (praporec jede v houfu, dokud nedojede k týlu honců – honce na kraji linie, které cestou mine, odstrčí)
     if (PL.tlac && PL.T_AK === Infinity && t >= T_A0 + 3 && ((dotykA(t, dt) && t >= PL.T_HKp + T_PRED_ADRIANEM) || t >= PL.T_AKp + 8)) srazkaA(t);
-    // posilci vyrazí, jakmile je k nim praporec bokem (nebo už bojuje s honci)
-    if (PL.hotovo && PL.T_P0 === undefined && t >= T_A0 + 2) { const u = uhelBokem(t); if ((u !== null && u >= BOKEM[0] && u <= BOKEM[1]) || (PL.T_AK < Infinity && t >= PL.T_AK + 3)) posilciVyrazi(t, u); }
+    // posilci vyrazí, jakmile vidí šanci: čelo praporce se na oblouku do týla honců stočilo o ODKLON_P (nebo už bojuje
+    // s honci)
+    if (PL.hotovo && PL.T_P0 === undefined && t >= T_A0 + 2) { const o = odklonA(t); if ((o >= ODKLON_P && dohledA(t)) || PL.T_AK < Infinity) posilciVyrazi(t, uhelBokem(t), o); }
     if (PL.uP) posilciKrok(t, dt);
     // posilci: rozvolnění hotové – každý sám; po rozpadu korouhve na svá místa; všichni na místě – zase šik
     if (PL.T_PR !== undefined && !PL.agP && t >= PL.T_PR - 1e-9) uvolniPosilce(t);
@@ -2661,7 +2826,7 @@ function postavTazeni({ jezdci, rozvrh, sablonyVozu }, seed = 1490) {
   // popis rozrušení, až je znát (třetina plného u některého z houfů)
   const znat = (g) => { for (let t = ROZR[g].tS; t < ROZR[g].tS + 120; t += 0.5) if (intenzita(g, t) >= 0.35) return t; return Infinity; };
   const plan = { T_NAJ, T_SJ, T_SP: T_SPP, T_STOP, T_ZAVRENO: T_STOP + T_ZAVRIT, T_ROZR: Math.min(znat(400), znat(200)),
-    T_UTOK_K, T_KV, T_G, T_H0, T_HK: PL.T_HK, T_A0, T_AK: PL.T_AK, T_P0: PL.T_P0, T_PK: PL.T_PK, T_BR: PL.T_BR, T_ROZ: PL.T_ROZ, T_BR_V: PL.T_BR_V, T_ROZ_V: PL.T_ROZ_V,
+    T_UTOK_K, T_KV, T_G, T_H0, T_HK: PL.T_HK, T_A0, T_AK: PL.T_AK, T_P0: PL.T_P0, odklonA: PL.odklonA, T_PK: PL.T_PK, T_BR: PL.T_BR, T_ROZ: PL.T_ROZ, T_BR_V: PL.T_BR_V, T_ROZ_V: PL.T_ROZ_V,
     T_SIK0: PL.T_SIK0, T_SBER: PL.T_SIK0 + 12, T_SIKL: PL.T_SIKL, T_SIK: PL.T_SIK, T_STAN: PL.T_STAN, T_PR: PL.T_PR, bokem: PL.bokem, uhelUderu: PL.uhelUderu, cilP: PL.cilP, T_PESI_DO: PL.T_ROZ + PESI_PO,
     T_HON: PL.T_ROZ_V + 3, T_KLID, T_STRELCI: PALBA_DEL ? T_STRELCI : Infinity, T_RES, T_STIT, T_LINIE, T_VH, T4, T_ODKRYTI, T_ODKRYTO, T5, T_O, T_F, konec, XS, XL, xS, XF, XC,
     KRAJ_LINIE, tOtoc, tBok, tZpet, tDelo, pulka, odsun: { vlevo: odsun[-1].dx, vpravo: odsun[1].dx }, L_H: PL.L_H, L_P: PL.L_P,
@@ -2671,7 +2836,7 @@ function postavTazeni({ jezdci, rozvrh, sablonyVozu }, seed = 1490) {
     vAdr: PL.vAdr, T_HKp: PL.T_HKp, T_AKp: PL.T_AKp, xMinA: PL.xMinA, vPosilci: PL.vPosilci, ROZ_L, NAT_L,
     // po jízdním boji (Martin 2026-12-19 (3)): tisíc s B vyrazí, A vyrazí (posilci v šiku), všichni u posilců, haufy
     // u rozvinutí, linie hotová, příchod na 100 m; čela (x) rozvinutí, konce, u posilců
-    PALBA_DEL, T_VOJ: Q.T_VOJ, T_J: Q.T_J, T_D: Q.T_J !== undefined ? Q.T_J + (Q.X_D - Q.xAs) / V_POSTUP : undefined, T_LIN: Q.T_LIN, T_PRICHOD: Q.T_PRICHOD,
+    PALBA_DEL, T_VOJ: Q.T_VOJ, T_J: Q.T_J, T_LIN: Q.T_LIN, W: Q.W, pU: Q.pU, Z_OSA, uP: Q.uP !== undefined ? (Q.uP * 180) / Math.PI : undefined, vS: Q.vS, T_DA: Q.T_DA, T_PRICHOD: Q.T_PRICHOD,
     Z_STRANOU, X_D: Q.X_D, X_K: Q.X_K, xAs: Q.xAs, dzT: Q.dzT, pzK: Q.pzK, uT: Q.uT !== undefined ? (Q.uT * 180) / Math.PI : undefined };
   const st = { kusy, jednotky, telesa, dela, poradi, padli, pesiPadli, vystrely, plan, prvky: pesi, kolony, ctverce, useky, agenti: sim.ag, sloty,
     koneberci: T_kone, dveste: T_200, honci: T_250, posilci: voj500, tisic: T_1000, korouhev: T_V, praporec: T_A, polohaSv, nominalSv, vzepeti, intenzita,
@@ -2848,7 +3013,7 @@ class PohybTazeni {
 // popis kroku (na stránce se neukazuje, překlad v texty-en.js): od kdy (čas z plánu) a co se děje
 export const POPISY = [
   ["zacatek", "Velké vojsko táhne: dvě stě napřed s koněberci, za nimi 250 v honcích, 500 v posilcích a tisíc. Po obou stranách voje posilců i tisíce jdou za jejich stracenci kolony pěších – celkem 16 šiků se 40 děly. Proti nim táhnou Švýcaři ve třech šicích, před nimi jejich jízda: korouhev předvoje se 400 koňmi a daleko v poli vedle ní praporec sv. Adriána se 200."],
-  ["T_NAJ", "Koněberci Švýcary našli. Dvě stě – samí jízdní střelci – se rozjedou proti oběma švýcarským houfům, honci se stahují do chumlu, posilci jdou krokem za nimi. Pěší i tisíc se zastaví."],
+  ["T_NAJ", "Koněberci Švýcary našli. Dvě stě – samí jízdní střelci – se rozjedou proti oběma švýcarským houfům, honci se stahují do chumlu, posilci jdou krokem za nimi. Pěší a tisíc se nezastaví – pochodují krokem dál rovnou na svá místa v řadě: pěší posilců za posilci, tisíc se svými pěšími po traverzále šikmo dopředu na sever."],
   ["T_STRELCI", "Tisíc a pěší se rozvinou: stracence tisíce z sebe udělají dva šiky střelců před křídly, valný hauf jde do linie mezi ně, pěší po obou stranách a děla do mezer mezi šiky."],
   ["T_SJ", "Koněberci před nimi uhýbají do stran a z kuší jim dotírají do boků: každý sám přicválá na 25–35 m, zpomalí do kroku a vystřelí, odcválá do bezpečí, v kroku natáhne kuši a jede znovu."],
   ["T_ROZR", "Střelba šiky rozvrací: po padlých zůstávají mezery, zasažení a splašení koně vybočují a vzpínají se, sousedé uhýbají, řady se vlní, šik se rozvolňuje a protahuje."],
@@ -2857,17 +3022,16 @@ export const POPISY = [
   ["T_KV", "Koněberci se na jízdu rozjeli – a jakmile to Švýcaři vidí, korouhev předvoje i praporec sv. Adriána hned vyrazí cvalem a vzdalují se od svých pěších: korouhev jede na honce, praporec daleko v poli kolem nich k jejich týlu."],
   ["T_H0", "Honci se sevřeli do chumlu – a hned z něj vyrazí cvalem na korouhev."],
   ["T_HK", "Srážka: první řady spolu bojují ve dvojicích a hloučcích – točí se, uhýbají, přešlapují, ale drží místo. Další řady je objíždějí zleva i zprava a vpadají do boje na kraji: linie střetu se roztahuje do šířky, obě strany se snaží obklíčit protivníka."],
-  ["T_P0", "Posilci jdou za honci krokem. Praporec se na oblouku natočil k nim bokem – hned na něj vyrazí cvalem, ve cvalu se jim řady rozvolní."],
+  ["T_P0", "Praporec začal oblouk do týla honců – posilci vidí šanci vpadnout mu do boku a hned vyrazí cvalem tam, kde praporec bude. Krokem k němu nejdou, ve cvalu se jim řady rozvolní."],
   ["T_AK", "Praporec sv. Adriána vjíždí honcům do týla."],
   ["T_PK", "Posilci mu cvalem udeří do boku: „A vy třete jedno vždy před se na jízdné, když jste již nad nimi silní.“ Při nárazu se jim šik rozpadne: první řady se s praporcem srazí a bojují, zadní je objíždějí a každý si jde pro svého Švýcara."],
   ["T_BR", "Praporec napadený z boku se brzy rozpadne. Posilci objíždějí za honci a obkličují korouhev předvoje."],
   ["T_BR_V", "Rozpadne se i korouhev předvoje: „Uzříte, že je od pěších odtržete a bohdá ztepete i polámete.“ Jednotliví jízdní prchají všemi směry."],
   ["T_HON", "Honci a koněberci je honí, aby se znovu nesešli, pak zůstanou daleko stranou. Pěší Švýcaři stojí, „takéť žádného neztepú“."],
-  ["T_SBER", "Posilci se sbírají: každý se vrací na své místo v šiku tam, kde udeřili. Jejich pěší jdou za nimi a tisíc se svými pěšími mezitím vyráží po traverzále – šikmo dopředu na sever."],
-  ["T_SIKL", "Všichni jsou na místě, řady se dorazí a posilci stojí zase v šiku jako na začátku, jen jižněji. Jejich pěší se k nim vracejí na obě strany voje za stracence."],
-  ["T_J", "Tisíc došel po traverzále daleko na sever od posilců – mezi nimi zbude místo pro pěší obou haufů. Oba haufy se svými pěšími jdou spolu krokem ke švýcarským pěším."],
-  ["T_D", "220 m od švýcarských pěších – mimo dosah jejich pík a kuší – se haufy zastaví a čekají, až se kolony pěších rozvinou do linie po obou stranách svého haufu, děla do mezer u haufu a mezi šiky."],
-  ["T_LIN", "Celá řada stojí – od jihu pěší, posilci, pěší, pěší, tisíc a pěší – a spolu krokem jde dál ke švýcarským pěším."],
+  ["T_SBER", "Posilci se sbírají: každý se vrací na své místo v šiku tam, kde udeřili. Jejich pěší k nim mezitím jdou a tisíc se svými pěšími táhne po traverzále – šikmo dopředu na sever."],
+  ["T_SIKL", "Všichni jsou na místě, řady se dorazí a posilci stojí zase v šiku jako na začátku. Jejich pěší k nim docházejí na obě strany voje za stracence."],
+  ["T_J", "Pěší posilců došli. Posilci s nimi táhnou krokem šikmo k jihu na své místo v řadě, tisíc se svými pěšími dál po traverzále k severu – mezi nimi zbude místo pro pěší obou haufů."],
+  ["T_LIN", "220 m od švýcarských pěších – mimo dosah jejich pík a kuší – jsou všichni v řadě: kolony pěších se cestou rozvinuly po obou stranách svého haufu, děla do mezer u haufu a mezi šiky. Celá řada – od jihu pěší, posilci, pěší, pěší, tisíc a pěší, uprostřed proti švýcarským šikům – jde spolu krokem dál."],
   ["T_PRICHOD", "Oba haufy se svými pěšími stojí 100 m od švýcarských šiků. Tady scéna zatím končí."],
   ["T_ODKRYTI", "Střelci se „před se tiskli“ šikmo do stran – „a pěší tak budú odkryti“."],
   ["T5", "„A potom s pěšími naložíte, jakž sami chcete, svezúce děla na ně.“"],
