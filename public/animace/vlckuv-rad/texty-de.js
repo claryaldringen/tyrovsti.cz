@@ -222,20 +222,20 @@ export default {
       "Der Feind zieht von Rokycany die Straße entlang; vor der Chejlava verlässt er sie und schließt sich jenseits des Baches, mit der Stirn parallel zu unserer Stirn.",
     "Nepřítel se položil za potokem, asi 100 m od našeho čela – jeho koule padají před naše vozy do svahu nad potokem, naše do jeho hradby: tu a tam rozbijí vůz, zabijí lidi i koně.":
       "Der Feind hat sich jenseits des Baches gelagert, etwa 100 m vor unserer Stirn – seine Kugeln fallen vor unseren Wagen in den Hang über dem Bach, unsere in seine Wagenburg: Hier und da zerschlagen sie einen Wagen und töten Leute und Pferde.",
-    "Nepřítel chce táhnout okolo: rozbitým vozům nasadí náhradní kola, otevírá hradbu a řadí se za ní k pochodu. Naše houfnice střílí, dokud je v dostřelu.":
-      "Der Feind will uns umgehen: Den zerschlagenen Wagen setzt er Ersatzräder auf, öffnet die Wagenburg und stellt sich dahinter zum Marsch auf. Unsere Haufnitzen schießen, solange er in Reichweite ist.",
-    "Nepřítel táhne kolem po druhém břehu Chejlavy, podél potoka a mimo dostřel naší hradby. Naši otevírají hradbu.":
-      "Der Feind zieht am anderen Ufer der Chejlava herum, den Bach entlang und außer Reichweite unserer Wagenburg. Die Unseren öffnen die Wagenburg.",
-    "Nepřítel naproti nám přebrodí Chejlavu a zavírá se pod námi mezi úpatím a potokem, čelem rovnoběžně s naším čelem.":
-      "Uns gegenüber durchwatet der Feind die Chejlava und schließt sich unter uns zwischen dem Hangfuß und dem Bach, mit der Stirn parallel zu unserer Stirn.",
+    "Nepřítel chce táhnout okolo: otevírá hradbu a řadí se za ní k pochodu. Rozbité vozy a vozy, jejichž spřežení přišla o koně, nechává stát na místě; jejich lidé se přidají k sousedním vozům. Naše houfnice střílí, dokud je v dostřelu.":
+      "Der Feind will uns umgehen: Er öffnet die Wagenburg und stellt sich dahinter zum Marsch auf. Die zerschlagenen Wagen und die Wagen, deren Gespanne Pferde verloren haben, lässt er an ihrem Platz stehen; ihre Leute schließen sich den benachbarten Wagen an. Unsere Haufnitzen schießen, solange er in Reichweite ist.",
+    "Nepřítel táhne se zbylými vozy kolem po druhém břehu Chejlavy, podél potoka a mimo dostřel naší hradby. Naši otevírají hradbu.":
+      "Mit den übrigen Wagen zieht der Feind am anderen Ufer der Chejlava herum, den Bach entlang und außer Reichweite unserer Wagenburg. Die Unseren öffnen die Wagenburg.",
+    "Nepřítel naproti nám přebrodí Chejlavu a zavírá se pod námi mezi úpatím a potokem, čelem rovnoběžně s naším čelem – hradba je menší o vozy, které nechal stát na prvním místě.":
+      "Uns gegenüber durchwatet der Feind die Chejlava und schließt sich unter uns zwischen dem Hangfuß und dem Bach, mit der Stirn parallel zu unserer Stirn – die Wagenburg ist um die Wagen kleiner, die er am ersten Platz stehen ließ.",
     "„… a vy k nim budete opět moci bíti, ale oni k vám nic.“ Z hřebene stojí naše houfnice asi o 30 m výš a dostřelí asi 125 m, nepřátelské jen asi 65 m.":
       "„Wieder könnt Ihr auf sie schießen, aber sie nicht auf Euch.“ Auf dem Kamm stehen unsere Haufnitzen etwa 30 m höher und reichen etwa 125 m weit, die feindlichen nur etwa 65 m.",
     "Nepřítel se položil asi 100 m pod naším čelem – jeho koule padají do svahu pod námi, naše mu zase rozbíjejí vozy a zabíjejí lidi i koně.":
       "Der Feind hat sich etwa 100 m unter unserer Stirn gelagert – seine Kugeln fallen in den Hang unter uns, unsere zerschlagen ihm wieder Wagen und töten Leute und Pferde.",
-    "Nepřítel to vzdává: rozbitým vozům nasadí náhradní kola, otevírá hradbu a řadí se za ní k odtahu.":
-      "Der Feind gibt auf: Den zerschlagenen Wagen setzt er Ersatzräder auf, öffnet die Wagenburg und stellt sich dahinter zum Abzug auf.",
-    "Nepřítel odtahuje zpátky přes brod a podél Chejlavy k cestě na Rokycany a k Plzni. Naše hradba stojí zavřená na hřebeni.":
-      "Der Feind zieht zurück über die Furt und die Chejlava entlang zur Straße nach Rokycany und Pilsen. Unsere Wagenburg steht geschlossen auf dem Kamm.",
+    "Nepřítel to vzdává: otevírá hradbu a řadí se za ní k odtahu. Rozbité vozy a vozy bez koní zase nechává stát.":
+      "Der Feind gibt auf: Er öffnet die Wagenburg und stellt sich dahinter zum Abzug auf. Die zerschlagenen Wagen und die Wagen ohne Pferde lässt er wieder stehen.",
+    "Nepřítel odtahuje zpátky přes brod a podél Chejlavy k cestě na Rokycany a k Plzni. Na obou místech, kde stál, zůstaly vraky jeho vozů. Naše hradba stojí zavřená na hřebeni.":
+      "Der Feind zieht zurück über die Furt und die Chejlava entlang zur Straße nach Rokycany und Pilsen. An beiden Stellen, wo er stand, bleiben die Wracks seiner Wagen zurück. Unsere Wagenburg steht geschlossen auf dem Kamm.",
     "„Pakli by byli vám silní, a chtěli okolo k vám, tehdy muožte hned odtáhnúti okolo toho vrchu“ – naši táhnou po lavici pod jihovýchodní stranou hřbetu k druhému vršku.":
       "„Wenn sie zahlreicher sind und Euch umgehen wollen, könnt Ihr um den Hügel herum abmarschieren“ – die Unseren ziehen auf der Terrasse unter der Südostseite des Rückens zur zweiten Kuppe.",
     "„… a též se opet položiti jako prvé okolo vrchu a krajné vozy na vrch“ – hradba se zavírá s čelem na hřebeni u druhého vršku, tělo jde dolů po jihovýchodní stráni.":

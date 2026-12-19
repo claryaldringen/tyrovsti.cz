@@ -30,11 +30,15 @@
 // a odtáhne zpátky přes brod a podél potoka k cestě na Rokycany a Plzeň; scéna končí, když odtahuje. Houfnice obou
 // stran střílí, kdykoli stojí na místě a nepřítel je v dostřelu. Na pochodu jsou řady stažené k ose cesty a lidé,
 // koně a vozka jdou s vozem jako celek (MapaCesty – tuhe).
+// Martin 2026-12-19: „Rozbité vozy ať zůstanou na místě rozbité. Vozy, pro které nejsou koně, protože byli zabiti, ať
+// také zůstanou na místě.“ – rozbitý vůz se už neopraví a vůz, jehož spřežení přišlo o koně, se nezapřáhne: nepřítel je
+// při otevírání nechá stát v řadě (spřežení stojí u vozu s vozkou, lidé se přidají k sousedním vozům) a odjede jen se
+// zbylými vozy; druhá hradba je o ně menší a na konci scény zůstanou na obou místech vraky.
 // Čistý JS (bere ho i test overit_vrch.mjs v Node – reliéf načte VRCH.nacti()).
 
-import { rng, nahodnaSrst } from "../vlckuv-heerzug/vojsko.js";
+import { rng, nahodnaSrst, vzoryHoufcu } from "../vlckuv-heerzug/vojsko.js";
 import { geometrie, VOZY_K_BOJI, postavHradbu, postavZastupce, Zavirani, XR, T_VYPREZ } from "./hradba.js";
-import { Otevirani, MapaCesty, Tah, polozNaTeren, mimoVozy } from "./otevirani.js";
+import { Otevirani, MapaCesty, Tah, polozNaTeren, mimoVozy, klicMV, skupina } from "./otevirani.js";
 import { KABAT_NEPRITELE } from "./jizda.js";
 import { CESKY } from "./texty.js";
 import { VYDRIDUCH } from "./relief.js";
@@ -178,6 +182,11 @@ function postavVrch({ rozvrh, sablonyVozu, jezdci, vyska }, seed = 1490) {
   const sQ1 = sBodu(mapaN, Q1), sE1 = sBodu(mapaE, R0);
   const predstih = { N: XR + mapaN.L - (sQ1 + HLAVA_Q1), E: XR + mapaE.L - (sE1 + HLAVA_E1) };
   const r = rng(seed + 77);
+  // vzor lidí u každého vozu nepřítele (lidé opuštěných vozů dostanou u sousedních vozů jeho další místa)
+  const vzory = vzoryHoufcu(rozvrh), prvni = new Map();
+  for (const k of nepr.kusy) if (k.lide !== undefined && !prvni.has(k.lide)) prvni.set(k.lide, k);
+  const stejny = (p, q) => p && q.typ === p.typ && q.dx === p.dx && q.dz === p.dz && q.rot === p.rot;   // (vzory hradba.js má vlastní kopie)
+  nepr.jednotky.forEach((j, n) => { if (j.druh === "vuz") j.vzor = vzory.find((vz) => vz.some((q) => stejny(prvni.get(n)?.vzorP, q))); });
   for (const [st, mapa, nep] of [[nasi, mapaN, false], [nepr, mapaE, true]]) {
     // řada (pas) každého kusu: po ní se na pochodu stahuje k ose cesty (lidé s vozem, houfnice vně krajní řady)
     const pasJ = st.jednotky.map((j) => (j.druh === "vuz" ? st.rady.find((q) => q.jm === j.rada).z : j.kusy.houfnice.z));
@@ -229,27 +238,35 @@ function postavVrch({ rozvrh, sablonyVozu, jezdci, vyska }, seed = 1490) {
 // před ústí nejméně).
 // „Jiříkova dělostřelba by měla mít nějaké účinky – sem tam zničit vůz, zabít nějaké lidi či koně na place“: naše koule,
 // která dopadne do stojícího vozu (do OKRAJ_VOZU od korby), ho s P_VUZ rozbije – vůz se nakloní na stranu s uraženým
-// kolem, klesne a chvíli se z něj kouří; zůstane stát v řadě (hradba se nerozpadne) a než ho nepřítel při otevírání
-// zapřáhne, lidé mu nasadí náhradní kolo (OPRAVA); v jednom položení nejvýš VRAKU_NEJVYS rozbitých vozů. Dopadne-li koule do R_KUN od volného (nezapřaženého) spřežení, padne
-// s P_KUN jeden kůň (ležící kůň vedle spřežení). Zapřažení koně nepadají.
+// kolem, klesne a chvíli se z něj kouří; v jednom položení nejvýš VRAKU_NEJVYS rozbitých vozů. Dopadne-li koule do
+// R_KUN od volného (nezapřaženého) spřežení, padne s P_KUN jeden kůň (ležící kůň vedle spřežení). Zapřažení koně
+// nepadají.
+// Martin 2026-12-19: „Rozbité vozy ať zůstanou na místě rozbité. Vozy, pro které nejsou koně, protože byli zabiti, ať
+// také zůstanou na místě.“ – rozbitý vůz se už neopraví a vůz, jehož spřežení přišlo o koně, se nezapřáhne: oba stojí,
+// kde stály, do konce scény (kouř z vraku po VRAK.kour dohasne). Kdo zůstane, musí být jasné, než nepřítel začne
+// otevírat (otevírání a další položení se podle toho plánují), proto koule účinkují jen v oknech, kdy nepřítel stojí
+// zavřený (u.okno: do otevírání první hradby, od vyražení po otevírání druhé), a jen na vozy čela a čela placu a jejich
+// spřežení (u.zpusobily) – ty se z řady vyvezou bez nich (boky a rohy by zůstávající vůz zablokoval). Náhoda pro účinek
+// se táhne u každého dopadu vždy, takže dopady i padlí nezávisí na tom, co koule rozbily – scéna si účinky spočítá
+// nanečisto předem (VrchScena) a při přehrávání vyjdou stejně.
 // Přetáčení zpět (Martin 2026-12-18): kusy, na které se míří a kam dopadá koule, stojí v čase kroku (scéna je postaví,
 // poloz) – ne v čase snímku; po každém kroku snímek stavu. Přetočí-li se zpět, obnoví se poslední snímek do toho času
 // a kdo padl až potom, vstane, rozbitý vůz je zase celý a padlý kůň zmizí.
 const KROK = 0.5, HLEDA = 160, PREBITI = [100, 150], LET = 0.6, R_ZASAH = 1.6, P_ZASAH = 0.45, T_PAD = 0.8, MIN_DOPAD = 15;
 const ZNOVU = 2, ZNOVU_MAX = 60, RYCHLE = 1.6;           // s – houfnice bez cíle se podívá znovu; m/s – nejrychlejší pěší/volný kůň
 const ROZPTYL = [4, 1.5];                                 // m – dopad naší koule kolem cíle (podél, napříč)
-const P_VUZ = 0.7, OKRAJ_VOZU = 1.2, P_KUN = 0.8, R_KUN = 3.5, NA_VUZ = 0.3, NA_KONE = 0.45;   // jak často míří na vůz, na spřežení
+const P_VUZ = 0.8, OKRAJ_VOZU = 1.2, P_KUN = 1, R_KUN = 3.5, NA_KONE = 0.75, NA_VUZ = 0.35;   // jak často míří na spřežení, (jinak) na vůz
 const VRAKU_NEJVYS = 6;                                   // rozbitých vozů nejvýš v jednom položení (Martin: „sem tam“)
 const KONI_PADNE = 30;                                    // nejvýš padlých koní (kusy připravené v postavVrch)
 const VRAK = { naklon: 0.33, sklon: 0.05, nize: 0.4, t: 1.2, kour: 150, kourKrok: 1.5 };   // rad, rad, m, s, s, s
-const OPRAVA = 45;                                        // s – nasazení náhradního kola
 const BOK_KONE = 0.32, TELO_KONI = 5.3;                   // m – ležící kůň nad zemí (utok.js); spřežení: koně před kotvou
 const PUL_VOZU = { vuz_delovy: 2.4, vuz_proutenny: 2.025 }, POL_SIRKY = 1.4;
 const plynule = (u) => (u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u));
 class Palba {
   // strany: [{ zdroje: [{ bod, smer, od, do }], cile (lidé druhé strany), vyska, nasi (míří jen v dostřelu, účinky na
-  // vozy a koně), vozy, tymy (jednotky druhé strany) }]; u: { znicit(j, t) → [oprava od, do] | null, volny(j, t), stoji(j, t), kone,
-  // vyska }
+  // vozy a koně), vozy, tymy (jednotky druhé strany) }]; u: { cilVuz(j, t), cilTym(j, t) – na co se míří; okno(t) → 0 |
+  // 1 | 2 – položení, kdy koule účinkují; zpusobily(j, f) – vůz (spřežení), který může rozbít (zabít koně) v položení
+  // f; stoji(j, t), volny(j, t); veto – jednotky, na které koule neúčinkují; kone; vyska }
   constructor(strany, u) {
     this.strany = strany;
     this.u = u;
@@ -262,8 +279,8 @@ class Palba {
     this.lety = [];
     this.padli = [];
     this.zaznam = [];                                     // výstřely (test overit_vrch.mjs)
-    this.vraky = [];                                      // rozbité vozy { j, k, t, bok, oprava, x, y, z }
-    this.mrtviKone = [];                                  // { k (ležící kůň), tym, t }
+    this.vraky = [];                                      // rozbité vozy { j, k, t, f (položení), bok, x, y, z }
+    this.mrtviKone = [];                                  // { k (ležící kůň), tym, j (jednotka), t, f }
     this.prvni = undefined;
     for (const s of this.strany) { s.prvni = undefined; for (const z of s.zdroje) z.dalsi = z.od; }
     for (const s of this.strany) for (const k of s.cile) if (k.padl) { k.padl = false; k.sklon = 0; k.stoji = false; }
@@ -271,14 +288,15 @@ class Palba {
   }
   // padlý kůň zase schovaný na výchozím místě (přetočeno před jeho smrt)
   schovejKone(k) { Object.assign(k, { skryt: true, padl: false, px: k.x, pz: k.z, py: k.py0, prot: 0, naklon: 0, sklon: 0 }); }
-  // do času t (pevným krokem, i zpátky); vystrely: obláčky u ústí a dopady pro index.html; poloz(ts): kusy do času
-  // kroku, když je krok potřebuje (míří se nebo dopadá koule). Vrací čas, do kterého kusy naposledy postavila, nebo null.
+  // do času t (pevným krokem, i zpátky); vystrely: obláčky u ústí a dopady pro index.html; poloz(ts, kdo): kusy do času
+  // kroku, když je krok potřebuje (míří se nebo dopadá koule) – jen strany, které čte (kdo: { nasi, nepr }). Vrací
+  // poslední postavení { t, kdo }, nebo null.
   update(t, vystrely, poloz) {
     if (t < this.t - 1e-9) this.obnov(t);
     let polozeno = null;
     while (this.t + KROK <= t + 1e-9) {
-      const ts = this.t + KROK;
-      if (poloz && this.potrebuje(ts)) { poloz(ts); polozeno = ts; }
+      const ts = this.t + KROK, kdo = poloz && this.potrebuje(ts);
+      if (kdo) { poloz(ts, kdo); polozeno = { t: ts, kdo }; }
       this.t = ts;
       this.krok(ts, vystrely);
       this.uloz();
@@ -289,10 +307,13 @@ class Palba {
   sklonPadlych(t) {
     for (const k of this.padli) k.sklon = (Math.PI / 2) * plynule((t - k.tPad) / T_PAD);
   }
-  // čte krok v čase ts polohy kusů? (dopad koule nebo houfnice na místě, která může střílet)
+  // čte krok v čase ts polohy kusů – a kterých? (dopad koule: lidé zasažené strany, naše koule i vozy a spřežení
+  // nepřítele; houfnice na místě, která může střílet: cíle druhé strany); null – nečte
   potrebuje(ts) {
-    if (this.lety.some((l) => l.t <= ts)) return true;
-    return this.strany.some((s) => s.zdroje.some((z) => ts >= z.dalsi && ts >= z.od && ts <= z.do));
+    const kdo = { nasi: false, nepr: false }, druha = (s) => (s.nasi ? "nepr" : "nasi");
+    for (const l of this.lety) if (l.t <= ts) kdo[druha(l.s)] = true;
+    for (const s of this.strany) if (s.zdroje.some((z) => ts >= z.dalsi && ts >= z.od && ts <= z.do)) kdo[druha(s)] = true;
+    return kdo.nasi || kdo.nepr ? kdo : null;
   }
   // snímek stavu po kroku v čase this.t
   uloz() {
@@ -336,17 +357,19 @@ class Palba {
     for (const k of s.cile) if (!k.padl && !k.skryt) zkus(k.px, k.pz, k, lide);
     for (const j of s.tymy) {
       const k = j.kusy.tym;
-      if (Math.abs(k.px - z.bod[0]) > HLEDA || Math.abs(k.pz - z.bod[2]) > HLEDA || !this.u.volny(j, t)) continue;
+      if (Math.abs(k.px - z.bod[0]) > HLEDA || Math.abs(k.pz - z.bod[2]) > HLEDA || !this.u.cilTym(j, t)) continue;
       zkus(k.px + TELO_KONI * Math.cos(k.prot), k.pz - TELO_KONI * Math.sin(k.prot), k, kone);
     }
     for (const j of s.vozy) {
       const k = j.kusy.vuz;
-      if (Math.abs(k.px - z.bod[0]) > HLEDA || Math.abs(k.pz - z.bod[2]) > HLEDA || !this.u.stoji(j, t)) continue;
+      if (Math.abs(k.px - z.bod[0]) > HLEDA || Math.abs(k.pz - z.bod[2]) > HLEDA || !this.u.cilVuz(j, t)) continue;
       zkus(k.px, k.pz, k, vozy);
     }
     if (!lide.length && !kone.length && !vozy.length) return { mezera };
     const a = this.r();
-    const pole = vozy.length && a < NA_VUZ ? vozy : kone.length && (a < NA_VUZ + NA_KONE || !lide.length) ? kone : lide.length ? lide : vozy;
+    // (spřežení napřed – na volná spřežení v dostřelu je vidět jen chvíli, když jdou od vozů čela na plac)
+    const nk = kone.length ? NA_KONE : 0, b = (a - nk) / (1 - nk);
+    const pole = a < nk ? kone : vozy.length && b < NA_VUZ ? vozy : lide.length ? lide : vozy.length ? vozy : kone;
     return pole[Math.floor(this.r() * pole.length)];
   }
   // nepřátelská houfnice: nejbližší náš člověk do HLEDA (bez něj { mezera } – o kolik je nejbližší dál)
@@ -371,10 +394,10 @@ class Palba {
       if (l.s.nasi) this.ucinek(l, t);
     }
     this.lety = this.lety.filter((l) => l.t > t);
-    // z rozbitého vozu se chvíli kouří (vůz stojí – kouř z místa, kde ho koule rozbila)
+    // z rozbitého vozu se chvíli kouří, pak dohasne (vůz stojí – kouř z místa, kde ho koule rozbila)
     const n = Math.round(t / KROK), kk = Math.round(VRAK.kourKrok / KROK);
     for (const w of this.vraky) {
-      if (t > w.t && t < Math.min(w.t + VRAK.kour, w.oprava[1]) && (n - w.n) % kk === 0) vystrely.push({ t, bod: [w.x, w.y + 1.3, w.z], smer: w.smer, zdroj: "vrak" });
+      if (t > w.t && t < w.t + VRAK.kour && (n - w.n) % kk === 0) vystrely.push({ t, bod: [w.x, w.y + 1.3, w.z], smer: w.smer, zdroj: "vrak" });
     }
     for (const s of this.strany) for (const z of s.zdroje) {
       if (t < z.dalsi || t < z.od || t > z.do) continue;
@@ -401,16 +424,18 @@ class Palba {
       s.prvni ??= t;
     }
   }
-  // naše koule dopadla: rozbitý vůz, padlý kůň (každé z konkrétního dopadu, stálá náhoda)
+  // naše koule dopadla: rozbitý vůz, padlý kůň (každé z konkrétního dopadu, stálá náhoda – táhne se vždy); jen v okně
+  // položení, vozy a spřežení, které tam mohou zůstat, a co ještě nezůstává (není rozbité, spřežení má všechny koně)
   ucinek(l, t) {
-    const [X, , Z] = l.bod, s = l.s;
+    const [X, , Z] = l.bod, s = l.s, f = this.u.okno(t), rv = this.r(), rk = this.r();
+    if (!f) return;
+    const pryc = (j) => this.u.veto.has(j) || this.vraky.some((w) => w.j === j) || this.mrtviKone.some((m) => m.j === j);
     for (const j of s.vozy) {
-      const k = j.kusy.vuz, c = Math.cos(k.prot), sn = Math.sin(k.prot), dx = X - k.px, dz = Z - k.pz;
-      if (Math.abs(dx * c - dz * sn) > PUL_VOZU[k.typ] + OKRAJ_VOZU || Math.abs(dx * sn + dz * c) > POL_SIRKY + OKRAJ_VOZU) continue;
-      if (this.vraky.some((w) => w.j === j && t < w.oprava[1])) break;
-      const oprava = this.u.znicit(j, t);
-      if (oprava && this.r() < P_VUZ) {
-        const w = { j, k, t, n: Math.round(t / KROK), bok: this.r() < 0.5 ? -1 : 1, oprava, x: k.px, y: k.py, z: k.pz, smer: k.prot + Math.PI / 2 };
+      const k = j.kusy.vuz, c = Math.cos(k.prot), sn = Math.sin(k.prot), dx = X - k.px, dz = Z - k.pz, dv = dx * sn + dz * c;
+      if (Math.abs(dx * c - dz * sn) > PUL_VOZU[k.typ] + OKRAJ_VOZU || Math.abs(dv) > POL_SIRKY + OKRAJ_VOZU) continue;
+      if (rv < P_VUZ && this.u.zpusobily(j, f) && this.u.stoji(j, t) && !pryc(j) && this.vraky.filter((w) => w.f === f).length < VRAKU_NEJVYS) {
+        // (nakloní se na stranu, kam koule dopadla – tam má uražené kolo)
+        const w = { j, k, t, f, n: Math.round(t / KROK), bok: dv < 0 ? -1 : 1, x: k.px, y: k.py, z: k.pz, smer: k.prot + Math.PI / 2 };
         this.vraky.push(w);
         l.zaznam.vuz = w;
       }
@@ -421,14 +446,14 @@ class Palba {
       const k = j.kusy.tym;
       if (Math.abs(k.px - X) > 12 || Math.abs(k.pz - Z) > 12) continue;
       const bx = k.px + TELO_KONI * Math.cos(k.prot), bz = k.pz - TELO_KONI * Math.sin(k.prot), d = Math.hypot(X - bx, Z - bz);
-      if (d < dn && this.u.volny(j, t)) { dn = d; nej = [k, bx, bz]; }
+      if (d < dn && this.u.zpusobily(j, f) && this.u.volny(j, t) && !pryc(j)) { dn = d; nej = [k, bx, bz, j]; }
     }
-    if (nej && this.mrtviKone.length < this.u.kone.length && this.r() < P_KUN) {
+    if (nej && rk < P_KUN && this.mrtviKone.length < this.u.kone.length) {
       // kůň leží na boku vedle spřežení, na straně dopadu, hřbetem od něj
-      const [k, bx, bz] = nej, nz = [Math.sin(k.prot), Math.cos(k.prot)], st = Math.sign((X - bx) * nz[0] + (Z - bz) * nz[1]) || 1;
+      const [k, bx, bz, j] = nej, nz = [Math.sin(k.prot), Math.cos(k.prot)], st = Math.sign((X - bx) * nz[0] + (Z - bz) * nz[1]) || 1;
       const h = this.u.kone[this.mrtviKone.length], x = bx + st * nz[0] * 1.9, z = bz + st * nz[1] * 1.9;
       Object.assign(h, { px: x, pz: z, py: this.u.vyska(x, z) + BOK_KONE, prot: k.prot, naklon: (st * Math.PI) / 2, sklon: 0, skryt: false, padl: true, stoji: true });
-      this.mrtviKone.push({ k: h, tym: k, t });
+      this.mrtviKone.push({ k: h, tym: k, j, t, f });
       l.zaznam.kun = h;
     }
   }
@@ -445,6 +470,10 @@ class Palba {
 //    námi (počká mimo dostřel, kdybychom ještě nestáli), po PO_ZAVRENI otevře a odtáhne zpátky přes brod a podél potoka
 //    k cestě na Rokycany. Scéna končí, když odtahuje (ODTAH po vyražení) – z dostřelu je už sestava za brodem.
 // Houfnice obou stran střílí po celou dobu, kdy stojí na místě a nepřítel je v dostřelu (Palba).
+// Martin 2026-12-19: rozbité vozy a vozy, kterým padli koně, nepřítel při otevírání nechá stát (Otevirani – zustanou)
+//    a odjede jen se zbylými; druhá hradba je o ně menší (nepritelDruhy) a na konci na obou místech zůstanou vraky.
+//    Které to budou, spočítá scéna předem nanečisto (palba do otevírání), pak teprve naplánuje otevírání a další
+//    položení; ztráty první hradby musí být na obou stranách stejné, aby se druhá zavřela souměrně (veto).
 const PO_ZAVRENI = 120;                                   // s – nepřítel stojí po zavření, než otevře (obě položení)
 const ROVNE_N = 140;                                      // m – od zadku naší hradby rovně, než se cesta odtahu stočí (dráhy výjezdu končí do 60 m)
 const PRECHOD_N2 = 90, PRECHOD_E2 = 80;                   // m – druhé položení: přechod řad do plné šíře
@@ -452,6 +481,19 @@ const PRED_DOSTRELEM = 20;                                // s – nepřítel do
 const CEKANI_PRED = 300;                                  // s – kde nepřítel počká (tolik před dostřelem naší druhé hradby)
 const ODTAH = 240;                                        // s – scéna končí tolik po vyražení nepřítele k Plzni
 const ZA_BRODEM = 60;                                     // m – sestava k odtahu čeká za brodem (ne v potoce)
+const VETO_POKUSU = 12;                                   // nejvíc přepočtů palby fáze 1 kvůli souměrným ztrátám
+const ZPUSOBILE = ["celo"];                               // skupiny vozů, které koule rozbíjejí (a jejich koním zabíjejí koně)
+// druhá hradba nepřítele: o ztráty z první menší (krajní a placní na každé straně); houfnice boku a brány placu
+// posunuté úměrně kratším bokům. Plac se posune dopředu, ať za ním zůstane stejně místa jako v první hradbě (vozy zadku
+// placu tam čekají za rohem a za nimi vede chodba koní XRW – v kratší hradbě by jejich lidé stáli koním v cestě)
+function nepritelDruhy(zK, zP) {
+  const N = NEPRITEL, predK = N.krajni - N.zadniK, predK2 = predK - zK, GE = geometrie(N);
+  const predP = N.placni - GE.KRUH.prostredni.zadni, predP2 = predP - zP;
+  const cfg = { ...N, krajni: N.krajni - zK, placni: N.placni - zP,
+    houfnice: { ...N.houfnice, bok: N.houfnice.bok.map((c) => Math.round((c * predK2) / predK)) },
+    brany: N.brany.map((c) => Math.round((c * predP2) / predP)) };
+  return { ...cfg, posunPlacu: N.posunPlacu + (geometrie(cfg).XZ - GE.XZ) / 2 };
+}
 // trasa nepřítele za Chejlavou: odsazená od vyhlazené Chejlavy o BREH na vzdálený břeh (nejméně BREH_MIN od vody), od
 // stojících houfnic naší první hradby aspoň dostřel + PAS_E (polovina šíře kolony s lidmi a rezerva); kde by kolona jela
 // přes strmou hranu terasy (spád pod ní přes SPAD_TRASY), odsune se od vody; body po KROK_TRASY
@@ -552,17 +594,48 @@ class VrchScena {
     this.zdrojeE = zdroje(E, st.mapaE, this.tE, st.nepr.jednotky);
     this.tZavrenE = this.tE + E.konecZavirani;
     this.T1 = this.tZavrenE + PO_ZAVRENI;
+    // kdo patří ke které hradbě (stavVozu, test overit_vrch.mjs); role vozů nepřítele v první hradbě (skupina při otevírání)
+    this.ridi = new Map();
+    for (const [Z, t0, h] of [[N, 0, st.nasi], [E, this.tE, st.nepr]]) {
+      for (const w of Z.vozy) if (w) this.ridi.set(h.jednotky[w.n], { Z, t0, w });
+      for (const g of Z.houf) this.ridi.set(h.jednotky[g.n], { Z, t0, w: g });
+    }
+    this.rolE = new Map(E.vozy.filter(Boolean).map((w) => [st.nepr.jednotky[w.n], skupina(w)]));
+    this.rolE2 = new Map();
+    // --- palba; okna, kdy koule nepříteli rozbíjejí vozy a zabíjejí koně: první hradba do otevírání, druhá od vyražení
+    // po otevírání; zůstávající vozy (rozbité a bez koní) každého položení, veto (sudé ztráty v první hradbě – nanecisto1)
+    this.tON = Infinity;                                  // naši otevírají (do té doby stojí zavření)
+    this.okna = [[-Infinity, this.T1 - 2], [Infinity, Infinity]];
+    this.zustane1 = new Set(); this.zustane2 = new Set(); this.veto = new Set();
+    const okno = (t) => (t < this.okna[0][1] ? 1 : t >= this.okna[1][0] && t < this.okna[1][1] ? 2 : 0);
+    const zpusobily = (j, f) => ZPUSOBILE.includes((f === 1 ? this.rolE : this.rolE2).get(j));
+    const opusteny = (j, t) => (this.zustane1.has(j) && t >= this.okna[0][1]) || (this.zustane2.has(j) && t >= this.okna[1][1]);
+    // (v okně se míří jen na vozy a spřežení, které tam mohou zůstat; jinak na všechny, které nezůstaly opuštěné)
+    const cil = (j, t, f = okno(t)) => (f ? zpusobily(j, f) : !opusteny(j, t));
+    const vozyE = st.nepr.jednotky.filter((j) => j.druh === "vuz"), tymyE = st.nepr.jednotky.filter((j) => j.kusy.tym);
+    this.palba = new Palba([
+      { zdroje: [...this.zdrojeN], cile: lide(st.nepr), vyska: v, nasi: true, vozy: vozyE, tymy: tymyE },
+      { zdroje: [...this.zdrojeE], cile: lide(st.nasi), vyska: v },
+    ], { okno, zpusobily, veto: this.veto, kone: st.kone, vyska: v,
+      stoji: (j, t) => this.stavVozu(j, t).hotovy, volny: (j, t) => !this.stavVozu(j, t).zaprazeny,
+      cilVuz: (j, t) => this.stavVozu(j, t).hotovy && cil(j, t), cilTym: (j, t) => !this.stavVozu(j, t).zaprazeny && cil(j, t) });
+    this.nanecisto1(st);
     this.druhePolozeni(st, v, spad, zdroje);
     // houfnice stojí, dokud je při otevírání nezapřáhnou
     const doZaprahu = (o, j) => { const u = o.jedn.find((q) => q.j === j); return Math.min(u.tRot[0], u.tGo - T_VYPREZ) - 2; };
     for (const z of this.zdrojeN) z.do = doZaprahu(this.oN, z.j);
     for (const z of this.zdrojeE) z.do = doZaprahu(this.oE, z.j);
+    for (const z of [...this.zdrojeN2, ...this.zdrojeE2]) z.dalsi = z.od;
+    this.palba.strany[0].zdroje.push(...this.zdrojeN2);
+    this.palba.strany[1].zdroje.push(...this.zdrojeE2);
+    // fáze 2 nanečisto (palba do otevírání druhé hradby): které vozy zůstanou pod hřebenem
+    this.okna[1] = [this.tRE, this.T2 - 2];
+    this.palba.update(this.okna[1][1] - 1e-6, [], (ts, kdo) => this.poloz(ts, kdo));
+    this.zustane2 = new Set([...this.palba.vraky, ...this.palba.mrtviKone].filter((q) => q.f === 2).map((q) => q.j));
+    this.ucinky = { 1: this.ucinkyFaze(1), 2: this.ucinkyFaze(2) };   // (test: přehrávání musí dát totéž)
+    this.odtah(st, v, spad);
     for (const z of this.zdrojeE2) z.do = doZaprahu(this.oE2, z.j);
-    const vozyE = st.nepr.jednotky.filter((j) => j.druh === "vuz"), tymyE = st.nepr.jednotky.filter((j) => j.kusy.tym);
-    this.palba = new Palba([
-      { zdroje: [...this.zdrojeN, ...this.zdrojeN2], cile: lide(st.nepr), vyska: v, nasi: true, vozy: vozyE, tymy: tymyE },
-      { zdroje: [...this.zdrojeE, ...this.zdrojeE2], cile: lide(st.nasi), vyska: v },
-    ], { znicit: (j, t) => this.oprava(j, t), volny: (j, t) => !this.stavVozu(j, t).zaprazeny, stoji: (j, t) => this.stavVozu(j, t).hotovy, kone: st.kone, vyska: v });
+    this.palba.snimky = new Map();                        // snímky nanečisto zahodit – přehrávání si udělá vlastní
     // Martin 2026-12-16: přehrávání se na začátku první palby vrátí na 1× (index.html)
     this.tZpomalit = this.prvniDostrel(this.zdrojeN, this.tE, (t) => this.polohyE(t));
     this.tPalba2 = this.prvniDostrel(this.zdrojeN2, this.tRE, (t) => this.polohyE2(t));
@@ -577,24 +650,19 @@ class VrchScena {
       { t: this.tSjezdE, popis: "Nepřítel táhne od Rokycan po cestě; před Chejlavou z ní sjede a zavírá se za potokem, čelem rovnoběžně s naším čelem." },
       { t: this.tZpomalit, popis: "„Jest-li žeby proti vám táhli, poživete jich dobře z děl; vy budete moci k nim bíti, ale oni k vám nic.“ Naše houfnice stojí nad potokem asi o 13 m výš a dostřelí asi 115 m, nepřátelské ani ne 90 m." },
       { t: this.tZavrenE, popis: "Nepřítel se položil za potokem, asi 100 m od našeho čela – jeho koule padají před naše vozy do svahu nad potokem, naše do jeho hradby: tu a tam rozbijí vůz, zabijí lidi i koně." },
-      { t: this.T1, popis: "Nepřítel chce táhnout okolo: rozbitým vozům nasadí náhradní kola, otevírá hradbu a řadí se za ní k pochodu. Naše houfnice střílí, dokud je v dostřelu." },
-      { t: this.tRE, popis: "Nepřítel táhne kolem po druhém břehu Chejlavy, podél potoka a mimo dostřel naší hradby. Naši otevírají hradbu." },
+      { t: this.T1, popis: "Nepřítel chce táhnout okolo: otevírá hradbu a řadí se za ní k pochodu. Rozbité vozy a vozy, jejichž spřežení přišla o koně, nechává stát na místě; jejich lidé se přidají k sousedním vozům. Naše houfnice střílí, dokud je v dostřelu." },
+      { t: this.tRE, popis: "Nepřítel táhne se zbylými vozy kolem po druhém břehu Chejlavy, podél potoka a mimo dostřel naší hradby. Naši otevírají hradbu." },
       { t: this.tRN, popis: "„Pakli by byli vám silní, a chtěli okolo k vám, tehdy muožte hned odtáhnúti okolo toho vrchu“ – naši táhnou po lavici pod jihovýchodní stranou hřbetu k druhému vršku." },
       { t: this.tN2 + this.N2.t2 + Math.max(0, this.mapaN2.s(st.nasi.G.XZ) - this.mapaN2.s(this.xHlavyN2)) / V,
         popis: "„… a též se opet položiti jako prvé okolo vrchu a krajné vozy na vrch“ – hradba se zavírá s čelem na hřebeni u druhého vršku, tělo jde dolů po jihovýchodní stráni." },
-      { t: this.tBrod, popis: "Nepřítel naproti nám přebrodí Chejlavu a zavírá se pod námi mezi úpatím a potokem, čelem rovnoběžně s naším čelem." },
+      { t: this.tBrod, popis: "Nepřítel naproti nám přebrodí Chejlavu a zavírá se pod námi mezi úpatím a potokem, čelem rovnoběžně s naším čelem – hradba je menší o vozy, které nechal stát na prvním místě." },
       { t: this.tPalba2 ?? this.tBrod + 1, popis: "„… a vy k nim budete opět moci bíti, ale oni k vám nic.“ Z hřebene stojí naše houfnice asi o 30 m výš a dostřelí asi 125 m, nepřátelské jen asi 65 m." },
       { t: this.tZavrenE2, popis: "Nepřítel se položil asi 100 m pod naším čelem – jeho koule padají do svahu pod námi, naše mu zase rozbíjejí vozy a zabíjejí lidi i koně." },
-      { t: this.T2, popis: "Nepřítel to vzdává: rozbitým vozům nasadí náhradní kola, otevírá hradbu a řadí se za ní k odtahu." },
-      { t: this.tR3, popis: "Nepřítel odtahuje zpátky přes brod a podél Chejlavy k cestě na Rokycany a k Plzni. Naše hradba stojí zavřená na hřebeni." },
+      { t: this.T2, popis: "Nepřítel to vzdává: otevírá hradbu a řadí se za ní k odtahu. Rozbité vozy a vozy bez koní zase nechává stát." },
+      { t: this.tR3, popis: "Nepřítel odtahuje zpátky přes brod a podél Chejlavy k cestě na Rokycany a k Plzni. Na obou místech, kde stál, zůstaly vraky jeho vozů. Naše hradba stojí zavřená na hřebeni." },
     ];
     this.kroky.sort((a, b) => a.t - b.t);
-    // pro test (overit_vrch.mjs): kdo patří ke které hradbě, položené hradby
-    this.ridi = new Map();
-    for (const [Z, t0, h] of [[N, 0, st.nasi], [E, this.tE, st.nepr]]) {
-      for (const w of Z.vozy) if (w) this.ridi.set(h.jednotky[w.n], { Z, t0, w });
-      for (const g of Z.houf) this.ridi.set(h.jednotky[g.n], { Z, t0, w: g });
-    }
+    // pro test (overit_vrch.mjs): položené hradby
     const pE2 = this.tZavrenE2 + 5;
     this.polozeni = [
       { jm: "naši u Chejlavy", t: this.tZavrenE + 5, Z: N, t0: 0, nasi: true },
@@ -604,44 +672,86 @@ class VrchScena {
     ];
     this.restart();
   }
+  // fáze 1 nanečisto: palba do otevírání první hradby nepřítele – které vozy zůstanou (rozbité a ty, jejichž spřežení
+  // přišlo o koně). Druhá hradba se zavírá souměrně (stejně krajních a placních vozů v řadách obou stran), takže
+  // ztracených krajních i placních vozů musí být sudý počet: je-li lichý, poslední účinek se zakáže (veto – koule
+  // dopadne, ale nic nerozbije) a palba se spočítá znovu (dopady se tím nezmění). Rozdíl mezi stranami vyrovnají vozy
+  // čela, které vyjedou mezerou druhé strany (druhePolozeni – prehod).
+  ucinkyFaze(f) {
+    return [...this.palba.vraky.map((w) => ({ j: w.j, t: w.t, f: w.f, druh: "vuz" })), ...this.palba.mrtviKone.map((m) => ({ j: m.j, t: m.t, f: m.f, druh: "kun" }))]
+      .filter((q) => q.f === f).sort((a, b) => a.t - b.t);
+  }
+  nanecisto1(st) {
+    const strana = new Map(this.E.vozy.filter(Boolean).map((w) => [st.nepr.jednotky[w.n], `${w.krajni ? "krajni" : "placni"}${w.sg}`]));
+    for (let pokus = 0; pokus < VETO_POKUSU; pokus++) {
+      this.palba.snimky = new Map();
+      this.palba.restart();
+      this.stavN = this.stavE = null;
+      this.palba.update(this.okna[0][1] - 1e-6, [], (ts, kdo) => this.poloz(ts, kdo));
+      const u = this.ucinkyFaze(1);
+      let dalsi = false;
+      for (const typ of ["krajni", "placni"]) {
+        const a = u.filter((q) => strana.get(q.j).startsWith(typ));
+        if (a.length % 2 === 0) continue;
+        this.veto.add(a.at(-1).j);
+        dalsi = true;
+      }
+      if (!dalsi) break;
+    }
+    this.zustane1 = new Set(this.ucinkyFaze(1).map((q) => q.j));
+    this.ztraty1 = { krajni: 0, placni: 0 };
+    for (const j of this.zustane1) this.ztraty1[strana.get(j).startsWith("krajni") ? "krajni" : "placni"] += 0.5;
+  }
+  // zástupci: role v další sestavě podle pořadí výjezdu; sestava končí kousek za vstupem na cestu (J) (dal: o kolik dál
+  // po cestě sestava čeká – za brodem); lidé zůstávajících vozů se přidají k sousedním vozům (hostitele)
+  zast(o, G, mapa, dal = 0) {
+    const xJ = mapa.xKonec - mapa.L + 25, prir = o.prirazeni(G), hoste = o.hostitele();
+    const pruh = postavZastupce(o.st1, G, prir, 0, hoste);
+    const minX = Math.min(...pruh.jednotky.map((j) => (j.kusy.vuz || j.kusy.houfnice).x));
+    const st2 = postavZastupce(o.st1, G, prir, minX - (xJ + 12 + dal), hoste);
+    for (const [c, k] of st2.puvod) { c.svah = k.svah; c.svahPred = k.svahPred; c.vzorP ??= k.vzorP; c.sum ??= k.sum; }
+    o.naplanuj(st2, mapa, xJ);
+    return st2;
+  }
+  // na pochodu jdou lidé, koně a vozka s vozem (houfnicí) jako celek (tuhe) – v zatáčkách by jinak koně šli skrz lidi
+  kotvy(st2) {
+    for (const j of st2.jednotky) { const a = j.kusy.vuz || j.kusy.houfnice; for (const c of Object.values(j.kusy)) if (c !== a) c.kotva = a; }
+    for (const c of st2.kusy) if (c.lide !== undefined) c.kotva = st2.jednotky[c.lide].kusy.vuz;
+    st2.kZastupci = new Map([...st2.puvod].map(([c, k]) => [k, c]));   // skutečný (předchozí) kus → zástupce
+  }
   // Martin 2026-12-19, fáze 2: „Jakmile nepřítel bude chtít táhnout okolo, přemístíme hradbu“, „Zelenohorské vojsko
   // nemusí jet tak daleko pryč – ať víc kopíruje tok potoka“ a „Ať nepřítel normálně překročí potok a zformuje zase
   // hradbu. Opět dostane na prdel a odtáhne směrem k Plzni.“ Nepřítel otevře hradbu po palbě (otevirani.js), seřadí
   // se za ní a táhne po druhém břehu Chejlavy (trasaZaPotokem); naproti druhé poloze se od potoka odkloní, aby mohl
   // přes brod vjet rovně do svého položení (rovný úsek přes celou délku hradby), přebrodí a zavře se pod námi. Jakmile
   // vyrazí, otevřeme my, sestava se seřadí za hradbou, odtáhne po lavici pod jihovýchodní stranou hřbetu a zavře se
-  // s čelem na čáře 2. Nepřítel pak otevře a odtáhne stejnou cestou zpátky a dál po cestě na Rokycany.
+  // s čelem na čáře 2. Nepřítel pak otevře a odtáhne stejnou cestou zpátky a dál po cestě na Rokycany (odtah).
+  // Martin 2026-12-19: „Rozbité vozy ať zůstanou na místě rozbité. Vozy, pro které nejsou koně, protože byli zabiti, ať
+  // také zůstanou na místě.“ – nepřítel otevírá bez nich (zustane1) a druhá hradba je o ně menší (GE2).
   druhePolozeni(st, v, spad, zdroje) {
     const N = this.N, E = this.E, T1 = this.T1, GN = st.nasi.G, GE = st.nepr.G, pol = st.polozeni;
-    // zástupci: role v další sestavě podle pořadí výjezdu; sestava končí kousek za vstupem na cestu (J)
-    // (dal: o kolik dál po cestě sestava čeká – za brodem)
-    const zast = (o, G, mapa, dal = 0) => {
-      const xJ = mapa.xKonec - mapa.L + 25, prir = o.prirazeni(G);
-      const pruh = postavZastupce(o.st1, G, prir, 0);
-      const minX = Math.min(...pruh.jednotky.map((j) => (j.kusy.vuz || j.kusy.houfnice).x));
-      const st2 = postavZastupce(o.st1, G, prir, minX - (xJ + 12 + dal));
-      for (const [c, k] of st2.puvod) { c.svah = k.svah; c.svahPred = k.svahPred; c.vzorP = k.vzorP; c.sum = k.sum; }
-      o.naplanuj(st2, mapa, xJ);
-      return st2;
-    };
-    // na pochodu jdou lidé, koně a vozka s vozem (houfnicí) jako celek (tuhe) – v zatáčkách by jinak koně šli skrz lidi
-    const kotvy = (st2) => {
-      for (const j of st2.jednotky) { const a = j.kusy.vuz || j.kusy.houfnice; for (const c of Object.values(j.kusy)) if (c !== a) c.kotva = a; }
-      for (const c of st2.kusy) if (c.lide !== undefined) c.kotva = st2.jednotky[c.lide].kusy.vuz;
-      st2.kZastupci = new Map([...st2.puvod].map(([c, k]) => [k, c]));   // skutečný (předchozí) kus → zástupce
-    };
     // mapa příchodu pro otevírání v plné šíři až 100 m za zadkem hradby: dráhy výjezdu končí do 60 m za ním a navazují
     // na rovný začátek cesty odtahu (na příchodu se tam řady teprve roztahovaly)
-    const plna = (m, G) => Object.assign(Object.create(Object.getPrototypeOf(m)), m, { sPlne: m.s(G.XZ - 100) });
+    const plna = (this.plna = (m, G) => Object.assign(Object.create(Object.getPrototypeOf(m)), m, { sPlne: m.s(G.XZ - 100) }));
     const mapaHradby = (body, prechod, G) => {
       const m = new MapaCesty(body, body.map(() => R_MIN), { xKonec: XR, kMin: K_MIN_E, prechod, tuhe: true }, v, spad);
       m.sPlne = m.s(G.XZ - 40);                           // hradba a 40 m za ní v plné šíři
       return m;
     };
-    // --- nepřítel otevře první hradbu
-    const oE = (this.oE = new Otevirani(E, st.nepr, plna(st.mapaE, GE), T1, E.delka));
+    // --- nepřítel otevře první hradbu (zůstávající vozy nechá stát); druhá hradba o ně menší. Ztratila-li jedna strana
+    // víc vozů, vyjede rozdíl z čela (čela placu) druhé strany – vozy nejblíž středu – mezerou strany s většími ztrátami
+    // (do jejích řad v sestavě), aby se druhá hradba zavřela souměrně
+    const prehod = (this.prehod = new Set());
+    for (const krajni of [true, false]) {
+      const zbyva = (sg) => E.vozy.filter((w) => w && w.sg === sg && w.krajni === krajni && !this.zustane1.has(st.nepr.jednotky[w.n]));
+      const a = zbyva(-1), b = zbyva(1), vic = a.length > b.length ? a : b;
+      vic.filter((w) => skupina(w) === (krajni ? "celo" : "placCelo")).sort((p, q) => p.i - q.i).slice(0, Math.abs(a.length - b.length) / 2)
+        .forEach((w) => prehod.add(st.nepr.jednotky[w.n]));
+    }
+    const oE = (this.oE = new Otevirani(E, st.nepr, plna(st.mapaE, GE), T1, E.delka, { zustanou: this.zustane1, prehod }));
+    const GE2 = (this.GE2 = geometrie(nepritelDruhy(this.ztraty1.krajni, this.ztraty1.placni)));
     // trasa za Chejlavou: od místa za první hradbou podél potoka k brodu na ose druhé hradby
-    const S0E = st.mapaE.svet(GE.XZ - 12, 0), LE2 = XR - (GE.XZ - 40) + PRECHOD_E2 + 2;
+    const S0E = st.mapaE.svet(GE.XZ - 12, 0), LE2 = XR - (GE2.XZ - 40) + PRECHOD_E2 + 2;
     const F2 = pol.smerE2, C2 = pol.celoE2;
     let brod = null;
     for (let d = 100; d < 700 && !brod; d += 2) { const p = [C2[0] - F2[0] * d, C2[1] - F2[1] * d]; if (odLinie(chejlava(), ...p) < 2) brod = p; }
@@ -661,23 +771,24 @@ class VrchScena {
     this.brehE = breh.slice(0, nejB.i + 1);
     const PE2 = (this.PE2 = nejB.P);
     // (z první hradby nejdřív zpátky po cestě příchodu k silnici – R0 –, odtud k ohybu Chejlavy a podél ní)
-    const mapaE2 = (this.mapaE2 = mapaHradby([[S0E[0], S0E[1]], st.PE, R0, ...this.brehE, PE2, C2], PRECHOD_E2, GE));
-    this.st2E = zast(oE, GE, mapaE2);
-    kotvy(this.st2E);
+    const mapaE2 = (this.mapaE2 = mapaHradby([[S0E[0], S0E[1]], st.PE, R0, ...this.brehE, PE2, C2], PRECHOD_E2, GE2));
+    this.st2E = this.zast(oE, GE2, mapaE2);
+    this.kotvy(this.st2E);
     const tRE = (this.tRE = oE.tSestava + 5);
-    this.E2 = new Zavirani(this.st2E, GE, mapaE2);
+    this.E2 = new Zavirani(this.st2E, GE2, mapaE2);
     this.tE2 = tRE - this.E2.t2;                          // čas scény = čas E2 + tE2 (+ čekání)
     this.cekE2 = { tau: Infinity, dt: 0 };
     // --- naši: otevřou, jakmile nepřítel vyrazí; za zadkem hradby ROVNE_N rovně, pak po lavici k rohu PN2 na ose druhé
     // hradby a do svahu k čelu na hřebeni
     const oN = (this.oN = new Otevirani(N, st.nasi, plna(st.mapaN, GN), tRE, N.delka));
+    this.tON = tRE;
     const S0N = st.mapaN.svet(GN.XZ - 12, 0), A1 = [S0N[0] - pol.smerN[0] * ROVNE_N, S0N[1] - pol.smerN[1] * ROVNE_N];
     const PN2 = rohNaOse(pol.celoN2, pol.smerN2, XR - (GN.XZ - 40) + PRECHOD_N2 + 2, A1, R_MIN);
     const bodyN2 = [[S0N[0], S0N[1]], A1, PN2, pol.celoN2];
     const mapaN2 = (this.mapaN2 = new MapaCesty(bodyN2, bodyN2.map(() => R_MIN), { xKonec: XR, kMin: K_MIN, prechod: PRECHOD_N2, tuhe: true }, v, spad));
     mapaN2.sPlne = mapaN2.s(GN.XZ - 40);
-    this.st2N = zast(oN, GN, mapaN2);
-    kotvy(this.st2N);
+    this.st2N = this.zast(oN, GN, mapaN2);
+    this.kotvy(this.st2N);
     const tRN = (this.tRN = oN.tSestava + 5);
     this.N2 = new Zavirani(this.st2N, GN, mapaN2);
     this.tN2 = tRN - this.N2.t2;                          // čas scény = čas N2 + tN2
@@ -694,24 +805,29 @@ class VrchScena {
     // kdy první vůz vjede do brodu
     this.tBrod = this.tZavrenE2;
     for (let t = tRE + 600; t < this.tZavrenE2; t += 10) if (this.polohyE2(t).some((p) => odLinie(chejlava(), p[0], p[1]) < 8)) { this.tBrod = t; break; }
-    // --- nepřítel otevře druhou hradbu a odtáhne: zpátky přes brod, podél potoka, k cestě a po ní k Rokycanům
-    const T2 = (this.T2 = this.tZavrenE2 + PO_ZAVRENI);
-    const oE2 = (this.oE2 = new Otevirani(this.E2, this.st2E, plna(mapaE2, GE), T2, this.E2.delka));
-    const S0E2 = mapaE2.svet(GE.XZ - 12, 0);
-    const bodyE3 = [[S0E2[0], S0E2[1]], PE2, ...this.brehE.slice().reverse(), R0, ...poSilnici(R0, ROKYCANY).slice(1)];
-    const mapaE3 = (this.mapaE3 = new MapaCesty(bodyE3, bodyE3.map(() => R_MIN), { xKonec: 0, kMin: K_MIN_E }, v, spad));
-    this.st3E = zast(oE2, GE, mapaE3, ZA_BRODEM);
-    const tR3 = (this.tR3 = oE2.tSestava + 5);
-    this.tah = new Tah(this.st3E, mapaE3, tR3, -60);
-    // mapy jednotek pro stavVozu
+    this.T2 = this.tZavrenE2 + PO_ZAVRENI;
+    // mapy jednotek pro stavVozu; role vozů nepřítele v druhé hradbě (skutečná jednotka → skupina)
     this.otev = new Map();
     for (const o of [oN, oE]) for (const u of o.jedn) this.otev.set(u.j, { o, u });
     this.ridi2 = new Map();
     for (const w of this.N2.vozy) if (w) this.ridi2.set(this.st2N.jednotky[w.n].puvodni, w);
     for (const g of this.N2.houf) this.ridi2.set(this.st2N.jednotky[g.n].puvodni, g);
     this.ridiE2 = new Map();
-    for (const w of this.E2.vozy) if (w) this.ridiE2.set(this.st2E.jednotky[w.n].puvodni, w);
+    for (const w of this.E2.vozy) if (w) { this.ridiE2.set(this.st2E.jednotky[w.n].puvodni, w); this.rolE2.set(this.st2E.jednotky[w.n].puvodni, skupina(w)); }
     for (const g of this.E2.houf) this.ridiE2.set(this.st2E.jednotky[g.n].puvodni, g);
+  }
+  // nepřítel otevře druhou hradbu (rozbité vozy a vozy bez koní – zustane2 – nechá stát) a odtáhne: zpátky přes brod,
+  // podél potoka, k cestě a po ní k Rokycanům
+  odtah(st, v, spad) {
+    const GE2 = this.GE2, mapaE2 = this.mapaE2, PE2 = this.PE2;
+    const zus2 = new Set(this.st2E.jednotky.filter((j2) => this.zustane2.has(j2.puvodni)));
+    const oE2 = (this.oE2 = new Otevirani(this.E2, this.st2E, this.plna(mapaE2, GE2), this.T2, this.E2.delka, { zustanou: zus2 }));
+    const S0E2 = mapaE2.svet(GE2.XZ - 12, 0);
+    const bodyE3 = [[S0E2[0], S0E2[1]], PE2, ...this.brehE.slice().reverse(), R0, ...poSilnici(R0, ROKYCANY).slice(1)];
+    const mapaE3 = (this.mapaE3 = new MapaCesty(bodyE3, bodyE3.map(() => R_MIN), { xKonec: 0, kMin: K_MIN_E }, v, spad));
+    this.st3E = this.zast(oE2, GE2, mapaE3, ZA_BRODEM);
+    const tR3 = (this.tR3 = oE2.tSestava + 5);
+    this.tah = new Tah(this.st3E, mapaE3, tR3, -60);
     this.otevE2 = new Map(oE2.jedn.map((u) => [u.j.puvodni, u]));
     this.tahem = new Map(this.st3E.jednotky.map((j3) => [j3.puvodni.puvodni, j3]));
   }
@@ -753,29 +869,18 @@ class VrchScena {
     }
     return nebo ? null : t0;
   }
-  // stav vozu nebo houfnice j (skutečné jednotky) v čase t: zapřažený (koně táhnou), hotový (stojí na místě)
+  // stav vozu nebo houfnice j (skutečné jednotky) v čase t: zapřažený (koně táhnou), hotový (stojí na místě);
+  // zůstávající vozy nepřítele (rozbité a bez koní) od otevírání svého položení stojí nezapřažené do konce
   stavVozu(j, t) {
     const z = (w, tau) => ({ zaprazeny: tau < w.trasa.k[0].t, hotovy: w.houfnice ? tau > w.tU + 3 : tau > w.tFin + 0.05 });
+    if (j.nepritel && ((this.zustane1.has(j) && t >= this.T1 - 1) || (this.zustane2.has(j) && t >= this.T2 - 1))) return { zaprazeny: false, hotovy: true };
+    if (t < (j.nepritel ? this.T1 : this.tON) - 1) { const q = this.ridi.get(j); return z(q.w, t - q.t0); }
     const o = this.otev.get(j);
-    if (t < o.o.t0 - 1) { const q = this.ridi.get(j); return z(q.w, t - q.t0); }
     if (t < (o.o === this.oN ? this.tRN : this.tRE)) return o.o.stav(o.u, t);
     if (!j.nepritel) return z(this.ridi2.get(j), t - this.tN2);
     if (t < this.T2 - 1) return z(this.ridiE2.get(j), this.tauE2(t));
     if (t < this.tR3) return this.oE2.stav(this.otevE2.get(j), t);
     return { zaprazeny: true, hotovy: this.tah.stoji(this.tahem.get(j), t) };
-  }
-  // rozbitý vůz nepřítele j v čase t: kdy mu nasadí náhradní kolo [od, do] – těsně předtím, než ho při otevírání
-  // hradby zapřáhnou nebo odtlačí; jinak (jede, nebo na opravu není čas) null
-  oprava(j, t) {
-    if (!j.nepritel || j.druh !== "vuz") return null;
-    if (this.palba.vraky.filter((w) => (w.t < this.tRE) === (t < this.tRE)).length >= VRAKU_NEJVYS) return null;
-    const s = this.stavVozu(j, t);
-    if (!s.hotovy || s.zaprazeny) return null;
-    const u = t < this.tRE ? this.otev.get(j).u : t < this.tR3 ? this.otevE2.get(j) : null;
-    if (!u) return null;
-    const zp = u.zpet ? (u.zpet.posun ? u.zpet.t0 : u.zpet.body[0][0]) : Infinity, pohyb = Math.min(u.tRot[0], u.tGo - T_VYPREZ, zp);
-    const a = Math.max(t + 60, pohyb - 10 - OPRAVA), b = a + OPRAVA;   // co nejpozději – vrak je vidět, dokud to jde
-    return b <= pohyb - 5 ? [a, b] : null;
   }
   restart() {
     this.t = 0;
@@ -785,24 +890,29 @@ class VrchScena {
     this.N2.restart();
     this.E2.restart();
     this.palba.restart();
+    this.stavN = this.stavE = null;                       // (poloz: kusy postavené restartem)
     this.nastav(0);
   }
   // stav v čase t (i zpátky): palba v pevném kroku (kusy v čase kroku), pak všichni do času t; rozbité vozy nakloněné
   nastav(t) {
-    const polozeno = this.palba.update(t, this.vystrely, (ts) => this.poloz(ts));
-    if (polozeno === null || Math.abs(polozeno - t) > 1e-9) this.poloz(t);
+    const polozeno = this.palba.update(t, this.vystrely, (ts, kdo) => this.poloz(ts, kdo));
+    // (strana postavená v čase t podruhé by „stála“ – k.stoji, nohy v klidu)
+    if (!polozeno || Math.abs(polozeno.t - t) > 1e-9) this.poloz(t);
+    else if (!(polozeno.kdo.nasi && polozeno.kdo.nepr)) this.poloz(t, { nasi: !polozeno.kdo.nasi, nepr: !polozeno.kdo.nepr });
     this.palba.sklonPadlych(t);
     this.vraky(t);
     let p = this.kroky[0].popis;
     for (const k of this.kroky) if (k.t <= t) p = k.popis;
     this.popis = p;
   }
-  // rozbitý vůz: nakloní se na stranu uraženého kola a klesne; při opravě se zase narovná
+  // rozbitý vůz: nakloní se na stranu uraženého kola a klesne – a tak už zůstane (Martin 2026-12-19: „Rozbité vozy ať
+  // zůstanou na místě rozbité.“)
   vraky(t) {
     for (const w of this.palba.vraky) {
-      const e = plynule((t - w.t) / VRAK.t) * (1 - plynule((t - w.oprava[0]) / (w.oprava[1] - w.oprava[0])));
+      const e = plynule((t - w.t) / VRAK.t);
       if (e <= 0) continue;
       const k = w.k;
+      polozNaTeren(k, this.st.vyska, this.st.spad);       // (náklon od svahu znovu – poloz kus nemusela postavit)
       k.naklon = (k.naklon || 0) + w.bok * VRAK.naklon * e;
       k.sklon = (k.sklon || 0) + VRAK.sklon * e;
       k.py -= VRAK.nize * e;
@@ -815,7 +925,7 @@ class VrchScena {
     for (const j of hr.jednotky) {
       const w = j.kusy.vuz, c = w && st2.kZastupci.get(w);
       if (!c) continue;
-      const kl = `${Math.floor(c.px / 6)},${Math.floor(c.pz / 6)}`;
+      const kl = klicMV(Math.floor(c.px / 6), Math.floor(c.pz / 6));
       if (!mriz.has(kl)) mriz.set(kl, []);
       mriz.get(kl).push([[c.px, c.pz, c.prot], (w.typ === "vuz_delovy" ? 2.4 : 2.05) + 0.2]);
     }
@@ -828,21 +938,42 @@ class VrchScena {
       k.px = x; k.pz = z; k.py = y; k.prot = c.prot; k.stoji = c.stoji; k.naklon = c.naklon; k.sklon = c.sklon;
     }
   }
-  // polohy všech kusů v čase t
-  poloz(t) {
-    // naši: zavírání, otevírání, odtah a druhé položení (zástupci → skuteční kusy)
-    if (t < this.N.delka) this.N.krok(t);
-    else if (t < this.tRN) this.oN.krok(t, this.pos);
-    else { this.N2.krok(Math.min(t - this.tN2, this.N2.delka)); this.kopiruj(this.st2N, this.st.nasi); }
-    // nepřítel: zavírání (vyrazí v tE), otevírání, tah za potokem a druhé položení, otevírání a odtah (zástupci druhého
-    // položení → skuteční kusy; při odtahu zástupci odtahu → zástupci druhého položení → skuteční)
-    if (t - this.tE < this.E.delka) this.E.krok(Math.max(0, t - this.tE));
-    else if (t < this.tRE) this.oE.krok(t, this.pos);
-    else {
-      if (t < this.T2) this.E2.krok(Math.min(this.tauE2(t), this.E2.delka));
-      else if (t < this.tR3) this.oE2.krok(t, this.pos);
-      else this.tah.krok(t, this.pos);
-      this.kopiruj(this.st2E, this.st.nepr);
+  // polohy kusů v čase t (kdo: jen naši / jen nepřítel – palba čte jen jednu stranu); kde strana stojí (zavřená hradba),
+  // se znovu nepočítá, pokud ji poslední volání postavilo stejně (stav – klíč, palba nanečisto to volá stovkykrát)
+  poloz(t, kdo = null) {
+    // naši: zavírání (a stojí zavření, než otevřou), otevírání, odtah a druhé položení (zástupci → skuteční kusy)
+    if (!kdo || kdo.nasi) {
+      let k = null;
+      if (t < Math.max(this.N.delka, this.tON - 2)) { k = t >= this.N.delka ? "N" : null; if (!k || k !== this.stavN) this.N.krok(Math.min(t, this.N.delka)); }
+      else if (t < this.tRN) this.oN.krok(t, this.pos);
+      else {
+        const tau = t - this.tN2;
+        k = tau >= this.N2.delka ? "N2" : null;
+        if (!k || k !== this.stavN) { this.N2.krok(Math.min(tau, this.N2.delka)); this.kopiruj(this.st2N, this.st.nasi); }
+      }
+      this.stavN = k;
+    }
+    // nepřítel: zavírání (vyrazí v tE, stojí zavřený do otevírání), otevírání, tah za potokem a druhé položení,
+    // otevírání a odtah (zástupci druhého položení → skuteční kusy; při odtahu zástupci odtahu → zástupci druhého
+    // položení → skuteční). Vozy, které zůstaly (rozbité a bez koní), stojí dál se spřežením a vozkou u sebe.
+    if (!kdo || kdo.nepr) {
+      let k = null;
+      if (t < Math.max(this.tE + this.E.delka, this.okna[0][1])) {
+        k = t - this.tE >= this.E.delka ? "E" : null;
+        if (!k || k !== this.stavE) this.E.krok(Math.max(0, Math.min(t - this.tE, this.E.delka)));
+      } else if (t < this.tRE) this.oE.krok(t, this.pos);
+      else {
+        const tau = this.tauE2(t);
+        k = t < this.T2 && tau >= this.E2.delka ? "E2" : null;
+        if (!k || k !== this.stavE) {
+          this.oE.krok(t, this.pos, true);
+          if (t < this.T2) this.E2.krok(Math.min(tau, this.E2.delka));
+          else if (t < this.tR3) this.oE2.krok(t, this.pos);
+          else { this.oE2.krok(t, this.pos, true); this.tah.krok(t, this.pos); }
+          this.kopiruj(this.st2E, this.st.nepr);
+        }
+      }
+      this.stavE = k;
     }
   }
   update(dt) {

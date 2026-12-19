@@ -1633,7 +1633,9 @@ export function stranaLidi(q, i, G) {
 // Položení u vrchu: zástupci vozů, houfnic a lidí jedné hradby pro další položení (G, jiná místa v řadách – prirazeni:
 // jednotka → { rada (jméno), i } nebo { houfnice: { rada, kde, i } }); výchozí sestava jako v postavHradbu, posunutá
 // o predstih dozadu. Zástupci nesou typ a vzhled svých kusů (lidé stejní, jen na straně podle nové role).
-export function postavZastupce(st1, G, prirazeni, predstih = 0) {
+// hoste: jednotka → lidé zůstávajícího vozu, kteří se k ní přidají (Otevirani.hostitele) – dostanou další místa jejího
+// vzoru (j.vzor) a role podle něj; střelci se k hostiteli na vůz nepostaví.
+export function postavZastupce(st1, G, prirazeni, predstih = 0, hoste = null) {
   const kusy = [], jednotky = [], puvod = new Map();       // zástupce → skutečný kus
   const rady = G.RADY.map((q) => ({ ...q, x0: -q.posun * R - predstih, x1: -(q.posun + q.vozu - 1) * R - predstih }));
   const kopie = (k, x, z, rot = 0) => {
@@ -1647,7 +1649,7 @@ export function postavZastupce(st1, G, prirazeni, predstih = 0) {
   for (const [j1, p] of vozy) {
     const q = rady.find((r) => r.jm === p.rada), i = p.i, x = q.x0 - i * R, z = q.z, K = q.druh === "delovy" ? G.KRUH.krajni : G.KRUH.prostredni;
     const w = jednotky.length, ku = j1.kusy;
-    jednotky.push({ druh: "vuz", rada: q.jm, i, kusy: { vuz: kopie(ku.vuz, x, z), tym: kopie(ku.tym, x, z), vozka: kopie(ku.vozka, x, z) }, oteze: j1.oteze, otezeTymu: j1.otezeTymu, puvodni: j1 });
+    jednotky.push({ druh: "vuz", rada: q.jm, i, kusy: { vuz: kopie(ku.vuz, x, z), tym: kopie(ku.tym, x, z), vozka: kopie(ku.vozka, x, z) }, oteze: j1.oteze, otezeTymu: j1.otezeTymu, puvodni: j1, vzor: j1.vzor });
     for (const c of Object.values(jednotky[w].kusy)) c.pas = z;
     const d = stranaLidi(q, i, G);
     jednotky[w].stranaLidi = d;
@@ -1657,8 +1659,15 @@ export function postavZastupce(st1, G, prirazeni, predstih = 0) {
       const c = kopie(k1, x + lx, z + lz, d > 0 ? -pv.rot : pv.rot);
       c.lide = w; c.pas = z;
       roleCloveka(c, { w, m, p: pv, d, i, K, druh: q.druh, G, lx, lz });
-      c.venOdchylka = k1.venOdchylka;
+      c.venOdchylka = k1.venOdchylka; c.vzorP = pv; c.sum = k1.sum;
       if (k1.naVuz !== undefined && q.druh === "delovy") c.naVuz = k1.naVuz;
+    });
+    (hoste?.get(j1) || []).forEach((k1, e) => {
+      const m = lidi.length + e, pv = j1.vzor[m], dz = d > 0 ? -pv.dz : pv.dz, lx = pv.dx + k1.sum[0], lz = dz + k1.sum[1];
+      const c = kopie(k1, x + lx, z + lz, d > 0 ? -pv.rot : pv.rot);
+      c.lide = w; c.pas = z;
+      roleCloveka(c, { w, m, p: pv, d, i, K, druh: q.druh, G, lx, lz });
+      c.venOdchylka = k1.venOdchylka; c.vzorP = pv; c.sum = k1.sum;
     });
   }
   for (const [j1, p] of prirazeni) {
