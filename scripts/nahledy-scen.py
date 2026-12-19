@@ -142,7 +142,7 @@ POHLEDY = {
     "hradba": {"cas": 3883, "rychlost": 64, "kusy": "!k.skryt && k.px > -160 && k.px < 260 && Math.abs(k.pz) < 330", "azimut": 35, "vyska": 28, "zaber": 1.25},
     # tlačenice honců s korouhví předvoje, za ní její šik rozvrácený střelbou koněberců (Martin 2026-12-18); 20 s po
     # srážce – od 2026-12-19 Švýcaři vyrážejí hned, srážka je dřív
-    "tazeni": {"cas": 148, "rychlost": 16, "kusy": "!k.skryt && k.typ.startsWith('jezdec') && k.px > st.plan.xB0 - 110 && k.px < st.plan.xB0 + 40 && Math.abs(k.pz) < 80", "azimut": 80, "vyska": 34, "zaber": 1.0},
+    "tazeni": {"cas": 150, "rychlost": 16, "kusy": "!k.skryt && k.typ.startsWith('jezdec') && k.px > st.plan.xB0 - 110 && k.px < st.plan.xB0 + 40 && Math.abs(k.pz) < 80", "azimut": 80, "vyska": 34, "zaber": 1.0},
     # hauf 7000 s pěšími a za ním valný hauf s králem
     "kral": {"kusy": "k.x > -1120 && k.x < -370", "azimut": 35, "vyska": 25, "zaber": 1.2},
     # haufek vskočí nepříteli ve hřbet, haufy za ním
