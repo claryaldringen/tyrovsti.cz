@@ -79,24 +79,12 @@
   #panel .kazeta button:active, #panel .kazeta button.aktivni { box-shadow: inset 0 2px 2px rgba(51, 41, 27, 0.18); }
   #panel .kazeta svg { width: 14px; height: 14px; fill: currentColor; flex-shrink: 0; }
   #panel .kazeta .nasobek { font-size: 11.5px; font-variant-numeric: tabular-nums; min-width: 2.2em; text-align: left; }
+  #panel .kazeta button:not(.aktivni) .nasobek { opacity: 0.4; }   /* neaktivní směr: ztlumený násobek, klik začne na 1× */
   #panel select { font: inherit; font-size: 14px; background: var(--tlacitko); border: 1px solid var(--okraj); border-radius: 4px;
                   padding: 2px 6px; color: var(--inkoust); cursor: pointer; max-width: 100%; }
   #panel select:hover { border-color: var(--sepie); }
   #panel select:focus-visible { outline: 2px solid var(--zvyrazneni); outline-offset: 1px; }
-  /* Martin 2026-12-18: stránky Vlčkova řádu – šikování jezdců, šikování pěších, taktické situace (seznam odkazů) */
-  #panel .stranky { display: flex; flex-wrap: wrap; gap: 4px; }
-  #panel .stranky a, #panel .stranky button { font-size: 14px; padding: 1px 8px; text-decoration: none; color: var(--inkoust);
-                  background: var(--tlacitko); border: 1px solid var(--okraj); border-radius: 4px; }
-  #panel .stranky a:hover { border-color: var(--sepie); }
-  #panel .stranky a:focus-visible { outline: 2px solid var(--zvyrazneni); outline-offset: 1px; }
-  #panel .stranky a[aria-current], #panel .stranky button.aktivni { background: var(--tlacitko-aktivni); }
-  #panel .stranky button::after { content: " ▾"; font-size: 11px; }
-  #panel .stranky button[aria-expanded="true"]::after { content: " ▴"; }
-  #panel .stranky [hidden], #panel .situace[hidden], #panel .nazev[hidden], #panel select[hidden] { display: none; }
-  #panel .situace { list-style: none; margin: 0; padding: 2px 0 2px 2px; columns: 2 12em; column-gap: 16px; font-size: 13.5px; line-height: 1.45; }
-  #panel .situace a { color: var(--inkoust); text-decoration-color: var(--okraj); }
-  #panel .situace a:hover { color: var(--zvyrazneni); text-decoration-color: currentColor; }
-  #panel .situace a[aria-current] { color: var(--zvyrazneni); text-decoration: none; }
+  #panel .nazev[hidden], #panel select[hidden] { display: none; }
   #panel .nazev { font-size: 15px; font-weight: 500; align-self: center; margin-right: 4px; }
   #vyvoj { font-size: 12.5px; font-style: italic; color: var(--sepie); margin: 0; }
   #citat { font-size: 13.5px; line-height: 1.3; margin: 2px 0 0; font-style: italic; }
@@ -130,12 +118,6 @@
 <body>
 <div id="panel">
   <div class="hlava"><h1 data-t><b>V</b>lčkův řád</h1><span class="vpravo"><span id="jazyky" class="jazyky"></span><button id="b_sbalit" aria-expanded="true" data-t>Skrýt ovládání</button></span></div>
-  <nav class="stranky" aria-label="Stránky Vlčkova řádu">
-    <a id="s_jezdci" hidden data-t>Šikování jezdců</a>
-    <a id="s_pesi" hidden data-t>Šikování pěších</a>
-    <button id="s_situace" aria-expanded="false" aria-controls="situace" hidden data-t>Taktické situace</button>
-  </nav>
-  <ul id="situace" class="situace" hidden></ul>
   <div class="radek">
     <select id="volba" aria-label="Počet jezdců"></select>
     <span id="nazev" class="nazev" hidden></span>
@@ -144,9 +126,9 @@
     <button data-pohled="spice" data-t>Špice</button>
     <span id="kazeta" class="kazeta" role="group" aria-label="Přehrávání" hidden>
       <button id="k_zacatek" title="Na začátek" aria-label="Na začátek"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="3" width="2" height="10"/><path d="M13.5 3v10L5.5 8z"/></svg></button>
-      <button id="k_zpet" title="Přetočit zpět" aria-label="Přetočit zpět" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M15 3.5v9L8.5 8zM8 3.5v9L1.5 8z"/></svg></button>
+      <button id="k_zpet" title="Přetočit zpět (1×, 4×, 16×, 64×)" aria-label="Přetočit zpět (1×, 4×, 16×, 64×)" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M15 3.5v9L8.5 8zM8 3.5v9L1.5 8z"/></svg><span class="nasobek">1×</span></button>
       <button id="k_prehrat" title="Pozastavit" aria-label="Pozastavit"></button>
-      <button id="k_rychlost" title="Rychlost přehrávání (1×, 4×, 16×, 64×)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 3.5v9L7.5 8zM8 3.5v9L14.5 8z"/></svg><span class="nasobek">1×</span></button>
+      <button id="k_rychlost" title="Rychlost přehrávání (1×, 4×, 16×, 64×)" aria-pressed="true" class="aktivni"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 3.5v9L7.5 8zM8 3.5v9L14.5 8z"/></svg><span class="nasobek">1×</span></button>
     </span>
   </div>
   <p id="vyvoj" hidden></p>
@@ -165,9 +147,9 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { Krajina, PROSTREDI_0AD as P0, vyska, ZVLNENI } from "./krajina.js?v=4";
 import { Dav, MODELY } from "../vlckuv-heerzug/dav.js?v=6";
 import { VYCHOZI, PRED_SPICI, sikPro, postavVojsko, popiskySiku, obarviKorouhve, Pochod, NEPREBARVOVAT, RYCHLOST } from "./rad.js?v=26";
-import { situacePro, titulekSceny } from "./situace.js?v=88";
-import { VYCHOZI_JAZYK, JAZYKY, jazykZ, preklad, textySceny } from "./texty.js?v=4";
-import { SCENY as SCENY_ADRES, SKUPINY as SKUPINY_ADRES, adresaSceny, scenaAdresy, scenaZAdresy } from "./adresy.js?v=2";
+import { situacePro, titulekSceny } from "./situace.js?v=89";
+import { VYCHOZI_JAZYK, JAZYKY, jazykZ, preklad, textySceny } from "./texty.js?v=5";
+import { SCENY as SCENY_ADRES, adresaSceny, scenaAdresy, scenaZAdresy } from "./adresy.js?v=2";
 import { Kour } from "./kour.js?v=2";
 import { Korouhve } from "./korouhve.js?v=5";
 import { ustiKusu, sipkaKusu } from "./usti.js?v=2";
@@ -467,33 +449,12 @@ function souhrn(st) {
 }
 
 // --- panel ---------------------------------------------------------------------------------------------
-// Martin 2026-12-18: stránky Šikování jezdců · Šikování pěších · Taktické situace (seznam). Výběr velikosti jen na
-// stránce skupiny a jen s jejími scénami (adresa se mění s ním), taktická situace ukazuje jen sebe – název místo výběru.
-// Jen scény, které smím vidět; ve vývojovém režimu se značkou ✓ schválená / ✎ rozpracovaná.
+// Martin 2026-12-19: žádná navigace mezi stránkami (odkazy na šikování a seznam taktických situací zrušené). Výběr
+// počtu jen na stránce šikování jezdců a pěších, jen s jejími scénami (adresa se mění s ním); taktická situace ukazuje
+// jen sebe – název místo výběru. Jen scény, které smím vidět; ve vývojovém režimu se značkou ✓ schválená / ✎ rozpracovaná.
 const elVolba = document.getElementById("volba");
 const nazevSceny = (klic) => (VYVOJ ? `${schvalena(klic) ? "✓" : "✎"} ` : "") + textySceny(scenaPodle(klic), tr).nazev;
 const vidimVeSkupine = (sk) => SCENY_ADRES.filter((r) => (r.skupina || null) === sk && smimVidet(r.klic));
-for (const sk of Object.keys(SKUPINY_ADRES)) {
-  const el = document.getElementById(`s_${sk}`), sceny = vidimVeSkupine(sk);
-  if (!sceny.length) continue;
-  el.href = odkaz((sceny.find((r) => r.klic === SKUPINY_ADRES[sk].vychozi) || sceny[0]).klic);
-  el.hidden = false;
-  if (sk === SKUPINA) el.setAttribute("aria-current", "page");
-}
-{
-  const situace = vidimVeSkupine(null), el = document.getElementById("s_situace"), seznam = document.getElementById("situace");
-  for (const r of situace) {
-    const a = Object.assign(document.createElement("a"), { href: odkaz(r.klic), textContent: nazevSceny(r.klic) });
-    if (!SKUPINA && r.klic === String(POCATECNI.pocet)) a.setAttribute("aria-current", "page");
-    seznam.appendChild(document.createElement("li")).appendChild(a);
-  }
-  el.hidden = !situace.length;
-  el.classList.toggle("aktivni", !SKUPINA);
-  el.addEventListener("click", () => {
-    seznam.hidden = !seznam.hidden;
-    el.setAttribute("aria-expanded", String(!seznam.hidden));
-  });
-}
 if (SKUPINA) {
   for (const r of vidimVeSkupine(SKUPINA)) elVolba.appendChild(new Option(nazevSceny(r.klic), r.klic));   // „300 jezdců“
   elVolba.setAttribute("aria-label", SKUPINA === "pesi" ? tr("Počet pěších") : tr("Počet jezdců"));
@@ -609,7 +570,7 @@ async function zvolSik(pocet) {
     if (moje !== volba) return;
   }
   sik = novy;
-  if (zpet) { zpet = false; ukazPrehravani(); }      // nová scéna nebo na začátek: přetáčení skončí
+  if (zpet) { zpet = false; rychlost = 1; ukazPrehravani(); }   // nová scéna nebo na začátek: přetáčení skončí, dál dopředu 1×
   if (!sik.postav) krajina.nastavKopec(null);
   if (nova || !stavba?.vojsko) {
     const ujeto = pochod && !pochod.vlastni ? pochod.ujeto : 0;
@@ -724,36 +685,38 @@ function nastavPohled(jm) {
   controls.update();
 }
 document.querySelectorAll("[data-pohled]").forEach((b) => b.addEventListener("click", () => nastavPohled(b.dataset.pohled)));
-// Martin 2026-12-18: přetočit zpět (⏪) – přehrává pozpátku aktuální rychlostí; tlačítko rychlosti platí i pro ni.
-// Přehrát/pozastavit při přetáčení ukazuje pozastavit, pozastaví a další klik přehrává zase dopředu; další klik na ⏪
-// přetáčení zastaví; na začátku scény se zastaví samo.
-let pauza = false, rychlost = 1, zpet = false;       // rychlost přehrávání: 1×, 4×, 16×, 64×; zpet: přetáčí se
+// Martin 2026-12-19: přetočit zpět (⏪) funguje stejně jako ⏩. Tlačítko směru, kterým se právě přehrává, je
+// zvýrazněné a ukazuje násobek; další klik na něj přepne rychlost 1× → 4× → 16× → 64× → 1× (pauzu nechá). Klik na druhé
+// tlačítko obrátí směr a pustí přehrávání tím směrem od 1× (jeho ztlumený násobek ukazuje 1×). Přehrát/pozastavit
+// drží směr. Na začátku scény se přetáčení zastaví (pozastaví, dál zase dopředu 1×).
+let pauza = false, rychlost = 1, zpet = false;       // rychlost v aktuálním směru: 1×, 4×, 16×, 64×; zpet: přetáčí se
 const elPrehrat = document.getElementById("k_prehrat"), elKRychlost = document.getElementById("k_rychlost");
 const elZpet = document.getElementById("k_zpet");
 const IKONA_PREHRAT = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11L13.5 8z"/></svg>';
 const IKONA_POZASTAVIT = '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="3" width="3" height="10"/><rect x="9.5" y="3" width="3" height="10"/></svg>';
+function ukazSmer(el, aktivni, popis, popisRychlosti) {
+  el.querySelector(".nasobek").textContent = `${aktivni ? rychlost : 1}×`;
+  el.setAttribute("aria-label", aktivni ? popisRychlosti : popis);
+  el.classList.toggle("aktivni", aktivni);
+  el.setAttribute("aria-pressed", String(aktivni));
+}
 function ukazPrehravani() {
   const akce = pauza ? tr("Přehrát") : tr("Pozastavit");
   elPrehrat.innerHTML = pauza ? IKONA_PREHRAT : IKONA_POZASTAVIT;
   elPrehrat.title = akce;
   elPrehrat.setAttribute("aria-label", akce);
-  elKRychlost.querySelector(".nasobek").textContent = `${rychlost}×`;
-  elKRychlost.setAttribute("aria-label", tr("Rychlost přehrávání {0}× (1×, 4×, 16×, 64×)", rychlost));
-  elKRychlost.classList.toggle("aktivni", rychlost > 1);
-  const preta = zpet && !pauza;
-  elZpet.classList.toggle("aktivni", preta);
-  elZpet.setAttribute("aria-pressed", String(preta));
+  ukazSmer(elKRychlost, !zpet, tr("Rychlost přehrávání (1×, 4×, 16×, 64×)"), tr("Rychlost přehrávání {0}× (1×, 4×, 16×, 64×)", rychlost));
+  ukazSmer(elZpet, zpet, tr("Přetočit zpět (1×, 4×, 16×, 64×)"), tr("Přetočit zpět {0}× (1×, 4×, 16×, 64×)", rychlost));
 }
-const prepniRychlost = () => { rychlost = rychlost >= 64 ? 1 : rychlost * 4; ukazPrehravani(); };
-const prepniPauzu = () => { pauza = !pauza; zpet = false; ukazPrehravani(); };   // po pauze zase dopředu
-const prepniZpet = () => {
-  if (zpet && !pauza) { zpet = false; pauza = true; }   // přetáčí se: zastavit
-  else { zpet = true; pauza = false; }
+const prepniSmer = (dozadu) => {
+  if (zpet === dozadu) rychlost = rychlost >= 64 ? 1 : rychlost * 4;   // aktivní směr: další rychlost
+  else { zpet = dozadu; rychlost = 1; pauza = false; }                  // druhý směr: pustit od 1×
   ukazPrehravani();
 };
-elKRychlost.addEventListener("click", prepniRychlost);
+const prepniPauzu = () => { pauza = !pauza; ukazPrehravani(); };   // pozastaví a pustí v aktuálním směru
+elKRychlost.addEventListener("click", () => prepniSmer(false));
 elPrehrat.addEventListener("click", prepniPauzu);
-elZpet.addEventListener("click", prepniZpet);
+elZpet.addEventListener("click", () => prepniSmer(true));
 ukazPrehravani();
 document.getElementById("b_sbalit").addEventListener("click", (e) => {
   const p = document.getElementById("panel");
@@ -839,7 +802,7 @@ function snimek() {
       if (zpet) {
         dtr = -Math.min(dtr, casSceny());
         if (dtr < 0) zpatky(dtr);
-        if (casSceny() <= 1e-9) { zpet = false; pauza = true; ukazPrehravani(); }   // na začátku scény se zastaví
+        if (casSceny() <= 1e-9) { zpet = false; rychlost = 1; pauza = true; ukazPrehravani(); }   // na začátku scény se zastaví
       } else {
         // Martin 2026-12-16: jakmile začne nepřítel vyjíždět zpoza okraje terénu (pochod.tZpomalit, čas scénáře),
         // přehrávání se vrátí na 1× – jednou za průchod (scéna se dojede přesně do toho okamžiku); když divák pak zase
