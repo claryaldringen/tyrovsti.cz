@@ -32,18 +32,27 @@ export function polozNaTeren(k, vyska, spad) {
 // --- místní souřadnice podél cesty → svět ------------------------------------------------------------------------------
 // osa cesty ve světě (body, poloměry zatáček – Cesta z utok.js) od začátku k místnímu x = xKonec na jejím konci (čelo
 // dalšího položení); místní z je napříč. Řady (pas = z řady) jdou po cestě stažené k ose na kMin, od sPlne − prechod do
-// sPlne se roztáhnou na plnou šíři hradby; lidé, koně a vozy kolem řady stojí od ní jako jinde (nestahují se).
+// sPlne se roztáhnou na plnou šíři hradby (a od sUzke do sUzke + prechod se zase stáhnou – odtah, kde se vrací na
+// silnici); lidé, koně a vozy kolem řady stojí od ní jako jinde (nestahují se). Martin 2026-12-19: „udělej, aby řady
+// vozů jely dostatečně široko od sebe aby mohli rovnou zavřít“ – vrch.js stahuje řady jen na silnici, přes pole jedou
+// na šíři hradby (sPlne daleko před položením).
 // tuhe (vrch.js, příchod na první položení – Martin 2026-12-18): kus s kotvou (k.kotva – jeho vůz nebo houfnice, už
 // posunutá ve světě) jde s kotvou jako celek (tuze kolem ní), ne každý po své dráze – v zatáčkách a při roztahování řad
 // by se lidé a koně u vozu jinak posunuli proti sobě (koně by šli skrz lidi)
 export class MapaCesty {
-  constructor(body, polomery, { xKonec, kMin = 0.5, sPlne = Infinity, prechod = 60, tuhe = false }, vyska, spad) {
+  constructor(body, polomery, { xKonec, kMin = 0.5, sPlne = Infinity, sUzke = Infinity, prechod = 60, tuhe = false }, vyska, spad) {
     this.c = new Cesta(body, polomery);
-    Object.assign(this, { L: this.c.delka, xKonec, kMin, sPlne, prechod, vyska, spad, tuhe });
+    Object.assign(this, { L: this.c.delka, xKonec, kMin, sPlne, sUzke, prechod, vyska, spad, tuhe });
   }
   s(x) { return x - this.xKonec + this.L; }
-  k(s) { return this.kMin + (1 - this.kMin) * plynule((s - this.sPlne + this.prechod) / this.prechod); }
-  dk(s) { const u = (s - this.sPlne + this.prechod) / this.prechod; return u <= 0 || u >= 1 ? 0 : ((1 - this.kMin) * 6 * u * (1 - u)) / this.prechod; }
+  // podíl plné šíře (0–1) a jeho změna podél cesty: roztažení před sPlne, stažení za sUzke
+  w(s) { return plynule((s - this.sPlne + this.prechod) / this.prechod) * (1 - plynule((s - this.sUzke) / this.prechod)); }
+  k(s) { return this.kMin + (1 - this.kMin) * this.w(s); }
+  dk(s) {
+    const d = (u) => (u <= 0 || u >= 1 ? 0 : (6 * u * (1 - u)) / this.prechod);
+    const a = (s - this.sPlne + this.prechod) / this.prechod, b = (s - this.sUzke) / this.prechod;
+    return (1 - this.kMin) * (d(a) * (1 - plynule(b)) - plynule(a) * d(b));
+  }
   svet(x, z, rot = 0, pas = z, k = null) {
     const s = this.s(x), [cx, cz, tx, tz] = this.c.poz(s), th = Math.atan2(-tz, tx), zz = this.k(s) * pas + (z - pas);
     const P = [cx - zz * tz, cz + zz * tx, rot + th - Math.atan(pas * this.dk(s))];
@@ -64,6 +73,7 @@ const tMan = (u) => u.couv / V_TLAK + T_ROT;               // s – couvnutí a 
 const D_PRUH = 3;                                          // m – jízdní pruhy od středu uličky (krajní ven, placní dovnitř)
 const K_PRUJEZD = 11;                                      // m – vozy za sebou v pruhu mezerou v zadku
 const ODSTUP_J = 25;                                       // m – kde za mezerou vozy přejdou na cestu odtahu
+const SIKMO = (40 * Math.PI) / 180;                        // vnitřní okřídlí jede do své řady sestavy nejvýš pod tímto úhlem
 const ZPOZD_DRZ = 3;                                       // s – zadek placu za roh: další vůz od rohu o tolik později
 const smer = (th) => [Math.cos(th), -Math.sin(th)];
 // člověk u spřežení (střed koní B = [x, z, natočení], svět) krokem popojde stranou, ať ho koně nepřejdou (jako v hradba.js)
@@ -278,12 +288,19 @@ export class Otevirani {
         body = dz > 16 ? [[x0 - couv, z0], [Math.min(xv, XA), z0], [Math.min(xv, XA), zp], ...konec] : [[x0 - couv, z0], [xv, z0], [xv - Math.max(dz, 12), zp], ...konec];
       } else if (u.ven) {                                  // okřídlí za rohem na boku: natočit dovnitř, zápřah ho otočí ven
         th = sg * (Math.PI / 2);
-        body = [[x0, z0], [x0, u.zl + sg * 12], [x0 - 12, u.zl], [Math.min(xKonec, x0 - 40), u.zl]];
+        // (řada sestavy uvnitř: dovnitř a šikmo do ní; řada sestavy v plné šíři – Martin 2026-12-19, vrch.js – je
+        // tam, kde vůz stojí: kus dovnitř, oblouk dozadu a pozvolna zpátky do řady)
+        const zA = sg * Math.min(Math.abs(u.zl) + 12, Math.abs(z0) - 10);
+        body = Math.abs(u.zl) + 12 <= Math.abs(z0) - 10 ? [[x0, z0], [x0, zA], [x0 - 12, u.zl], [Math.min(xKonec, x0 - 40), u.zl]]
+          : [[x0, z0], [x0, zA], [x0 - 12, zA], [x0 - 38, u.zl], [Math.min(xKonec, x0 - 48), u.zl]];
       } else {                                             // vnitřní okřídlí: otočit zadem a ven (houfnici napřed vystrčí z mezery)
         th = Math.PI;
         if (u.houf) couv = 6;
         const xb = x0 - couv;
-        body = [[xb, z0], [Math.min(xa, xb - 8), z0], [Math.min(xa, xb - 8) - 16, u.zl], [Math.min(xKonec, xb - 47), u.zl]];
+        // (šikmo do řady sestavy nejvýš pod úhlem SIKMO – do řady v plné šíři jde vůz od středu zadku daleko ven a lidé
+        // u něj by se jinak dostali koním do cesty)
+        const xd = Math.min(xa, xb - 8), ld = Math.max(16, Math.abs(u.zl - z0) / Math.tan(SIKMO));
+        body = [[xb, z0], [xd, z0], [xd - ld, u.zl], [Math.min(xKonec, xb - 47, xd - ld - 8), u.zl]];
       }
       u.th = th; u.couv = couv;
       u.P = [x0 - couv, z0, th];

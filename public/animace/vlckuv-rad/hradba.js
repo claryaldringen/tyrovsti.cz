@@ -65,6 +65,7 @@ const VUZ = { podlaha: 1.035, strilna: [1.35, 1.27, 0.12], bouda: [0.43, 0.825, 
 const T_OTOC_VEN = 1.5, T_VYLEZ = 1.6;
 const UHNI = { a: 2.3, b: 1.25, nabeh: 1 };              // m – kolem spřežení (půl délky + člověk, půl šířky + člověk), náběh
 const TLAK_VZAD = 1.4;                                   // m – o kolik dozadu od středu vozu stojí lidé, kteří ho tlačí                    // s – otočení čelem ven, výstup na vůz
+const TLAK_VZAD_NATESNO = -0.6;                          // m – totéž u vozů zadku placu postavených natěsno (vrch.js)
 // Martin 2026-12-14: Turci vyjedou zpoza okraje terénu a zase za něj odjedou – krajina scény se proto s kamerou
 // neposouvá (díly terénu kolem KRAJINA_X: x od −6400 do 1600, pochod i hradba na nich); okraj před hradbou je OKRAJ
 const KRAJINA_X = -2400, OKRAJ = rozsahX(KRAJINA_X)[1];
@@ -1614,7 +1615,10 @@ function roleCloveka(k, { w, m, p, d, i, K, druh, G, lx, lz }) {
   // dozadu nejde, tam přijede spřežení dalšího vozu); u předního rohu (vozy 45–48) jen napůl – cesty koní se
   // v oblouku sbíhají ke středu; poslední vůz zadku se dotlačí, až jsou jeho koně pryč
   const posledni = i === K.predni + K.zadni - 1, naStraneKoni = (druh === "delovy" || i >= K.predni) && !posledni;
-  const vzad = !naStraneKoni ? 0 : druh === "delovy" && i >= G.ROH_TLAK[0] && i <= G.ROH_TLAK[1] ? TLAK_VZAD * G.TLAK_ROH : TLAK_VZAD;
+  // (vrch.js: vozy zadku placu stojí natěsno po ROZ_CEKA 4,6 m – lidé je tlačí od přední půlky, za zádí by stáli
+  // v dalším voze; když se vůz v oblouku rohu placu stáčí, další vůz jede těsně za ním)
+  const vzad = !naStraneKoni ? 0 : druh === "delovy" && i >= G.ROH_TLAK[0] && i <= G.ROH_TLAK[1] ? TLAK_VZAD * G.TLAK_ROH
+    : G.VRCH && druh !== "delovy" ? TLAK_VZAD_NATESNO : TLAK_VZAD;
   k.tlak = { lx: ((m % 8) - 3.5) * 0.55 - vzad, lz: d * (1.9 + Math.floor(m / 8) * 0.6) };
   // zástupů za vozem (vrch: 4, ať zůstane ulička a volné rohy; lidé branního vozu uvnitř placu v mělkém pásu)
   const zs = G.VRCH && druh !== "delovy" && G.BRANY.includes(i) ? 11 : i < K.predni && K.s[i] >= 0 ? G.ZASTUPU_CELA : G.ZASTUPU;

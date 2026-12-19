@@ -56,7 +56,8 @@ export class Relief {
     Object.assign(this, {
       zdroj: meta.zdroj, krok: meta.krok, nx, nz, h0: meta.h0,
       x0: meta.x0, z0: meta.z0, x1: meta.x0 + (nx - 1) * meta.krok, z1: meta.z0 + (nz - 1) * meta.krok,
-      vrchol: meta.vrchol, cesty: [
+      // osa světa (scripts/relief-vydriduch.py): x proti azimutu osa.azimut (° od severu), z o 90° vlevo od něj
+      vrchol: meta.vrchol, osa: meta.osa, cesty: [
         { druh: "cesta", body: meta.cesta },
         { druh: "potok", body: meta.potok },
         ...(meta.potok2 ? [{ druh: "potok", body: meta.potok2 }] : []),
@@ -65,6 +66,10 @@ export class Relief {
     this.mrizkaCest();
     this.H = H;
   }
+
+  // směr k severu a k východu ve světě scény ([x, z], jednotkové) – podle osy z dat (síťový sever UTM)
+  get sever() { const a = (this.osa.azimut * Math.PI) / 180; return [-Math.cos(a), Math.sin(a)]; }
+  get vychod() { const a = (this.osa.azimut * Math.PI) / 180; return [-Math.sin(a), -Math.cos(a)]; }
 
   // výška (m nad h0) po trojúhelnících sítě; mimo síť výška okraje
   vyska(x, z) {

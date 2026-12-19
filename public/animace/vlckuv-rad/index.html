@@ -148,7 +148,7 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { Krajina, PROSTREDI_0AD as P0, vyska, ZVLNENI } from "./krajina.js?v=4";
 import { Dav, MODELY } from "../vlckuv-heerzug/dav.js?v=6";
 import { VYCHOZI, PRED_SPICI, sikPro, postavVojsko, popiskySiku, obarviKorouhve, Pochod, NEPREBARVOVAT, RYCHLOST } from "./rad.js?v=26";
-import { situacePro, titulekSceny } from "./situace.js?v=100";
+import { situacePro, titulekSceny } from "./situace.js?v=101";
 import { VYCHOZI_JAZYK, JAZYKY, jazykZ, preklad, textySceny } from "./texty.js?v=6";
 import { SCENY as SCENY_ADRES, adresaSceny, scenaAdresy, scenaZAdresy } from "./adresy.js?v=2";
 import { Kour } from "./kour.js?v=2";
@@ -673,6 +673,18 @@ const POHLEDY = {
   plan: () => {
     // divák stojí vlevo od šiku (−z, dole na obrazovce) jako v šikmých pohledech: na šířku jede šik zprava doleva, na výšku (mobil) zdola nahoru
     const b = obrys(), naVysku = camera.aspect < 1, okraj = Math.max(14, 0.04 * b.hloubka);
+    // Martin 2026-12-19: situace na skutečném terénu (sik.sever – směr k severu ve světě [x, z]) mají plán jako mapa,
+    // sever nahoře a východ vpravo; rámuje se obrys natočený do obrazovky (nebo body sik.obrysPlanu – kde se co děje)
+    if (sik.sever) {
+      const [sx, sz] = sik.sever(stavba), vx = -sz, vz = sx;   // nahoru sever, vpravo východ
+      const body = sik.obrysPlanu?.(stavba) || [[b.x0, b.z0], [b.x0, b.z1], [b.x1, b.z0], [b.x1, b.z1]];
+      const roz = (ux, uz) => { const p = body.map(([x, z]) => x * ux + z * uz); return [Math.min(...p), Math.max(...p)]; };
+      const [v0, v1] = roz(vx, vz), [s0, s1] = roz(sx, sz), vodorovne = v1 - v0, svisle = s1 - s0;
+      const okrajS = Math.max(14, 0.04 * Math.max(vodorovne, svisle));
+      const h = Math.max(40, (vodorovne / 2 + okrajS) / Math.tan(pulHfov()), (svisle / 2 + okrajS) / Math.tan(pulVfovVolno()));
+      const ve = (v0 + v1) / 2, se = (s0 + s1) / 2, cil = new THREE.Vector3(ve * vx + se * sx, 0, ve * vz + se * sz);
+      return { cil, kde: new THREE.Vector3(cil.x - sx * h * 0.004, h, cil.z - sz * h * 0.004) };   // kamera kousek k jihu
+    }
     const [vodorovne, svisle] = naVysku ? [b.sirka, b.hloubka] : [b.hloubka, b.sirka];
     const h = Math.max(40, (vodorovne / 2 + okraj) / Math.tan(pulHfov()), (svisle / 2 + okraj) / Math.tan(pulVfovVolno()));
     const cil = new THREE.Vector3(b.cx, 0, b.cz);
