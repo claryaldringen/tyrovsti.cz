@@ -148,7 +148,7 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { Krajina, PROSTREDI_0AD as P0, vyska, ZVLNENI } from "./krajina.js?v=4";
 import { Dav, MODELY } from "../vlckuv-heerzug/dav.js?v=6";
 import { VYCHOZI, PRED_SPICI, sikPro, postavVojsko, popiskySiku, obarviKorouhve, Pochod, NEPREBARVOVAT, RYCHLOST } from "./rad.js?v=26";
-import { situacePro, titulekSceny } from "./situace.js?v=92";
+import { situacePro, titulekSceny } from "./situace.js?v=93";
 import { VYCHOZI_JAZYK, JAZYKY, jazykZ, preklad, textySceny } from "./texty.js?v=5";
 import { SCENY as SCENY_ADRES, adresaSceny, scenaAdresy, scenaZAdresy } from "./adresy.js?v=2";
 import { Kour } from "./kour.js?v=2";
@@ -893,8 +893,9 @@ Promise.all([pripravit(), krajina.postavit()]).then(() => {
   zvolSik(sik.pocet);
   window.HOTOVO = true;
   window.CAS_NACTENI = performance.now();
+  // natáčení řídí čas samo – efekty (dým, prach, šipky, korouhve) a výstřely z kroku scény mu stránka půjčí
   if (VIDEO) import("/_video/hradba_video.js").then((m) => m.natocit({ THREE, scene, camera, controls, renderer, slunce, SMER_SLUNCE,
-    krajina, dav, stav: () => ({ sik, stavba, pochod }) }));
+    krajina, dav, stav: () => ({ sik, stavba, pochod }), kour, prach, korouhve, sipky, efekty: vystrelyDoEfektu, ustiKusu, sipkaKusu }));
 }).catch((e) => {
   console.error(e);
   nacitani.classList.add("chyba");
