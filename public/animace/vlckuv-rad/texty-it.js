@@ -126,8 +126,8 @@ export default {
     "Zapnout zvuk": "Attiva l’audio",
     "Rychlost přehrávání (1×, 4×, 16×, 64×)": "Velocità di riproduzione (1×, 4×, 16×, 64×)",
     "Rychlost přehrávání {0}× (1×, 4×, 16×, 64×)": "Velocità di riproduzione {0}× (1×, 4×, 16×, 64×)",
-    "Vývojový režim: ✓ schválené (vidí je návštěvníci), ✎ rozpracované (jen ty). Vypnout: ?vse=0":
-      "Modalità di sviluppo: ✓ approvate (le vedono i visitatori), ✎ in lavorazione (solo tu). Disattiva: ?vse=0",
+    "Vývojový režim: tuto scénu návštěvníci nevidí. Vypnout: ?vse=0":
+      "Modalità di sviluppo: i visitatori non vedono questa scena. Disattiva: ?vse=0",
     "Krajina:": "Paesaggio:",
     "Načítám jízdu…": "Caricamento della cavalleria…",
     "Načítám modely…": "Caricamento dei modelli…",

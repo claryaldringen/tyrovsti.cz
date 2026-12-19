@@ -148,8 +148,8 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { Krajina, PROSTREDI_0AD as P0, vyska, ZVLNENI } from "./krajina.js?v=4";
 import { Dav, MODELY } from "../vlckuv-heerzug/dav.js?v=6";
 import { VYCHOZI, PRED_SPICI, sikPro, postavVojsko, popiskySiku, obarviKorouhve, Pochod, NEPREBARVOVAT, RYCHLOST } from "./rad.js?v=26";
-import { situacePro, titulekSceny } from "./situace.js?v=93";
-import { VYCHOZI_JAZYK, JAZYKY, jazykZ, preklad, textySceny } from "./texty.js?v=5";
+import { situacePro, titulekSceny } from "./situace.js?v=94";
+import { VYCHOZI_JAZYK, JAZYKY, jazykZ, preklad, textySceny } from "./texty.js?v=6";
 import { SCENY as SCENY_ADRES, adresaSceny, scenaAdresy, scenaZAdresy } from "./adresy.js?v=2";
 import { Kour } from "./kour.js?v=2";
 import { Korouhve } from "./korouhve.js?v=5";
@@ -467,7 +467,7 @@ function souhrn(st) {
 // počtu jen na stránce šikování jezdců a pěších, jen s jejími scénami (adresa se mění s ním); taktická situace ukazuje
 // jen sebe – název místo výběru. Jen scény, které smím vidět; ve vývojovém režimu se značkou ✓ schválená / ✎ rozpracovaná.
 const elVolba = document.getElementById("volba");
-const nazevSceny = (klic) => (VYVOJ ? `${schvalena(klic) ? "✓" : "✎"} ` : "") + textySceny(scenaPodle(klic), tr).nazev;
+const nazevSceny = (klic) => (VYVOJ && !schvalena(klic) ? "✎ " : "") + textySceny(scenaPodle(klic), tr).nazev;   // ✎ jen u rozpracovaných
 const vidimVeSkupine = (sk) => SCENY_ADRES.filter((r) => (r.skupina || null) === sk && smimVidet(r.klic));
 if (SKUPINA) {
   for (const r of vidimVeSkupine(SKUPINA)) elVolba.appendChild(new Option(nazevSceny(r.klic), r.klic));   // „300 jezdců“
@@ -489,12 +489,15 @@ if (SKUPINA) {
   el.textContent = nazevSceny(POCATECNI.pocet);
   el.hidden = false;
 }
-if (VYVOJ) {
+// Martin 2026-12-19: u schválených scén (vidí je i návštěvníci) žádná poznámka o vývojovém režimu – jen u rozpracovaných
+function ukazVyvoj() {
   const el = document.getElementById("vyvoj");
-  el.textContent = tr("Vývojový režim: ✓ schválené (vidí je návštěvníci), ✎ rozpracované (jen ty). Vypnout: ?vse=0");
-  el.hidden = false;
+  const rozpracovana = VYVOJ && !schvalena(sik.pocet);
+  el.textContent = rozpracovana ? tr("Vývojový režim: tuto scénu návštěvníci nevidí. Vypnout: ?vse=0") : "";
+  el.hidden = !rozpracovana;
 }
 function vypisSik() {
+  ukazVyvoj();
   document.getElementById("citat").textContent = textySceny(sik, tr).citat;
   const elZdroje = document.getElementById("autori_sceny");   // Martin 2026-12-18: zdroje dat scény (výškopis, cesta a potok)
   elZdroje.innerHTML = sik.atribuce ? tr(sik.atribuce) : "";

@@ -122,8 +122,8 @@ export default {
     "Zapnout zvuk": "Unmute",
     "Rychlost přehrávání (1×, 4×, 16×, 64×)": "Playback speed (1×, 4×, 16×, 64×)",
     "Rychlost přehrávání {0}× (1×, 4×, 16×, 64×)": "Playback speed {0}× (1×, 4×, 16×, 64×)",
-    "Vývojový režim: ✓ schválené (vidí je návštěvníci), ✎ rozpracované (jen ty). Vypnout: ?vse=0":
-      "Development mode: ✓ approved (visitors see them), ✎ work in progress (only you). Turn off: ?vse=0",
+    "Vývojový režim: tuto scénu návštěvníci nevidí. Vypnout: ?vse=0":
+      "Development mode: visitors cannot see this scene. Turn off: ?vse=0",
     "Krajina:": "Landscape:",
     "Načítám jízdu…": "Loading the cavalry…",
     "Načítám modely…": "Loading models…",
