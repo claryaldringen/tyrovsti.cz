@@ -150,8 +150,8 @@ POHLEDY = {
     "picovnici": {"cas": 46, "rychlost": 16, "azimut": 30, "vyska": 32, "zaber": 1.15},
     # vozy a haufy potiskají za harcovníky
     "harc": {"cas": 30, "rychlost": 16, "azimut": 45, "vyska": 30, "zaber": 1.2},
-    # obě hradby položené na hřbetu Vydřiduchu: naše na hřebeni, nepřítel pod ní (palba); od jihojihovýchodu
-    "vrch": {"cas": 2960, "rychlost": 64, "kusy": "!k.skryt && k.px > 280 && k.px < 800 && k.pz > -140 && k.pz < 300", "azimut": 34, "vyska": 30, "zaber": 1.05},
+    # fáze 1 (Martin 2026-12-19): naše hradba nad Chejlavou, nepřítel za potokem (palba); od jihovýchodu přes křížení cesty
+    "vrch": {"cas": 2150, "rychlost": 64, "kusy": "!k.skryt && k.px > 860 && k.px < 1480 && k.pz > -470 && k.pz < -200", "azimut": 70, "vyska": 32, "zaber": 1.1},
     # pěší (šik 3a) po stranách haufu
     "pesijizda": {"azimut": 35, "vyska": 30},
     # na začátku: pěší mezi haufy, před nimi střelci na koních

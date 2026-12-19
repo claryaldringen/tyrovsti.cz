@@ -64,12 +64,27 @@ const tMan = (u) => u.couv / V_TLAK + T_ROT;               // s – couvnutí a 
 const D_PRUH = 3;                                          // m – jízdní pruhy od středu uličky (krajní ven, placní dovnitř)
 const K_PRUJEZD = 11;                                      // m – vozy za sebou v pruhu mezerou v zadku
 const ODSTUP_J = 25;                                       // m – kde za mezerou vozy přejdou na cestu odtahu
+const ZPOZD_DRZ = 3;                                       // s – zadek placu za roh: další vůz od rohu o tolik později
 const smer = (th) => [Math.cos(th), -Math.sin(th)];
 // člověk u spřežení (střed koní B = [x, z, natočení], svět) krokem popojde stranou, ať ho koně nepřejdou (jako v hradba.js)
 function uhni(x, z, B) {
   const c = Math.cos(B[2]), sn = Math.sin(B[2]), du = (x - B[0]) * c - (z - B[1]) * sn, dv = (x - B[0]) * sn + (z - B[1]) * c;
   const kam = UHNI.b * plynule((UHNI.a + UHNI.nabeh - Math.abs(du)) / UHNI.nabeh);
   if (Math.abs(dv) < kam) { const o = (dv < 0 ? -kam : kam) - dv; x += o * sn; z += o * c; }
+  return [x, z];
+}
+
+// (2026-12-19) člověk nestojí ani nejde skrz vůz (vlastní ani sousední, třeba když jde ze skupiny za vozem na místo
+// na pochodu): z obdélníku vozu (o 0,2 m většího) ho vystrčí kratší cestou ven; mriz – vozy po 6 m: [[x, z, natočení], polovina délky]
+export function mimoVozy(x, z, mriz) {
+  const cx = Math.floor(x / 6), cz = Math.floor(z / 6);
+  for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) for (const [W, A] of mriz.get(`${cx + a},${cz + b}`) || []) {
+    const c = Math.cos(W[2]), s = Math.sin(W[2]), du = (x - W[0]) * c - (z - W[1]) * s, dv = (x - W[0]) * s + (z - W[1]) * c;
+    const pu = A - Math.abs(du), pv = 1.6 - Math.abs(dv);
+    if (pu <= 0 || pv <= 0) continue;
+    if (pv < pu) { const o = (dv < 0 ? -1.6 : 1.6) - dv; x += o * s; z += o * c; }
+    else { const o = (du < 0 ? -A : A) - du; x += o * c; z -= o * s; }
+  }
   return [x, z];
 }
 
@@ -148,8 +163,14 @@ export class Otevirani {
     // 1. zadek placu za roh; vnější vozy obou zadních okřídlí za roh – v obou zadních rozích vznikne mezera
     const tZadek0 = T_LIDI + T_LIDE;
     // (zadek placu přesně obráceně než při zavírání: tam ho zatlačili najednou, tady všechny vozy dojedou za roh najednou)
-    const drz = this.jedn.filter((u) => u.skup === "drzena"), tDrz = tZadek0 + Math.max(...drz.map((u) => Math.abs(u.w.sFin - u.w.sCek) / V_TLAK));
-    for (const u of drz) u.zpet = { body: [[tDrz - Math.abs(u.w.sFin - u.w.sCek) / V_TLAK, u.w.sFin], [tDrz, u.w.sCek]] };
+    // (2026-12-19: každý další vůz od rohu o ZPOZD_DRZ později – v oblouku rohu by se jinak k předchozímu přiblížil až do něj)
+    const drz = this.jedn.filter((u) => u.skup === "drzena"), odRohuDrz = (u) => drz.filter((q) => q.sg === u.sg && q.w.i > u.w.i).length;
+    const tDrz0 = tZadek0 + Math.max(...drz.map((u) => Math.abs(u.w.sFin - u.w.sCek) / V_TLAK));
+    const tDrz = tDrz0 + ZPOZD_DRZ * Math.max(...drz.map(odRohuDrz));
+    for (const u of drz) {
+      const tK = tDrz0 + ZPOZD_DRZ * odRohuDrz(u);
+      u.zpet = { body: [[tK - Math.abs(u.w.sFin - u.w.sCek) / V_TLAK, u.w.sFin], [tK, u.w.sCek]] };
+    }
     // vnější vozy okřídlí: rohové napřed narovnají (obráceně než při zavírání), pak všechny odtlačí po dráze až za
     // oblouk rohu na bok (za zadek) v rozestupech; tlačí se postupně od rohu, ať oblouk vždy projíždí jen jeden vůz
     let tMezera = tDrz;
@@ -478,6 +499,14 @@ export class Otevirani {
       pos(u.kusy.vozka, kx, kz, B[2]);
       u.W = W; u.B = B;
     }
+    // vozy v mřížce 6 m (lidé se jim vyhnou)
+    const mriz = new Map();
+    for (const u of this.jedn) {
+      if (u.houf || !u.W) continue;
+      const kl = `${Math.floor(u.W[0] / 6)},${Math.floor(u.W[1] / 6)}`;
+      if (!mriz.has(kl)) mriz.set(kl, []);
+      mriz.get(kl).push([u.W, (u.kusy.vuz.typ === "vuz_delovy" ? 2.4 : 2.05) + 0.2]);
+    }
     // lidé: na začátku stojí (střelci slezou), pak u vozu (tlačí), od rozjezdu jdou u vozu jako na pochodu
     for (const k of this.st1.kusy) {
       if (k.lide === undefined || k.padl) continue;
@@ -487,7 +516,9 @@ export class Otevirani {
       const e1 = plynule((t - t0 - 1) / T_LIDE);
       // u branního vozu na straně, kde už sousední vůz odjel; u okřídlí, čela a čela placu (vyjíždějí zadem) v hloučku
       // za vozem vzhledem ke směru výjezdu – vedle stojí sousední vozy a jejich zápřahy
-      const zaVozem = u.skup === "zadek" || u.skup === "celo" || u.skup === "placCelo";
+      // (vozy okřídlí za rohem – u.ven – lidé napřed odtlačí po jejich dráze, stojí u nich jako při zavírání: za vozem
+      // ve směru výjezdu stojí sousední vůz okřídlí)
+      const zaVozem = (u.skup === "zadek" && !u.ven) || u.skup === "celo" || u.skup === "placCelo";
       const lxT = zaVozem ? -(3.3 + Math.abs(k.tlak.lz) - 1.9) : k.tlak.lx, lzT = zaVozem ? k.tlak.lx * 0.6 : u.w.brana ? -k.tlak.lz : k.tlak.lz;
       if (e1 > 0) {                                        // k vozu (tlak), střelci napřed slezou; s vozem jdou dál tak
         let T;
@@ -506,8 +537,15 @@ export class Otevirani {
         const q = this.svetDrahy(u, sv + c.vazba.lx), n = [Math.sin(q[2]), Math.cos(q[2])];
         const wx = q[0] + c.vazba.lz * n[0], wz = q[1] + c.vazba.lz * n[1];
         x += (wx - x) * e; z += (wz - z) * e; if (e > 0.5) rot = q[2] + c.vazba.lrot;
+        if (e < 1) {                                       // (2026-12-19) ze skupiny za vozem na místo vedle a před ním kolem boku vozu, ne skrz něj
+          const W = u.W, cw = Math.cos(W[2]), sw = Math.sin(W[2]), du = (x - W[0]) * cw - (z - W[1]) * sw, dv = (x - W[0]) * sw + (z - W[1]) * cw;
+          if (Math.abs(du) < 3 && Math.abs(dv) < 1.8) {
+            const o = (Math.sign((wx - W[0]) * sw + (wz - W[1]) * cw || dv) || 1) * 1.8 - dv;
+            x += o * sw; z += o * cw;
+          }
+        }
       }
-      [x, z] = uhni(x, z, u.B);
+      [x, z] = mimoVozy(...uhni(x, z, u.B), mriz);
       pos(k, x, z, rot, nad);
     }
   }
