@@ -34,8 +34,8 @@ export function polozNaTeren(k, vyska, spad) {
 // dalšího položení); místní z je napříč. Řady (pas = z řady) jdou po cestě stažené k ose na kMin, od sPlne − prechod do
 // sPlne se roztáhnou na plnou šíři hradby (a od sUzke do sUzke + prechod se zase stáhnou – odtah, kde se vrací na
 // silnici); lidé, koně a vozy kolem řady stojí od ní jako jinde (nestahují se). Martin 2026-12-19: „udělej, aby řady
-// vozů jely dostatečně široko od sebe aby mohli rovnou zavřít“ – vrch.js stahuje řady jen na silnici, přes pole jedou
-// na šíři hradby (sPlne daleko před položením).
+// vozů jely dostatečně široko od sebe aby mohli rovnou zavřít“ a 2026-12-20 – vrch.js řady nestahuje nikde (kMin = 1),
+// všechna vojska jedou celou cestou na šíři hradby.
 // tuhe (vrch.js, příchod na první položení – Martin 2026-12-18): kus s kotvou (k.kotva – jeho vůz nebo houfnice, už
 // posunutá ve světě) jde s kotvou jako celek (tuze kolem ní), ne každý po své dráze – v zatáčkách a při roztahování řad
 // by se lidé a koně u vozu jinak posunuli proti sobě (koně by šli skrz lidi)

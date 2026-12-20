@@ -8,10 +8,10 @@
 // položení obou vojsk, pak to budeme ladit dál. Do scény umísti cestu i potok.“ – místo umělého kopce skutečný hřbet
 // Vydřiduch (513 m) u Svojkovic (relief.js, DMR 5G), cesta II/605 a potok Chejlava (i Holoubkovský potok) z OpenStreetMap.
 // Martin 2026-12-19: „Prosím tě, udělej čelo naší vozové hradby tam, kde je červená čára … Nepřítel ať hradbu postaví
-// za potokem. To bude fáze 1.“ – fáze 1: naši přitáhnou od Mýta po cestě podél jihovýchodní paty, u jihozápadního
-// konce hřbetu z ní sjedou, vystoupají na lavici nad Chejlavou a obloukem se obrátí k potoku; hradba se zavře čelem
-// k Chejlavě, tělo jde do svahu. Nepřítel přitáhne od Rokycan po cestě, před Chejlavou z ní sjede a zavře se za potokem
-// čelem proti našemu čelu, asi 95 m od něj a asi 13 m níž. Dostřel houfnic podle převýšení D = 100·√(1 + 2Δh/100):
+// za potokem. To bude fáze 1.“ – fáze 1: naši přitáhnou od Mýta podél cesty pod jihovýchodní patou, u jihozápadního
+// konce hřbetu od ní odbočí, vystoupají na lavici nad Chejlavou a obloukem se obrátí k potoku; hradba se zavře čelem
+// k Chejlavě, tělo jde do svahu. Nepřítel přitáhne od Rokycan podél cesty, před Chejlavou od ní odbočí a zavře se za
+// potokem čelem proti našemu čelu, asi 95 m od něj a asi 13 m níž. Dostřel houfnic podle převýšení D = 100·√(1 + 2Δh/100):
 // naše koule nepřítele dostřelí (asi 115 m), jejich dopadnou před naše čelo do svahu nad potokem (asi 88 m; obláček
 // prachu).
 // Martin 2026-12-19: „Fáze 2: Jakmile nepřítel bude chtít táhnout okolo, přemístíme hradbu tak, aby měla čelo zde“
@@ -37,11 +37,17 @@
 // Martin 2026-12-19: na otázku, zda natočit pohledy, aby v Plánu byl sever nahoře a Celek se díval od jihu: „Ano.“ –
 // svět scény zůstává natočený podle hřbetu (x k jihozápadu, z k severozápadu), mění se jen kamera: plán jako mapa (sever
 // nahoře, východ vpravo – VRCH.sever a obrysPlanu, index.html), celek od jihu k severu (kameraCelku).
-// Martin 2026-12-19: „A taky udělej, aby řady vozů jely dostatečně široko od sebe aby mohli rovnou zavřít.“ – řady jedou
-// na šíři zavřené hradby všude mimo silnici (na ni se čtyři řady na plnou šíři nevejdou): po sjezdu z ní se hned
-// rozestoupí (asi 540 m před zadkem místa položení) a na místě jen stočí čela k sobě (a zadek) jako ve Vozech k boji.
-// Přesun našich, tah nepřítele kolem i jeho odtah jedou přes pole celou cestou na plnou šíři (z otevřené hradby rovnou
-// do řad v plné šíři), stažené k ose jsou jen na silnici. Zatáčky v plné šíři mají poloměr aspoň 200–250 m.
+// Martin 2026-12-19: „A taky udělej, aby řady vozů jely dostatečně široko od sebe aby mohli rovnou zavřít.“ a Martin
+// 2026-12-20: „No ale Jiříkovo vojsko, když přichází na bojiště, tak je furt moc úzké.“ – řady jedou ve scéně všude
+// a vždy na šíři zavřené hradby (krajní řady W2 od osy: naši 48,5 m, nepřítel 61,4 m), stažené k ose nejsou nikde.
+// Obě vojska přicházejí k prvnímu položení od prvního snímku celou délkou kolony na plné šíři (rozestoupila se před
+// začátkem scény) a na místě jen stočí čela k sobě (a zadek) jako ve Vozech k boji. Čtyři řady na plnou šíři se na
+// silnici nevejdou, takže jedou přes pole: silnici obkročí (vede mezi prostředními řadami) a u jihozápadního konce
+// hřbetu (naši), před Chejlavou (nepřítel) od ní odbočí; trasa jde mimo potok a strmé svahy. Přesun našich, tah
+// nepřítele kolem i jeho odtah jedou přes pole celou cestou na plnou šíři (z otevřené hradby rovnou do řad v plné šíři);
+// Martin 2026-12-20 i k odtahu: „vojsko jede ve čtyřech řadách proto, aby se mohlo kdykoli zavřít“ – ustupující nepřítel
+// silnici k Rokycanům také obkročí. Zatáčky v plné šíři mají poloměr aspoň 250 m, kromě obratů u hradeb, kde místo
+// nestačí (nepřítel na osu první hradby 234 m, obraty při přesunu ke druhým hradbám a odtahu od nich 180–210 m).
 // Čistý JS (bere ho i test overit_vrch.mjs v Node – reliéf načte VRCH.nacti()).
 
 import { rng, nahodnaSrst, vzoryHoufcu } from "../vlckuv-heerzug/vojsko.js";
@@ -56,8 +62,9 @@ import { VYDRIDUCH } from "./relief.js";
 export const RELIEF = VYDRIDUCH;
 const OSA_HRBETU = [[1150, 0], [-350, -250]];             // od JZ konce hřbetu k SV – kolem 650 m bez keřů a kamenů
 export const KOPEC = { teren: RELIEF, volno: 650, osa: OSA_HRBETU };   // krajina.js: reliéf místo základní krajiny
-// m – výchozí pohled: kamera od jihu tak daleko a tak vysoko, cíl mezi hradbami fáze 1 posunutý k západu
-const CELEK = { dal: 850, vys: 640, kZapadu: 40 };
+// m – výchozí pohled: kamera od jihu tak daleko a tak vysoko, cíl od středu mezi hradbami fáze 1 posunutý k východu
+// a severu (Martin 2026-12-20: začátek ukáže i celou naši kolonu, jak přichází na plné šíři)
+const CELEK = { dal: 1600, vys: 1205, kVychodu: 710, kSeveru: 300 };
 const OKRAJ_PLANU = 80;                                   // m – plán: okraj kolem hradeb
 // dostřel podle převýšení (Δh > 0 = střelec výš): na rovině zaklad (100 m houfnice)
 export const dostrel = (dh, zaklad = 100) => zaklad * Math.sqrt(Math.max(0, 1 + (2 * dh) / zaklad));
@@ -116,22 +123,34 @@ export const CELO2 = stredCary(CARA2);
 const U2 = kolmo(CARA2, [-260, 200]);
 export const DE2 = 95;
 const STRANOU_E2 = -70;
-// cesty (svět): naši po II/605 od Mýta, z cesty u Q1 rovně do svahu na lavici za hradbou a obloukem na její osu; nepřítel
-// po II/605 od Rokycan, z cesty u R0 rovinou mezi Chejlavou a Holoubkovským potokem a obloukem na svou osu
-const Q1 = [375, -653], R0 = [1722, 61], ROKYCANY = [3779, 736];
-const K_MIN = 0.5, K_MIN_E = 0.5;                         // řady na silnici stažené k ose
-// Martin 2026-12-19: „A taky udělej, aby řady vozů jely dostatečně široko od sebe aby mohli rovnou zavřít.“ – přes pole
-// jedou řady na šíři zavřené hradby, stažené k ose jsou jen na silnici (čtyři řady na plnou šíři se na ni nevejdou). Hned
-// po sjezdu z ní (SJEZD m za sjezdem) se na PRECHOD m roztáhnou a dál jedou na plnou šíři až do položení – na místě jen
-// stočí čela k sobě (a zadek) a rovnou zavřou jako ve Vozech k boji. Zatáčky na silnici (stažené řady) aspoň R_MIN,
-// v plné šíři aspoň R_PLNA: vnitřní řada jede po R − W2, kolona se v ní zkrátí na (R − W2) / R a lidé jdoucí před
-// vozem by jinak vešli do vozu před sebou
-const PRECHOD_N = 70, PRECHOD_E = 80, R_MIN = 150, SJEZD = 15, R_PLNA_N = 250, R_PLNA_E = 250;
-// poloměry zatáček pro Cesta (poloměr rohu body[i] je polomery[i − 1]): vybrané rohy [bod, R], ostatní r0
-const polomery = (body, rohy = [], r0 = R_MIN) => body.map((_, i) => rohy.find(([p]) => p === body[i + 1])?.[1] ?? r0);
-// hlava naší kolony na začátku už HLAVA_Q1 m za sjezdem z cesty (stoupá na lavici, zadek kolony je ještě na cestě),
-// hlava nepřítele HLAVA_E1 m za sjezdem z cesty
-const HLAVA_Q1 = 380, HLAVA_E1 = 60;
+// cesty (svět): naši od Mýta podél II/605, u Q1 od ní do svahu na lavici za hradbou a obloukem na její osu; nepřítel od
+// Rokycan podél II/605, u R0 od ní rovinou mezi Chejlavou a Holoubkovským potokem a obloukem na svou osu
+const Q1 = [375, -653], R0 = [1722, 61];
+const OD_MYTA = [-700, -1150], OD_ROKYCAN = [3150, 590];  // začátek cesty příchodu (kus za koncem kolony na začátku scény)
+// konec cesty odtahu: asi 1,1 km za R0 podél silnice k Rokycanům (scéna končí dávno předtím; dál silnice přechází potok,
+// kudy by čtyři řady na plné šíři neprojely)
+const K_ODTAHU = [2785, 382];
+// Martin 2026-12-19: „A taky udělej, aby řady vozů jely dostatečně široko od sebe aby mohli rovnou zavřít.“ a Martin
+// 2026-12-20: „No ale Jiříkovo vojsko, když přichází na bojiště, tak je furt moc úzké.“ – obě vojska táhnou k prvnímu
+// položení od prvního snímku celou délkou kolony na šíři zavřené hradby (krajní řady W2 od osy jako v zavřené hradbě –
+// naši 48,5 m, nepřítel 61,4 m; houfnice jedou vně krajní řady); na místě jen stočí čela k sobě (a zadek) a rovnou zavřou
+// jako ve Vozech k boji. Čtyři řady na plnou šíři se na silnici nevejdou, takže jedou přes pole: silnici obkročí (vede
+// mezi prostředními řadami) a u Q1 (R0) od ní odbočí. Rozestoupily se ještě před začátkem scény. Zatáčky v plné šíři
+// aspoň R_PLNA: vnitřní řada jede po R − W2, kolona se v ní zkrátí na (R − W2) / R a lidé jdoucí před vozem by jinak
+// vešli do vozu před sebou (oblouk nepřítele na osu jeho hradby je 234 m – za zadkem je strž Holoubkovského potoka).
+// Martin 2026-12-20: totéž platí pro odtah nepřítele k Plzni – i ten jede celou cestou na plné šíři a od R0 silnici
+// obkročí („vojsko jede ve čtyřech řadách proto, aby se mohlo kdykoli zavřít“). Stažené řady ve scéně nejsou nikde.
+const R_PLNA_N = 250, R_PLNA_E = 250;
+// body cesty podél silnice nejméně KROK_PLNA od sebe – zatáčky v plné šíři se mezi ně vejdou
+const KROK_PLNA = 300;
+// příchod rovně přes celou hradbu a ještě ZA_ZADKEM m za 40 m za zadkem (naši pak obloukem z lavice, nepřítel ze strže
+// za zadkem nemá kam)
+const ZA_ZADKEM_N1 = 70, ZA_ZADKEM_E1 = 0;
+// poloměry zatáček pro Cesta (poloměr rohu body[i] je polomery[i − 1]): všude R
+const polomery = (body, R) => body.map(() => R);
+// hlava kolony (první vůz) na začátku HLAVA m před čelem místa položení: naše už odbočila od silnice k lavici (zadek
+// kolony silnici ještě obkračuje), nepřítel táhne podél silnice ještě před R0 (obě jako dřív – časy scény se nemění)
+const HLAVA_N = 543.48, HLAVA_E = 911.69;
 
 function polozeni(GN, GE) {
   const stred = (G) => XR - (XR + G.XZ) / 2;              // čelo → střed hradby (místně)
@@ -152,34 +171,15 @@ function rohNaOse(C, F, L, A, R) {
   }
   return P;
 }
-// body cesty po silnici (z dat reliéfu) mezi dvěma body v pořadí od–do, zhruba po 40 m
-// (body nejméně KROK_SIL od sebe a od konce – zatáčky na cestě mají místo pro velký poloměr)
-const KROK_SIL = 70;
-function poSilnici(od, k) {
+// body cesty po silnici (z dat reliéfu) mezi dvěma body v pořadí od–do, nejméně krokMin od sebe a od konce (zatáčky
+// v plné šíři se mezi ně vejdou)
+function poSilnici(od, k, krokMin) {
   const B = RELIEF.cesty.find((c) => c.druh === "cesta").body, d = (p, q) => Math.hypot(q[0] - p[0], q[1] - p[1]);
   const nej = (p) => B.reduce((m, q, i) => (d(q, p) < d(B[m], p) ? i : m), 0);
   const a = nej(od), b = nej(k), krok = a < b ? 1 : -1, out = [B[a]];
-  for (let i = a; i !== b; i += krok) if (d(B[i], out[out.length - 1]) >= KROK_SIL && d(B[i], B[b]) >= KROK_SIL) out.push(B[i]);
+  for (let i = a; i !== b; i += krok) if (d(B[i], out[out.length - 1]) >= krokMin && d(B[i], B[b]) >= krokMin) out.push(B[i]);
   out.push(B[b]);
   return out;
-}
-// mapa místních souřadnic hradby → svět po cestě příchodu (MapaCesty z otevirani.js): poslední úsek rovně přes celou
-// hradbu; na silnici řady stažené k ose, SJEZD m za obloukem sjezdu z ní (u bodu sjezd) se roztáhnou na plnou šíři
-function mapaPrichodu(body, polomery, sjezd, kMin, prechod, v, spad) {
-  const m = new MapaCesty(body, polomery, { xKonec: XR, kMin, prechod, tuhe: true }, v, spad);
-  m.sPlne = konecOblouku(m, sBodu(m, sjezd)) + SJEZD + prechod;
-  return m;
-}
-// konec (začátek) oblouku zatáčky, ve které je místo s (jinak s)
-function konecOblouku(mapa, s, zacatek = false) {
-  const u = mapa.c.u.find((q) => q.d0 <= s && s < q.d0 + q.l);
-  return u && u.R ? u.d0 + (zacatek ? 0 : u.l) : s;
-}
-// nejbližší místo cesty (s) k bodu
-function sBodu(mapa, p) {
-  let nej = Infinity, s0 = 0;
-  for (let s = 0; s <= mapa.L; s += 2) { const q = mapa.c.poz(s), d = Math.hypot(q[0] - p[0], q[1] - p[1]); if (d < nej) { nej = d; s0 = s; } }
-  return s0;
 }
 
 function postavVrch({ rozvrh, sablonyVozu, jezdci, vyska }, seed = 1490) {
@@ -191,18 +191,18 @@ function postavVrch({ rozvrh, sablonyVozu, jezdci, vyska }, seed = 1490) {
   const nasi = postavHradbu({ rozvrh, sablonyVozu, jezdci }, seed, GN);
   const nepr = postavHradbu({ rozvrh, sablonyVozu, jezdci }, seed + 7, GE);
   const pol = polozeni(GN, GE);
-  // naši: z cesty u Q1 rovně do svahu (řady se hned rozestoupí na plnou šíři) a obloukem R_PLNA_N na osu hradby, rovně
-  // přes celou hradbu a ještě kus za ní; nepřítel stejně z cesty u R0 (silnice přichází od severozápadu, nepřítel se
-  // stočí k jihovýchodu na svou osu – rovně za zadkem jen 42 m, dál je strž Holoubkovského potoka)
-  const silN = poSilnici([-1500, -1450], Q1), silE = poSilnici([3150, 590], R0);
-  const PN = rohNaOse(pol.celoN, pol.smerN, XR - (GN.XZ - 40) + PRECHOD_N + 2, silN[silN.length - 1], R_PLNA_N);
-  const PE = rohNaOse(pol.celoE, pol.smerE, XR - (GE.XZ - 40) + 2, silE[silE.length - 1], R_PLNA_E);
+  // naši: kolona na plné šíři obkročí silnici od Mýta, u Q1 od ní odbočí do svahu a obloukem R_PLNA_N na osu hradby,
+  // rovně přes celou hradbu a ještě kus za ní; nepřítel stejně od Rokycan, u R0 (silnice přichází od severozápadu) se
+  // stočí k jihovýchodu na svou osu – rovně za zadkem jen 42 m, dál je strž Holoubkovského potoka. Celá cesta příchodu
+  // je přes pole na plné šíři (kMin = 1), zatáčky aspoň R_PLNA (MapaCesty z otevirani.js – tuze kolem vozu)
+  const silN = poSilnici(OD_MYTA, Q1, KROK_PLNA), silE = poSilnici(OD_ROKYCAN, R0, KROK_PLNA);
+  const PN = rohNaOse(pol.celoN, pol.smerN, XR - (GN.XZ - 40) + ZA_ZADKEM_N1 + 2, silN[silN.length - 1], R_PLNA_N);
+  const PE = rohNaOse(pol.celoE, pol.smerE, XR - (GE.XZ - 40) + ZA_ZADKEM_E1 + 2, silE[silE.length - 1], R_PLNA_E);
   const bodyN = [...silN, PN, pol.celoN], bodyE = [...silE, PE, pol.celoE];
-  const mapaN = mapaPrichodu(bodyN, polomery(bodyN, [[PN, R_PLNA_N]]), Q1, K_MIN, PRECHOD_N, v, spad);
-  const mapaE = mapaPrichodu(bodyE, polomery(bodyE, [[PE, R_PLNA_E]]), R0, K_MIN_E, PRECHOD_E, v, spad);
-  // hlava kolony (místně x = 0 v postavHradbu) na začátku kousek před sjezdem z cesty
-  const sQ1 = sBodu(mapaN, Q1), sE1 = sBodu(mapaE, R0);
-  const predstih = { N: XR + mapaN.L - (sQ1 + HLAVA_Q1), E: XR + mapaE.L - (sE1 + HLAVA_E1) };
+  const prichod = (body, R) => new MapaCesty(body, polomery(body, R), { xKonec: XR, kMin: 1, tuhe: true }, v, spad);
+  const mapaN = prichod(bodyN, R_PLNA_N), mapaE = prichod(bodyE, R_PLNA_E);
+  // hlava kolony (místně x = 0 v postavHradbu) na začátku HLAVA m před čelem (místně x = XR)
+  const predstih = { N: HLAVA_N - XR, E: HLAVA_E - XR };
   const r = rng(seed + 77);
   // vzor lidí u každého vozu nepřítele (lidé opuštěných vozů dostanou u sousedních vozů jeho další místa)
   const vzory = vzoryHoufcu(rozvrh), prvni = new Map();
@@ -245,7 +245,7 @@ function postavVrch({ rozvrh, sablonyVozu, jezdci, vyska }, seed = 1490) {
       px: x, py: v(x, z), py0: v(x, z), pz: z, prot: 0, ujeto: 0, stoji: true, skryt: true, nep: true, mrtvyKun: true });
   }
   const kusy = [...nasi.kusy, ...nepr.kusy, ...kone], jednotky = [...nasi.jednotky, ...nepr.jednotky];
-  return { kusy, jednotky, nasi, nepr, kone, mapaN, mapaE, vyska: v, spad, polozeni: pol, smer: U, napric: [U[1], -U[0]], sQ1, sE1, PN, PE,
+  return { kusy, jednotky, nasi, nepr, kone, mapaN, mapaE, vyska: v, spad, polozeni: pol, smer: U, napric: [U[1], -U[0]], predstih, PN, PE,
     vrch: { x: RELIEF.vrchol[0], z: RELIEF.vrchol[1] },
     obrys: { x0: 1120, x1: -560, z0: -1080, z1: 160 } };
 }
@@ -485,7 +485,7 @@ class Palba {
 }
 
 // --- scéna ------------------------------------------------------------------------------------------------------------
-// Fáze 1: naši táhnou po cestě od Mýta, vystoupají na lavici za místem hradby a zavřou se čelem k Chejlavě; nepřítel
+// Fáze 1: naši táhnou podél cesty od Mýta, vystoupají na lavici za místem hradby a zavřou se čelem k Chejlavě; nepřítel
 //    vyrazí tak, aby došel do dostřelu, až budou naše houfnice na místě, a zavře se za potokem rovnoběžně s námi; po
 //    PO_ZAVRENI otevře hradbu.
 // Fáze 2: nepřítel táhne kolem po druhém břehu Chejlavy (Martin 2026-12-19: „ať víc kopíruje tok potoka“), mimo dostřel
@@ -671,12 +671,13 @@ class VrchScena {
     this.delka = this.tR3 + ODTAH + 10;
     // kroky scénáře (na stránce se neukazují)
     const V = 0.9;                                        // m/s – v kroku (hradba.js)
-    this.tHreben = Math.max(60, (st.mapaN.s(st.nasi.G.XZ) - (st.sQ1 + HLAVA_Q1)) / V);
-    this.tSjezdE = this.tE + Math.max(0, st.mapaE.s(st.nepr.G.XZ) - (st.sE1 + HLAVA_E1) - 200) / V;
+    // (hlava kolony je na začátku místně v x = −predstih; zadek místa položení v x = XZ)
+    this.tHreben = Math.max(60, (st.nasi.G.XZ + st.predstih.N) / V);
+    this.tSjezdE = this.tE + Math.max(0, st.nepr.G.XZ + st.predstih.E - 200) / V;
     this.kroky = [
-      { t: 0, popis: "Naše vojsko přitáhlo od Mýta ve čtyřech řadách po cestě podél jihovýchodní paty Vydřiduchu; u jihozápadního konce hřbetu vozy sjíždějí z cesty, řady se rozestoupí na šíři hradby, stoupají na lavici nad Chejlavou a obracejí se k potoku." },
+      { t: 0, popis: "Naše vojsko táhne od Mýta ve čtyřech řadách na šíři hradby přes pole podél jihovýchodní paty Vydřiduchu, silnice vede mezi prostředními řadami; u jihozápadního konce hřbetu řady odbočí od silnice, stoupají na lavici nad Chejlavou a obracejí se k potoku." },
       { t: this.tHreben, popis: "Hradba se zavírá čelem k Chejlavě: řady přijely už na šíři hradby, takže jen stočí čela k sobě; přední řada stojí kousek nad srázem k potoku, tělo hradby jde do svahu a zadek stojí na rovné terase. Vozy zavírají jako ve Vozech k boji: vůz dojede se zápřahem, koně jdou na plac a vůz dotlačí jeho lidé." },
-      { t: this.tSjezdE, popis: "Nepřítel táhne od Rokycan po cestě; před Chejlavou z ní sjede, rozestoupí řady na šíři hradby a zavírá se za potokem, čelem rovnoběžně s naším čelem." },
+      { t: this.tSjezdE, popis: "Nepřítel táhne od Rokycan ve čtyřech řadách na šíři hradby přes pole, silnici má mezi prostředními řadami; před Chejlavou od ní odbočí a zavírá se za potokem, čelem rovnoběžně s naším čelem." },
       { t: this.tZpomalit, popis: "„Jest-li žeby proti vám táhli, poživete jich dobře z děl; vy budete moci k nim bíti, ale oni k vám nic.“ Naše houfnice stojí nad potokem asi o 13 m výš a dostřelí asi 115 m, nepřátelské ani ne 90 m." },
       { t: this.tZavrenE, popis: "Nepřítel se položil za potokem, asi 100 m od našeho čela – jeho koule padají před naše vozy do svahu nad potokem, naše do jeho hradby: tu a tam rozbijí vůz, zabijí lidi i koně." },
       { t: this.T1, popis: "Nepřítel chce táhnout okolo: otevírá hradbu a řadí se za ní k pochodu. Rozbité vozy a vozy, jejichž spřežení přišla o koně, nechává stát na místě; jejich lidé se přidají k sousedním vozům. Naše houfnice střílí, dokud je v dostřelu." },
@@ -688,7 +689,7 @@ class VrchScena {
       { t: this.tPalba2 ?? this.tBrod + 1, popis: "„… a vy k nim budete opět moci bíti, ale oni k vám nic.“ Z hřebene stojí naše houfnice asi o 30 m výš a dostřelí asi 125 m, nepřátelské jen asi 65 m." },
       { t: this.tZavrenE2, popis: "Nepřítel se položil asi 100 m pod naším čelem – jeho koule padají do svahu pod námi, naše mu zase rozbíjejí vozy a zabíjejí lidi i koně." },
       { t: this.T2, popis: "Nepřítel to vzdává: otevírá hradbu a řadí se za ní k odtahu. Rozbité vozy a vozy bez koní zase nechává stát." },
-      { t: this.tR3, popis: "Nepřítel odtahuje zpátky přes brod a podél Chejlavy k cestě na Rokycany a k Plzni. Na obou místech, kde stál, zůstaly vraky jeho vozů. Naše hradba stojí zavřená na hřebeni." },
+      { t: this.tR3, popis: "Nepřítel odtahuje ve čtyřech řadách na šíři hradby, aby se mohl kdykoli zavřít: zpátky přes brod a podél Chejlavy k cestě na Rokycany a k Plzni. Na obou místech, kde stál, zůstaly vraky jeho vozů. Naše hradba stojí zavřená na hřebeni." },
     ];
     this.kroky.sort((a, b) => a.t - b.t);
     // pro test (overit_vrch.mjs): položené hradby
@@ -754,7 +755,7 @@ class VrchScena {
   // se za ní a táhne po druhém břehu Chejlavy (trasaZaPotokem); naproti druhé poloze se od potoka odkloní, aby mohl
   // přes brod vjet rovně do svého položení (rovný úsek přes celou délku hradby), přebrodí a zavře se pod námi. Jakmile
   // vyrazí, otevřeme my, sestava se seřadí za hradbou, odtáhne po lavici pod jihovýchodní stranou hřbetu a zavře se
-  // s čelem na čáře 2. Nepřítel pak otevře a odtáhne stejnou cestou zpátky a dál po cestě na Rokycany (odtah).
+  // s čelem na čáře 2. Nepřítel pak otevře a odtáhne stejnou cestou zpátky a dál podél cesty na Rokycany (odtah).
   // Martin 2026-12-19: „Rozbité vozy ať zůstanou na místě rozbité. Vozy, pro které nejsou koně, protože byli zabiti, ať
   // také zůstanou na místě.“ – nepřítel otevírá bez nich (zustane1) a druhá hradba je o ně menší (GE2).
   druhePolozeni(st, v, spad, zdroje) {
@@ -763,10 +764,10 @@ class VrchScena {
     // končí do 70 m za zadkem, kde už cesta příchodu může zatáčet (tuze kolem vozu by tam lidé a koně u vozu poskočili)
     const plna = (this.plna = (m) => {
       const [cx, cz, tx, tz] = m.c.poz(m.L), body = [[cx - tx * 3000, cz - tz * 3000], [cx, cz]];
-      return new MapaCesty(body, [R_MIN, R_MIN], { xKonec: m.xKonec, kMin: 1, tuhe: true }, v, spad);
+      return new MapaCesty(body, polomery(body, R_PLNA_N), { xKonec: m.xKonec, kMin: 1, tuhe: true }, v, spad);
     });
     // cesta nepřítele k druhé hradbě vede celá přes pole: řady na plnou šíři, zatáčky R_PLNA_E
-    const mapaHradby = (body) => new MapaCesty(body, polomery(body, [], R_PLNA_E), { xKonec: XR, kMin: 1, tuhe: true }, v, spad);
+    const mapaHradby = (body) => new MapaCesty(body, polomery(body, R_PLNA_E), { xKonec: XR, kMin: 1, tuhe: true }, v, spad);
     // --- nepřítel otevře první hradbu (zůstávající vozy nechá stát); druhá hradba o ně menší. Ztratila-li jedna strana
     // víc vozů, vyjede rozdíl z čela (čela placu) druhé strany – vozy nejblíž středu – mezerou strany s většími ztrátami
     // (do jejích řad v sestavě), aby se druhá hradba zavřela souměrně
@@ -800,8 +801,8 @@ class VrchScena {
     }
     this.brehE = breh.slice(1, nejB.i + 1);              // (první bod je u ohybu Chejlavy – zatáčka od R0 by se nevešla)
     const PE2 = (this.PE2 = nejB.P);
-    // (z první hradby nejdřív zpátky po cestě příchodu k sjezdu z cesty – R0 –, odtud k ohybu Chejlavy a podél ní;
-    // obrat ve dvou zatáčkách v plné šíři)
+    // (z první hradby nejdřív zpátky po cestě příchodu k místu, kde odbočil od silnice – R0 –, odtud k ohybu Chejlavy
+    // a podél ní; obrat ve dvou zatáčkách v plné šíři)
     const mapaE2 = (this.mapaE2 = mapaHradby([[S0E[0], S0E[1]], st.PE, R0, ...this.brehE, PE2, C2]));
     this.st2E = this.zast(oE, GE2, mapaE2);
     this.kotvy(this.st2E);
@@ -823,7 +824,7 @@ class VrchScena {
     }
     const bodyN2 = [[S0N[0], S0N[1]], A1, PN2, pol.celoN2];
     // (celá přes pole: řady na plnou šíři)
-    const mapaN2 = (this.mapaN2 = new MapaCesty(bodyN2, polomery(bodyN2, [], R_PLNA_N), { xKonec: XR, kMin: 1, tuhe: true }, v, spad));
+    const mapaN2 = (this.mapaN2 = new MapaCesty(bodyN2, polomery(bodyN2, R_PLNA_N), { xKonec: XR, kMin: 1, tuhe: true }, v, spad));
     this.st2N = this.zast(oN, GN, mapaN2);
     this.kotvy(this.st2N);
     const tRN = (this.tRN = oN.tSestava + 5);
@@ -860,10 +861,9 @@ class VrchScena {
     const zus2 = new Set(this.st2E.jednotky.filter((j2) => this.zustane2.has(j2.puvodni)));
     const oE2 = (this.oE2 = new Otevirani(this.E2, this.st2E, this.plna(mapaE2, GE2), this.T2, this.E2.delka, { zustanou: zus2 }));
     const S0E2 = mapaE2.svet(GE2.XZ - 12, 0);
-    const bodyE3 = [[S0E2[0], S0E2[1]], PE2, ...this.brehE.slice().reverse(), R0, ...poSilnici(R0, ROKYCANY).slice(1)];
-    // přes pole na plnou šíři (zatáčky R_PLNA_E), před silnicí u R0 se řady stáhnou k ose
-    const mapaE3 = (this.mapaE3 = new MapaCesty(bodyE3, polomery(bodyE3, [PE2, ...this.brehE].map((p) => [p, R_PLNA_E])), { xKonec: 0, kMin: K_MIN_E, sPlne: -Infinity, prechod: PRECHOD_E }, v, spad));
-    mapaE3.sUzke = konecOblouku(mapaE3, sBodu(mapaE3, R0), true) - SJEZD - PRECHOD_E;
+    const bodyE3 = [[S0E2[0], S0E2[1]], PE2, ...this.brehE.slice().reverse(), R0, ...poSilnici(R0, K_ODTAHU, KROK_PLNA).slice(1)];
+    // Martin 2026-12-20: celou cestou na plnou šíři (zatáčky R_PLNA_E) – od R0 silnici obkročí jako při příchodu
+    const mapaE3 = (this.mapaE3 = new MapaCesty(bodyE3, polomery(bodyE3, R_PLNA_E), { xKonec: 0, kMin: 1 }, v, spad));
     this.st3E = this.zast(oE2, GE2, mapaE3, ZA_BRODEM);
     const tR3 = (this.tR3 = oE2.tSestava + 5);
     this.tah = new Tah(this.st3E, mapaE3, tR3, -60);
@@ -1042,10 +1042,12 @@ export const VRCH = {
     }
     return out;
   },
-  // výchozí pohled z výšky od jihu k severu – obě hradby fáze 1, Chejlava mezi nimi a cesta, která ji vpředu kříží
+  // výchozí pohled z výšky od jihu k severu – obě hradby fáze 1, Chejlava mezi nimi a cesta, která ji vpředu kříží;
+  // Martin 2026-12-20: na začátku je v záběru i celá naše kolona, jak přichází na plné šíři (cíl posunutý k ní)
   kameraCelku: (st) => {
     const p = st.polozeni, c = [(p.stredN[0] + p.stredE[0]) / 2, (p.stredN[1] + p.stredE[1]) / 2], h = st.vyska(c[0], c[1]);
-    const [sx, sz] = RELIEF.sever, [vx, vz] = RELIEF.vychod, cil = [c[0] - vx * CELEK.kZapadu, h, c[1] - vz * CELEK.kZapadu];
+    const [sx, sz] = RELIEF.sever, [vx, vz] = RELIEF.vychod, [e, n] = [CELEK.kVychodu, CELEK.kSeveru];
+    const cil = [c[0] + vx * e + sx * n, h, c[1] + vz * e + sz * n];
     return { cil, kde: [cil[0] - sx * CELEK.dal, h + CELEK.vys, cil[2] - sz * CELEK.dal] };
   },
   nazev: "Položení u vrchu",
