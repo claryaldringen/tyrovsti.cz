@@ -87,7 +87,8 @@ export class Stopa {
 // hCil (kam hledí, když stojí nebo jede pomaleji než pomalu – výchozí POMALU), zrych (m/s²), bezObd (obdélníky ho nevytlačují),
 // hmota (výchozí 1 – při odstrčení se těžší pohne méně) }; krok(t, prekazky, obdelniky) – překážky jsou kotouče { x, z, r }
 // (pohyblivá může nést i px, pz – kde byla před krokem, ať se s ní nikdo nemine skrz),
-// obdélníky { x0, x1, z0, z1 } (x0 > x1 jako jinde v tazeni.js) a kolem nich drží odstup R_JEZDCE. Stojící jezdec
+// obdélníky { x0, x1, z0, z1 } (x0 > x1 jako jinde v tazeni.js) a kolem nich drží odstup R_JEZDCE (obdélník s krome –
+// jménem vlastnosti – nevytlačuje jezdce, kterému je ta vlastnost pravdivá). Stojící jezdec
 // spí (nepočítá se), dokud nechce jet nebo do něj něco nevjede.
 export class Simulace {
   constructor(dt) { this.dt = dt; this.ag = []; this.M = null; }
@@ -136,7 +137,7 @@ export class Simulace {
     }
     // kdo je blízko obdélníku (jen ty se s ním pak porovnávají)
     const uObd = new Uint8Array(na);
-    if (obdelniky.length) for (let i = 0; i < na; i++) if (S[i] === 2 && !akt[i].bezObd) uObd[i] = obdelniky.some((q) => X[i] < q.x0 + R[i] + 6 && X[i] > q.x1 - R[i] - 6 && Z[i] > q.z0 - R[i] - 6 && Z[i] < q.z1 + R[i] + 6) ? 1 : 0;
+    if (obdelniky.length) for (let i = 0; i < na; i++) if (S[i] === 2 && !akt[i].bezObd) uObd[i] = obdelniky.some((q) => !(q.krome && akt[i][q.krome]) && X[i] < q.x0 + R[i] + 6 && X[i] > q.x1 - R[i] - 6 && Z[i] > q.z0 - R[i] - 6 && Z[i] < q.z1 + R[i] + 6) ? 1 : 0;
     // dvojici bdělých řeší ten z nich, kdo je dřív (za průchod jednou)
     for (let it = 0, posun = true; it < ITERACI && posun; it++) {
       posun = false;
@@ -158,6 +159,7 @@ export class Simulace {
             if (pr > 0.05) posun = true;                      // drobné zbytky (kotouč má rezervu) další průchod nepotřebují
           }
         if (uObd[a]) for (const q of obdelniky) {
+          if (q.krome && akt[a][q.krome]) continue;
           const r = R[a];
           if (X[a] >= q.x0 + r || X[a] <= q.x1 - r || Z[a] <= q.z0 - r || Z[a] >= q.z1 + r) continue;
           // ven nejkratší cestou
