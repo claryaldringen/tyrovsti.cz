@@ -48,23 +48,37 @@
 // Martin 2026-12-20 i k odtahu: „vojsko jede ve čtyřech řadách proto, aby se mohlo kdykoli zavřít“ – ustupující nepřítel
 // silnici k Rokycanům také obkročí. Zatáčky v plné šíři mají poloměr aspoň 250 m, kromě obratů u hradeb, kde místo
 // nestačí (nepřítel na osu první hradby 234 m, obraty při přesunu ke druhým hradbám a odtahu od nich 180–210 m).
+// Martin 2026-12-20: „Prosím tě, ať to začne tím, že jsou obě vojska ještě na cestě. Teď to začíná tak, že minimálně
+// Jiříkovo vojsko je už napůl odbočené z cesty.“ – scéna začíná o DRIV (470 s) dřív: na prvním snímku jsou obě kolony
+// celou délkou ještě na cestě, silnici obkročují a od ní teprve odbočí – hlava naší kolony asi 42 m před místem, kde se
+// oblouk odbočení u Q1 odpojí od silnice, nepřítel (k odbočení u R0 to má dál) asi 300 m před svým. Vzájemné časování
+// obou vojsk zůstalo, všechno ostatní (zavírání, palba i její náhoda, fáze a kroky) je o DRIV později. Celek a plán
+// ukazují na začátku celou naši kolonu na cestě (celek se rámuje podle volné části obrazu, terén sahá k jihovýchodu
+// dál – Z_KRAJINY).
 // Čistý JS (bere ho i test overit_vrch.mjs v Node – reliéf načte VRCH.nacti()).
 
-import { rng, nahodnaSrst, vzoryHoufcu } from "../vlckuv-heerzug/vojsko.js";
+import { rng, nahodnaSrst, vzoryHoufcu, RYCHLOST } from "../vlckuv-heerzug/vojsko.js";
 import { geometrie, VOZY_K_BOJI, postavHradbu, postavZastupce, Zavirani, XR, T_VYPREZ } from "./hradba.js";
 import { Otevirani, MapaCesty, Tah, polozNaTeren, mimoVozy, klicMV, skupina } from "./otevirani.js";
 import { KABAT_NEPRITELE } from "./jizda.js";
 import { CESKY } from "./texty.js";
 import { VYDRIDUCH } from "./relief.js";
+import { Z_DO, rozsahX } from "./okraj.js";
 
 // --- reliéf a terén ---------------------------------------------------------------------------------------------------
 // svět scény (relief.js): x k JZ, z k SZ, výška nad 430 m n. m.; vrchol Vydřiduchu (513 m) asi v (515, −51)
 export const RELIEF = VYDRIDUCH;
 const OSA_HRBETU = [[1150, 0], [-350, -250]];             // od JZ konce hřbetu k SV – kolem 650 m bez keřů a kamenů
-export const KOPEC = { teren: RELIEF, volno: 650, osa: OSA_HRBETU };   // krajina.js: reliéf místo základní krajiny
-// m – výchozí pohled: kamera od jihu tak daleko a tak vysoko, cíl od středu mezi hradbami fáze 1 posunutý k východu
-// a severu (Martin 2026-12-20: začátek ukáže i celou naši kolonu, jak přichází na plné šíři)
-const CELEK = { dal: 1600, vys: 1205, kVychodu: 710, kSeveru: 300 };
+// krajina.js: reliéf místo základní krajiny. Terén sahá k jihovýchodu (−z) až do Z_KRAJINY, ne jen do Z_OD (okraj.js,
+// −1700 m): naše kolona na začátku (Martin 2026-12-20 – obě vojska ještě na cestě) je jen asi 600 m od Z_OD a plán se
+// severem nahoře i celek od jihu by ji s oběma položeními ukázaly i s koncem krajiny v pravém dolním rohu (reliéf sahá
+// do −3000, posledních 600 m přechází do okolní krajiny)
+const Z_KRAJINY = -2700;
+export const KOPEC = { teren: RELIEF, volno: 650, osa: OSA_HRBETU, zOd: Z_KRAJINY };
+const KRAJINA_X = 800;                                    // krajina stojí (díly terénu x od −3200 do 4800)
+// výchozí pohled (kameraCelku): od jihu se sklonem sklon (°), nejvýš sklonMax; okraj – podíl poloviny volného obrazu
+// kolem rámovaných bodů; rezerva (m) – jak daleko před okrajem krajiny smí obraz končit
+const CELEK = { sklon: 37, sklonMax: 70, okraj: 0.05, rezerva: 40 };
 const OKRAJ_PLANU = 80;                                   // m – plán: okraj kolem hradeb
 // dostřel podle převýšení (Δh > 0 = střelec výš): na rovině zaklad (100 m houfnice)
 export const dostrel = (dh, zaklad = 100) => zaklad * Math.sqrt(Math.max(0, 1 + (2 * dh) / zaklad));
@@ -148,9 +162,16 @@ const KROK_PLNA = 300;
 const ZA_ZADKEM_N1 = 70, ZA_ZADKEM_E1 = 0;
 // poloměry zatáček pro Cesta (poloměr rohu body[i] je polomery[i − 1]): všude R
 const polomery = (body, R) => body.map(() => R);
-// hlava kolony (první vůz) na začátku HLAVA m před čelem místa položení: naše už odbočila od silnice k lavici (zadek
-// kolony silnici ještě obkračuje), nepřítel táhne podél silnice ještě před R0 (obě jako dřív – časy scény se nemění)
-const HLAVA_N = 543.48, HLAVA_E = 911.69;
+// hlava kolony (první vůz) na začátku HLAVA m před čelem místa položení. Martin 2026-12-20: „ať to začne tím, že jsou
+// obě vojska ještě na cestě“ – obě kolony začínají o DRIV s pochodu dál než dřív (543,48 a 911,69 m před čelem), takže
+// celou délkou ještě obkročují silnici před svým odbočením. Oblouk odbočení u Q1 se nejdřív stáčí se silnicí (ta tam
+// zatáčí stejně) a odpojí se od ní asi 50 m za svým začátkem – hlava naší kolony je asi 42 m před tím místem, nepřítel
+// (k odbočení u R0 to má dál) asi 300 m před svým. O kus dál dozadu to nejde: zadní řady naší kolony by na pochodu
+// přejížděly úžlabí vedle silnice (stoupání přes 20 %) a zadek nepřítele by stál na příkrém svahu vedle silnice (spád
+// přes 25 %). Obě se posunuly stejně, vzájemné časování zůstalo a vše ostatní (zavírání, palba a její náhoda, fáze,
+// kroky) je o DRIV později; DRIV je násobek kroku palby (0,5 s) i hledání dostřelu (2 s).
+const DRIV = 470;                                         // s
+const HLAVA_N = 543.48 + RYCHLOST * DRIV, HLAVA_E = 911.69 + RYCHLOST * DRIV;
 
 function polozeni(GN, GE) {
   const stred = (G) => XR - (XR + G.XZ) / 2;              // čelo → střed hradby (místně)
@@ -247,7 +268,8 @@ function postavVrch({ rozvrh, sablonyVozu, jezdci, vyska }, seed = 1490) {
   const kusy = [...nasi.kusy, ...nepr.kusy, ...kone], jednotky = [...nasi.jednotky, ...nepr.jednotky];
   return { kusy, jednotky, nasi, nepr, kone, mapaN, mapaE, vyska: v, spad, polozeni: pol, smer: U, napric: [U[1], -U[0]], predstih, PN, PE,
     vrch: { x: RELIEF.vrchol[0], z: RELIEF.vrchol[1] },
-    obrys: { x0: 1120, x1: -560, z0: -1080, z1: 160 } };
+    // (naši na začátku i na obou místech položení; nepřítel na příchodu do obrysu nepatří)
+    obrys: { x0: 1120, x1: -560, z0: -1120, z1: 160 } };
 }
 
 // --- palba houfnic ----------------------------------------------------------------------------------------------------
@@ -675,7 +697,7 @@ class VrchScena {
     this.tHreben = Math.max(60, (st.nasi.G.XZ + st.predstih.N) / V);
     this.tSjezdE = this.tE + Math.max(0, st.nepr.G.XZ + st.predstih.E - 200) / V;
     this.kroky = [
-      { t: 0, popis: "Naše vojsko táhne od Mýta ve čtyřech řadách na šíři hradby přes pole podél jihovýchodní paty Vydřiduchu, silnice vede mezi prostředními řadami; u jihozápadního konce hřbetu řady odbočí od silnice, stoupají na lavici nad Chejlavou a obracejí se k potoku." },
+      { t: 0, popis: "Obě vojska jsou ještě na cestě a táhnou proti sobě ve čtyřech řadách na šíři hradby přes pole, silnici mají mezi prostředními řadami: naše od Mýta podél jihovýchodní paty Vydřiduchu, nepřítel od Rokycan. U jihozápadního konce hřbetu naše řady odbočí od silnice, stoupají na lavici nad Chejlavou a obracejí se k potoku." },
       { t: this.tHreben, popis: "Hradba se zavírá čelem k Chejlavě: řady přijely už na šíři hradby, takže jen stočí čela k sobě; přední řada stojí kousek nad srázem k potoku, tělo hradby jde do svahu a zadek stojí na rovné terase. Vozy zavírají jako ve Vozech k boji: vůz dojede se zápřahem, koně jdou na plac a vůz dotlačí jeho lidé." },
       { t: this.tSjezdE, popis: "Nepřítel táhne od Rokycan ve čtyřech řadách na šíři hradby přes pole, silnici má mezi prostředními řadami; před Chejlavou od ní odbočí a zavírá se za potokem, čelem rovnoběžně s naším čelem." },
       { t: this.tZpomalit, popis: "„Jest-li žeby proti vám táhli, poživete jich dobře z děl; vy budete moci k nim bíti, ale oni k vám nic.“ Naše houfnice stojí nad potokem asi o 13 m výš a dostřelí asi 115 m, nepřátelské ani ne 90 m." },
@@ -1022,34 +1044,103 @@ class VrchScena {
   }
 }
 
+// --- pohledy ----------------------------------------------------------------------------------------------------------
+// naše kolona na začátku (t = 0): vozy a houfnice [x, z]
+const kolonaNaZacatku = (st) => st.nasi.jednotky.map((j) => { const k = j.kusy.vuz || j.kusy.houfnice; return [k.x, k.z]; });
+// volná část obrazu vedle panelu (okno z index.html – poloviční zorné úhly): tangenty polovin; bez okna (test) jako vedle
+// panelu na 1920 × 1080
+function tangenty(okno) {
+  const tV = Math.tan(okno?.pulV ?? (15 * Math.PI) / 180);
+  return [okno?.pulH ? Math.tan(okno.pulH) : tV * 1.25, tV];
+}
+// hledí kamera v C volnou částí obrazu jen na krajinu? Paprsky rohy a středy stran (f dopředu, r vpravo, u nahoru,
+// tangenty tH a tV) dopadnou na terén (rovina ve výšce terénu v místě dopadu, třikrát zpřesněná) aspoň CELEK.rezerva m
+// před okrajem krajiny (z od Z_KRAJINY do Z_DO, x podle dílů).
+function vKrajine(st, C, f, r, u, tH, tV) {
+  const [x0, x1] = rozsahX(KRAJINA_X), R = CELEK.rezerva;
+  for (const a of [-1, 0, 1]) for (const b of [-1, 0, 1]) {
+    const s = [0, 1, 2].map((i) => f[i] + r[i] * a * tH + u[i] * b * tV);
+    if (s[1] >= 0) return false;
+    let y = st.vyska(C[0], C[2]), X = 0, Z = 0;
+    for (let i = 0; i < 3; i++) {
+      const t = (y - C[1]) / s[1];
+      X = C[0] + s[0] * t; Z = C[2] + s[2] * t;
+      const y2 = st.vyska(X, Z);
+      if (Number.isFinite(y2)) y = y2;
+    }
+    if (Z < Z_KRAJINY + R || Z > Z_DO - R || X < x0 + R || X > x1 - R) return false;
+  }
+  return true;
+}
+// Celek – výchozí pohled z výšky od jihu k severu. Martin 2026-12-20: na začátku jsou obě vojska ještě na cestě – v záběru
+// je celá naše kolona na cestě, naše hradba fáze 1 a čelo nepřítele za Chejlavou (tam kolona míří). Kolona je přitom
+// asi 1,5 km od hradeb: pevná kamera, která by to všechno ukázala vedle panelu na notebooku, by na velkém monitoru
+// ukázala scénu zbytečně zdaleka. Rámuje se proto podle volné části obrazu (okno – poloviční zorné úhly vedle panelu,
+// index.html): kamera hledí od jihu se sklonem CELEK.sklon, vše uprostřed volného obrazu a co nejblíž; když by obraz
+// hleděl za okraj krajiny, hledí strměji (po 3°, nejvýš CELEK.sklonMax).
+function kameraCelku(st, okno = null) {
+  const [tH0, tV0] = tangenty(okno), tV = tV0 * (1 - CELEK.okraj), tH = tH0 * (1 - CELEK.okraj);
+  const p = st.polozeni, c = [(p.stredN[0] + p.stredE[0]) / 2, (p.stredN[1] + p.stredE[1]) / 2], h = st.vyska(c[0], c[1]);
+  const [sx, sz] = RELIEF.sever, [vx, vz] = RELIEF.vychod;
+  const rohy = (stred, smer, G, predek) => [-1, 1].flatMap((b) => (predek ? [1] : [-1, 1]).map((a) => {
+    const d = (XR - G.XZ) / 2, w = G.W2;
+    return [stred[0] + smer[0] * d * a + smer[1] * w * b, stred[1] + smer[1] * d * a - smer[0] * w * b];
+  }));
+  const body = [...kolonaNaZacatku(st), ...rohy(p.stredN, p.smerN, st.nasi.G, false), ...rohy(p.stredE, p.smerE, st.nepr.G, true)]
+    .map(([x, z]) => [x, st.vyska(x, z), z]);
+  const tez = [0, 1, 2].map((i) => body.reduce((a, q) => a + q[i], 0) / body.length);
+  const skal = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  let k = null;
+  for (let sklon = CELEK.sklon; sklon <= CELEK.sklonMax; sklon += 3) {
+    const el = (sklon * Math.PI) / 180, ce = Math.cos(el), se = Math.sin(el);
+    const f = [sx * ce, -se, sz * ce], r = [vx, 0, vz], u = [sx * se, ce, sz * se];   // dopředu, vpravo (východ), nahoru
+    // cíl T (na zemi ve výšce h): nejmenší vzdálenost, kdy jsou všechny body ve volném obraze; pak cíl na střed rozsahu
+    // bodů v obraze a znovu (jako náhledy scén)
+    let T = [tez[0], h, tez[2]], D = 0, C = null;
+    for (let kolo = 0; kolo < 6; kolo++) {
+      D = 0;
+      for (const P of body) {
+        const w = [P[0] - T[0], P[1] - T[1], P[2] - T[2]], wf = skal(w, f);
+        D = Math.max(D, Math.abs(skal(w, r)) / tH - wf, Math.abs(skal(w, u)) / tV - wf);
+      }
+      C = [T[0] - f[0] * D, T[1] - f[1] * D, T[2] - f[2] * D];
+      if (kolo === 5) break;
+      let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+      for (const P of body) {
+        const v = [P[0] - C[0], P[1] - C[1], P[2] - C[2]], hl = skal(v, f), x = skal(v, r) / hl, y = skal(v, u) / hl;
+        x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y);
+      }
+      const s = [0, 1, 2].map((i) => f[i] + (r[i] * (x0 + x1)) / 2 + (u[i] * (y0 + y1)) / 2), t = (h - C[1]) / s[1];
+      T = [C[0] + s[0] * t, h, C[2] + s[2] * t];
+    }
+    k = { cil: T, kde: C };
+    if (vKrajine(st, C, f, r, u, tH0, tV0)) break;        // jinak strměji (poslední, i kdyby hleděl za okraj)
+  }
+  return k;
+}
+
 export const VRCH = {
   pocet: "vrch",
   kopec: KOPEC,
   nacti: () => RELIEF.nacti(),                           // index.html (a test): reliéf před postavením scény
   // zdroje dat (index.html – řádek pod autory krajiny)
   atribuce: 'Výškopis © <a href="https://geoportal.cuzk.cz/" target="_blank" rel="noopener">ČÚZK</a> (DMR 5G), cesta a potok © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">přispěvatelé OpenStreetMap</a>',
-  krajinaX: 800,                                          // krajina stojí (díly terénu x od −3200 do 4800)
+  krajinaX: KRAJINA_X,
   // Martin 2026-12-19: pohledy podle světových stran („Ano.“ – plán se severem nahoře, celek od jihu). Svět scény je
   // natočený podle hřbetu (x k jihozápadu, z k severozápadu); sever ve světě dává reliéf (index.html – plán jako mapa)
   sever: () => RELIEF.sever,
   // plán (se severem nahoře) rámuje obě položení obou vojsk – rohy hradeb s okrajem (natočený obrys scény by sahal
-  // až za okraj krajiny)
+  // až za okraj krajiny) – a naši kolonu na začátku, ještě na cestě (Martin 2026-12-20; vozy a houfnice na t = 0)
   obrysPlanu: (st) => {
     const p = st.polozeni, out = [];
     for (const [stred, smer, G] of [[p.stredN, p.smerN, st.nasi.G], [p.stredE, p.smerE, st.nepr.G], [p.stredN2, p.smerN2, st.nasi.G], [p.stredE2, p.smerE2, st.nepr.G]]) {
       const d = (XR - G.XZ) / 2 + OKRAJ_PLANU, w = G.W2 + OKRAJ_PLANU;
       for (const a of [-1, 1]) for (const b of [-1, 1]) out.push([stred[0] + smer[0] * d * a + smer[1] * w * b, stred[1] + smer[1] * d * a - smer[0] * w * b]);
     }
+    out.push(...kolonaNaZacatku(st));
     return out;
   },
-  // výchozí pohled z výšky od jihu k severu – obě hradby fáze 1, Chejlava mezi nimi a cesta, která ji vpředu kříží;
-  // Martin 2026-12-20: na začátku je v záběru i celá naše kolona, jak přichází na plné šíři (cíl posunutý k ní)
-  kameraCelku: (st) => {
-    const p = st.polozeni, c = [(p.stredN[0] + p.stredE[0]) / 2, (p.stredN[1] + p.stredE[1]) / 2], h = st.vyska(c[0], c[1]);
-    const [sx, sz] = RELIEF.sever, [vx, vz] = RELIEF.vychod, [e, n] = [CELEK.kVychodu, CELEK.kSeveru];
-    const cil = [c[0] + vx * e + sx * n, h, c[1] + vz * e + sz * n];
-    return { cil, kde: [cil[0] - sx * CELEK.dal, h + CELEK.vys, cil[2] - sz * CELEK.dal] };
-  },
+  kameraCelku,
   nazev: "Položení u vrchu",
   titulek: "„Krajné vozy nahoře na vrchu a vojsko při strani doluov“ – 200 vozů na hřbetu Vydřiduchu proti 226 zdola",
   citat: "Jest-li že kde budete proti sobě lidí míti a vojska proti sobě lehnú, takto je buohdá sklamáte: hleďte vždy zištného místa, položiti se při vrchu nebo při stráni nevysoké, aby se mohl při tom vrchu položiti, aby krajné vozy nahoře na vrchu byly a vojsko při strani doluov. Jest-li žeby proti vám táhli, poživete jich dobře z děl; vy budete moci k nim bíti, ale oni k vám nic; a v rovné dolině rovně též. Pakli by byli vám silní, a chtěli okolo k vám, tehdy muožte hned odtáhnúti okolo toho vrchu a též se opet položiti jako prvé okolo vrchu a krajné vozy na vrch; a vy k nim budete opět moci bíti, ale oni k vám nic. Tak vždy, kolikkrát by vám potřebí bylo. … Než vždy hleďte toho, aby na vrchu byl jeden řad vozuov, a to kolikkrát by toho potřebí bylo, a jiní za vrchem.",

@@ -198,10 +198,11 @@ function materialHor(kresba) {
 }
 
 // --- síť terénu jednoho dílu ----------------------------------------------------------------------------
-// teren: reliéf – v jeho rozsahu řádky po jeho kroku na jeho uzlech (sloupce po KX = 8 m na uzlech už jsou)
+// teren: reliéf – v jeho rozsahu řádky po jeho kroku na jeho uzlech (sloupce po KX = 8 m na uzlech už jsou); s reliéfem
+// může situace protáhnout terén k divákovi dál než Z_OD (kopec.zOd – vrch.js)
 function radkyZ(teren = null) {
-  const z = [];
-  for (let v = Z_OD; v < -400; v += 50) z.push(v);
+  const z = [], zOd = (teren && kopec?.zOd) || Z_OD;
+  for (let v = zOd; v < -400; v += 50) z.push(v);
   for (let v = -400; v < -130; v += 10) z.push(v);
   for (let v = -130; v < 130; v += 5) z.push(v);
   for (let v = 130; v < 600; v += 10) z.push(v);
@@ -209,7 +210,7 @@ function radkyZ(teren = null) {
   for (let v = 1400; v <= Z_DO; v += 40) z.push(v);
   if (!teren) return z;
   const jemne = [];
-  for (let v = teren.z0 + Math.ceil((Z_OD - teren.z0) / teren.krok) * teren.krok; v <= Math.min(Z_DO, teren.z1) + 1e-6; v += teren.krok) {
+  for (let v = teren.z0 + Math.ceil((zOd - teren.z0) / teren.krok) * teren.krok; v <= Math.min(Z_DO, teren.z1) + 1e-6; v += teren.krok) {
     if (v >= teren.z0 - 1e-6) jemne.push(v);
   }
   return [...z.filter((v) => v < jemne[0] - 1e-6 || v > jemne[jemne.length - 1] + 1e-6), ...jemne].sort((a, b) => a - b);

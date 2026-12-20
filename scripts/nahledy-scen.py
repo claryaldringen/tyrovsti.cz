@@ -152,7 +152,8 @@ POHLEDY = {
     # vozy a haufy potiskají za harcovníky
     "harc": {"cas": 30, "rychlost": 16, "azimut": 45, "vyska": 30, "zaber": 1.2},
     # fáze 1 (Martin 2026-12-19): naše hradba nad Chejlavou, nepřítel za potokem (palba); od jihovýchodu přes křížení cesty
-    "vrch": {"cas": 2150, "rychlost": 64, "kusy": "!k.skryt && k.px > 860 && k.px < 1480 && k.pz > -470 && k.pz < -200", "azimut": 70, "vyska": 32, "zaber": 1.1},
+    # (od 2026-12-20 začíná scéna o 470 s dřív – obě vojska ještě na cestě; okamžik posunutý stejně)
+    "vrch": {"cas": 2620, "rychlost": 64, "kusy": "!k.skryt && k.px > 860 && k.px < 1480 && k.pz > -470 && k.pz < -200", "azimut": 70, "vyska": 32, "zaber": 1.1},
     # pěší (šik 3a) po stranách haufu
     "pesijizda": {"azimut": 35, "vyska": 30},
     # na začátku: pěší mezi haufy, před nimi střelci na koních

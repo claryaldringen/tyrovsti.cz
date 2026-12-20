@@ -145,10 +145,10 @@ import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
-import { Krajina, PROSTREDI_0AD as P0, vyska, ZVLNENI } from "./krajina.js?v=4";
+import { Krajina, PROSTREDI_0AD as P0, vyska, ZVLNENI } from "./krajina.js?v=5";
 import { Dav, MODELY } from "../vlckuv-heerzug/dav.js?v=6";
 import { VYCHOZI, PRED_SPICI, sikPro, postavVojsko, popiskySiku, obarviKorouhve, Pochod, NEPREBARVOVAT, RYCHLOST } from "./rad.js?v=26";
-import { situacePro, titulekSceny } from "./situace.js?v=104";
+import { situacePro, titulekSceny } from "./situace.js?v=105";
 import { VYCHOZI_JAZYK, JAZYKY, jazykZ, preklad, textySceny } from "./texty.js?v=6";
 import { SCENY as SCENY_ADRES, adresaSceny, scenaAdresy, scenaZAdresy } from "./adresy.js?v=2";
 import { Kour } from "./kour.js?v=2";
@@ -665,7 +665,8 @@ const POHLEDY = {
     const b = obrys();
     const r = 0.5 * Math.hypot(b.hloubka, b.sirka) + 8;
     const d = Math.max(30, (r / Math.sin(Math.min(pulVfovVolno(), pulHfov()))) * 0.8);
-    if (sik.kameraCelku) { const k = sik.kameraCelku(stavba); return { cil: new THREE.Vector3(...k.cil), kde: new THREE.Vector3(...k.kde) }; }   // situace s vlastním celkem
+    // situace s vlastním celkem (dostane poloviční zorné úhly volné části obrazu – vrch podle nich rámuje)
+    if (sik.kameraCelku) { const k = sik.kameraCelku(stavba, { pulH: pulHfov(), pulV: pulVfovVolno() }); return { cil: new THREE.Vector3(...k.cil), kde: new THREE.Vector3(...k.kde) }; }
     const smer = new THREE.Vector3(0.62, 0.5, -0.6).normalize();
     const cil = new THREE.Vector3(b.cx, 0, b.cz);
     return { cil, kde: cil.clone().addScaledVector(smer, d) };
