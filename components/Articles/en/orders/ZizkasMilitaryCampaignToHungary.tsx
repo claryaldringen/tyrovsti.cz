@@ -101,10 +101,11 @@ export const ZizkasMilitaryCampaignToHungary = () => (
           pánu Bohu, že mu pán Buoh ráčil pomoci přes tu vodu se přepraviti. I
           hned táhl jest odtud mezi jedny lesy, kdež jsú bahna a luhové, i
           položil se takto mezi zákutí; a to z té příčiny, aby k němu z děl biti
-          nemohli. I tu jest přes noc zuostal. Čtvrtý den táhl jest k jezeruom
-          jedněm, a neboli k stavuom, kdež jsú za Trnavú. A tu sobě zpravoval
-          vozy, vybieraje z placních řaduov, a to z té příčiny, kdež mu v
-          krajních vozích v řadích mnoho koní i vozuov polámali i pobili. A
+          nemohli. I tu jest přes noc zuostal.{' '}
+          <UkazkaSceny scena="uhry3" jazyk="en" /> Čtvrtý den táhl jest k
+          jezeruom jedněm, a neboli k stavuom, kdež jsú za Trnavú. A tu sobě
+          zpravoval vozy, vybieraje z placních řaduov, a to z té příčiny, kdež
+          mu v krajních vozích v řadích mnoho koní i vozuov polámali i pobili. A
           tehdáž ho ponechali. A on položiv se u těch stavuov, zpraviv sobě ty
           všecky věci, v pátý den táhl jest k jedné stráni. Tu sú naň opět
           přitáhli jezdecky i s děly. A on jest táhl podlé té stráně, že měl
@@ -223,23 +224,24 @@ export const ZizkasMilitaryCampaignToHungary = () => (
           the river with his wagons and people. He thanked God for helping him
           cross the river. Immediately, he marched through a forest with swamps
           and marshy meadows. He camped between the hollows to prevent the enemy
-          from shooting at him with cannons. He stayed there overnight. On the
-          fourth day, he marched to a lake near Trnava. He reorganized the
-          wagons, taking them from the main rows because many had been destroyed
-          and horses killed in the outer rows. They left him alone, and he,
-          after camping by the lakes, arranged the aforementioned matters and on
-          the fifth day marched to a slope. The enemy once again approached with
-          cavalry and cannons. He marched along the slope to defend only one
-          side instead of both. Seeing they could not harm him, they withdrew,
-          and he camped on a hill. People say they faced great hardship and
-          suffering there, to the extent that a fresh cabbage would have been
-          worth a fortune. This was because the Hungarians did not allow them to
-          leave the wagons and had a significant cavalry advantage, and they
-          were reluctant to attack on foot. Eventually, they had no choice but
-          to dismount and attack on foot, but he always defeated them, causing
-          great losses because the cavalry and infantry fight differently, and
-          they did not know how to fight properly on foot. To learn to fight on
-          foot properly, they would need some time.
+          from shooting at him with cannons. He stayed there overnight.{' '}
+          <UkazkaSceny scena="uhry3" jazyk="en" /> On the fourth day, he marched
+          to a lake near Trnava. He reorganized the wagons, taking them from the
+          main rows because many had been destroyed and horses killed in the
+          outer rows. They left him alone, and he, after camping by the lakes,
+          arranged the aforementioned matters and on the fifth day marched to a
+          slope. The enemy once again approached with cavalry and cannons. He
+          marched along the slope to defend only one side instead of both.
+          Seeing they could not harm him, they withdrew, and he camped on a
+          hill. People say they faced great hardship and suffering there, to the
+          extent that a fresh cabbage would have been worth a fortune. This was
+          because the Hungarians did not allow them to leave the wagons and had
+          a significant cavalry advantage, and they were reluctant to attack on
+          foot. Eventually, they had no choice but to dismount and attack on
+          foot, but he always defeated them, causing great losses because the
+          cavalry and infantry fight differently, and they did not know how to
+          fight properly on foot. To learn to fight on foot properly, they would
+          need some time.
         </p>
         <p>
           The sixth campaign of Žižka was when he moved from the slope, knowing

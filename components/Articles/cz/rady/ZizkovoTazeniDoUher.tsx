@@ -97,10 +97,11 @@ export const ZizkovoTazeniDoUher = () => (
           pánu Bohu, že mu pán Buoh ráčil pomoci přes tu vodu se přepraviti. I
           hned táhl jest odtud mezi jedny lesy, kdež jsú bahna a luhové, i
           položil se takto mezi zákutí; a to z té příčiny, aby k němu z děl biti
-          nemohli. I tu jest přes noc zuostal. Čtvrtý den táhl jest k jezeruom
-          jedněm, a neboli k stavuom, kdež jsú za Trnavú. A tu sobě zpravoval
-          vozy, vybieraje z placních řaduov, a to z té příčiny, kdež mu v
-          krajních vozích v řadích mnoho koní i vozuov polámali i pobili. A
+          nemohli. I tu jest přes noc zuostal.{' '}
+          <UkazkaSceny scena="uhry3" jazyk="cs" /> Čtvrtý den táhl jest k
+          jezeruom jedněm, a neboli k stavuom, kdež jsú za Trnavú. A tu sobě
+          zpravoval vozy, vybieraje z placních řaduov, a to z té příčiny, kdež
+          mu v krajních vozích v řadích mnoho koní i vozuov polámali i pobili. A
           tehdáž ho ponechali. A on položiv se u těch stavuov, zpraviv sobě ty
           všecky věci, v pátý den táhl jest k jedné stráni. Tu sú naň opět
           přitáhli jezdecky i s děly. A on jest táhl podlé té stráně, že měl
@@ -216,7 +217,8 @@ export const ZizkovoTazeniDoUher = () => (
           pánu Bohu, že mu pán Bůh ráčil pomoci přes tu řeku se přepraviti. A
           hned odtamtud táhl mezi jedny lesy, kde jsou bažiny a podmáčené louky.
           A položil se mezi zákoutí a to z toho důvodu, aby na něj nemohli
-          střílet z děl. A tady zůstal přes noc. Čtvrtý den táhl k jedněm
+          střílet z děl. A tady zůstal přes noc.{' '}
+          <UkazkaSceny scena="uhry3" jazyk="cs" /> Čtvrtý den táhl k jedněm
           jezerům za Trnavou. A tam přeorganizoval vozy, vybírajíc z placních
           řadů, a to z toho důvodu, protože mu v krajních řadech mnoho vozů
           zničili a koní pobili. A tehdy ho nechali na pokoji a on, když se

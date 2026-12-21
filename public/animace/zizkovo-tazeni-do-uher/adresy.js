@@ -25,6 +25,13 @@ export const SCENY = [
     de: 'erster-tag',
     it: 'primo-giorno',
   },
+  {
+    klic: 'uhry3',
+    cs: 'treti-den',
+    en: 'third-day',
+    de: 'dritter-tag',
+    it: 'terzo-giorno',
+  },
 ]
 export const VYCHOZI_SCENA = SCENY[0].klic
 

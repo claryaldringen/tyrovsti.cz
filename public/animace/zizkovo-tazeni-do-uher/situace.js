@@ -10,6 +10,7 @@
 // Čistý JS.
 
 import { DEN1 } from "./den1.js";
+import { DEN3 } from "./den3.js";
 import EN from "./texty-en.js";
 import DE from "./texty-de.js";
 import IT from "./texty-it.js";
@@ -18,7 +19,7 @@ import { preklad, textySceny } from "../vlckuv-rad/texty.js";
 // slovníky sbírky – doplní slovník přehrávače (texty.js, preklad(jazyk, SLOVNIKY))
 export const SLOVNIKY = { en: EN, de: DE, it: IT };
 
-export const SITUACE = [DEN1];
+export const SITUACE = [DEN1, DEN3];
 
 export const situacePro = (pocet) => SITUACE.find((s) => s.pocet === String(pocet)) || null;
 // titulek stránky scény v jazyce (záložka i og stránky scén ze scripts/og-sceny.mjs)

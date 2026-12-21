@@ -145,7 +145,7 @@ import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
-import { Krajina, PROSTREDI_0AD as P0, vyska, ZVLNENI } from "./krajina.js?v=5";
+import { Krajina, PROSTREDI_0AD as P0, vyska, ZVLNENI } from "./krajina.js?v=6";
 import { Dav, MODELY } from "../vlckuv-heerzug/dav.js?v=6";
 import { VYCHOZI, PRED_SPICI, sikPro, postavVojsko, popiskySiku, obarviKorouhve, Pochod, NEPREBARVOVAT, RYCHLOST } from "./rad.js?v=26";
 import { situacePro, titulekSceny } from "./situace.js?v=110";
@@ -174,7 +174,7 @@ const { SCENY: SCENY_ADRES, adresaSceny, scenaAdresy, scenaZAdresy } = SB;   // 
 const HEZKA = ZADRESY && { jazyk: ZADRESY.jazyk, klic: ZADRESY.klic };      // { jazyk, klic } hezké adresy, jinak null
 // registr scén sbírky: Vlčkův řád – situace.js a šiky z rad.js (importy nahoře), jiná sbírka – její situace.js se
 // slovníky jejích textů (načte se jen na její stránce); ?v= zvednout při každé změně scén sbírky
-const REGISTRY = { zizka: () => import("../zizkovo-tazeni-do-uher/situace.js?v=1") };
+const REGISTRY = { zizka: () => import("../zizkovo-tazeni-do-uher/situace.js?v=2") };
 const REG = VLCEK ? { situacePro: (k) => situacePro(k) || sikPro(k), titulekSceny, SLOVNIKY: null } : await REGISTRY[SB.SBIRKA.id]();
 // Martin 2026-12-14: jazyk stránky (bez něj čeština) – texty přes tr z texty.js, český
 // text je klíčem do slovníku jazyka (u jiné sbírky doplněného o její slovník). Statické texty stránky: obsah prvků
@@ -942,6 +942,7 @@ function snimek() {
   }
   krajina.update(controls.target, sik?.krajinaX);   // situace s pevnou krajinou (okraj terénu stojí)
   nastavDen(pochod?.den ?? 1);                       // denní doba scény (Žižkovo tažení táhne až do noci)
+  krajina.nastavCas(pochod?.t ?? 0);                 // pásy s časem (zákopy Žižkova tažení rostou přes noc)
   slunce.position.copy(controls.target).addScaledVector(SMER_SLUNCE, 150);
   slunce.target.position.set(controls.target.x, 0, controls.target.z);
   controls.update();

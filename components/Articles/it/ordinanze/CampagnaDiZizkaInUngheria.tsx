@@ -104,10 +104,11 @@ export const CampagnaDiZizkaInUngheria = () => (
           pánu Bohu, že mu pán Buoh ráčil pomoci přes tu vodu se přepraviti. I
           hned táhl jest odtud mezi jedny lesy, kdež jsú bahna a luhové, i
           položil se takto mezi zákutí; a to z té příčiny, aby k němu z děl biti
-          nemohli. I tu jest přes noc zuostal. Čtvrtý den táhl jest k jezeruom
-          jedněm, a neboli k stavuom, kdež jsú za Trnavú. A tu sobě zpravoval
-          vozy, vybieraje z placních řaduov, a to z té příčiny, kdež mu v
-          krajních vozích v řadích mnoho koní i vozuov polámali i pobili. A
+          nemohli. I tu jest přes noc zuostal.{' '}
+          <UkazkaSceny scena="uhry3" jazyk="it" /> Čtvrtý den táhl jest k
+          jezeruom jedněm, a neboli k stavuom, kdež jsú za Trnavú. A tu sobě
+          zpravoval vozy, vybieraje z placních řaduov, a to z té příčiny, kdež
+          mu v krajních vozích v řadích mnoho koní i vozuov polámali i pobili. A
           tehdáž ho ponechali. A on položiv se u těch stavuov, zpraviv sobě ty
           všecky věci, v pátý den táhl jest k jedné stráni. Tu sú naň opět
           přitáhli jezdecky i s děly. A on jest táhl podlé té stráně, že měl
@@ -232,24 +233,25 @@ export const CampagnaDiZizkaInUngheria = () => (
           averlo aiutato ad attraversare il fiume. Immediatamente marciò
           attraverso una foresta con paludi e prati acquitrinosi. Si accampò tra
           le insenature per impedire al nemico di cannoneggiarlo. Vi rimase per
-          la notte. Il quarto giorno marciò verso un lago presso Trnava.
-          Riorganizzò i carri, prelevandoli dalle file principali poiché molti
-          erano stati distrutti e molti cavalli uccisi nelle file esterne. Lo
-          lasciarono in pace, ed egli, dopo essersi accampato presso i laghi,
-          provvide a quanto sopra descritto e il quinto giorno marciò verso un
-          pendio. Il nemico si avvicinò nuovamente con cavalleria e cannoni.
-          Egli marciò lungo il pendio per dover difendere un solo fianco anziché
-          entrambi. Vedendo che non potevano arrecargli danno, si ritirarono, ed
-          egli si accampò su una collina. Si narra che patirono grandi
-          privazioni e sofferenze, al punto che un cavolo fresco sarebbe valso
-          una fortuna. Ciò perché gli ungheresi non permettevano loro di uscire
-          dai carri e disponevano di una considerevole superiorità di
-          cavalleria, pur essendo riluttanti ad attaccare a piedi. Alla fine non
-          ebbero altra scelta che smontare da cavallo e attaccare appiedati, ma
-          egli li sconfisse sempre, infliggendo gravi perdite, poiché la
-          cavalleria e la fanteria combattono in modi diversi ed essi non
-          sapevano combattere adeguatamente a piedi. Per apprendere a combattere
-          a piedi in modo appropriato, avrebbero necessitato di un certo tempo.
+          la notte. <UkazkaSceny scena="uhry3" jazyk="it" /> Il quarto giorno
+          marciò verso un lago presso Trnava. Riorganizzò i carri, prelevandoli
+          dalle file principali poiché molti erano stati distrutti e molti
+          cavalli uccisi nelle file esterne. Lo lasciarono in pace, ed egli,
+          dopo essersi accampato presso i laghi, provvide a quanto sopra
+          descritto e il quinto giorno marciò verso un pendio. Il nemico si
+          avvicinò nuovamente con cavalleria e cannoni. Egli marciò lungo il
+          pendio per dover difendere un solo fianco anziché entrambi. Vedendo
+          che non potevano arrecargli danno, si ritirarono, ed egli si accampò
+          su una collina. Si narra che patirono grandi privazioni e sofferenze,
+          al punto che un cavolo fresco sarebbe valso una fortuna. Ciò perché
+          gli ungheresi non permettevano loro di uscire dai carri e disponevano
+          di una considerevole superiorità di cavalleria, pur essendo riluttanti
+          ad attaccare a piedi. Alla fine non ebbero altra scelta che smontare
+          da cavallo e attaccare appiedati, ma egli li sconfisse sempre,
+          infliggendo gravi perdite, poiché la cavalleria e la fanteria
+          combattono in modi diversi ed essi non sapevano combattere
+          adeguatamente a piedi. Per apprendere a combattere a piedi in modo
+          appropriato, avrebbero necessitato di un certo tempo.
         </p>
         <p>
           La sesta campagna di Žižka fu quando si mosse dal pendio, sapendo di

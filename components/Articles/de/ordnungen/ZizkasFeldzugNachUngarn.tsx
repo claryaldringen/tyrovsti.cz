@@ -105,10 +105,11 @@ export const ZizkasFeldzugNachUngarn = () => (
           pánu Bohu, že mu pán Buoh ráčil pomoci přes tu vodu se přepraviti. I
           hned táhl jest odtud mezi jedny lesy, kdež jsú bahna a luhové, i
           položil se takto mezi zákutí; a to z té příčiny, aby k němu z děl biti
-          nemohli. I tu jest přes noc zuostal. Čtvrtý den táhl jest k jezeruom
-          jedněm, a neboli k stavuom, kdež jsú za Trnavú. A tu sobě zpravoval
-          vozy, vybieraje z placních řaduov, a to z té příčiny, kdež mu v
-          krajních vozích v řadích mnoho koní i vozuov polámali i pobili. A
+          nemohli. I tu jest přes noc zuostal.{' '}
+          <UkazkaSceny scena="uhry3" jazyk="de" /> Čtvrtý den táhl jest k
+          jezeruom jedněm, a neboli k stavuom, kdež jsú za Trnavú. A tu sobě
+          zpravoval vozy, vybieraje z placních řaduov, a to z té příčiny, kdež
+          mu v krajních vozích v řadích mnoho koní i vozuov polámali i pobili. A
           tehdáž ho ponechali. A on položiv se u těch stavuov, zpraviv sobě ty
           všecky věci, v pátý den táhl jest k jedné stráni. Tu sú naň opět
           přitáhli jezdecky i s děly. A on jest táhl podlé té stráně, že měl
@@ -233,23 +234,24 @@ export const ZizkasFeldzugNachUngarn = () => (
           Flussüberquerung. Sogleich marschierte er durch einen Wald mit Sümpfen
           und sumpfigen Wiesen. Er lagerte zwischen den Schluchten, um den Feind
           daran zu hindern, mit Geschützen auf ihn zu schießen. Er blieb dort
-          über Nacht. Am vierten Tag marschierte er zu einem See bei Trnava. Er
-          ordnete die Wagen neu und nahm sie aus den Hauptreihen, da viele in
-          den äußeren Reihen zerstört und viele Pferde getötet worden waren. Sie
-          ließen ihn in Ruhe, und nachdem er an den Seen gelagert und die
-          genannten Angelegenheiten geordnet hatte, marschierte er am fünften
-          Tag zu einem Hang. Der Feind rückte erneut mit Reiterei und Geschützen
-          heran. Er marschierte entlang des Hanges, um nur eine Seite statt
-          beider verteidigen zu müssen. Als sie sahen, dass sie ihm nichts
-          anhaben konnten, zogen sie sich zurück, und er lagerte auf einem
-          Hügel. Man sagt, sie litten dort große Not und Entbehrung, sodass ein
-          frischer Kohlkopf ein Vermögen wert gewesen wäre. Dies lag daran, dass
-          die Ungarn sie nicht aus den Wagen herausließen und eine bedeutende
-          Kavallerie-Überlegenheit hatten, und sie zögerten, zu Fuß anzugreifen.
-          Schließlich blieb ihnen nichts anderes übrig, als abzusitzen und zu
-          Fuß anzugreifen, doch er schlug sie stets, da Reiterei und Fußvolk
-          unterschiedlich kämpfen und sie den Fußkampf nicht recht beherrschten.
-          Um den Fußkampf richtig zu erlernen, hätten sie einige Zeit gebraucht.
+          über Nacht. <UkazkaSceny scena="uhry3" jazyk="de" /> Am vierten Tag
+          marschierte er zu einem See bei Trnava. Er ordnete die Wagen neu und
+          nahm sie aus den Hauptreihen, da viele in den äußeren Reihen zerstört
+          und viele Pferde getötet worden waren. Sie ließen ihn in Ruhe, und
+          nachdem er an den Seen gelagert und die genannten Angelegenheiten
+          geordnet hatte, marschierte er am fünften Tag zu einem Hang. Der Feind
+          rückte erneut mit Reiterei und Geschützen heran. Er marschierte
+          entlang des Hanges, um nur eine Seite statt beider verteidigen zu
+          müssen. Als sie sahen, dass sie ihm nichts anhaben konnten, zogen sie
+          sich zurück, und er lagerte auf einem Hügel. Man sagt, sie litten dort
+          große Not und Entbehrung, sodass ein frischer Kohlkopf ein Vermögen
+          wert gewesen wäre. Dies lag daran, dass die Ungarn sie nicht aus den
+          Wagen herausließen und eine bedeutende Kavallerie-Überlegenheit
+          hatten, und sie zögerten, zu Fuß anzugreifen. Schließlich blieb ihnen
+          nichts anderes übrig, als abzusitzen und zu Fuß anzugreifen, doch er
+          schlug sie stets, da Reiterei und Fußvolk unterschiedlich kämpfen und
+          sie den Fußkampf nicht recht beherrschten. Um den Fußkampf richtig zu
+          erlernen, hätten sie einige Zeit gebraucht.
         </p>
         <p>
           Der sechste Abschnitt von Žižkas Feldzug begann, als er vom Hang

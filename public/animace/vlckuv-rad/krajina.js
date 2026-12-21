@@ -427,8 +427,9 @@ function vyskaSite(x, z) {
   return u + v <= 1 ? a + u * (b - a) + v * (c - a) : e + (1 - u) * (c - e) + (1 - v) * (b - e);
 }
 // pás podél bodů [[x, z]…] (převzorkovaný po 2 m) s příčným profilem [[odsazení, výška nad sítí]…]; uv: u přes šířku,
-// v po délce (dlazdice m na opakování textury)
-function sitPasu(body, profil, dlazdice) {
+// v po délce (dlazdice m na opakování textury); cas(x, z) → [od, do]: pás je vidět jen v tom čase scény (zákopy
+// Žižkova tažení rostou přes noc – materiál s casem, CAS nastavuje Krajina.nastavCas)
+function sitPasu(body, profil, dlazdice, cas = null) {
   const P = [];
   for (let n = 0; n + 1 < body.length; n++) {
     const [ax, az] = body[n], [bx, bz] = body[n + 1], m = Math.max(1, Math.ceil(Math.hypot(bx - ax, bz - az) / 2));
@@ -436,28 +437,35 @@ function sitPasu(body, profil, dlazdice) {
   }
   P.push(body[body.length - 1]);
   const np = profil.length, pos = new Float32Array(P.length * np * 3), uv = new Float32Array(P.length * np * 2), idx = [];
+  const casy = cas ? new Float32Array(P.length * np * 2) : null;
   let s = 0;
   P.forEach((p, n) => {
     const a = P[Math.max(0, n - 1)], b = P[Math.min(P.length - 1, n + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
     const tx = (b[0] - a[0]) / l, tz = (b[1] - a[1]) / l;
     if (n) s += Math.hypot(p[0] - P[n - 1][0], p[1] - P[n - 1][1]);
+    const c = cas?.(p[0], p[1]);
     profil.forEach(([o, dy], q) => {
       const x = p[0] - tz * o, z = p[1] + tx * o, k = n * np + q;
       pos.set([x, vyskaSite(x, z) + dy, z], k * 3);
       uv.set([q / (np - 1), s / dlazdice], k * 2);
+      if (casy) casy.set(c, k * 2);
     });
     if (n) for (let q = 0; q + 1 < np; q++) { const a0 = (n - 1) * np + q, c0 = a0 + np; idx.push(a0, a0 + 1, c0, a0 + 1, c0 + 1, c0); }
   });
   const g = new THREE.BufferGeometry();
   g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
   g.setAttribute("uv", new THREE.BufferAttribute(uv, 2));
+  if (casy) g.setAttribute("aCas", new THREE.BufferAttribute(casy, 2));
   g.setIndex(idx);
   g.computeVertexNormals();
   g.computeBoundingSphere();
   return g;
 }
-// materiál pásu: barva (× textura), v kresbě do barvy papíru jako terén; posunutý k divákovi, ať se s terénem neprolíná
-function materialPasu(kresba, barva, mapa = null, lesk = 1) {
+// čas scény pro pásy s časem (Krajina.nastavCas)
+const CAS = { value: 0 };
+// materiál pásu: barva (× textura), v kresbě do barvy papíru jako terén; posunutý k divákovi, ať se s terénem neprolíná;
+// cas: pás s atributem aCas (od, do) je vidět jen v tom čase scény
+function materialPasu(kresba, barva, mapa = null, lesk = 1, cas = false) {
   const m = new THREE.MeshStandardMaterial({ color: barva, map: mapa, roughness: lesk, metalness: 0, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 });
   m.onBeforeCompile = (sh) => {
     sh.uniforms.uKresba = kresba;
@@ -465,7 +473,16 @@ function materialPasu(kresba, barva, mapa = null, lesk = 1) {
       .replace("#include <common>", "#include <common>\nuniform float uKresba;")
       .replace("#include <map_fragment>", `#include <map_fragment>
         diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.93, 0.89, 0.8) * (0.8 + 0.2 * dot(diffuseColor.rgb, vec3(0.33))), 0.62 * uKresba);`);
+    if (!cas) return;
+    sh.uniforms.uCas = CAS;
+    sh.vertexShader = sh.vertexShader
+      .replace("#include <common>", "#include <common>\nattribute vec2 aCas;\nvarying vec2 vCas;")
+      .replace("#include <begin_vertex>", "#include <begin_vertex>\nvCas = aCas;");
+    sh.fragmentShader = sh.fragmentShader
+      .replace("uniform float uKresba;", "uniform float uKresba;\nuniform float uCas;\nvarying vec2 vCas;")
+      .replace("#include <clipping_planes_fragment>", "if (uCas < vCas.x || uCas > vCas.y) discard;\n#include <clipping_planes_fragment>");
   };
+  m.customProgramCacheKey = () => (cas ? "pas-cas" : "pas");
   return m;
 }
 const PROFIL_CESTY = [[-2.6, 0.05], [-1.3, 0.07], [0, 0.07], [1.3, 0.07], [2.6, 0.05]];      // polní cesta ~5 m
@@ -596,13 +613,55 @@ export class Krajina {
       this.cesty.add(o);
     };
     for (const c of t.cesty) {
-      if (c.druh === "cesta") pridej(sitPasu(c.body, PROFIL_CESTY, 6), this.matCesty.cesta);
+      // vlastní profil (Žižkovo tažení – řeka, sjezdy, zákopy, bahna): druh = materiál, cas(x, z) → [od, do]
+      if (c.profil) pridej(sitPasu(c.body, c.profil, c.dlazdice || 6, c.cas || null), this.matPasu(c.druh, !!c.cas));
+      else if (c.druh === "cesta") pridej(sitPasu(c.body, PROFIL_CESTY, 6), this.matCesty.cesta);
       else {
         pridej(sitPasu(c.body, PROFIL_BREHU, 6), this.matCesty.breh);
         pridej(sitPasu(c.body, PROFIL_VODY, 6), this.matCesty.voda);
       }
     }
+    this.postavStromy(t.stromy || null);
   }
+  // materiál pásu podle druhu (cesta, breh, voda, hlina – čerstvě kopaná zem, val), s časem nebo bez
+  matPasu(druh, cas) {
+    const klic = `${druh}|${cas}`;
+    this.matPasuCache ||= new Map();
+    if (!this.matPasuCache.has(klic)) {
+      const hlina = (this.texHliny ||= tx("temp_dirt_a.jpg"));
+      const BARVY = { cesta: [0.9, 0.82, 0.68, hlina, 1], breh: [0.5, 0.46, 0.38, hlina, 1], voda: [0.2, 0.3, 0.31, null, 0.3],
+        hlina: [0.46, 0.36, 0.27, hlina, 1], val: [0.58, 0.47, 0.35, hlina, 1] };
+      const [r, g, b, mapa, lesk] = BARVY[druh] || BARVY.hlina;
+      this.matPasuCache.set(klic, materialPasu(this.kresba, new THREE.Color(r, g, b), mapa, lesk, cas));
+    }
+    return this.matPasuCache.get(klic);
+  }
+  // stromy situace (reliéf.stromy: [[druh, x, z, natočení, měřítko]…], druh = model krajina/<druh>.glb) – na terénu,
+  // ve světových souřadnicích; bez stromů nic
+  async postavStromy(stromy) {
+    const moje = (this.volbaStromu = (this.volbaStromu || 0) + 1);
+    if (!this.stromy) {
+      this.stromy = new THREE.Group();
+      this.stromy.name = "stromy";
+      this.koren.add(this.stromy);
+    }
+    for (const o of [...this.stromy.children]) this.stromy.remove(o);
+    if (!stromy?.length) return;
+    this.druhyStromu ||= new Map();
+    const druhy = [...new Set(stromy.map((s) => s[0]))];
+    for (const d of druhy) {
+      if (this.druhyStromu.has(d)) continue;
+      const g = await this.nacti(`krajina/${d}`);
+      this.druhyStromu.set(d, g ? nactiDruh(g) : null);
+      for (const m of this.druhyStromu.get(d)?.materialy.values() || []) this.materialy?.add(m);
+    }
+    if (moje !== this.volbaStromu) return;
+    for (const d of druhy) {
+      const D = this.druhyStromu.get(d);
+      if (D) this.stromy.add(davka(D, stromy.filter((s) => s[0] === d).map((s) => s.slice(1)), true));
+    }
+  }
+  nastavCas(t) { CAS.value = t; }                   // čas scény pro pásy s časem (zákopy rostou přes noc)
   // síť a keře dílu podle toho, kde leží: díl, na který sahá kopec, má vlastní síť (jinak společná periodická) a kolem
   // kopce nemá keře ani kameny; přepočítá se, jen když se změní kopec nebo poloha dílu s kopcem
   terenDilu(dil) {

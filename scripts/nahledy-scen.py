@@ -161,6 +161,8 @@ POHLEDY = {
     "pesimezi": {"azimut": 35, "vyska": 30},
     # Žižkovo tažení, 1. den: zastavení – jízdní střelci dotírají na pravý přední roh, pavézy a vozy napříč čela
     "uhry1": {"cas": 408, "rychlost": 16, "kusy": "!k.skryt && k.px > -60 && k.px < 290 && k.pz > -40 && k.pz < 200", "azimut": -40, "vyska": 26, "zaber": 1.15},
+    # Žižkovo tažení, 3. den: čelo pevnosti ve vodě, za vodou čekají vozy brány a bašta pícních vozů v zákopu
+    "uhry3": {"cas": 1925, "rychlost": 64, "kusy": "!k.skryt && k.px > -40 && k.px < 240 && k.pz > -170 && k.pz < 110", "azimut": 130, "vyska": 22, "zaber": 1.15},
 }
 
 
