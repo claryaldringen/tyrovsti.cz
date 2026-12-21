@@ -63,10 +63,11 @@ ZASTAVIT_RAD = """() => {
   document.querySelector("[data-pohled].aktivni").click();
   return { scena: String(window.LADENI.sik.pocet), animace: !document.getElementById("kazeta").hidden };
 }"""
-# animaci nechat doběhnout do okamžiku cas (s) zrychleně a pak zastavit
-DO_CASU_RAD = """async ({ cas, rychlost }) => {
+# animaci nechat doběhnout do okamžiku cas (s; nebo výraz nad stavbou st, např. "st.plan.T_F + 18") zrychleně a pak zastavit
+DO_CASU_RAD = """async ({ cas: cas0, rychlost }) => {
   """ + HRAJE + """
   const L = window.LADENI, prehrat = document.getElementById("k_prehrat");
+  const cas = typeof cas0 === "string" ? new Function("st", `return ${cas0}`)(L.stavba) : cas0;
   const zrychlit = document.getElementById("k_rychlost");
   // rychlost hlídat pořád – scéna ji umí sama vrátit na 1× (Vozy k boji: výjezd Turků)
   const zrychli = () => { for (let i = 0; i < 4 && zrychlit.querySelector(".nasobek").textContent !== `${rychlost}×`; i++) zrychlit.click(); };
@@ -140,9 +141,8 @@ POHLEDY = {
     "bezvozu": {"kusy": "k.x > -2900 && k.x < -2140", "azimut": 35, "vyska": 25, "zaber": 1.3},
     # voj šiku 8000 pod tureckou korouhví u čela zavřené hradby, z vozů se střílí (dým)
     "hradba": {"cas": 3883, "rychlost": 64, "kusy": "!k.skryt && k.px > -160 && k.px < 260 && Math.abs(k.pz) < 330", "azimut": 35, "vyska": 28, "zaber": 1.25},
-    # tlačenice honců s korouhví předvoje, za ní její šik rozvrácený střelbou koněberců (Martin 2026-12-18); 20 s po
-    # srážce – od 2026-12-19 Švýcaři vyrážejí hned, srážka je dřív
-    "tazeni": {"cas": 150, "rychlost": 16, "kusy": "!k.skryt && k.typ.startsWith('jezdec') && k.px > st.plan.xB0 - 110 && k.px < st.plan.xB0 + 40 && Math.abs(k.pz) < 80", "azimut": 80, "vyska": 34, "zaber": 1.0},
+    # řada 40 děl za clonou střílí na švýcarský předvoj, clona už odjela do boků (Martin 2026-12-21); zezadu přes řadu děl
+    "tazeni": {"cas": "st.plan.T_F + 18", "rychlost": 64, "kusy": "!k.skryt && !k.typ.startsWith('vozka') && k.px > st.plan.X_K - 40 && k.px < st.plan.X_K + 150 && Math.abs(k.pz - st.plan.zRady) < 150", "azimut": 165, "vyska": 22, "zaber": 1.25},
     # hauf 7000 s pěšími a za ním valný hauf s králem
     "kral": {"kusy": "k.x > -1120 && k.x < -370", "azimut": 35, "vyska": 25, "zaber": 1.2},
     # haufek vskočí nepříteli ve hřbet, haufy za ním
