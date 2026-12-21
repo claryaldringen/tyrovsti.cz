@@ -148,9 +148,9 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { Krajina, PROSTREDI_0AD as P0, vyska, ZVLNENI } from "./krajina.js?v=5";
 import { Dav, MODELY } from "../vlckuv-heerzug/dav.js?v=6";
 import { VYCHOZI, PRED_SPICI, sikPro, postavVojsko, popiskySiku, obarviKorouhve, Pochod, NEPREBARVOVAT, RYCHLOST } from "./rad.js?v=26";
-import { situacePro, titulekSceny } from "./situace.js?v=109";
-import { VYCHOZI_JAZYK, JAZYKY, jazykZ, preklad, textySceny } from "./texty.js?v=6";
-import { SCENY as SCENY_ADRES, adresaSceny, scenaAdresy, scenaZAdresy } from "./adresy.js?v=2";
+import { situacePro, titulekSceny } from "./situace.js?v=110";
+import { VYCHOZI_JAZYK, JAZYKY, jazykZ, preklad, textySceny } from "./texty.js?v=7";
+import { sbirkaId, sbirkaSceny, sbirkaZAdresy } from "./sbirky.js?v=1";
 import { Kour } from "./kour.js?v=2";
 import { Korouhve } from "./korouhve.js?v=5";
 import { ustiKusu, sipkaKusu } from "./usti.js?v=2";
@@ -165,10 +165,21 @@ const VIDEO = params.has("video");   // natáčení videa: /_video/hradba_video.
 // na hezké adrese v každém jazyce (adresy.js: /animace/vlckuv-rad/sikovani-jezdcu/300, /animations/vlceks-handbook/
 // skirmish …). Všechny jsou tenhle dokument (kopie s og tagy ze scripts/og-sceny.mjs), jazyk a scénu čte z adresy.
 // Jinde (místní server bez přepisů – náhledy, video –, přímo index.html) postaru z ?scena= a ?lang=.
-const HEZKA = scenaZAdresy(location.pathname);       // { jazyk, klic } hezké adresy, jinak null
+// Martin 2026-12-21: přehrávač hraje víc sbírek scén (sbirky.js) – Vlčkův řád a Žižkovo tažení do Uher. Sbírku
+// určí hezká adresa, na místním serveru klíč ?scena= (klíče jsou jedinečné napříč sbírkami); jinak Vlčkův řád.
+const ZADRESY = sbirkaZAdresy(location.pathname);    // { sbirka, jazyk, klic } hezké adresy, jinak null
+const SB = ZADRESY?.sbirka || sbirkaSceny(params.get("scena") || params.get("jezdcu") || location.hash.slice(1)) || sbirkaId("vlcek");
+const VLCEK = SB.SBIRKA.id === "vlcek";
+const { SCENY: SCENY_ADRES, adresaSceny, scenaAdresy, scenaZAdresy } = SB;   // tabulka adres sbírky
+const HEZKA = ZADRESY && { jazyk: ZADRESY.jazyk, klic: ZADRESY.klic };      // { jazyk, klic } hezké adresy, jinak null
+// registr scén sbírky: Vlčkův řád – situace.js a šiky z rad.js (importy nahoře), jiná sbírka – její situace.js se
+// slovníky jejích textů (načte se jen na její stránce); ?v= zvednout při každé změně scén sbírky
+const REGISTRY = { zizka: () => import("../zizkovo-tazeni-do-uher/situace.js?v=1") };
+const REG = VLCEK ? { situacePro: (k) => situacePro(k) || sikPro(k), titulekSceny, SLOVNIKY: null } : await REGISTRY[SB.SBIRKA.id]();
 // Martin 2026-12-14: jazyk stránky (bez něj čeština) – texty přes tr z texty.js, český
-// text je klíčem do slovníku jazyka. Statické texty stránky: obsah prvků s data-t a atributy title a aria-label.
-const JAZYK = HEZKA && Object.hasOwn(JAZYKY, HEZKA.jazyk) ? HEZKA.jazyk : jazykZ(params.get("lang")), tr = preklad(JAZYK);
+// text je klíčem do slovníku jazyka (u jiné sbírky doplněného o její slovník). Statické texty stránky: obsah prvků
+// s data-t a atributy title a aria-label.
+const JAZYK = HEZKA && Object.hasOwn(JAZYKY, HEZKA.jazyk) ? HEZKA.jazyk : jazykZ(params.get("lang")), tr = preklad(JAZYK, REG.SLOVNIKY);
 // adresa stránky scény v jazyce: hezká, na místním serveru ?scena=…&lang=…
 const odkaz = (klic, jazyk = JAZYK) => HEZKA ? adresaSceny(klic, jazyk)
   : `${location.pathname}?scena=${klic}${jazyk === VYCHOZI_JAZYK ? "" : `&lang=${jazyk}`}`;
@@ -177,6 +188,7 @@ if (JAZYK !== VYCHOZI_JAZYK) {
   for (const el of document.querySelectorAll("[data-t]")) el.innerHTML = tr(el.innerHTML);
   for (const a of ["title", "aria-label"]) for (const el of document.querySelectorAll(`[${a}]`)) el.setAttribute(a, tr(el.getAttribute(a)));
 }
+if (!VLCEK) document.querySelector("#panel h1").innerHTML = tr(SB.SBIRKA.nadpis);   // nadpis sbírky (stránka má Vlčkův)
 // Martin 2026-12-15: přepínač jazyka – malé vlaječky v hlavičce panelu. Jazyk z JAZYKY (texty.js) se ukáže, jakmile
 // má vlajku. Odkaz vede na stránku téže scény v tom jazyce (nastavuje ho zapisAdresu při každé změně scény) a stránka
 // se načte znovu. Názvy jazyků jsou v jejich vlastním jazyce, proto se nepřekládají.
@@ -206,18 +218,22 @@ try {
   if (params.has("vse")) params.get("vse") === "0" ? localStorage.removeItem(KLIC_VYVOJ) : localStorage.setItem(KLIC_VYVOJ, "1");
   VYVOJ = localStorage.getItem(KLIC_VYVOJ) === "1";
 } catch { /* bez úložiště (soukromé okno) – jen schválené */ }
-const SCHVALENE = new Set(await fetch("./schvalene.json", { cache: "no-cache" }).then((r) => r.json()).catch(() => []));
+const SCHVALENE = new Set(await fetch(`${SB.SBIRKA.adresar}/schvalene.json`, { cache: "no-cache" }).then((r) => r.json()).catch(() => []));
 const schvalena = (pocet) => SCHVALENE.has(String(pocet));
 const smimVidet = (pocet) => VYVOJ || schvalena(pocet);
 // scéna z adresy (hezká adresa, postaru ?scena= / ?jezdcu=, staré #klíč); rozpracovaná scéna bez vývojového režimu =
 // výchozí šik jako dřív (adresa se přepíše na šikování jezdců). Stránka (skupina) se řídí scénou: šikování jezdců,
-// šikování pěších, bez skupiny taktická situace.
+// šikování pěších, bez skupiny taktická situace. Jiná sbírka: neznámý klíč = její výchozí scéna, rozpracovaná = první
+// scéna sbírky, kterou návštěvník smí vidět; když žádnou, jde na článek sbírky.
 const zHashe = location.hash.slice(1);
 const klicZAdresy = HEZKA ? (scenaAdresy(zHashe) ? zHashe : HEZKA.klic)
-  : params.get("scena") || params.get("jezdcu") || zHashe || VYCHOZI;
-const scenaPodle = (klic) => situacePro(klic) || sikPro(klic);
+  : params.get("scena") || params.get("jezdcu") || zHashe || SB.SBIRKA.vychozi;
+const scenaPodle = (klic) => REG.situacePro(klic) || REG.situacePro(SB.SBIRKA.vychozi);
 let POCATECNI = scenaPodle(klicZAdresy);
-if (!smimVidet(POCATECNI.pocet)) POCATECNI = sikPro(VYCHOZI);
+if (!smimVidet(POCATECNI.pocet)) {
+  POCATECNI = VLCEK ? sikPro(VYCHOZI) : REG.situacePro(SCENY_ADRES.find((r) => smimVidet(r.klic))?.klic);
+  if (!POCATECNI) { location.replace(SB.SBIRKA.clanek[JAZYK] || SB.SBIRKA.clanek[VYCHOZI_JAZYK]); await new Promise(() => {}); }
+}
 const SKUPINA = scenaAdresy(POCATECNI.pocet)?.skupina || null;   // "jezdci", "pesi"; null = taktická situace
 const stav = document.getElementById("stav");
 const MOBIL = matchMedia("(pointer: coarse)").matches || Math.min(innerWidth, innerHeight) < 600;
@@ -277,7 +293,8 @@ renderer.domElement.addEventListener("gesturestart", (e) => { e.preventDefault()
 renderer.domElement.addEventListener("gesturechange", (e) => { e.preventDefault(); priblizit(gesto0 / e.scale); gesto0 = e.scale; });
 renderer.domElement.addEventListener("gestureend", (e) => { e.preventDefault(); gesto = false; });
 
-scene.add(new THREE.AmbientLight(new THREE.Color(...P0.okoli), Math.PI));
+const okoli = new THREE.AmbientLight(new THREE.Color(...P0.okoli), Math.PI);
+scene.add(okoli);
 const slunce = new THREE.DirectionalLight(new THREE.Color(...P0.slunce), Math.PI);
 const SMER_SLUNCE = new THREE.Vector3(-0.555 * Math.cos(P0.vyskaSlunce), Math.sin(P0.vyskaSlunce),
   -0.832 * Math.cos(P0.vyskaSlunce)).normalize();
@@ -286,6 +303,30 @@ slunce.shadow.mapSize.set(4096, 4096);
 Object.assign(slunce.shadow.camera, { left: -60, right: 60, top: 60, bottom: -60, near: 1, far: 260 });
 slunce.shadow.bias = -0.0004;
 scene.add(slunce, slunce.target);
+// Martin 2026-12-21: denní doba scény – pochod.den 1 = den, 0,5 = západ slunce, 0 = noc (Žižkovo tažení táhne až do
+// noci). Slunce, okolní světlo, obloha a mlha přejdou přes teplé světlo večera do měsíční noci, ve které je scéna
+// pořád vidět; scény bez denní doby mají den.
+const SVETLO_DNE = { slunce: slunce.color.clone(), okoli: okoli.color.clone() };
+const VECER = { slunce: new THREE.Color(1, 0.6, 0.34), okoli: new THREE.Color(0.38, 0.32, 0.34), mlha: new THREE.Color(0.78, 0.6, 0.48) };
+const NOC = { slunce: new THREE.Color(0.5, 0.62, 1), okoli: new THREE.Color(0.2, 0.26, 0.5), mlha: new THREE.Color(0.05, 0.07, 0.13) };
+let den = 1, mlhaDne = null, filtrDne = "", hustotaDne = 0;
+function nastavDen(d) {
+  d = Math.min(1, Math.max(0, d));
+  if (d === den) return;
+  if (den === 1) { mlhaDne = scene.fog.color.clone(); filtrDne = renderer.domElement.style.filter; hustotaDne = scene.fog.density; }
+  den = d;
+  const vecer = d >= 0.5, u = vecer ? (d - 0.5) / 0.5 : d / 0.5;
+  const [a, b] = vecer ? [VECER, { ...SVETLO_DNE, mlha: mlhaDne }] : [NOC, VECER];
+  slunce.color.copy(a.slunce).lerp(b.slunce, u);
+  okoli.color.copy(a.okoli).lerp(b.okoli, u);
+  scene.fog.color.copy(a.mlha).lerp(b.mlha, u);
+  slunce.intensity = Math.PI * (vecer ? 0.75 + 0.25 * u : 0.25 + 0.5 * u);     // měsíc asi čtvrtina slunce
+  okoli.intensity = Math.PI * (vecer ? 0.85 + 0.15 * u : 0.5 + 0.35 * u);
+  scene.backgroundIntensity = vecer ? 0.6 + 0.4 * u : 0.05 + 0.55 * u;
+  scene.fog.density = hustotaDne + (vecer ? 0 : 0.00035 * (1 - u));             // v noci daleko nevidět
+  renderer.domElement.style.filter = d === 1 ? filtrDne
+    : `contrast(${P0.postproc.kontrast}) saturate(${(P0.postproc.sytost * (vecer ? 1 : 0.5 + 0.5 * u)).toFixed(3)}) brightness(${(vecer ? 1 : 0.78 + 0.22 * u).toFixed(3)})`;
+}
 
 const loader = new GLTFLoader();
 loader.setMeshoptDecoder(MeshoptDecoder);
@@ -468,10 +509,13 @@ function souhrn(st) {
 // jen sebe – název místo výběru. Jen scény, které smím vidět; ve vývojovém režimu se značkou ✓ schválená / ✎ rozpracovaná.
 const elVolba = document.getElementById("volba");
 const nazevSceny = (klic) => (VYVOJ && !schvalena(klic) ? "✎ " : "") + textySceny(scenaPodle(klic), tr).nazev;   // ✎ jen u rozpracovaných
-const vidimVeSkupine = (sk) => SCENY_ADRES.filter((r) => (r.skupina || null) === sk && smimVidet(r.klic));
-if (SKUPINA) {
-  for (const r of vidimVeSkupine(SKUPINA)) elVolba.appendChild(new Option(nazevSceny(r.klic), r.klic));   // „300 jezdců“
-  elVolba.setAttribute("aria-label", SKUPINA === "pesi" ? tr("Počet pěších") : tr("Počet jezdců"));
+// Martin 2026-12-21: sbírka s jednou nabídkou (SBIRKA.nabidka – Žižkovo tažení: dny) vybírá ze všech svých scén
+const NABIDKA = SB.SBIRKA.nabidka || null;
+const veNabidce = (klic) => { const r = scenaAdresy(klic); return !!r && (NABIDKA ? true : (r.skupina || null) === SKUPINA); };
+const vidimVNabidce = () => SCENY_ADRES.filter((r) => veNabidce(r.klic) && smimVidet(r.klic));
+if (SKUPINA || NABIDKA) {
+  for (const r of vidimVNabidce()) elVolba.appendChild(new Option(nazevSceny(r.klic), r.klic));   // „300 jezdců“, „1. den“
+  elVolba.setAttribute("aria-label", NABIDKA ? tr(NABIDKA) : SKUPINA === "pesi" ? tr("Počet pěších") : tr("Počet jezdců"));
   // každý šik má svou adresu (pushState – zpět vrací předchozí šik), titulek a canonical přepíše zapisAdresu
   elVolba.addEventListener("change", () => {
     history.pushState(null, "", odkaz(elVolba.value));
@@ -480,7 +524,7 @@ if (SKUPINA) {
   addEventListener("popstate", () => {
     const klic = HEZKA ? scenaZAdresy(location.pathname)?.klic : new URLSearchParams(location.search).get("scena");
     if (!klic || klic === String(sik.pocet)) return;
-    if (scenaAdresy(klic)?.skupina === SKUPINA && smimVidet(klic)) zvolSik(klic);
+    if (veNabidce(klic) && smimVidet(klic)) zvolSik(klic);
     else location.reload();                         // jiná stránka – postaví se celá znovu
   });
 } else {
@@ -555,7 +599,7 @@ function kresliPopisky() {
 document.getElementById("k_zacatek").addEventListener("click", () => zvolSik(sik.pocet));   // situace se postaví znovu od začátku
 let volba = 0;
 async function zvolSik(pocet) {
-  const moje = ++volba, novy = situacePro(pocet) || sikPro(pocet);
+  const moje = ++volba, novy = scenaPodle(pocet);
   if (!jezdci) { sik = novy; return; }
   let nova = null;
   if (novy.postav) {                                 // situace: stavba až s připravenými modely (smyčka čte sik i stavbu)
@@ -626,7 +670,7 @@ async function zvolSik(pocet) {
 function zapisAdresu() {
   const adresa = odkaz(sik.pocet);
   if (location.pathname + location.search + location.hash !== adresa) history.replaceState(null, "", adresa);
-  document.title = titulekSceny(sik, JAZYK);
+  document.title = REG.titulekSceny(sik, JAZYK);
   if (HEZKA) document.querySelector('link[rel="canonical"]')?.setAttribute("href", `https://tyrovsti.cz${adresa}`);
   for (const [a, j] of jazykoveOdkazy) a.href = odkaz(sik.pocet, j);
 }
@@ -897,6 +941,7 @@ function snimek() {
     casDavu = 0.95 * casDavu + 0.05 * (performance.now() - t0);
   }
   krajina.update(controls.target, sik?.krajinaX);   // situace s pevnou krajinou (okraj terénu stojí)
+  nastavDen(pochod?.den ?? 1);                       // denní doba scény (Žižkovo tažení táhne až do noci)
   slunce.position.copy(controls.target).addScaledVector(SMER_SLUNCE, 150);
   slunce.target.position.set(controls.target.x, 0, controls.target.z);
   controls.update();

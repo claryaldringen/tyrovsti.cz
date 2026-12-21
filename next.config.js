@@ -24,49 +24,55 @@ if (!JAZYKY_STRANEK.includes('cs')) {
 }
 // tabulka adres je ES modul (bere ji i stránka v prohlížeči) – next.config.js je CommonJS, proto import()
 const adresy = () => import('./public/animace/vlckuv-rad/adresy.js')
+// Martin 2026-12-21: přehrávač hraje víc sbírek scén (public/animace/vlckuv-rad/sbirky.js) – Vlčkův řád a Žižkovo
+// tažení do Uher; každá má tabulku adres a stránky scén v sceny/ svého adresáře
+const sbirky = async () =>
+  (await import('./public/animace/vlckuv-rad/sbirky.js')).SBIRKY
 
-// přepisy hezkých adres na stránky scén: v každém jazyce skupiny (šikování jezdců, pěších) a taktické situace
+// přepisy hezkých adres na stránky scén: v každém jazyce skupiny (šikování jezdců, pěších) a scény bez skupiny
 async function prepisyScen() {
-  const A = await adresy()
-  const slugy = (skupina, jazyk) =>
-    A.SCENY.filter((s) => (s.skupina || null) === skupina)
-      .map((s) => s[jazyk])
-      .join('|')
-  return JAZYKY_STRANEK.flatMap((jazyk) => {
-    const cil = `/animace/vlckuv-rad/sceny/${jazyk}`
-    return [
-      ...Object.keys(A.SKUPINY).map((skupina) => ({
-        source: `${A.adresaSkupiny(skupina, jazyk)}/:scena(${slugy(skupina, jazyk)})`,
-        destination: `${cil}/${A.SKUPINY[skupina][jazyk]}/:scena.html`,
-      })),
-      {
-        source: `${A.ZAKLADY[jazyk]}/:scena(${slugy(null, jazyk)})`,
-        destination: `${cil}/:scena.html`,
-      },
-    ]
+  return (await sbirky()).flatMap((A) => {
+    const slugy = (skupina, jazyk) =>
+      A.SCENY.filter((s) => (s.skupina || null) === skupina)
+        .map((s) => s[jazyk])
+        .join('|')
+    return JAZYKY_STRANEK.flatMap((jazyk) => {
+      const cil = `${A.SBIRKA.adresar}/sceny/${jazyk}`
+      return [
+        ...Object.keys(A.SKUPINY).map((skupina) => ({
+          source: `${A.adresaSkupiny(skupina, jazyk)}/:scena(${slugy(skupina, jazyk)})`,
+          destination: `${cil}/${A.SKUPINY[skupina][jazyk]}/:scena.html`,
+        })),
+        {
+          source: `${A.ZAKLADY[jazyk]}/:scena(${slugy(null, jazyk)})`,
+          destination: `${cil}/:scena.html`,
+        },
+      ]
+    })
   })
 }
 
-// adresa skupiny bez scény → její výchozí scéna, základ jiného jazyka než češtiny → jeho šikování jezdců
-// (český základ /animace/vlckuv-rad je stará adresa – tu přesměrovává middleware.ts i s ?scena=)
+// adresa skupiny bez scény → její výchozí scéna, základ sbírky → její výchozí scéna (kromě českého základu Vlčkova
+// řádu /animace/vlckuv-rad – stará adresa, tu přesměrovává middleware.ts i s ?scena=)
 async function presmerovaniScen() {
-  const A = await adresy()
-  return JAZYKY_STRANEK.flatMap((jazyk) => [
-    ...Object.entries(A.SKUPINY).map(([skupina, s]) => ({
-      source: A.adresaSkupiny(skupina, jazyk),
-      destination: A.adresaSceny(s.vychozi, jazyk),
-      permanent: true,
-    })),
-    ...(jazyk === 'cs'
-      ? []
-      : [
-          {
-            source: A.ZAKLADY[jazyk],
-            destination: A.adresaSceny(A.VYCHOZI_SCENA, jazyk),
-            permanent: true,
-          },
-        ]),
-  ])
+  return (await sbirky()).flatMap((A) =>
+    JAZYKY_STRANEK.flatMap((jazyk) => [
+      ...Object.entries(A.SKUPINY).map(([skupina, s]) => ({
+        source: A.adresaSkupiny(skupina, jazyk),
+        destination: A.adresaSceny(s.vychozi, jazyk),
+        permanent: true,
+      })),
+      ...(jazyk === 'cs' && A.SBIRKA.id === 'vlcek'
+        ? []
+        : [
+            {
+              source: A.ZAKLADY[jazyk],
+              destination: A.adresaSceny(A.SBIRKA.vychozi, jazyk),
+              permanent: true,
+            },
+          ]),
+    ])
+  )
 }
 
 module.exports = {
@@ -106,8 +112,8 @@ module.exports = {
 
   async rewrites() {
     return {
-      // stránky Vlčkova řádu na hezkých adresách: kopie index.html s og tagy té stránky (scripts/og-sceny.mjs), adresa
-      // v prohlížeči zůstává. Před soubory – české adresy leží pod public/animace/vlckuv-rad.
+      // stránky scén (Vlčkův řád, Žižkovo tažení) na hezkých adresách: kopie index.html s og tagy té stránky
+      // (scripts/og-sceny.mjs), adresa v prohlížeči zůstává. Před soubory – české adresy leží pod adresáři sbírek.
       beforeFiles: await prepisyScen(),
       afterFiles: [
         {

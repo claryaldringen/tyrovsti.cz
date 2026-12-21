@@ -25,9 +25,12 @@ export const jazykZ = (lang) => (typeof lang === "string" && Object.hasOwn(JAZYK
 
 const doplnit = (text, args) => text.replace(/\{(\d+)\}/g, (m, i) => (i < args.length ? String(args[i]) : m));
 
-// překladač: tr(český text, …hodnoty za {0}, {1}…); tr.fmt formátuje čísla, tr.chybi = texty bez překladu
-export function preklad(jazyk = VYCHOZI_JAZYK) {
-  const j = jazykZ(jazyk), slovnik = SLOVNIKY[j] || null, chybi = new Set();
+// překladač: tr(český text, …hodnoty za {0}, {1}…); tr.fmt formátuje čísla, tr.chybi = texty bez překladu.
+// dalsi = slovníky další sbírky scén ({ en, de, it } stejného tvaru – Žižkovo tažení, sbirky.js): doplní slovník
+// stránky o své scény a texty
+export function preklad(jazyk = VYCHOZI_JAZYK, dalsi = null) {
+  const j = jazykZ(jazyk), zaklad = SLOVNIKY[j] || null, navic = dalsi?.[j] || null, chybi = new Set();
+  const slovnik = zaklad && navic ? { sceny: { ...zaklad.sceny, ...navic.sceny }, texty: { ...zaklad.texty, ...navic.texty } } : zaklad;
   const tr = (klic, ...args) => {
     let text = klic;
     if (slovnik) {

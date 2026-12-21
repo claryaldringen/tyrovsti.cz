@@ -1,11 +1,15 @@
 import React, { useEffect, useState } from 'react'
 import Link from 'next/link'
-import SCHVALENE from '../../public/animace/vlckuv-rad/schvalene.json'
+import SCHVALENE_VLCEK from '../../public/animace/vlckuv-rad/schvalene.json'
+import SCHVALENE_ZIZKA from '../../public/animace/zizkovo-tazeni-do-uher/schvalene.json'
 import {
   adresaSceny,
   jazykyStranek,
   type JazykAdres,
 } from '../../shared/adresyVlckovaRadu'
+
+// schválené scény všech sbírek (Vlčkův řád, Žižkovo tažení do Uher – public/animace/vlckuv-rad/sbirky.js)
+const SCHVALENE: string[] = [...SCHVALENE_VLCEK, ...SCHVALENE_ZIZKA]
 
 // vývojový režim scén (?vse na stránce scén, zapamatovaný v prohlížeči) – ukáže i rozpracované scény
 const KLIC_VYVOJ = 'tyrovsti-animace-vse'
@@ -18,9 +22,9 @@ const TEXTY: Record<JazykAdres, [string, string]> = {
   it: ['animazione', 'animazione (in lavorazione)'],
 }
 
-// odkaz na 3D scénu Vlčkova řádu na konci odstavce, který ukazuje – hezká adresa stránky scény v jazyce článku
-// (public/animace/vlckuv-rad/adresy.js), dokud jazyk stránky scén nemají (texty.js), anglická; návštěvníci vidí jen
-// schválené scény (schvalene.json), ve vývojovém režimu i rozpracované
+// odkaz na 3D scénu (Vlčkův řád, Žižkovo tažení do Uher) na konci odstavce, který ukazuje – hezká adresa stránky
+// scény v jazyce článku (adresy.js sbírky), dokud jazyk stránky scén nemají (texty.js), anglická; návštěvníci vidí
+// jen schválené scény (schvalene.json sbírky), ve vývojovém režimu i rozpracované
 export const UkazkaSceny = ({
   scena,
   jazyk,

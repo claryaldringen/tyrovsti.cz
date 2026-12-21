@@ -1,5 +1,5 @@
 // Vygeneroval scripts/sitemap.mjs (spouští ho yarn dev i yarn build) – ručně neupravovat.
-// Všechny stránky z pages/ kromě technických a noindex a schválené animace Vlčkova řádu; bere je /sitemap.xml.
+// Všechny stránky z pages/ kromě technických a noindex a schválené animace; bere je /sitemap.xml.
 export const SITEMAP_STRANKY: string[] = [
   '/',
   '/ceske-vojenske-rady-a-spisy',

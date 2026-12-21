@@ -25,94 +25,150 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 
 const WEB = 'https://tyrovsti.cz'
 const KOREN = path.join(path.dirname(fileURLToPath(import.meta.url)), '..')
-const ADR = path.join(KOREN, 'public/animace/vlckuv-rad')
-const VYSTUP = path.join(ADR, 'sceny')
+const PREHRAVAC = '/animace/vlckuv-rad' // přehrávač (index.html) a společné moduly všech sbírek
 const MAX_POPIS = 200
 
-const nacti = (soubor) => import(pathToFileURL(path.join(ADR, soubor)).href)
-const RAD = await nacti('rad.js')
-const S = await nacti('situace.js')
-const T = await nacti('texty.js')
-const A = await nacti('adresy.js')
-const SCHVALENE = new Set(
-  JSON.parse(fs.readFileSync(path.join(ADR, 'schvalene.json'), 'utf8'))
-)
+const nacti = (adresar, soubor) =>
+  import(pathToFileURL(path.join(KOREN, 'public', adresar, soubor)).href)
+const RAD = await nacti(PREHRAVAC, 'rad.js')
+const T = await nacti(PREHRAVAC, 'texty.js')
+const SB = await nacti(PREHRAVAC, 'sbirky.js')
+const chyba = (text) => {
+  throw new Error(`og-sceny: ${text}`)
+}
 
-// scény jako v nabídce stránky: šiky, Všechny haufy, situace; titulek „Vlčkův řád – …“ skládá titulekSceny ze
-// situace.js – stejně ho stránka po každé změně scény dá do záložky
-const vsechnySceny = [...RAD.SIKY, RAD.VSECHNY, ...S.SITUACE]
+// Martin 2026-12-21: sbírky scén (sbirky.js) – Vlčkův řád a Žižkovo tažení do Uher. Každá má svůj registr scén
+// (situace.js; Vlčkův řád i šiky z rad.js), slovníky, schválené scény, náhledy a stránky v sceny/ svého adresáře.
+const sbirky = []
+for (const A of SB.SBIRKY) {
+  const adresar = A.SBIRKA.adresar
+  const S = await nacti(adresar, 'situace.js')
+  const vlcek = A.SBIRKA.id === 'vlcek'
+  sbirky.push({
+    A,
+    S,
+    vlcek,
+    adresar,
+    // scény jako v nabídce stránky: šiky, Všechny haufy, situace; titulek skládá titulekSceny registru – stejně ho
+    // stránka po každé změně scény dá do záložky
+    vsechny: vlcek ? [...RAD.SIKY, RAD.VSECHNY, ...S.SITUACE] : S.SITUACE,
+    slovniky: S.SLOVNIKY || null,
+    schvalene: new Set(
+      JSON.parse(
+        fs.readFileSync(
+          path.join(KOREN, 'public', adresar, 'schvalene.json'),
+          'utf8'
+        )
+      )
+    ),
+  })
+}
 // texty bez překladu (zůstanou česky) – jen varování, ať nová česká scéna neshodí build; hlídá je test
 const bezPrekladu = new Set()
-const scenyJazyka = (jazyk) => {
-  const tr = T.preklad(jazyk)
-  const sc = vsechnySceny.map((s) => ({
+const scenyJazyka = (sb, jazyk) => {
+  const tr = T.preklad(jazyk, sb.slovniky)
+  const sc = sb.vsechny.map((s) => ({
     klic: String(s.pocet),
     aliasy: (s.aliasy || []).map(String),
-    titulek: S.titulekSceny(s, jazyk),
+    titulek: sb.S.titulekSceny(s, jazyk),
     citat: T.textySceny(s, tr).citat,
   }))
   for (const t of tr.chybi) bezPrekladu.add(`${jazyk}: ${t}`)
   return sc
 }
-const sceny = scenyJazyka(T.VYCHOZI_JAZYK)
 const JAZYKY = [
   T.VYCHOZI_JAZYK,
   ...Object.keys(T.JAZYKY).filter((j) => j !== T.VYCHOZI_JAZYK),
 ]
-const chyba = (text) => {
-  throw new Error(`og-sceny: ${text}`)
-}
+// klíče scén jsou jedinečné napříč sbírkami (?scena= na místním serveru a odkazy z článků najdou sbírku podle klíče)
 const klice = new Set()
-for (const s of sceny) {
-  if (!/^[a-z0-9]+$/.test(s.klic)) chyba(`divný klíč scény „${s.klic}“`)
-  if (klice.has(s.klic)) chyba(`klíč scény „${s.klic}“ je dvakrát`)
-  if (!s.titulek || !s.citat) chyba(`scéna „${s.klic}“ nemá titulek nebo citát`)
-  klice.add(s.klic)
+for (const sb of sbirky) {
+  sb.sceny = scenyJazyka(sb, T.VYCHOZI_JAZYK)
+  for (const s of sb.sceny) {
+    if (!/^[a-z0-9]+$/.test(s.klic)) chyba(`divný klíč scény „${s.klic}“`)
+    if (klice.has(s.klic)) chyba(`klíč scény „${s.klic}“ je dvakrát`)
+    if (!s.titulek || !s.citat)
+      chyba(`scéna „${s.klic}“ nemá titulek nebo citát`)
+    klice.add(s.klic)
+  }
 }
-for (const s of sceny)
-  for (const a of s.aliasy) {
-    if (!/^[a-z0-9]+$/.test(a) || klice.has(a))
+for (const sb of sbirky)
+  for (const s of sb.sceny)
+    for (const a of s.aliasy) {
+      if (!/^[a-z0-9]+$/.test(a) || klice.has(a))
+        chyba(
+          `alias „${a}“ scény „${s.klic}“ je divný nebo je to klíč jiné scény`
+        )
+    }
+
+// tabulka adres (adresy.js) každé sbírky musí sedět s jejími scénami: každá scéna právě jeden řádek se stejnými
+// aliasy, slugy jedinečné v jazyce a skupině; Vlčkův řád navíc šiky a Všechny haufy na stránce šikování jezdců
+// a výchozí šik jako VYCHOZI v rad.js
+for (const { A, sceny, vlcek, adresar } of sbirky) {
+  const radky = new Map(A.SCENY.map((r) => [r.klic, r]))
+  if (radky.size !== A.SCENY.length)
+    chyba(`${adresar}/adresy.js má klíč scény dvakrát`)
+  const mojeKlice = new Set(sceny.map((s) => s.klic))
+  for (const s of sceny) {
+    const r = radky.get(s.klic)
+    if (!r) chyba(`scéna „${s.klic}“ nemá adresu v ${adresar}/adresy.js`)
+    if ([...(r.aliasy || [])].sort().join() !== [...s.aliasy].sort().join())
+      chyba(`aliasy scény „${s.klic}“ v adresy.js nesedí se situace.js`)
+  }
+  for (const r of A.SCENY)
+    if (!mojeKlice.has(r.klic))
+      chyba(`${adresar}/adresy.js má neznámou scénu „${r.klic}“`)
+  if (!mojeKlice.has(A.SBIRKA.vychozi))
+    chyba(`výchozí scéna sbírky ${adresar} není její scéna`)
+  if (vlcek) {
+    for (const s of [...RAD.SIKY, RAD.VSECHNY])
+      if (radky.get(String(s.pocet)).skupina !== 'jezdci')
+        chyba(`šik „${s.pocet}“ má být v adresy.js ve skupině jezdci`)
+    if (A.VYCHOZI_SCENA !== String(RAD.VYCHOZI))
       chyba(
-        `alias „${a}“ scény „${s.klic}“ je divný nebo je to klíč jiné scény`
+        `výchozí scéna adresy.js (${A.VYCHOZI_SCENA}) není VYCHOZI z rad.js`
       )
   }
-
-// tabulka adres (adresy.js) musí sedět se scénami: každá scéna právě jeden řádek se stejnými aliasy, šiky a Všechny
-// haufy na stránce šikování jezdců, výchozí šik jako VYCHOZI v rad.js, slugy jedinečné v jazyce a skupině
-const radky = new Map(A.SCENY.map((r) => [r.klic, r]))
-if (radky.size !== A.SCENY.length) chyba('adresy.js má klíč scény dvakrát')
-for (const s of sceny) {
-  const r = radky.get(s.klic)
-  if (!r) chyba(`scéna „${s.klic}“ nemá adresu v adresy.js`)
-  if ([...(r.aliasy || [])].sort().join() !== [...s.aliasy].sort().join())
-    chyba(`aliasy scény „${s.klic}“ v adresy.js nesedí se situace.js`)
-}
-for (const r of A.SCENY)
-  if (!klice.has(r.klic)) chyba(`adresy.js má neznámou scénu „${r.klic}“`)
-for (const s of [...RAD.SIKY, RAD.VSECHNY])
-  if (radky.get(String(s.pocet)).skupina !== 'jezdci')
-    chyba(`šik „${s.pocet}“ má být v adresy.js ve skupině jezdci`)
-if (A.VYCHOZI_SCENA !== String(RAD.VYCHOZI))
-  chyba(`výchozí scéna adresy.js (${A.VYCHOZI_SCENA}) není VYCHOZI z rad.js`)
-for (const [sk, s] of Object.entries(A.SKUPINY))
-  if (radky.get(s.vychozi)?.skupina !== sk)
-    chyba(`výchozí scéna skupiny „${sk}“ v adresy.js do ní nepatří`)
-for (const jazyk of JAZYKY)
-  if (!A.JAZYKY_ADRES.includes(jazyk))
-    chyba(`jazyk „${jazyk}“ (texty.js) nemá v adresy.js základ adres a slugy`)
-for (const jazyk of A.JAZYKY_ADRES) {
-  const slugy = new Set(Object.values(A.SKUPINY).map((s) => s[jazyk]))
-  for (const r of A.SCENY) {
-    const slug = r[jazyk]
-    if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug || ''))
-      chyba(`scéna „${r.klic}“ má v jazyce ${jazyk} divný slug „${slug}“`)
-    const kde = `${r.skupina || ''}/${slug}`
-    if (slugy.has(kde) || (!r.skupina && slugy.has(slug)))
-      chyba(`slug „${slug}“ (${jazyk}) je dvakrát`)
-    slugy.add(kde)
+  for (const [sk, s] of Object.entries(A.SKUPINY))
+    if (radky.get(s.vychozi)?.skupina !== sk)
+      chyba(`výchozí scéna skupiny „${sk}“ v adresy.js do ní nepatří`)
+  for (const jazyk of JAZYKY)
+    if (!A.JAZYKY_ADRES.includes(jazyk))
+      chyba(
+        `jazyk „${jazyk}“ (texty.js) nemá v ${adresar}/adresy.js základ adres a slugy`
+      )
+  for (const jazyk of A.JAZYKY_ADRES) {
+    const slugy = new Set(Object.values(A.SKUPINY).map((s) => s[jazyk]))
+    for (const r of A.SCENY) {
+      const slug = r[jazyk]
+      if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug || ''))
+        chyba(`scéna „${r.klic}“ má v jazyce ${jazyk} divný slug „${slug}“`)
+      const kde = `${r.skupina || ''}/${slug}`
+      if (slugy.has(kde) || (!r.skupina && slugy.has(slug)))
+        chyba(`slug „${slug}“ (${jazyk}) je dvakrát`)
+      slugy.add(kde)
+    }
   }
 }
+// základy adres sbírek se v jazyce nesmí překrývat
+for (const jazyk of JAZYKY) {
+  const zaklady = sbirky.map((sb) => sb.A.ZAKLADY[jazyk])
+  for (const a of zaklady)
+    if (zaklady.some((b) => b !== a && (a + '/').startsWith(b + '/')))
+      chyba(`základ adres ${a} (${jazyk}) leží v jiném`)
+}
 
+// node scripts/og-sceny.mjs --sbirky: klíč scény → adresář sbírky (scripts/nahledy-scen.py)
+if (process.argv.includes('--sbirky')) {
+  console.log(
+    JSON.stringify(
+      Object.fromEntries(
+        sbirky.flatMap((sb) => sb.sceny.map((s) => [s.klic, sb.adresar]))
+      )
+    )
+  )
+  process.exit(0)
+}
 if (process.argv.includes('--klice')) {
   console.log(JSON.stringify([...klice]))
   process.exit(0)
@@ -132,7 +188,10 @@ const atribut = (t) =>
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
 
-const sablona = fs.readFileSync(path.join(ADR, 'index.html'), 'utf8')
+const sablona = fs.readFileSync(
+  path.join(KOREN, 'public', PREHRAVAC, 'index.html'),
+  'utf8'
+)
 const hlava = sablona.slice(0, sablona.indexOf('</head>'))
 if (!sablona.includes('</head>')) chyba('index.html nemá </head>')
 const meta = (jm, attr = 'property') =>
@@ -162,15 +221,16 @@ for (const [jm, re] of [
 const ODKAZY =
   /\n?<link rel="(?:canonical|alternate)"[^>]*>|\n?<meta name="robots"[^>]*>/g
 
-fs.rmSync(VYSTUP, { recursive: true, force: true })
 const bezObrazku = []
-// stránka scény v jazyce: titulek, popis (už zkrácený), obrázek nahledy/[<jazyk>/]<klíč>.jpg, adresy ze tabulky
-function stranka(jazyk, { klic, titulek, popis }) {
+// stránka scény sbírky v jazyce: titulek, popis (už zkrácený), obrázek nahledy/[<jazyk>/]<klíč>.jpg ze sbírky (chybí-li,
+// obecný náhled přehrávače), adresy z tabulky sbírky; soubor do <adresář sbírky>/sceny/<jazyk>/<cesta>.html
+function stranka(sb, jazyk, { klic, titulek, popis }) {
+  const { A, adresar } = sb
   const pred = jazyk === T.VYCHOZI_JAZYK ? '' : `${jazyk}/`
-  let obrazek = `nahledy/${pred}${klic}.jpg`
-  if (!fs.existsSync(path.join(ADR, obrazek))) {
+  let obrazek = `${adresar}/nahledy/${pred}${klic}.jpg`
+  if (!fs.existsSync(path.join(KOREN, 'public', obrazek))) {
     bezObrazku.push([jazyk, klic])
-    obrazek = 'nahledy/vychozi.jpg'
+    obrazek = `${PREHRAVAC}/nahledy/vychozi.jpg`
   }
   const adresa = A.adresaSceny(klic, jazyk)
   const odkaz = (j) => atribut(`${WEB}${A.adresaSceny(klic, j)}`)
@@ -180,14 +240,16 @@ function stranka(jazyk, { klic, titulek, popis }) {
       (j) => `<link rel="alternate" hreflang="${j}" href="${odkaz(j)}">`
     ),
     `<link rel="alternate" hreflang="x-default" href="${odkaz(T.VYCHOZI_JAZYK)}">`,
-    ...(SCHVALENE.has(klic) ? [] : ['<meta name="robots" content="noindex">']),
+    ...(sb.schvalene.has(klic)
+      ? []
+      : ['<meta name="robots" content="noindex">']),
   ]
   const nove = {
     title: `<title>${titulek.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</title>`,
     description: `<meta name="description" content="${atribut(popis)}">`,
     'og:title': `<meta property="og:title" content="${atribut(titulek)}">`,
     'og:description': `<meta property="og:description" content="${atribut(popis)}">`,
-    'og:image': `<meta property="og:image" content="${WEB}/animace/vlckuv-rad/${obrazek}">`,
+    'og:image': `<meta property="og:image" content="${WEB}${obrazek}">`,
     'og:url': [
       `<meta property="og:url" content="${odkaz(jazyk)}">`,
       ...odkazy,
@@ -198,24 +260,31 @@ function stranka(jazyk, { klic, titulek, popis }) {
   let h = hlava.replace(ODKAZY, '')
   for (const [jm, re] of Object.entries(TAGY)) h = h.replace(re, () => nove[jm])
   const soubor = path.join(
-    VYSTUP,
+    KOREN,
+    'public',
+    adresar,
+    'sceny',
     jazyk,
     `${adresa.slice(A.ZAKLADY[jazyk].length + 1)}.html`
   )
   fs.mkdirSync(path.dirname(soubor), { recursive: true })
   fs.writeFileSync(soubor, h + sablona.slice(hlava.length))
 }
-for (const jazyk of JAZYKY) {
-  const sc = jazyk === T.VYCHOZI_JAZYK ? sceny : scenyJazyka(jazyk)
-  for (const s of sc)
-    stranka(jazyk, {
-      klic: s.klic,
-      titulek: s.titulek,
-      popis: zacatek(s.citat),
-    })
-  console.log(
-    `og-sceny: ${sc.length} stránek scén v ${path.relative(KOREN, path.join(VYSTUP, jazyk))}/ (${A.ZAKLADY[jazyk]}/…)`
-  )
+for (const sb of sbirky) {
+  const vystup = path.join(KOREN, 'public', sb.adresar, 'sceny')
+  fs.rmSync(vystup, { recursive: true, force: true })
+  for (const jazyk of JAZYKY) {
+    const sc = jazyk === T.VYCHOZI_JAZYK ? sb.sceny : scenyJazyka(sb, jazyk)
+    for (const s of sc)
+      stranka(sb, jazyk, {
+        klic: s.klic,
+        titulek: s.titulek,
+        popis: zacatek(s.citat),
+      })
+    console.log(
+      `og-sceny: ${sc.length} stránek scén v ${path.relative(KOREN, path.join(vystup, jazyk))}/ (${sb.A.ZAKLADY[jazyk]}/…)`
+    )
+  }
 }
 if (bezPrekladu.size) {
   console.warn(

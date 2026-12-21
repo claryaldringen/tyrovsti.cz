@@ -3,6 +3,7 @@ import React from 'react'
 import { Qt } from '../../../Quote/Qt'
 import { PUBLICATIONS } from '../../../../shared/constants'
 import { OdkazNaClanek } from '../../../OdkazNaClanek'
+import { UkazkaSceny } from '../../../Animace/UkazkaSceny'
 
 export const CampagnaDiZizkaInUngheria = () => (
   <>
@@ -81,46 +82,46 @@ export const CampagnaDiZizkaInUngheria = () => (
           nemohli tak v noci shlednúti, kde se položí, a do vojska mu bíti; a v
           svém vojště nedal žádných ohňuov dělati. A oni pojezdiec okolo něho,
           nemajíc kde koňuov vázati, musili do vsí jeti a to podál, aby před ním
-          také bezpečni byli. Tu on poležav, což mu se zdálo, táhl jest
-          nazajtřie k jednomu jezeru, kdežto jezero mezi jedniem vrchem. A takto
-          se u něho položil: jednú stranú k jezeru a druhú stranú pod vršek; a
-          to z té příčiny, chtěli-li by do vojska střieleti, aby jej
-          přestřelovali. A sám takto udělal: pojav pícní vozy, vytočil je na ten
-          vršek, udělal z nich u přední brány baštu i u zadní druhú; i vkopal
-          je, a vkopav je vpravil do nich děla. I nedal jim nikdiež na těch
-          vrších ostati. A tak ten den bezpečně tu ležal i tu noc. Opět potom
-          třetí den od toho jezera táhl jest k jedné vodě, kteráž teče k
-          Narhedu, i položil se u té vody; i tu jest se velmi bál poraženie, aby
-          přepustíc mu něco lidí přes tu vodu, (do zadních vozuov jemu
-          nevskočili. A protož) celú noc vkopával krajní vozy od jednoho břehu
-          až k druhému; a z druhé strany vody přepravil sobě pícní vozy, i též
-          je vkopával tak, aby na ně úprkem jiezdní nemohli. A všecky břehy
-          skopal, aby mohl všemi čtyřmi řady táhnúti přes tu vodu. Kdež oni
-          vpustivše jej do té vody s vozy, i pokusili mu se k zadním vozuom;
-          kdež jest on je od těch zákopuov odbil, kdež sú i pěšky i jezdecky k
-          němu šturmovali. Tu jich je mnoho zranil i pobil; a odbiv je, na onu
-          stranu přepravil se s vozy i s lidem svým. I děkoval pánu Bohu, že mu
-          pán Buoh ráčil pomoci přes tu vodu se přepraviti. I hned táhl jest
-          odtud mezi jedny lesy, kdež jsú bahna a luhové, i položil se takto
-          mezi zákutí; a to z té příčiny, aby k němu z děl biti nemohli. I tu
-          jest přes noc zuostal. Čtvrtý den táhl jest k jezeruom jedněm, a
-          neboli k stavuom, kdež jsú za Trnavú. A tu sobě zpravoval vozy,
-          vybieraje z placních řaduov, a to z té příčiny, kdež mu v krajních
-          vozích v řadích mnoho koní i vozuov polámali i pobili. A tehdáž ho
-          ponechali. A on položiv se u těch stavuov, zpraviv sobě ty všecky
-          věci, v pátý den táhl jest k jedné stráni. Tu sú naň opět přitáhli
-          jezdecky i s děly. A on jest táhl podlé té stráně, že měl jednú stranú
-          obranu, že jemu snáze bylo jedné strany brániti nežli obú. A oni
-          vidúc, že jemu nemohú nic učiniti, i táhli sú pryč od něho; a on
-          položil se na jednom vrchu. Kdež tak pravie lidé, že jest veliká psota
-          a bieda tu na nich byla, tak že za jeden košťál zelený byli by drahně
-          peněz dali; a to z té příčiny, že jim z vozuov nikam nedali, že sú mu
-          jiezdnými silni byli, a naň se dáti pěšky nesměli. Než když kolivěk je
-          k tomu připravili, že sú jiezdní doluov ssedali a pěšky k němu
-          šturmovali, neb se s ním bili, že je vždycky porazil, aneb od něho
-          velmi biti byli. Neb jináč se strojí jezdecky k bitvě a jináč pěšky,
-          že jim to jest neobyčejná věc; neb kdež se mají čemu učiti, zvyknú,
-          žeby musil k tomu nějaký čas býti neb nějaká chvíle.
+          také bezpečni byli. <UkazkaSceny scena="uhry1" jazyk="it" /> Tu on
+          poležav, což mu se zdálo, táhl jest nazajtřie k jednomu jezeru, kdežto
+          jezero mezi jedniem vrchem. A takto se u něho položil: jednú stranú k
+          jezeru a druhú stranú pod vršek; a to z té příčiny, chtěli-li by do
+          vojska střieleti, aby jej přestřelovali. A sám takto udělal: pojav
+          pícní vozy, vytočil je na ten vršek, udělal z nich u přední brány
+          baštu i u zadní druhú; i vkopal je, a vkopav je vpravil do nich děla.
+          I nedal jim nikdiež na těch vrších ostati. A tak ten den bezpečně tu
+          ležal i tu noc. Opět potom třetí den od toho jezera táhl jest k jedné
+          vodě, kteráž teče k Narhedu, i položil se u té vody; i tu jest se
+          velmi bál poraženie, aby přepustíc mu něco lidí přes tu vodu, (do
+          zadních vozuov jemu nevskočili. A protož) celú noc vkopával krajní
+          vozy od jednoho břehu až k druhému; a z druhé strany vody přepravil
+          sobě pícní vozy, i též je vkopával tak, aby na ně úprkem jiezdní
+          nemohli. A všecky břehy skopal, aby mohl všemi čtyřmi řady táhnúti
+          přes tu vodu. Kdež oni vpustivše jej do té vody s vozy, i pokusili mu
+          se k zadním vozuom; kdež jest on je od těch zákopuov odbil, kdež sú i
+          pěšky i jezdecky k němu šturmovali. Tu jich je mnoho zranil i pobil; a
+          odbiv je, na onu stranu přepravil se s vozy i s lidem svým. I děkoval
+          pánu Bohu, že mu pán Buoh ráčil pomoci přes tu vodu se přepraviti. I
+          hned táhl jest odtud mezi jedny lesy, kdež jsú bahna a luhové, i
+          položil se takto mezi zákutí; a to z té příčiny, aby k němu z děl biti
+          nemohli. I tu jest přes noc zuostal. Čtvrtý den táhl jest k jezeruom
+          jedněm, a neboli k stavuom, kdež jsú za Trnavú. A tu sobě zpravoval
+          vozy, vybieraje z placních řaduov, a to z té příčiny, kdež mu v
+          krajních vozích v řadích mnoho koní i vozuov polámali i pobili. A
+          tehdáž ho ponechali. A on položiv se u těch stavuov, zpraviv sobě ty
+          všecky věci, v pátý den táhl jest k jedné stráni. Tu sú naň opět
+          přitáhli jezdecky i s děly. A on jest táhl podlé té stráně, že měl
+          jednú stranú obranu, že jemu snáze bylo jedné strany brániti nežli
+          obú. A oni vidúc, že jemu nemohú nic učiniti, i táhli sú pryč od něho;
+          a on položil se na jednom vrchu. Kdež tak pravie lidé, že jest veliká
+          psota a bieda tu na nich byla, tak že za jeden košťál zelený byli by
+          drahně peněz dali; a to z té příčiny, že jim z vozuov nikam nedali, že
+          sú mu jiezdnými silni byli, a naň se dáti pěšky nesměli. Než když
+          kolivěk je k tomu připravili, že sú jiezdní doluov ssedali a pěšky k
+          němu šturmovali, neb se s ním bili, že je vždycky porazil, aneb od
+          něho velmi biti byli. Neb jináč se strojí jezdecky k bitvě a jináč
+          pěšky, že jim to jest neobyčejná věc; neb kdež se mají čemu učiti,
+          zvyknú, žeby musil k tomu nějaký čas býti neb nějaká chvíle.
         </p>
         <p>
           Šesté taženie Žižkovo, když se hnul od té stráně, kdež se jemu dostalo
@@ -206,49 +207,49 @@ export const CampagnaDiZizkaInUngheria = () => (
           Ordinò al suo esercito di non accendere fuochi, e gli ungheresi, che
           continuarono a cavalcare intorno a lui per qualche tempo, dovettero
           infine occupare i villaggi vicini per legare i cavalli e mettersi al
-          sicuro. Egli sostò quanto ritenne opportuno e il giorno seguente
-          marciò verso un lago con una collina nelle vicinanze. Vi si accampò
-          con un fianco rivolto al lago e l&apos;altro sotto la collina,
-          cosicché se gli ungheresi avessero voluto cannoneggiarlo, i colpi
-          sarebbero passati oltre. Predispose i carri di vettovagliamento, li
-          condusse sulla collina e costruì un bastione al portone anteriore e un
-          altro a quello posteriore, interrandoli e collocandovi cannoni,
-          impedendo così agli ungheresi di occupare le alture circostanti. Il
-          terzo giorno dal lago marciò verso un fiume che scorre in direzione di
-          Nyárhíd e vi si accampò. Temeva una disfatta, preoccupato che
-          potessero lasciar passare parte dei suoi uomini oltre il fiume per poi
-          attaccare i carri di retroguardia. Pertanto trascorse l&apos;intera
-          notte a trincerarsi con i carri esterni da una sponda all&apos;altra e
-          trasportò i carri di vettovagliamento sull&apos;altra riva,
-          interrandoli per impedire un attacco di cavalleria. Fortificò inoltre
-          entrambe le rive per consentire a tutte e quattro le file di carri di
-          attraversare il fiume. Quando gli ungheresi gli permisero di entrare
-          nel fiume con i carri, attaccarono i carri di retroguardia, ma egli li
-          respinse dalle trincee, sebbene lo assalissero sia a piedi che a
-          cavallo. Così facendo uccise e ferì molti nemici e, dopo averli
-          respinti, attraversò il fiume con i suoi carri e i suoi uomini. Rese
-          grazie a Dio per averlo aiutato ad attraversare il fiume.
-          Immediatamente marciò attraverso una foresta con paludi e prati
-          acquitrinosi. Si accampò tra le insenature per impedire al nemico di
-          cannoneggiarlo. Vi rimase per la notte. Il quarto giorno marciò verso
-          un lago presso Trnava. Riorganizzò i carri, prelevandoli dalle file
-          principali poiché molti erano stati distrutti e molti cavalli uccisi
-          nelle file esterne. Lo lasciarono in pace, ed egli, dopo essersi
-          accampato presso i laghi, provvide a quanto sopra descritto e il
-          quinto giorno marciò verso un pendio. Il nemico si avvicinò nuovamente
-          con cavalleria e cannoni. Egli marciò lungo il pendio per dover
-          difendere un solo fianco anziché entrambi. Vedendo che non potevano
-          arrecargli danno, si ritirarono, ed egli si accampò su una collina. Si
-          narra che patirono grandi privazioni e sofferenze, al punto che un
-          cavolo fresco sarebbe valso una fortuna. Ciò perché gli ungheresi non
-          permettevano loro di uscire dai carri e disponevano di una
-          considerevole superiorità di cavalleria, pur essendo riluttanti ad
-          attaccare a piedi. Alla fine non ebbero altra scelta che smontare da
-          cavallo e attaccare appiedati, ma egli li sconfisse sempre,
-          infliggendo gravi perdite, poiché la cavalleria e la fanteria
-          combattono in modi diversi ed essi non sapevano combattere
-          adeguatamente a piedi. Per apprendere a combattere a piedi in modo
-          appropriato, avrebbero necessitato di un certo tempo.
+          sicuro. <UkazkaSceny scena="uhry1" jazyk="it" /> Egli sostò quanto
+          ritenne opportuno e il giorno seguente marciò verso un lago con una
+          collina nelle vicinanze. Vi si accampò con un fianco rivolto al lago e
+          l&apos;altro sotto la collina, cosicché se gli ungheresi avessero
+          voluto cannoneggiarlo, i colpi sarebbero passati oltre. Predispose i
+          carri di vettovagliamento, li condusse sulla collina e costruì un
+          bastione al portone anteriore e un altro a quello posteriore,
+          interrandoli e collocandovi cannoni, impedendo così agli ungheresi di
+          occupare le alture circostanti. Il terzo giorno dal lago marciò verso
+          un fiume che scorre in direzione di Nyárhíd e vi si accampò. Temeva
+          una disfatta, preoccupato che potessero lasciar passare parte dei suoi
+          uomini oltre il fiume per poi attaccare i carri di retroguardia.
+          Pertanto trascorse l&apos;intera notte a trincerarsi con i carri
+          esterni da una sponda all&apos;altra e trasportò i carri di
+          vettovagliamento sull&apos;altra riva, interrandoli per impedire un
+          attacco di cavalleria. Fortificò inoltre entrambe le rive per
+          consentire a tutte e quattro le file di carri di attraversare il
+          fiume. Quando gli ungheresi gli permisero di entrare nel fiume con i
+          carri, attaccarono i carri di retroguardia, ma egli li respinse dalle
+          trincee, sebbene lo assalissero sia a piedi che a cavallo. Così
+          facendo uccise e ferì molti nemici e, dopo averli respinti, attraversò
+          il fiume con i suoi carri e i suoi uomini. Rese grazie a Dio per
+          averlo aiutato ad attraversare il fiume. Immediatamente marciò
+          attraverso una foresta con paludi e prati acquitrinosi. Si accampò tra
+          le insenature per impedire al nemico di cannoneggiarlo. Vi rimase per
+          la notte. Il quarto giorno marciò verso un lago presso Trnava.
+          Riorganizzò i carri, prelevandoli dalle file principali poiché molti
+          erano stati distrutti e molti cavalli uccisi nelle file esterne. Lo
+          lasciarono in pace, ed egli, dopo essersi accampato presso i laghi,
+          provvide a quanto sopra descritto e il quinto giorno marciò verso un
+          pendio. Il nemico si avvicinò nuovamente con cavalleria e cannoni.
+          Egli marciò lungo il pendio per dover difendere un solo fianco anziché
+          entrambi. Vedendo che non potevano arrecargli danno, si ritirarono, ed
+          egli si accampò su una collina. Si narra che patirono grandi
+          privazioni e sofferenze, al punto che un cavolo fresco sarebbe valso
+          una fortuna. Ciò perché gli ungheresi non permettevano loro di uscire
+          dai carri e disponevano di una considerevole superiorità di
+          cavalleria, pur essendo riluttanti ad attaccare a piedi. Alla fine non
+          ebbero altra scelta che smontare da cavallo e attaccare appiedati, ma
+          egli li sconfisse sempre, infliggendo gravi perdite, poiché la
+          cavalleria e la fanteria combattono in modi diversi ed essi non
+          sapevano combattere adeguatamente a piedi. Per apprendere a combattere
+          a piedi in modo appropriato, avrebbero necessitato di un certo tempo.
         </p>
         <p>
           La sesta campagna di Žižka fu quando si mosse dal pendio, sapendo di

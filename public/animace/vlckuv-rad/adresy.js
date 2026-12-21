@@ -10,6 +10,8 @@
 // Že tabulka sedí se scénami (každá scéna má adresu, aliasy, výchozí šik) a slugy jsou jedinečné, hlídá og-sceny.mjs.
 //
 // Nová scéna: řádek do SCENY se slugem v každém jazyce (malá písmena bez diakritiky, slova spojená „-“).
+// Martin 2026-12-21: přehrávač hraje i další sbírky scén (sbirky.js – Žižkovo tažení do Uher); jejich tabulky mají
+// stejný tvar a funkce z tabulkaAdres níž. Klíče scén jsou jedinečné napříč sbírkami.
 
 export const ZAKLADY = {
   cs: '/animace/vlckuv-rad',
@@ -169,31 +171,50 @@ export const SCENY = [
   },
 ]
 
-// řádek tabulky podle klíče scény nebo jejího dřívějšího klíče (aliasu); neznámý klíč = null
-export const scenaAdresy = (klic) => {
-  const k = String(klic)
-  return SCENY.find((s) => s.klic === k || s.aliasy?.includes(k)) || null
-}
-
-// adresa stránky scény v jazyce (cesta od kořene webu); neznámá scéna nebo jazyk = null
-export function adresaSceny(klic, jazyk) {
-  const s = scenaAdresy(klic)
-  if (!s || !Object.hasOwn(ZAKLADY, jazyk)) return null
-  const skupina = s.skupina ? `/${SKUPINY[s.skupina][jazyk]}` : ''
-  return `${ZAKLADY[jazyk]}${skupina}/${s[jazyk]}`
-}
-
-// adresa skupiny bez scény (/animace/vlckuv-rad/sikovani-jezdcu) – next.config.js ji přesměruje na výchozí scénu
-export const adresaSkupiny = (skupina, jazyk) =>
-  `${ZAKLADY[jazyk]}/${SKUPINY[skupina][jazyk]}`
-
-// hezká adresa (location.pathname, i s lomítkem na konci) → { jazyk, klic }; jiná adresa = null
-export function scenaZAdresy(cesta) {
-  const c = String(cesta).replace(/\/+$/, '')
-  for (const jazyk of JAZYKY_ADRES) {
-    for (const s of SCENY) {
-      if (adresaSceny(s.klic, jazyk) === c) return { jazyk, klic: s.klic }
-    }
+// funkce nad tabulkou adres sbírky scén – Vlčkův řád (níž) i další sbírky (../zizkovo-tazeni-do-uher/adresy.js,
+// vlckuv-rad/sbirky.js): { ZAKLADY, SKUPINY, SCENY } → JAZYKY_ADRES, scenaAdresy, adresaSceny, adresaSkupiny, scenaZAdresy
+export function tabulkaAdres({ ZAKLADY, SKUPINY = {}, SCENY }) {
+  // řádek tabulky podle klíče scény nebo jejího dřívějšího klíče (aliasu); neznámý klíč = null
+  const scenaAdresy = (klic) => {
+    const k = String(klic)
+    return SCENY.find((s) => s.klic === k || s.aliasy?.includes(k)) || null
   }
-  return null
+  // adresa stránky scény v jazyce (cesta od kořene webu); neznámá scéna nebo jazyk = null
+  const adresaSceny = (klic, jazyk) => {
+    const s = scenaAdresy(klic)
+    if (!s || !Object.hasOwn(ZAKLADY, jazyk)) return null
+    const skupina = s.skupina ? `/${SKUPINY[s.skupina][jazyk]}` : ''
+    return `${ZAKLADY[jazyk]}${skupina}/${s[jazyk]}`
+  }
+  // adresa skupiny bez scény (/animace/vlckuv-rad/sikovani-jezdcu) – next.config.js ji přesměruje na výchozí scénu
+  const adresaSkupiny = (skupina, jazyk) =>
+    `${ZAKLADY[jazyk]}/${SKUPINY[skupina][jazyk]}`
+  // hezká adresa (location.pathname, i s lomítkem na konci) → { jazyk, klic }; jiná adresa = null
+  const scenaZAdresy = (cesta) => {
+    const c = String(cesta).replace(/\/+$/, '')
+    for (const jazyk of Object.keys(ZAKLADY)) {
+      for (const s of SCENY) {
+        if (adresaSceny(s.klic, jazyk) === c) return { jazyk, klic: s.klic }
+      }
+    }
+    return null
+  }
+  return {
+    JAZYKY_ADRES: Object.keys(ZAKLADY),
+    scenaAdresy,
+    adresaSceny,
+    adresaSkupiny,
+    scenaZAdresy,
+  }
+}
+
+export const { scenaAdresy, adresaSceny, adresaSkupiny, scenaZAdresy } =
+  tabulkaAdres({ ZAKLADY, SKUPINY, SCENY })
+
+// sbírka scén (sbirky.js): adresář v public, nadpis panelu, výchozí scéna
+export const SBIRKA = {
+  id: 'vlcek',
+  adresar: '/animace/vlckuv-rad',
+  nadpis: '<b>V</b>lčkův řád',
+  vychozi: VYCHOZI_SCENA,
 }

@@ -10,7 +10,8 @@ se scéna otevře, jen bez panelu s ovládáním (skryje ho jen při focení, st
 Velké situace se otevřou tak zdaleka, že formace skoro není vidět – ty mají v POHLEDY vlastní záběr zblízka (a u
 animací okamžik, kdy je formace nejlépe čitelná).
 Uloží:
-  public/animace/vlckuv-rad/nahledy/<klíč>.jpg   scéna ?scena=<klíč>
+  public/animace/vlckuv-rad/nahledy/<klíč>.jpg   scéna ?scena=<klíč> (scény jiné sbírky do nahledy/ jejího adresáře –
+                                                 Žižkovo tažení do public/animace/zizkovo-tazeni-do-uher/nahledy/)
   public/animace/vlckuv-rad/nahledy/vychozi.jpg  stránka bez ?scena (výchozí scéna)
   public/animace/heerzug/nahled.jpg              Heerzug
 S --lang <jazyk> (en) fotí stránku v tom jazyce (?lang=, popisky ve scéně v tom jazyce) do nahledy/<jazyk>/ – Heerzug
@@ -21,7 +22,7 @@ Spuštění z kořene repa (potřebuje uv, Node a Google Chrome – fotí se s g
     uv run scripts/nahledy-scen.py                       # všechno
     uv run scripts/nahledy-scen.py 300 hradba vychozi    # jen vybrané (klíče scén, vychozi, heerzug)
     uv run scripts/nahledy-scen.py --lang en             # anglické náhledy všech scén (nahledy/en/)
-Nová scéna: vyfotit její klíč, obrázek prohlédnout a commitnout. Klíče bere z node scripts/og-sceny.mjs --klice.
+Nová scéna: vyfotit její klíč, obrázek prohlédnout a commitnout. Klíče a sbírky bere z node scripts/og-sceny.mjs --sbirky.
 Bez Chromu zkusí Chromium z Playwrightu (uv run --with playwright playwright install chromium), bývá ale bez GPU.
 """
 
@@ -158,12 +159,15 @@ POHLEDY = {
     "pesijizda": {"azimut": 35, "vyska": 30},
     # na začátku: pěší mezi haufy, před nimi střelci na koních
     "pesimezi": {"azimut": 35, "vyska": 30},
+    # Žižkovo tažení, 1. den: zastavení – jízdní střelci dotírají na pravý přední roh, pavézy a vozy napříč čela
+    "uhry1": {"cas": 408, "rychlost": 16, "kusy": "!k.skryt && k.px > -60 && k.px < 290 && k.pz > -40 && k.pz < 200", "azimut": -40, "vyska": 26, "zaber": 1.15},
 }
 
 
 def klice_scen():
+    """klíč scény → adresář její sbírky (/animace/vlckuv-rad, /animace/zizkovo-tazeni-do-uher)"""
     vystup = subprocess.run(
-        ["node", "scripts/og-sceny.mjs", "--klice"], cwd=KOREN, capture_output=True, text=True, check=True
+        ["node", "scripts/og-sceny.mjs", "--sbirky"], cwd=KOREN, capture_output=True, text=True, check=True
     )
     return json.loads(vystup.stdout)
 
@@ -235,7 +239,8 @@ def main():
     if not jazyk.isalpha() or len(jazyk) != 2:
         sys.exit("--lang chce kód jazyka stránky, např. en")
     cizi = jazyk != "cs"
-    nahledy = NAHLEDY / jazyk if cizi else NAHLEDY
+    nahledy_sbirky = lambda k: (PUBLIC / klice[k].lstrip("/") / "nahledy" if k in klice else NAHLEDY) / (jazyk if cizi else "")
+    nahledy = nahledy_sbirky("vychozi")
     lang = f"&lang={jazyk}" if cizi else ""
     chci = argv or [*klice, "vychozi", *([] if cizi else ["heerzug"])]
     nezname = [k for k in chci if k not in klice and k not in ("vychozi", "heerzug")]
@@ -259,9 +264,9 @@ def main():
             elif k == "vychozi":
                 url = f"{koren}/animace/vlckuv-rad/" + (f"?lang={jazyk}" if cizi else "")
                 cil, hotovo, zastavit = nahledy / "vychozi.jpg", HOTOVO_RAD, ZASTAVIT_RAD
-            else:  # ?vse – vývojový režim, aby šly vyfotit i neschválené scény
+            else:  # ?vse – vývojový režim, aby šly vyfotit i neschválené scény (přehrávač najde sbírku podle klíče)
                 url = f"{koren}/animace/vlckuv-rad/?scena={k}&vse{lang}"
-                cil, hotovo, zastavit = nahledy / f"{k}.jpg", HOTOVO_RAD, ZASTAVIT_RAD
+                cil, hotovo, zastavit = nahledy_sbirky(k) / f"{k}.jpg", HOTOVO_RAD, ZASTAVIT_RAD
             kb, info, chyby = vyfot(kontext, url, cil, hotovo, zastavit, POHLEDY.get(k))
             if info and k not in ("vychozi", "heerzug") and info["scena"] != k:
                 sys.exit(f"{k}: stránka otevřela scénu {info['scena']} – náhled by byl špatně")

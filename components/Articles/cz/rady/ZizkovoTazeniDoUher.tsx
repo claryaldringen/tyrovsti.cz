@@ -3,6 +3,7 @@ import React from 'react'
 import { Qt } from '../../../Quote/Qt'
 import { PUBLICATIONS } from '../../../../shared/constants'
 import { OdkazNaClanek } from '../../../OdkazNaClanek'
+import { UkazkaSceny } from '../../../Animace/UkazkaSceny'
 
 export const ZizkovoTazeniDoUher = () => (
   <>
@@ -74,46 +75,46 @@ export const ZizkovoTazeniDoUher = () => (
           nemohli tak v noci shlednúti, kde se položí, a do vojska mu bíti; a v
           svém vojště nedal žádných ohňuov dělati. A oni pojezdiec okolo něho,
           nemajíc kde koňuov vázati, musili do vsí jeti a to podál, aby před ním
-          také bezpečni byli. Tu on poležav, což mu se zdálo, táhl jest
-          nazajtřie k jednomu jezeru, kdežto jezero mezi jedniem vrchem. A takto
-          se u něho položil: jednú stranú k jezeru a druhú stranú pod vršek; a
-          to z té příčiny, chtěli-li by do vojska střieleti, aby jej
-          přestřelovali. A sám takto udělal: pojav pícní vozy, vytočil je na ten
-          vršek, udělal z nich u přední brány baštu i u zadní druhú; i vkopal
-          je, a vkopav je vpravil do nich děla. I nedal jim nikdiež na těch
-          vrších ostati. A tak ten den bezpečně tu ležal i tu noc. Opět potom
-          třetí den od toho jezera táhl jest k jedné vodě, kteráž teče k
-          Narhedu, i položil se u té vody; i tu jest se velmi bál poraženie, aby
-          přepustíc mu něco lidí přes tu vodu, (do zadních vozuov jemu
-          nevskočili. A protož) celú noc vkopával krajní vozy od jednoho břehu
-          až k druhému; a z druhé strany vody přepravil sobě pícní vozy, i též
-          je vkopával tak, aby na ně úprkem jiezdní nemohli. A všecky břehy
-          skopal, aby mohl všemi čtyřmi řady táhnúti přes tu vodu. Kdež oni
-          vpustivše jej do té vody s vozy, i pokusili mu se k zadním vozuom;
-          kdež jest on je od těch zákopuov odbil, kdež sú i pěšky i jezdecky k
-          němu šturmovali. Tu jich je mnoho zranil i pobil; a odbiv je, na onu
-          stranu přepravil se s vozy i s lidem svým. I děkoval pánu Bohu, že mu
-          pán Buoh ráčil pomoci přes tu vodu se přepraviti. I hned táhl jest
-          odtud mezi jedny lesy, kdež jsú bahna a luhové, i položil se takto
-          mezi zákutí; a to z té příčiny, aby k němu z děl biti nemohli. I tu
-          jest přes noc zuostal. Čtvrtý den táhl jest k jezeruom jedněm, a
-          neboli k stavuom, kdež jsú za Trnavú. A tu sobě zpravoval vozy,
-          vybieraje z placních řaduov, a to z té příčiny, kdež mu v krajních
-          vozích v řadích mnoho koní i vozuov polámali i pobili. A tehdáž ho
-          ponechali. A on položiv se u těch stavuov, zpraviv sobě ty všecky
-          věci, v pátý den táhl jest k jedné stráni. Tu sú naň opět přitáhli
-          jezdecky i s děly. A on jest táhl podlé té stráně, že měl jednú stranú
-          obranu, že jemu snáze bylo jedné strany brániti nežli obú. A oni
-          vidúc, že jemu nemohú nic učiniti, i táhli sú pryč od něho; a on
-          položil se na jednom vrchu. Kdež tak pravie lidé, že jest veliká psota
-          a bieda tu na nich byla, tak že za jeden košťál zelený byli by drahně
-          peněz dali; a to z té příčiny, že jim z vozuov nikam nedali, že sú mu
-          jiezdnými silni byli, a naň se dáti pěšky nesměli. Než když kolivěk je
-          k tomu připravili, že sú jiezdní doluov ssedali a pěšky k němu
-          šturmovali, neb se s ním bili, že je vždycky porazil, aneb od něho
-          velmi biti byli. Neb jináč se strojí jezdecky k bitvě a jináč pěšky,
-          že jim to jest neobyčejná věc; neb kdež se mají čemu učiti, zvyknú,
-          žeby musil k tomu nějaký čas býti neb nějaká chvíle.
+          také bezpečni byli. <UkazkaSceny scena="uhry1" jazyk="cs" /> Tu on
+          poležav, což mu se zdálo, táhl jest nazajtřie k jednomu jezeru, kdežto
+          jezero mezi jedniem vrchem. A takto se u něho položil: jednú stranú k
+          jezeru a druhú stranú pod vršek; a to z té příčiny, chtěli-li by do
+          vojska střieleti, aby jej přestřelovali. A sám takto udělal: pojav
+          pícní vozy, vytočil je na ten vršek, udělal z nich u přední brány
+          baštu i u zadní druhú; i vkopal je, a vkopav je vpravil do nich děla.
+          I nedal jim nikdiež na těch vrších ostati. A tak ten den bezpečně tu
+          ležal i tu noc. Opět potom třetí den od toho jezera táhl jest k jedné
+          vodě, kteráž teče k Narhedu, i položil se u té vody; i tu jest se
+          velmi bál poraženie, aby přepustíc mu něco lidí přes tu vodu, (do
+          zadních vozuov jemu nevskočili. A protož) celú noc vkopával krajní
+          vozy od jednoho břehu až k druhému; a z druhé strany vody přepravil
+          sobě pícní vozy, i též je vkopával tak, aby na ně úprkem jiezdní
+          nemohli. A všecky břehy skopal, aby mohl všemi čtyřmi řady táhnúti
+          přes tu vodu. Kdež oni vpustivše jej do té vody s vozy, i pokusili mu
+          se k zadním vozuom; kdež jest on je od těch zákopuov odbil, kdež sú i
+          pěšky i jezdecky k němu šturmovali. Tu jich je mnoho zranil i pobil; a
+          odbiv je, na onu stranu přepravil se s vozy i s lidem svým. I děkoval
+          pánu Bohu, že mu pán Buoh ráčil pomoci přes tu vodu se přepraviti. I
+          hned táhl jest odtud mezi jedny lesy, kdež jsú bahna a luhové, i
+          položil se takto mezi zákutí; a to z té příčiny, aby k němu z děl biti
+          nemohli. I tu jest přes noc zuostal. Čtvrtý den táhl jest k jezeruom
+          jedněm, a neboli k stavuom, kdež jsú za Trnavú. A tu sobě zpravoval
+          vozy, vybieraje z placních řaduov, a to z té příčiny, kdež mu v
+          krajních vozích v řadích mnoho koní i vozuov polámali i pobili. A
+          tehdáž ho ponechali. A on položiv se u těch stavuov, zpraviv sobě ty
+          všecky věci, v pátý den táhl jest k jedné stráni. Tu sú naň opět
+          přitáhli jezdecky i s děly. A on jest táhl podlé té stráně, že měl
+          jednú stranú obranu, že jemu snáze bylo jedné strany brániti nežli
+          obú. A oni vidúc, že jemu nemohú nic učiniti, i táhli sú pryč od něho;
+          a on položil se na jednom vrchu. Kdež tak pravie lidé, že jest veliká
+          psota a bieda tu na nich byla, tak že za jeden košťál zelený byli by
+          drahně peněz dali; a to z té příčiny, že jim z vozuov nikam nedali, že
+          sú mu jiezdnými silni byli, a naň se dáti pěšky nesměli. Než když
+          kolivěk je k tomu připravili, že sú jiezdní doluov ssedali a pěšky k
+          němu šturmovali, neb se s ním bili, že je vždycky porazil, aneb od
+          něho velmi biti byli. Neb jináč se strojí jezdecky k bitvě a jináč
+          pěšky, že jim to jest neobyčejná věc; neb kdež se mají čemu učiti,
+          zvyknú, žeby musil k tomu nějaký čas býti neb nějaká chvíle.
         </p>
         <p>
           Šesté taženie Žižkovo, když se hnul od té stráně, kdež se jemu dostalo
@@ -194,43 +195,44 @@ export const ZizkovoTazeniDoUher = () => (
           (s vojskem) položí a nemohli na něj zaútočit. Přikázal svému vojsku
           nezapalovat žádné ohně a Uhři, kteří kolem něj ještě chvíli jezdili,
           museli nakonec obsadit okolní vsi aby měli kde uvázat koně a také sami
-          se před ním zabezpečit. Tady zůstal jak uznal za vhodné a nazítří táhl
-          k jednomu jezeru, u kterého bylo návrší. A takto se u něj položil:
-          Jednu stranu k jezeru a druhou stranu pod vršek a to protože kdyby na
-          něj (Uhři) chtěli stříleti, aby jej přestřelovali. A takto to udělal:
-          vzal pícní vozy, vyjel s nimi na to návrší a udělal z nich u přední
-          brány baštu a u zadní brány druhou. Tam je zakopal a osadil do nich
-          děla. A tak nedovolil Uhrům obsadit okolní vrchy. Opět potom třetí den
-          od toho jezera táhl k jedné řece, která teče k Nyárhídu a položil se u
-          té řeky. A zde se velmi bál porážky, aby ho nenechali napřed pustit
-          část lidí přes řeku a pak aby mu nenapadli zadní vozy. A proto celou
-          noc zakopával krajní vozy od jednoho břehu až k druhému, a na druhý
-          břeh přepravil pícní vozy a také je tam zakopal, aby na ně nemohla
-          zaútočit jízda. A oba břehy nechal upravit tak, aby přes tu řeku mohl
-          táhnout se všemi čtyřmi řady vozů. Když jej (Uhři) nechali vejít s
-          vozy do řeky, zaútočili mu na zadní vozy, on je však od těch zákopů
-          odrazil i když na něj útočili pěšky i koňmo. Při tom jich mnoho pobil
-          a zranil a když je odrazil, přepravil se na druhý břeh řeky s vozy i
-          svými lidmi. A tak děkoval pánu Bohu, že mu pán Bůh ráčil pomoci přes
-          tu řeku se přepraviti. A hned odtamtud táhl mezi jedny lesy, kde jsou
-          bažiny a podmáčené louky. A položil se mezi zákoutí a to z toho
-          důvodu, aby na něj nemohli střílet z děl. A tady zůstal přes noc.
-          Čtvrtý den táhl k jedněm jezerům za Trnavou. A tam přeorganizoval
-          vozy, vybírajíc z placních řadů, a to z toho důvodu, protože mu v
-          krajních řadech mnoho vozů zničili a koní pobili. A tehdy ho nechali
-          na pokoji a on, když se položil u těch jezer, zařídil výše zmíněné
-          věci a pátý den táhl k jedné stráni. Tu na něj opět přitáhli s jízdou
-          i s děly. A on táhl podél té stráně tak, aby musel bránit pouze jednu
-          stranu místo obou. A oni vida, že mu nemohou ublížit, odtáhli od něj
-          pryč a on se položil na jednom vrchu. A lidé říkají, že zde na ně
-          (Čechy) přišly veliké útrapy a bída taková, že by za jedno čerstvé
-          zelí by dali spoustu peněz. A to z toho důvodu, že je (Uhři) z vozů
-          nikam nepustili a že nad ním měli velkou převahu v jízdě a nechtělo se
-          jim (Uhrům) na něj útočit pěšky. Jenže nakonec jim nic jiného nezbylo,
-          než z koní sesednout a útočit na něj pěšky, ale on je vždy porazil a
-          způsobil jim velké ztráty, protože jinak vede boj jízda a jinak
-          pěchota, což neuměli. Aby se naučili pořádně vést boj pěšky, museli by
-          k tomu mít nějaký čas.
+          se před ním zabezpečit. <UkazkaSceny scena="uhry1" jazyk="cs" /> Tady
+          zůstal jak uznal za vhodné a nazítří táhl k jednomu jezeru, u kterého
+          bylo návrší. A takto se u něj položil: Jednu stranu k jezeru a druhou
+          stranu pod vršek a to protože kdyby na něj (Uhři) chtěli stříleti, aby
+          jej přestřelovali. A takto to udělal: vzal pícní vozy, vyjel s nimi na
+          to návrší a udělal z nich u přední brány baštu a u zadní brány druhou.
+          Tam je zakopal a osadil do nich děla. A tak nedovolil Uhrům obsadit
+          okolní vrchy. Opět potom třetí den od toho jezera táhl k jedné řece,
+          která teče k Nyárhídu a položil se u té řeky. A zde se velmi bál
+          porážky, aby ho nenechali napřed pustit část lidí přes řeku a pak aby
+          mu nenapadli zadní vozy. A proto celou noc zakopával krajní vozy od
+          jednoho břehu až k druhému, a na druhý břeh přepravil pícní vozy a
+          také je tam zakopal, aby na ně nemohla zaútočit jízda. A oba břehy
+          nechal upravit tak, aby přes tu řeku mohl táhnout se všemi čtyřmi řady
+          vozů. Když jej (Uhři) nechali vejít s vozy do řeky, zaútočili mu na
+          zadní vozy, on je však od těch zákopů odrazil i když na něj útočili
+          pěšky i koňmo. Při tom jich mnoho pobil a zranil a když je odrazil,
+          přepravil se na druhý břeh řeky s vozy i svými lidmi. A tak děkoval
+          pánu Bohu, že mu pán Bůh ráčil pomoci přes tu řeku se přepraviti. A
+          hned odtamtud táhl mezi jedny lesy, kde jsou bažiny a podmáčené louky.
+          A položil se mezi zákoutí a to z toho důvodu, aby na něj nemohli
+          střílet z děl. A tady zůstal přes noc. Čtvrtý den táhl k jedněm
+          jezerům za Trnavou. A tam přeorganizoval vozy, vybírajíc z placních
+          řadů, a to z toho důvodu, protože mu v krajních řadech mnoho vozů
+          zničili a koní pobili. A tehdy ho nechali na pokoji a on, když se
+          položil u těch jezer, zařídil výše zmíněné věci a pátý den táhl k
+          jedné stráni. Tu na něj opět přitáhli s jízdou i s děly. A on táhl
+          podél té stráně tak, aby musel bránit pouze jednu stranu místo obou. A
+          oni vida, že mu nemohou ublížit, odtáhli od něj pryč a on se položil
+          na jednom vrchu. A lidé říkají, že zde na ně (Čechy) přišly veliké
+          útrapy a bída taková, že by za jedno čerstvé zelí by dali spoustu
+          peněz. A to z toho důvodu, že je (Uhři) z vozů nikam nepustili a že
+          nad ním měli velkou převahu v jízdě a nechtělo se jim (Uhrům) na něj
+          útočit pěšky. Jenže nakonec jim nic jiného nezbylo, než z koní
+          sesednout a útočit na něj pěšky, ale on je vždy porazil a způsobil jim
+          velké ztráty, protože jinak vede boj jízda a jinak pěchota, což
+          neuměli. Aby se naučili pořádně vést boj pěšky, museli by k tomu mít
+          nějaký čas.
         </p>
         <p>
           Šesté tažení Žižkovo bylo, když se pohnul od té stráně, a věděl, že
