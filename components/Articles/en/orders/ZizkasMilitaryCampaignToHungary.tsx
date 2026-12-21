@@ -175,8 +175,9 @@ export const ZizkasMilitaryCampaignToHungary = () => (
           zpravil všecky v jeden řad, že je zprovíjel jako věnec. A to proto
           udělal, aby oba řady sobě pojednú dělal, aby je sobě z toho pole
           vytiskl mocnú rukú. Neb tak jemu těch vozuov vždy přibývalo ven, až
-          jimi všemi vytáhl ven. A tak jemu pán Buoh pomohl z Uher vytáhnúti.
-          Ale jakž jest Žižka počal bojovati, najtěžší jemu přišlo.
+          jimi všemi vytáhl ven. <UkazkaSceny scena="uhry6" jazyk="en" /> A tak
+          jemu pán Buoh pomohl z Uher vytáhnúti. Ale jakž jest Žižka počal
+          bojovati, najtěžší jemu přišlo.
           <Qt publication={PUBLICATIONS.VYBOR1} note="p. 507–510" />
         </p>
       </Col>
@@ -297,7 +298,9 @@ export const ZizkasMilitaryCampaignToHungary = () => (
           take the left slope, and the original path was used to send out the
           cannons, thus occupying the entire field. He then slowly marched with
           the wagons, forming a single line as before, now making two rows to
-          exit the forest simultaneously. Thus, God helped him to leave Hungary.
+          exit the forest simultaneously.{' '}
+          <UkazkaSceny scena="uhry6" jazyk="en" /> Thus, God helped him to leave
+          Hungary.
         </p>
       </Col>
     </Row>

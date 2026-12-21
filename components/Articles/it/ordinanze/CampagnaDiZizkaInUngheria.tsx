@@ -178,8 +178,9 @@ export const CampagnaDiZizkaInUngheria = () => (
           zpravil všecky v jeden řad, že je zprovíjel jako věnec. A to proto
           udělal, aby oba řady sobě pojednú dělal, aby je sobě z toho pole
           vytiskl mocnú rukú. Neb tak jemu těch vozuov vždy přibývalo ven, až
-          jimi všemi vytáhl ven. A tak jemu pán Buoh pomohl z Uher vytáhnúti.
-          Ale jakž jest Žižka počal bojovati, najtěžší jemu přišlo.
+          jimi všemi vytáhl ven. <UkazkaSceny scena="uhry6" jazyk="it" /> A tak
+          jemu pán Buoh pomohl z Uher vytáhnúti. Ale jakž jest Žižka počal
+          bojovati, najtěžší jemu přišlo.
           <Qt publication={PUBLICATIONS.VYBOR1} note="p. 507–510" />
         </p>
       </Col>
@@ -312,7 +313,8 @@ export const CampagnaDiZizkaInUngheria = () => (
           diretta lungo il pendio sinistro, e la strada originaria fu utilizzata
           per far uscire i cannoni, occupando così l&apos;intero campo. Quindi
           fece avanzare lentamente i carri, formando un&apos;unica linea come
-          prima, ora creando due file per uscire simultaneamente dalla foresta.
+          prima, ora creando due file per uscire simultaneamente dalla foresta.{' '}
+          <UkazkaSceny scena="uhry6" jazyk="it" />
           Così Dio lo aiutò a lasciare l&apos;Ungheria.
         </p>
       </Col>

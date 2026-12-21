@@ -125,6 +125,7 @@ function materialTerenu(kresba) {
   const u = {
     tTrava: { value: tx("temp_grass_long.jpg") }, tTrava2: { value: tx("temp_grass_b.jpg") },
     tPrach: { value: tx("temp_dirt_a.jpg") }, tVysocina: { value: tx("temp_highlands.jpg") }, uKresba: kresba,
+    tLes: { value: tx("temp_forestfloor_a.jpg") },
   };
   const m = new THREE.MeshStandardMaterial({ roughness: 1, metalness: 0 });
   m.onBeforeCompile = (sh) => {
@@ -137,7 +138,7 @@ function materialTerenu(kresba) {
         vLes = aLes; vSkala = aSkala; vPoz = (modelMatrix * vec4(position, 1.0)).xyz; vNormalaSvet = normal;`);
     sh.fragmentShader = sh.fragmentShader
       .replace("#include <common>", `#include <common>
-        uniform sampler2D tTrava, tTrava2, tPrach, tVysocina; uniform float uKresba;
+        uniform sampler2D tTrava, tTrava2, tPrach, tVysocina, tLes; uniform float uKresba;
         varying float vLes; varying float vSkala; varying vec3 vPoz; varying vec3 vNormalaSvet;
         ${SPOLECNE_GLSL}
         vec3 tex(sampler2D t, vec2 uv) { return texture2D(t, uv).rgb; }`)
@@ -156,6 +157,9 @@ function materialTerenu(kresba) {
         barva = mix(barva, sucha * vec3(0.66, 0.68, 0.5) * mix(1.0, 0.92 + 0.16 * vsum(p / 300.0), dal), dal * 0.8);
         vec3 skala = mix(texture2D(tVysocina, vec2(0.5), 14.0).rgb, tex(tVysocina, p / 13.0), 0.45);
         barva = mix(barva, skala, clamp(vSkala, 0.0, 1.0) * 0.7);
+        // lesní půda pod stromy (reliéf situace s lesem – aLes)
+        vec3 pudaLesa = mix(texture2D(tLes, vec2(0.5), 14.0).rgb, tex(tLes, p / 11.0), 0.6) * vec3(0.62, 0.64, 0.52);
+        barva = mix(barva, pudaLesa, clamp(vLes, 0.0, 1.0) * 0.9);
         // reliéf: svahy od slunce (zepředu zleva, jako v index.html) tmavší, ke slunci světlejší – jednolitá tráva
         // by vlny pod rozptýleným světlem oblohy zploštila
         vec3 nS = normalize(vNormalaSvet);
@@ -231,7 +235,7 @@ function sitTerenu(posunX = null) {
       const hx = vyska(x + d, z) - vyska(x - d, z), hz = vyska(x, z + d) - vyska(x, z - d);   // normála z funkce
       const n = new THREE.Vector3(-hx, 2 * d, -hz).normalize();
       nor.set([n.x, n.y, n.z], k * 3);
-      les[k] = 0;
+      les[k] = teren?.lesVaha ? teren.lesVaha(x + posunX, z) : 0;   // lesní půda (Žižkovo tažení, 6. den)
       skala[k] = Math.min(1, krok01(0.8, 0.6, n.y) + krok01(160, 420, h) * 0.6 * fbm(x, z, 150, L, 31, 2));
     }
   }
@@ -417,6 +421,30 @@ function davka(D, polozky, stin, vyskaFn = vyska) {
   }
   return group;
 }
+// ležící stromy záseků: položky { m: Matrix4, v: varianta, t: od kdy } → BatchedMesh po materiálech, zpočátku skryté
+function davkaZaseku(D, polozky) {
+  const group = new THREE.Group(), nv = D.varianty.length;
+  for (const [klic, mat] of D.materialy) {
+    const geom = D.varianty.map((casti) => casti.find((c) => c.klic === klic)?.g || null);
+    const pp = polozky.filter((p) => geom[p.v % nv]);
+    if (!pp.length) continue;
+    let nVrch = 0, nIdx = 0;
+    for (const g of geom) if (g) { nVrch += g.attributes.position.count; nIdx += g.index ? g.index.count : g.attributes.position.count; }
+    const bm = new THREE.BatchedMesh(pp.length, nVrch, nIdx, mat);
+    const id = geom.map((g) => (g ? bm.addGeometry(g) : -1));
+    bm.userData.zaseky = pp.map((p) => { const i = bm.addInstance(id[p.v % nv]); bm.setMatrixAt(i, p.m); bm.setVisibleAt(i, false); return [i, p.t]; });
+    bm.frustumCulled = false;                       // obal by se spočítal ze skrytých instancí
+    bm.perObjectFrustumCulled = true;
+    bm.sortObjects = false;
+    bm.castShadow = true;
+    bm.userData.stin = true;
+    bm.computeBoundingSphere();
+    bm.userData.krajina = true;
+    group.add(bm);
+  }
+  return group;
+}
+const DRUHY_STROMU = ["buk", "dub", "jedle", "briza"];   // pořadí = druh v teren.stromy
 // --- cesta a potoky reliéfu: pásy položené na síť terénu -----------------------------------------------------
 // výška vykreslené sítě v místě (x, z) – trojúhelníky jako v sitTerenu (uzly po kroku reliéfu), pás leží přesně na ní
 function vyskaSite(x, z) {
@@ -556,7 +584,7 @@ export class Krajina {
     let n = 0;
     this.koren.traverse((o) => { if (o.isMesh) n++; });
     this.pocty.siti = n;
-    if (kopec?.teren) this.postavCesty();          // reliéf zvolený dřív, než byla krajina postavená
+    if (kopec?.teren) { this.postavCesty(); this.postavLes(); }   // reliéf zvolený dřív, než byla krajina postavená
   }
 
   // cíl kamery (x jede s pochodem); pevneX: díly terénu stojí kolem pevného x situace (Vozy k boji – Turci vyjedou
@@ -587,6 +615,7 @@ export class Krajina {
     for (const dil of this.dily) this.terenDilu(dil);
     for (const z of this.travy) prepocitatVysky(z, z.userData.posun || 0);
     this.postavCesty();
+    this.postavLes();
   }
   // cesta a potoky reliéfu (bez reliéfu nic): hliněný pás cesty, potok – mokré břehy a voda
   postavCesty() {
@@ -661,7 +690,67 @@ export class Krajina {
       if (D) this.stromy.add(davka(D, stromy.filter((s) => s[0] === d).map((s) => s.slice(1)), true));
     }
   }
-  nastavCas(t) { CAS.value = t; }                   // čas scény pro pásy s časem (zákopy rostou přes noc)
+  nastavCas(t) { CAS.value = t; this.casZaseku(t); }   // čas scény pro pásy s časem (zákopy rostou přes noc) a záseky lesa
+  // les reliéfu (Martin 2026-12-21, Žižkovo tažení do Uher, 6. den): teren.les.stromy [[x, z, natočení, výška m,
+  // druh]] (DRUHY_STROMU, modely 0 A.D. jako keře) a záseky teren.les.zaseky (tři ležící stromy napříč cestou, od času t –
+  // nastavCas); výška modelu se odměří z jeho první varianty
+  async postavLes() {
+    const t = kopec?.teren, dataLesa = t?.les, klic = dataLesa?.stromy?.length ? JSON.stringify(kopec) : null;
+    if (this.lesKlic === klic) return;
+    this.lesKlic = klic;
+    if (this.les) {
+      this.les.traverse((o) => { if (o.isBatchedMesh) o.dispose(); });
+      this.koren.remove(this.les);
+      this.les = null;
+    }
+    if (!klic) return;
+    this.lesDruhy ||= Promise.all(DRUHY_STROMU.map((d) => this.nacti(`krajina/${d}`))).then((g) => g.map((x) => (x ? nactiDruh(x) : null)));
+    const D = await this.lesDruhy;
+    if (this.lesKlic !== klic) return;                // mezitím jiná situace
+    const vysky = D.map((d) => {
+      if (!d) return 1;
+      let max = 0;
+      for (const c of d.varianty[0]) { c.g.computeBoundingBox(); max = Math.max(max, c.g.boundingBox.max.y); }
+      return max || 1;
+    });
+    for (const d of D) if (d) for (const m of d.materialy.values()) this.materialy?.add(m);
+    const les = new THREE.Group();
+    les.name = "les";
+    D.forEach((d, i) => {
+      if (!d) return;
+      const pol = dataLesa.stromy.filter((p) => p[4] === i).map((p) => [p[0], p[1], p[2], p[3] / vysky[i]]);
+      if (pol.length) les.add(davka(d, pol, true));
+    });
+    // záseky: ležící stromy (pata kmene na jedné straně cesty, koruna na druhé)
+    const leh = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 0, 1), -Math.PI / 2), yaw = new THREE.Quaternion();
+    const poZaseku = new Map();
+    for (const z of dataLesa.zaseky || []) {
+      const druh = z.strom ?? 0, d = D[druh];
+      if (!d) continue;
+      for (const k of [-1, 0, 1]) {
+        const rot = z.rot + k * 0.16, c = Math.cos(rot), sn = -Math.sin(rot), s = z.delka / vysky[druh];
+        const x = z.x - (c * z.delka) / 2 - sn * k * 2.6, zz = z.z - (sn * z.delka) / 2 + c * k * 2.6;
+        yaw.setFromAxisAngle(_osa, rot);
+        const m = new THREE.Matrix4().compose(new THREE.Vector3(x, vyska(x, zz) + 0.35, zz), yaw.clone().multiply(leh), new THREE.Vector3(s, s, s));
+        if (!poZaseku.has(druh)) poZaseku.set(druh, []);
+        poZaseku.get(druh).push({ m, v: Math.abs(Math.round(z.x + k)) % 7, t: z.t });
+      }
+    }
+    for (const [druh, pol] of poZaseku) les.add(davkaZaseku(D[druh], pol));
+    les.traverse((o) => { if (o.isMesh) o.material.userData.outlineParameters = { visible: false }; });
+    this.les = les;
+    this.koren.add(les);
+    this.casZaseku(CAS.value, true);
+  }
+  // záseky lesa se ukážou od svého času
+  casZaseku(t, vzdy = false) {
+    if (!vzdy && this.casLesa === t) return;
+    this.casLesa = t;
+    this.les?.traverse((o) => {
+      if (!o.isBatchedMesh || !o.userData.zaseky) return;
+      for (const [i, tz] of o.userData.zaseky) { const v = t >= tz; if (o.getVisibleAt(i) !== v) o.setVisibleAt(i, v); }
+    });
+  }
   // síť a keře dílu podle toho, kde leží: díl, na který sahá kopec, má vlastní síť (jinak společná periodická) a kolem
   // kopce nemá keře ani kameny; přepočítá se, jen když se změní kopec nebo poloha dílu s kopcem
   terenDilu(dil) {

@@ -145,7 +145,7 @@ import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
-import { Krajina, PROSTREDI_0AD as P0, vyska, ZVLNENI } from "./krajina.js?v=6";
+import { Krajina, PROSTREDI_0AD as P0, vyska, ZVLNENI } from "./krajina.js?v=7";
 import { Dav, MODELY } from "../vlckuv-heerzug/dav.js?v=6";
 import { VYCHOZI, PRED_SPICI, sikPro, postavVojsko, popiskySiku, obarviKorouhve, Pochod, NEPREBARVOVAT, RYCHLOST } from "./rad.js?v=26";
 import { situacePro, titulekSceny } from "./situace.js?v=110";
@@ -174,7 +174,7 @@ const { SCENY: SCENY_ADRES, adresaSceny, scenaAdresy, scenaZAdresy } = SB;   // 
 const HEZKA = ZADRESY && { jazyk: ZADRESY.jazyk, klic: ZADRESY.klic };      // { jazyk, klic } hezké adresy, jinak null
 // registr scén sbírky: Vlčkův řád – situace.js a šiky z rad.js (importy nahoře), jiná sbírka – její situace.js se
 // slovníky jejích textů (načte se jen na její stránce); ?v= zvednout při každé změně scén sbírky
-const REGISTRY = { zizka: () => import("../zizkovo-tazeni-do-uher/situace.js?v=2") };
+const REGISTRY = { zizka: () => import("../zizkovo-tazeni-do-uher/situace.js?v=3") };
 const REG = VLCEK ? { situacePro: (k) => situacePro(k) || sikPro(k), titulekSceny, SLOVNIKY: null } : await REGISTRY[SB.SBIRKA.id]();
 // Martin 2026-12-14: jazyk stránky (bez něj čeština) – texty přes tr z texty.js, český
 // text je klíčem do slovníku jazyka (u jiné sbírky doplněného o její slovník). Statické texty stránky: obsah prvků
@@ -654,6 +654,9 @@ async function zvolSik(pocet) {
       pochod.ujeto = ujeto;                           // krajina jede dál, vojsko se jen postaví
     }
     pochod.update(0);
+    // tempo scény od začátku; scéna bez tempa po scéně s tempem zase od 1× (rychlost, kterou zvolil divák, zůstane)
+    if (pochod.tempo && !VIDEO) { rychlost = pochod.tempo[0][1]; rychlostZTempa = true; ukazPrehravani(); }
+    else if (rychlostZTempa) { rychlost = 1; rychlostZTempa = false; ukazPrehravani(); }
     nacitani.hidden = true;
   }
   // Martin 2026-12-14: každá animace má kazeťák jako Vozy k boji (na začátek, přehrát/pozastavit, rychlost), stojící
@@ -765,6 +768,7 @@ document.querySelectorAll("[data-pohled]").forEach((b) => b.addEventListener("cl
 // tlačítko obrátí směr a pustí přehrávání tím směrem od 1× (jeho ztlumený násobek ukazuje 1×). Přehrát/pozastavit
 // drží směr. Na začátku scény se přetáčení zastaví (pozastaví, dál zase dopředu 1×).
 let pauza = false, rychlost = 1, zpet = false;       // rychlost v aktuálním směru: 1×, 4×, 16×, 64×; zpet: přetáčí se
+let rychlostZTempa = false;                          // rychlost nastavilo tempo scény (pochod.tempo), ne divák
 const elPrehrat = document.getElementById("k_prehrat"), elKRychlost = document.getElementById("k_rychlost");
 const elZpet = document.getElementById("k_zpet");
 const IKONA_PREHRAT = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11L13.5 8z"/></svg>';
@@ -784,6 +788,7 @@ function ukazPrehravani() {
   ukazSmer(elZpet, zpet, tr("Přetočit zpět (1×, 4×, 16×, 64×)"), tr("Přetočit zpět {0}× (1×, 4×, 16×, 64×)", rychlost));
 }
 const prepniSmer = (dozadu) => {
+  rychlostZTempa = false;
   if (zpet === dozadu) rychlost = rychlost >= 64 ? 1 : rychlost * 4;   // aktivní směr: další rychlost
   else { zpet = dozadu; rychlost = 1; pauza = false; }                  // druhý směr: pustit od 1×
   ukazPrehravani();
@@ -912,6 +917,15 @@ function snimek() {
         if (tz !== undefined && !VIDEO && pochod.t < tz && pochod.t + dtr >= tz) {
           dtr = tz - pochod.t;
           if (rychlost !== 1) { rychlost = 1; ukazPrehravani(); }
+        }
+        // Martin 2026-12-21: tempo scény (pochod.tempo – [[čas, násobek]] vzestupně): dlouhé přesuny rychle, klíčové chvíle
+        // pomalu. Přepne se při průchodu časem (jednou za průchod, scéna se dojede přesně do toho okamžiku); když divák
+        // pak rychlost změní sám, nechá se mu to do dalšího bodu tempa. Natáčení videa čas řídí samo.
+        const tp = !VIDEO && pochod.tempo && pochod.t !== undefined ? pochod.tempo.find(([tt]) => tt > pochod.t + 1e-9 && tt <= pochod.t + dtr) : null;
+        if (tp) {
+          dtr = tp[0] - pochod.t;
+          rychlostZTempa = true;
+          if (rychlost !== tp[1]) { rychlost = tp[1]; ukazPrehravani(); }
         }
         // na konci scény se zastaví (i zrychlené přehrávání dojede přesně na konec)
         const konecSc = !VIDEO && pochod.t !== undefined && Number.isFinite(pochod.delka) ? pochod.delka : undefined;

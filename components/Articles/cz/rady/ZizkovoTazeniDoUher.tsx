@@ -171,8 +171,9 @@ export const ZizkovoTazeniDoUher = () => (
           zpravil všecky v jeden řad, že je zprovíjel jako věnec. A to proto
           udělal, aby oba řady sobě pojednú dělal, aby je sobě z toho pole
           vytiskl mocnú rukú. Neb tak jemu těch vozuov vždy přibývalo ven, až
-          jimi všemi vytáhl ven. A tak jemu pán Buoh pomohl z Uher vytáhnúti.
-          Ale jakž jest Žižka počal bojovati, najtěžší jemu přišlo.
+          jimi všemi vytáhl ven. <UkazkaSceny scena="uhry6" jazyk="cs" /> A tak
+          jemu pán Buoh pomohl z Uher vytáhnúti. Ale jakž jest Žižka počal
+          bojovati, najtěžší jemu přišlo.
           <Qt publication={PUBLICATIONS.VYBOR1} note="Str. 507–510" />
         </p>
       </Col>
@@ -289,8 +290,9 @@ export const ZizkovoTazeniDoUher = () => (
           stráně a původní cestou poslal ven děla a tak celé to pole opanoval. A
           tak pomalu vždy s těmi (padesáti) vozy táhl, protože předtím z nich
           udělal jeden řad, jako když se vije věnec a teď z nich chtěl zase dva
-          řady vytvořit, aby s nimi mohl současně vyjet z lesa. A tak mu pán Bůh
-          pomohl z Uher vytáhnout
+          řady vytvořit, aby s nimi mohl současně vyjet z lesa.{' '}
+          <UkazkaSceny scena="uhry6" jazyk="cs" /> A tak mu pán Bůh pomohl z
+          Uher vytáhnout
         </p>
       </Col>
     </Row>
