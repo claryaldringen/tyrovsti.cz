@@ -5,7 +5,7 @@
 import { rng } from "../vlckuv-heerzug/vojsko.js";
 import { sikPro, postavSik } from "./rad.js";
 import { jizda, nepratelsky } from "./jizda.js";
-import { Scenar } from "./scenar.js";
+import { Scenar, dronScenare } from "./scenar.js";
 import { CESKY } from "./texty.js";
 
 const XN = 380;                                     // čelo nepřítele – odhad
@@ -45,14 +45,20 @@ function scenarLest(st) {
   const hkKonec = XN + utek[1] - 15;                  // čelo haufku 15 m za zády nepřítele
   const nep = (dx) => ({ nep1: [dx, 0], nep2: [dx, 0], nep3: [dx, 0] });
   return new Scenar(st, [
-    { trvani: 6, popis: "Nepřátelé stojí na poli v několika haufích; vaši se šikují, „což najtajněji budete moci“." },
-    { trvani: 30, popis: "„Bude-li jich tisíc, pošlete k nim koní sto nebo dvě“ – před nimi neutečou, „neb se jich nebudú báti“.", cile: { haufek: [stoji, 0] } },
-    { trvani: 6, popis: "Haufek stojí, „jako by chtěli s nimi rokovati“." },
-    { trvani: 15, popis: "Nepoženou-li je, „hned rychle pusťte hauf po haufu svým na pomoc“.", cile: { hauf1: [60 - h1.x0, 0] } },
-    { trvani: 20, popis: "„Hauf po haufu“ – druhý hauf za prvním.", cile: { hauf1: [stoji - hloubkaHk - 20 - h1.x0, 0], hauf2: [-20 - h2.x0, 0] } },
-    { trvani: 8, popis: "Nepřátelé to uzří, „i obrátí se chtíc domuov táhnúti“.", cile: { ...nep(utek[0]), hauf2: [80 - h2.x0, 0] } },
+    { trvani: 6, popis: "Nepřátelé stojí na poli v několika haufích; vaši se šikují, „což najtajněji budete moci“.",
+      dron: { faze: "nepritel stoji", hlavni: ["nep1", "nep2", "nep3", "haufek"], okoli: ["hauf1", "hauf2"] } },
+    { trvani: 30, popis: "„Bude-li jich tisíc, pošlete k nim koní sto nebo dvě“ – před nimi neutečou, „neb se jich nebudú báti“.", cile: { haufek: [stoji, 0] },
+      dron: { faze: "haufek jede", hlavni: ["haufek", "nep1", "nep2", "nep3"] } },
+    { trvani: 6, popis: "Haufek stojí, „jako by chtěli s nimi rokovati“.", dron: { faze: "rokovani", hlavni: ["haufek", "nep2"], okoli: ["nep1", "nep3"] } },
+    { trvani: 15, popis: "Nepoženou-li je, „hned rychle pusťte hauf po haufu svým na pomoc“.", cile: { hauf1: [60 - h1.x0, 0] },
+      dron: { faze: "hauf na pomoc", hlavni: ["hauf1", "haufek"], okoli: ["nep2"] } },
+    { trvani: 20, popis: "„Hauf po haufu“ – druhý hauf za prvním.", cile: { hauf1: [stoji - hloubkaHk - 20 - h1.x0, 0], hauf2: [-20 - h2.x0, 0] },
+      dron: { faze: "hauf po haufu", hlavni: ["hauf1", "hauf2"], okoli: ["haufek"] } },
+    { trvani: 8, popis: "Nepřátelé to uzří, „i obrátí se chtíc domuov táhnúti“.", cile: { ...nep(utek[0]), hauf2: [80 - h2.x0, 0] },
+      dron: { faze: "nepritel se obraci", hlavni: ["nep1", "nep2", "nep3", "haufek"], okoli: ["hauf1"] } },
     { trvani: 22, popis: "„A ten haufek váš vskočí jim hned ve hřbet“ – „a vy zatím a svými přibudete“.",
-      cile: { ...nep(utek[1]), haufek: [hkKonec, 0], hauf1: [hkKonec - hloubkaHk - 40 - h1.x0, 0], hauf2: [hkKonec - hloubkaHk - 80 - (h1.x0 - h1.x1) - h2.x0, 0] } },
+      cile: { ...nep(utek[1]), haufek: [hkKonec, 0], hauf1: [hkKonec - hloubkaHk - 40 - h1.x0, 0], hauf2: [hkKonec - hloubkaHk - 80 - (h1.x0 - h1.x1) - h2.x0, 0] },
+      dron: { faze: "ve hrbet", hlavni: ["nep1", "nep2", "nep3", "haufek"], okoli: ["hauf1", "hauf2"] } },
   ], { pauza: 6 });
 }
 
@@ -69,6 +75,7 @@ export const LEST = {
   ],
   postav: postavLest,
   pohyb: scenarLest,
+  dron: dronScenare,                                     // kamera dron: co je v kroku scénáře důležité (krok.dron)
   vypis: (st, fmt) => [
     `<b>Nepřítel:</b> ${fmt(st.jednotky.filter((j) => j.nepritel).length)} jezdců ve třech haufech`,
     "<b>Haufek:</b> 200 jezdců",

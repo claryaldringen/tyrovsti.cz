@@ -691,27 +691,27 @@ class VrchScena {
     this.tZpomalit = this.prvniDostrel(this.zdrojeN, this.tE, (t) => this.polohyE(t));
     this.tPalba2 = this.prvniDostrel(this.zdrojeN2, this.tRE, (t) => this.polohyE2(t));
     this.delka = this.tR3 + ODTAH + 10;
-    // kroky scénáře (na stránce se neukazují)
+    // kroky scénáře (na stránce se neukazují); dron = fáze pro kameru dron (dronVrchu)
     const V = 0.9;                                        // m/s – v kroku (hradba.js)
     // (hlava kolony je na začátku místně v x = −predstih; zadek místa položení v x = XZ)
     this.tHreben = Math.max(60, (st.nasi.G.XZ + st.predstih.N) / V);
     this.tSjezdE = this.tE + Math.max(0, st.nepr.G.XZ + st.predstih.E - 200) / V;
     this.kroky = [
-      { t: 0, popis: "Obě vojska jsou ještě na cestě a táhnou proti sobě ve čtyřech řadách na šíři hradby přes pole, silnici mají mezi prostředními řadami: naše od Mýta podél jihovýchodní paty Vydřiduchu, nepřítel od Rokycan. U jihozápadního konce hřbetu naše řady odbočí od silnice, stoupají na lavici nad Chejlavou a obracejí se k potoku." },
-      { t: this.tHreben, popis: "Hradba se zavírá čelem k Chejlavě: řady přijely už na šíři hradby, takže jen stočí čela k sobě; přední řada stojí kousek nad srázem k potoku, tělo hradby jde do svahu a zadek stojí na rovné terase. Vozy zavírají jako ve Vozech k boji: vůz dojede se zápřahem, koně jdou na plac a vůz dotlačí jeho lidé." },
-      { t: this.tSjezdE, popis: "Nepřítel táhne od Rokycan ve čtyřech řadách na šíři hradby přes pole, silnici má mezi prostředními řadami; před Chejlavou od ní odbočí a zavírá se za potokem, čelem rovnoběžně s naším čelem." },
-      { t: this.tZpomalit, popis: "„Jest-li žeby proti vám táhli, poživete jich dobře z děl; vy budete moci k nim bíti, ale oni k vám nic.“ Naše houfnice stojí nad potokem asi o 13 m výš a dostřelí asi 115 m, nepřátelské ani ne 90 m." },
-      { t: this.tZavrenE, popis: "Nepřítel se položil za potokem, asi 100 m od našeho čela – jeho koule padají před naše vozy do svahu nad potokem, naše do jeho hradby: tu a tam rozbijí vůz, zabijí lidi i koně." },
-      { t: this.T1, popis: "Nepřítel chce táhnout okolo: otevírá hradbu a řadí se za ní k pochodu. Rozbité vozy a vozy, jejichž spřežení přišla o koně, nechává stát na místě; jejich lidé se přidají k sousedním vozům. Naše houfnice střílí, dokud je v dostřelu." },
-      { t: this.tRE, popis: "Nepřítel táhne se zbylými vozy kolem po druhém břehu Chejlavy, podél potoka a mimo dostřel naší hradby. Naši otevírají hradbu." },
-      { t: this.tRN, popis: "„Pakli by byli vám silní, a chtěli okolo k vám, tehdy muožte hned odtáhnúti okolo toho vrchu“ – naši táhnou po lavici pod jihovýchodní stranou hřbetu k druhému vršku." },
-      { t: this.tN2 + this.N2.t2 + Math.max(0, this.mapaN2.s(st.nasi.G.XZ) - this.mapaN2.s(this.xHlavyN2)) / V,
+      { dron: "na ceste", t: 0, popis: "Obě vojska jsou ještě na cestě a táhnou proti sobě ve čtyřech řadách na šíři hradby přes pole, silnici mají mezi prostředními řadami: naše od Mýta podél jihovýchodní paty Vydřiduchu, nepřítel od Rokycan. U jihozápadního konce hřbetu naše řady odbočí od silnice, stoupají na lavici nad Chejlavou a obracejí se k potoku." },
+      { dron: "zavirame", t: this.tHreben, popis: "Hradba se zavírá čelem k Chejlavě: řady přijely už na šíři hradby, takže jen stočí čela k sobě; přední řada stojí kousek nad srázem k potoku, tělo hradby jde do svahu a zadek stojí na rovné terase. Vozy zavírají jako ve Vozech k boji: vůz dojede se zápřahem, koně jdou na plac a vůz dotlačí jeho lidé." },
+      { dron: "nepritel prijizdi", t: this.tSjezdE, popis: "Nepřítel táhne od Rokycan ve čtyřech řadách na šíři hradby přes pole, silnici má mezi prostředními řadami; před Chejlavou od ní odbočí a zavírá se za potokem, čelem rovnoběžně s naším čelem." },
+      { dron: "palba", t: this.tZpomalit, popis: "„Jest-li žeby proti vám táhli, poživete jich dobře z děl; vy budete moci k nim bíti, ale oni k vám nic.“ Naše houfnice stojí nad potokem asi o 13 m výš a dostřelí asi 115 m, nepřátelské ani ne 90 m." },
+      { dron: "polozeni", t: this.tZavrenE, popis: "Nepřítel se položil za potokem, asi 100 m od našeho čela – jeho koule padají před naše vozy do svahu nad potokem, naše do jeho hradby: tu a tam rozbijí vůz, zabijí lidi i koně." },
+      { dron: "nepritel otevira", t: this.T1, popis: "Nepřítel chce táhnout okolo: otevírá hradbu a řadí se za ní k pochodu. Rozbité vozy a vozy, jejichž spřežení přišla o koně, nechává stát na místě; jejich lidé se přidají k sousedním vozům. Naše houfnice střílí, dokud je v dostřelu." },
+      { dron: "obchazi", t: this.tRE, popis: "Nepřítel táhne se zbylými vozy kolem po druhém břehu Chejlavy, podél potoka a mimo dostřel naší hradby. Naši otevírají hradbu." },
+      { dron: "odtahneme", t: this.tRN, popis: "„Pakli by byli vám silní, a chtěli okolo k vám, tehdy muožte hned odtáhnúti okolo toho vrchu“ – naši táhnou po lavici pod jihovýchodní stranou hřbetu k druhému vršku." },
+      { dron: "na hrebeni", t: this.tN2 + this.N2.t2 + Math.max(0, this.mapaN2.s(st.nasi.G.XZ) - this.mapaN2.s(this.xHlavyN2)) / V,
         popis: "„… a též se opet položiti jako prvé okolo vrchu a krajné vozy na vrch“ – hradba se zavírá s čelem na hřebeni u druhého vršku, tělo jde dolů po jihovýchodní stráni." },
-      { t: this.tBrod, popis: "Nepřítel naproti nám přebrodí Chejlavu (čtyři řady vedle sebe) a zavírá se pod námi mezi úpatím a potokem, čelem rovnoběžně s naším čelem – hradba je menší o vozy, které nechal stát na prvním místě." },
-      { t: this.tPalba2 ?? this.tBrod + 1, popis: "„… a vy k nim budete opět moci bíti, ale oni k vám nic.“ Z hřebene stojí naše houfnice asi o 30 m výš a dostřelí asi 125 m, nepřátelské jen asi 65 m." },
-      { t: this.tZavrenE2, popis: "Nepřítel se položil asi 100 m pod naším čelem – jeho koule padají do svahu pod námi, naše mu zase rozbíjejí vozy a zabíjejí lidi i koně." },
-      { t: this.T2, popis: "Nepřítel to vzdává: otevírá hradbu a řadí se za ní k odtahu. Rozbité vozy a vozy bez koní zase nechává stát." },
-      { t: this.tR3, popis: "Nepřítel odtahuje ve čtyřech řadách na šíři hradby, aby se mohl kdykoli zavřít: zpátky přes brod a podél Chejlavy k cestě na Rokycany a k Plzni. Na obou místech, kde stál, zůstaly vraky jeho vozů. Naše hradba stojí zavřená na hřebeni." },
+      { dron: "brod", t: this.tBrod, popis: "Nepřítel naproti nám přebrodí Chejlavu (čtyři řady vedle sebe) a zavírá se pod námi mezi úpatím a potokem, čelem rovnoběžně s naším čelem – hradba je menší o vozy, které nechal stát na prvním místě." },
+      { dron: "palba2", t: this.tPalba2 ?? this.tBrod + 1, popis: "„… a vy k nim budete opět moci bíti, ale oni k vám nic.“ Z hřebene stojí naše houfnice asi o 30 m výš a dostřelí asi 125 m, nepřátelské jen asi 65 m." },
+      { dron: "polozeni2", t: this.tZavrenE2, popis: "Nepřítel se položil asi 100 m pod naším čelem – jeho koule padají do svahu pod námi, naše mu zase rozbíjejí vozy a zabíjejí lidi i koně." },
+      { dron: "vzdava", t: this.T2, popis: "Nepřítel to vzdává: otevírá hradbu a řadí se za ní k odtahu. Rozbité vozy a vozy bez koní zase nechává stát." },
+      { dron: "odtah", t: this.tR3, popis: "Nepřítel odtahuje ve čtyřech řadách na šíři hradby, aby se mohl kdykoli zavřít: zpátky přes brod a podél Chejlavy k cestě na Rokycany a k Plzni. Na obou místech, kde stál, zůstaly vraky jeho vozů. Naše hradba stojí zavřená na hřebeni." },
     ];
     this.kroky.sort((a, b) => a.t - b.t);
     // pro test (overit_vrch.mjs): položené hradby
@@ -1119,6 +1119,28 @@ function kameraCelku(st, okno = null) {
   return k;
 }
 
+// --- kamera dron (Martin 2026-12-22, dron.js): co je v čase t důležité. Fáze jsou kroky scény (krok.dron, časy
+// z VrchScena), polohy živé – vozy a houfnice obou stran; vozy, které nepřítel nechal stát na místě (rozbité, bez
+// koní – zustane1/zustane2), od jeho odchodu ne. Kdo táhne nebo se zavírá, je v hlavní nápovědě, druhá strana kontext;
+// při palbě houfnice, které střílí, a cíl. Nic nemění.
+const DRON_VRCH = {
+  "na ceste": ["nasi", "nepr"], zavirame: ["nasi", "nepr"],
+  "nepritel prijizdi": ["nepr delaN", "nasi"], palba: ["delaN nepr", "nasi"], polozeni: ["delaN delaE nepr", "nasi"],
+  "nepritel otevira": ["nepr", "delaN"], obchazi: ["nepr", "nasi"], odtahneme: ["nasi", "nepr"], "na hrebeni": ["nasi", "nepr"],
+  brod: ["nepr delaN", "nasi"], palba2: ["delaN nepr", "nasi"], polozeni2: ["delaN delaE nepr", "nasi"],
+  vzdava: ["nepr", "delaN"], odtah: ["nepr", "nasi"],
+};
+function dronVrchu(st, t, p) {
+  let f = p.kroky[0].dron;
+  for (const k of p.kroky) if (k.t <= t) f = k.dron;
+  const opusteny = (j) => (p.zustane1.has(j) && t >= p.T1 - 1) || (p.zustane2.has(j) && t >= p.T2 - 1);
+  const vozy = (s) => s.jednotky.filter((j) => j.druh === "vuz" && !opusteny(j)).map((j) => j.kusy.vuz);
+  const dela = (s) => s.jednotky.filter((j) => j.druh === "houfnice").map((j) => j.kusy.houfnice);
+  const co = { nasi: () => [...vozy(st.nasi), ...dela(st.nasi)], nepr: () => [...vozy(st.nepr), ...dela(st.nepr)], delaN: () => dela(st.nasi), delaE: () => dela(st.nepr) };
+  const [hlavni, okoli] = (DRON_VRCH[f] || ["nasi nepr", ""]).map((s) => s.split(" ").filter(Boolean).flatMap((jm) => co[jm]()));
+  return { faze: f, hlavni, okoli };
+}
+
 export const VRCH = {
   pocet: "vrch",
   kopec: KOPEC,
@@ -1150,6 +1172,7 @@ export const VRCH = {
   ],
   postav: postavVrch,
   pohyb: (st) => new VrchScena(st),
+  dron: dronVrchu,                                       // kamera dron: co je kdy důležité
   vypis: (st, fmt) => {
     const strana = (s) => {
       const vozy = s.jednotky.filter((j) => j.druh === "vuz").length, houf = s.jednotky.filter((j) => j.druh === "houfnice").length;

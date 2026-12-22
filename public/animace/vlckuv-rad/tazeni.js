@@ -4827,6 +4827,68 @@ const popisKroku = (plan, t) => {
 
 const jezdcuTelesa = (st, jm) => st.telesa.filter((T) => T.jm === jm).reduce((a, T) => a + T.jednotky.length, 0);
 
+// --- kamera dron (Martin 2026-12-22, dron.js): co je v čase t důležité. Fáze podle plánu scény (stavba.plan.T_* – platí
+// poslední, jejíž čas už nastal, jako u popisu kroku), polohy ze živých kusů; tělesa podle jména. Koněberci najdou
+// Švýcary → švýcarská jízda vyrazí → srážka jízdy → posilci do boku → rozpad (prchající Švýcary dron nesleduje) →
+// obtěžovatelé u čtverců → postup vojska → vnější stracence do boků → rozvinutí → výpad clony → děla a cíl → sevření
+// a útok předvoje na tři šiky naproti → tlačenice. Jezdci, kteří po boji honí prchající za okraj mapy, se nepočítají
+// (jen kdo je blízko svého tělesa). Nic nemění.
+const DRON_TAZENI = [
+  ["zacatek", "pochod"], ["T_NAJ", "koneberci"], ["T_KV", "jizda vyrazi"], ["T_HK", "srazka jizdy"], ["T_PK", "posilci do boku"],
+  ["T_BR_V", "rozpad"], ["T_HON", "obtezovani"], ["T_J", "postup"], ["T_VYJEZD", "vnejsi stracence"],
+  ["T_ROZVINUTI_VPRED", "rozvinuti"], ["T_VYPAD", "vypad clony"], ["T_F", "dela"], ["T_UTOK", "utok predvoje"], ["T_SRAZKA", "tlacenice"],
+];
+function dronTazeni(st, t, p) {
+  const P = st.plan;
+  let f = DRON_TAZENI[0], tf = -Infinity;
+  for (const q of DRON_TAZENI) { const tq = P[q[0]]; if (q[0] !== "zacatek" && Number.isFinite(tq) && t >= tq && tq >= tf) { f = q; tf = tq; } }
+  const ridce = (ks, n = 400) => { const k = Math.max(1, Math.ceil(ks.length / n)); return k === 1 ? ks : ks.filter((_, i) => i % k === 0); };
+  const tel = (jm) => ridce(st.telesa.find((T) => T.jm === jm)?.kusy || []);
+  // jádro skupiny: kdo je do r od jejího středu (medián) – bez těch, kdo honí prchající nebo zůstali daleko
+  const jadro = (ks, r = 250) => {
+    const v = ks.filter((k) => !k.skryt);
+    if (v.length < 5) return v;
+    const med = (a) => a.sort((x, y) => x - y)[a.length >> 1], mx = med(v.map((k) => k.px)), mz = med(v.map((k) => k.pz));
+    return v.filter((k) => Math.hypot(k.px - mx, k.pz - mz) <= r);
+  };
+  const ctv = (i) => ridce(st.ctverce[i]?.kusy || []), ctverce = () => [0, 1, 2].flatMap(ctv);
+  const predvoj = () => ctv(0);
+  const jezdci = (us) => us.map((u) => u.kusy.kun).filter(Boolean);
+  const clona = () => jezdci([...(st.clonaP || []), ...(st.clonaT || [])].flatMap((s) => s.js || []));
+  const dela = () => st.dela.map((d) => d.kusy.houfnice);
+  const obtez = () => jezdci(st.agenti.filter((a) => a.obtez && a.role !== "O").map((a) => a.u));
+  const vnejsi = () => jezdci(st.vnejsi.map((a) => a.u));
+  const vojsko = () => [...jadro(tel("posilci")), ...jadro(tel("tisíc")), ...dela()];
+  // tři šiky naproti předvoji: pěší tělesa před ním (blíž k nám) v pruhu jeho šířky, nejbližší tři
+  const triSiky = () => {
+    const pv = predvoj().filter((k) => !k.padl);
+    if (!pv.length) return [];
+    const z0 = Math.min(...pv.map((k) => k.pz)), z1 = Math.max(...pv.map((k) => k.pz)), x0 = Math.min(...pv.map((k) => k.px));
+    const siky = st.telesa.filter((T) => T.pesi).map((T) => { const ks = ridce(T.kusy, 60); return { ks, x: ks.reduce((a, k) => a + k.px, 0) / ks.length, z: ks.reduce((a, k) => a + k.pz, 0) / ks.length }; })
+      .filter((s) => s.x < x0 + 5 && s.z > z0 - 40 && s.z < z1 + 40).sort((a, b) => b.x - a.x).slice(0, 3);
+    return siky.flatMap((s) => s.ks);
+  };
+  const svJizda = () => [...tel("korouhev předvoje"), ...tel("praporec sv. Adriána")];
+  const S = {
+    pochod: () => ({ hlavni: [...tel("koněberci"), ...tel("dvě stě"), ...tel("honci"), ...tel("posilci")], okoli: [...tel("tisíc"), ...predvoj()] }),
+    koneberci: () => ({ hlavni: [...tel("koněberci"), ...tel("dvě stě"), ...tel("honci"), ...svJizda()], okoli: [...predvoj(), ...tel("posilci")] }),
+    "jizda vyrazi": () => ({ hlavni: [...svJizda(), ...tel("honci"), ...tel("dvě stě")], okoli: tel("posilci") }),
+    "srazka jizdy": () => ({ hlavni: [...jadro(tel("honci")), ...jadro(tel("korouhev předvoje")), ...jadro(tel("praporec sv. Adriána")), ...jadro(tel("posilci"))], okoli: tel("dvě stě") }),
+    "posilci do boku": () => ({ hlavni: [...jadro(tel("praporec sv. Adriána")), ...jadro(tel("posilci")), ...jadro(tel("honci"))], okoli: jadro(tel("korouhev předvoje")) }),
+    rozpad: () => ({ hlavni: [...jadro(tel("posilci")), ...jadro(tel("honci"))], okoli: predvoj() }),
+    obtezovani: () => ({ hlavni: [...ctverce(), ...ridce(obtez())], okoli: jadro(tel("posilci")) }),
+    postup: () => ({ hlavni: [...vojsko(), ...predvoj()], okoli: ctverce() }),
+    "vnejsi stracence": () => ({ hlavni: [...ridce(vnejsi()), ...ctverce()], okoli: vojsko() }),
+    rozvinuti: () => ({ hlavni: [...dela(), ...clona(), ...predvoj()], okoli: vojsko() }),
+    "vypad clony": () => ({ hlavni: [...clona(), ...predvoj()], okoli: dela() }),
+    dela: () => ({ hlavni: [...dela(), ...predvoj()] }),
+    "utok predvoje": () => ({ hlavni: [...predvoj(), ...triSiky()], okoli: dela() }),
+    tlacenice: () => ({ hlavni: [...predvoj(), ...triSiky()], okoli: dela(), sklon: 28 }),
+  };
+  const n = S[f[1]]();
+  return { faze: f[1], ...n, hlavni: n.hlavni.length ? n.hlavni : [...vojsko(), ...predvoj()] };
+}
+
 export const TAZENI = {
   pocet: "tazeni",
   aliasy: ["svycari"],                                  // dřívější scéna Švýcaři v šicích
@@ -4843,6 +4905,7 @@ export const TAZENI = {
   ],
   postav: postavTazeni,
   pohyb: (st) => new PohybTazeni(st),
+  dron: dronTazeni,                                      // kamera dron: co je kdy důležité
   // celek: zleva zpoza naší linie ze strany diváka – vpředu linie, před ní boj jízdy, vzadu švýcarské čtverce
   kameraCelku: (st) => ({ cil: [st.plan.XL + 450, 0, 0], kde: [st.plan.XL - 200, 650, -950] }),
   vypis: (st, fmt) => {

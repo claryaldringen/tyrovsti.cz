@@ -8,8 +8,20 @@
 // skupin vystřelí n-krát v náhodné chvíli své salvy; výstřely se sbírají v this.vystrely ({ t, typ, px, py, pz, prot,
 // s, ujeto, faze0, kus } – střelec v čase výstřelu), stránka k nim přidá kouř u ústí, resp. šipku.
 // Všechno je funkce času scény (poloha, natočení, dráha nohou, výstřely), takže jde přetáčet i zpět (update s dt < 0).
+// Krok může mít dron: { faze, hlavni: [jména skupin], okoli?: [jména skupin], min?, sklon?, smer?, obeh? } – co je
+// v kroku důležité pro kameru dron (dron.js, Martin 2026-12-22); situace ho pak má v registru jako dron: dronScenare.
 
 import { USTI, KUSE } from "./usti.js";
+
+// nápověda dronu (dron.js) ze scénáře: skupiny kroku v čase t s jejich živými kusy; krok bez nápovědy – kdo se v něm
+// hýbe (cile), jinak všichni. Nic nemění.
+export function dronScenare(st, t, p) {
+  if (!p?.kroky?.length || !p.skupiny) return null;
+  const i = p.indexKroku(Math.min(Math.max(t, 0), p.delka)), krok = p.kroky[i], d = krok.dron || {};
+  const kusy = (jm) => p.skupiny.get(jm)?.kusy || [];
+  const hlavni = (d.hlavni || Object.keys(krok.cile || {})).flatMap(kusy);
+  return { ...d, faze: d.faze || `krok ${i + 1}`, hlavni: hlavni.length ? hlavni : p.kusy, okoli: (d.okoli || []).flatMap(kusy) };
+}
 
 export class Scenar {
   constructor(stavba, kroky, { pauza = 4 } = {}) {

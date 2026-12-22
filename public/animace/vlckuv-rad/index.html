@@ -124,6 +124,7 @@
     <button data-pohled="celek" class="aktivni" data-t>Celek</button>
     <button data-pohled="plan" data-t>Plán</button>
     <button data-pohled="spice" data-t>Špice</button>
+    <button id="b_dron" class="aktivni" aria-pressed="true" title="Kamera létá jako dron tam, kde se právě něco děje (tažením obrazu se ovládá ručně)" hidden data-t>Dron</button>
     <span id="kazeta" class="kazeta" role="group" aria-label="Přehrávání" hidden>
       <button id="k_zacatek" title="Na začátek" aria-label="Na začátek"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="3" width="2" height="10"/><path d="M13.5 3v10L5.5 8z"/></svg></button>
       <button id="k_zpet" title="Přetočit zpět (1×, 4×, 16×, 64×)" aria-label="Přetočit zpět (1×, 4×, 16×, 64×)" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M15 3.5v9L8.5 8zM8 3.5v9L1.5 8z"/></svg><span class="nasobek">1×</span></button>
@@ -148,14 +149,16 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { Krajina, PROSTREDI_0AD as P0, vyska, ZVLNENI } from "./krajina.js?v=7";
 import { Dav, MODELY } from "../vlckuv-heerzug/dav.js?v=6";
 import { VYCHOZI, PRED_SPICI, sikPro, postavVojsko, popiskySiku, obarviKorouhve, Pochod, NEPREBARVOVAT, RYCHLOST } from "./rad.js?v=26";
-import { situacePro, titulekSceny } from "./situace.js?v=113";
-import { VYCHOZI_JAZYK, JAZYKY, jazykZ, preklad, textySceny } from "./texty.js?v=7";
+import { situacePro, titulekSceny } from "./situace.js?v=114";
+import { VYCHOZI_JAZYK, JAZYKY, jazykZ, preklad, textySceny } from "./texty.js?v=8";
 import { sbirkaId, sbirkaSceny, sbirkaZAdresy } from "./sbirky.js?v=1";
 import { Kour } from "./kour.js?v=2";
 import { Korouhve } from "./korouhve.js?v=5";
 import { ustiKusu, sipkaKusu } from "./usti.js?v=2";
 import { Sipky } from "./sipky.js?v=4";
 import { Zvuky } from "./zvuky.js?v=1";
+import { Dron } from "./dron.js?v=1";
+import { rozsahX, Z_OD, Z_DO, L as DIL_KRAJINY } from "./okraj.js";
 
 const KROK_KONE = 1.09;          // m za cyklus chůze koně (jako /heerzug)
 const CYKLUS_KONE = 40 / 24;
@@ -285,11 +288,21 @@ addEventListener("wheel", (e) => {
   if (!touchpad) return;
   e.preventDefault();
   e.stopImmediatePropagation();
+  rucne();                                           // dron: divák posouvá obraz sám
   const k = e.deltaMode === 1 ? 16 : 1;
   posunout(e.deltaX * k, e.deltaY * k);
 }, { capture: true, passive: false });
 let gesto0 = 1;
-renderer.domElement.addEventListener("gesturestart", (e) => { e.preventDefault(); gesto = true; gesto0 = e.scale; });
+renderer.domElement.addEventListener("gesturestart", (e) => { e.preventDefault(); gesto = true; gesto0 = e.scale; rucne(); });
+// dron (bitevní scény): kamera přejde na ruční ovládání, jakmile s ní divák pohne – tah myší či prstem (o pár pixelů,
+// samotný klik ne) nebo kolečko (OrbitControls); posun po touchpadu a sevření prstů výš
+let tahOd = null;
+renderer.domElement.addEventListener("pointerdown", (e) => { tahOd = [e.clientX, e.clientY]; });
+addEventListener("pointermove", (e) => {
+  if (tahOd && e.buttons && Math.hypot(e.clientX - tahOd[0], e.clientY - tahOd[1]) > 4) { tahOd = null; rucne(); }
+});
+addEventListener("pointerup", () => { tahOd = null; });
+renderer.domElement.addEventListener("wheel", () => rucne(), { passive: true });
 renderer.domElement.addEventListener("gesturechange", (e) => { e.preventDefault(); priblizit(gesto0 / e.scale); gesto0 = e.scale; });
 renderer.domElement.addEventListener("gestureend", (e) => { e.preventDefault(); gesto = false; });
 
@@ -392,7 +405,8 @@ if (zvuky) {
 }
 if (MOBIL) { dav.lodNasobek = 0.6; dav.stiny = false; }
 let jezdci = null, sik = null, stavba = null, pochod = null;
-window.LADENI = { camera, controls, renderer, dav, zvuky, get sipky() { return sipky; }, get sik() { return sik; }, get stavba() { return stavba; }, get pochod() { return pochod; } };
+window.LADENI = { camera, controls, renderer, dav, zvuky, get sipky() { return sipky; }, get sik() { return sik; }, get stavba() { return stavba; }, get pochod() { return pochod; },
+  get dron() { return dron; }, get dronZap() { return dronZap; }, kontextDronu: () => kontextDronu() };
 
 const nacitani = document.getElementById("nacitani");
 const postup = (text, podil) => {
@@ -632,6 +646,7 @@ async function zvolSik(pocet) {
   }
   sik = novy;
   if (zpet) { zpet = false; rychlost = 1; ukazPrehravani(); }   // nová scéna nebo na začátek: přetáčení skončí, dál dopředu 1×
+  drzimKonec = null;
   if (!sik.postav) krajina.nastavKopec(null);
   if (nova || !stavba?.vojsko) {
     const ujeto = pochod && !pochod.vlastni ? pochod.ujeto : 0;
@@ -665,7 +680,7 @@ async function zvolSik(pocet) {
   // popis kroku scénáře (pochod.popis) se neukazuje – Martin 2026-12-14: v panelu jen citát pasáže z Vlčka
   postavPopisky();
   vypisSik();
-  nastavPohled(aktualniPohled);
+  obnovKameru();                                     // pohled, u bitevní scény dron
   zapisAdresu();
 }
 // adresa stránky scény (hezká, jinak ?scena=), titulek jako og stránka scény (scripts/og-sceny.mjs), canonical a odkazy
@@ -762,7 +777,79 @@ function nastavPohled(jm) {
   controls.target.copy(p.cil).add(new THREE.Vector3(u, 0, 0));
   controls.update();
 }
-document.querySelectorAll("[data-pohled]").forEach((b) => b.addEventListener("click", () => nastavPohled(b.dataset.pohled)));
+document.querySelectorAll("[data-pohled]").forEach((b) => b.addEventListener("click", () => { rucne(); nastavPohled(b.dataset.pohled); }));
+// --- dron: kamera bitevních scén ------------------------------------------------------------------------------
+// Martin 2026-12-22: u bitevních scén (situace s funkcí dron – nápověda, co je kdy důležité, dron.js) místo Celek,
+// Plán, Špice jedno tlačítko Dron: kamera sama létá tam, kde se právě něco děje, jako by to natáčel dronem. Při
+// otevření scény je zapnutý; jakmile divák obrazem otočí, posune ho nebo přiblíží, ovládá kameru sám (tlačítko
+// zhasne) a klik na Dron ho zase pustí – poletí plynule z místa, kde kamera je. Ostatní scény (šiky, Žižkovo
+// tažení) mají dál tři pohledy; natáčení videa (?video) dron nemá. ?pohled= (náhledy, ladění) otevře i bitevní
+// scénu v tom pohledu s ruční kamerou.
+const elDron = document.getElementById("b_dron");
+const dron = VIDEO ? null : new Dron(vyska);
+let dronZap = !params.has("pohled");
+let dronKlic = null;                                 // scéna, pro kterou dron letí (jiná scéna: kamera hned na místo)
+let dronSmer = -Math.PI / 4;                         // azimut výchozího pohledu scény (odkud se dron dívá)
+const maDron = () => !!dron && typeof sik?.dron === "function";
+const dronLeti = () => dronZap && maDron() && !!stavba && !!pochod && dronKlic === sik.pocet;
+function ukazDron() {
+  const d = maDron();
+  for (const b of document.querySelectorAll("[data-pohled]")) b.hidden = d;
+  elDron.hidden = !d;
+  elDron.classList.toggle("aktivni", d && dronZap);
+  elDron.setAttribute("aria-pressed", String(d && dronZap));
+}
+function rucne() {                                   // divák převzal kameru
+  if (!dronZap || !maDron()) return;
+  dronZap = false;
+  ukazDron();
+}
+// co dron potřebuje vědět: nápovědu scény, čas a směr přehrávání (s scény za s diváka, 0 = stojí), volnou část obrazu
+function kontextDronu() {
+  const b = obrys();
+  return {
+    napoveda: (t) => sik.dron(stavba, t, pochod),
+    t: casSceny(),
+    rychlost: pauza || naKonciSceny() ? 0 : zpet ? -rychlost : rychlost,
+    delka: pochod.delka,
+    okno: { pulH: pulHfov(), pulV: pulVfovVolno() },
+    smer0: dronSmer,
+    zaloha: [[b.x0, b.z0], [b.x0, b.z1], [b.x1, b.z0], [b.x1, b.z1]],   // scéna nenapověděla: celá scéna
+    meze: mezeTerenu(),
+    navic: drzimKonec !== null && drzimKonec < 0.6 * DRZET_KONEC ? [0] : null,   // konec před opakováním: i začátek
+    smycka: !zpet && !VIDEO,                         // s dronem se scéna opakuje dokola (smyčka v snimek)
+  };
+}
+// kde je terén (za okrajem jen obloha): situace s pevnou krajinou (krajinaX) má pevné díly, jinak se díly posouvají s cílem
+// kamery (krajina.update) – aspoň dva díly na každou stranu; napříč Z_OD (situace s reliéfem i dál – kopec.zOd) až Z_DO
+function mezeTerenu() {
+  const [x0, x1] = sik.krajinaX !== undefined ? rozsahX(sik.krajinaX) : [controls.target.x - 2 * DIL_KRAJINY, controls.target.x + 2 * DIL_KRAJINY];
+  return { x0, x1, z0: (sik.kopec?.teren && sik.kopec.zOd) || Z_OD, z1: Z_DO };
+}
+const dronDoKamery = (p) => { camera.position.set(...p.kde); controls.target.set(...p.cil); controls.update(); };
+// po postavení scény (i znovu od začátku) a po změně volného místa: u bitevní scény dron, jinak zvolený pohled
+function obnovKameru() {
+  ukazDron();
+  if (!maDron()) { nastavPohled(aktualniPohled); return; }
+  nastavOdsazeni();
+  if (!stavba) return;
+  const p = POHLEDY.celek(), nova = dronKlic !== sik.pocet;
+  dronSmer = Math.atan2(p.kde.z - p.cil.z, p.kde.x - p.cil.x);   // dron se dívá ze strany výchozího pohledu scény
+  dronKlic = sik.pocet;
+  if (!dronZap) { if (nova) nastavPohled(aktualniPohled); return; }   // ručně: kamera zůstane, kde je
+  if (nova) dronDoKamery(dron.postav(kontextDronu()));                // scéna se otevřela: rovnou na záběr
+  else dron.prevezmi(camera.position.toArray(), controls.target.toArray());   // znovu od začátku: plynule odtud
+}
+elDron.addEventListener("click", () => {
+  if (!maDron()) return;
+  dronZap = !dronZap;
+  if (dronZap) {
+    nastavOdsazeni();
+    dron.prevezmi(camera.position.toArray(), controls.target.toArray());
+    if (pauza && naKonciSceny()) { odZacatku(); pauza = false; ukazPrehravani(); }   // stojí na konci: s dronem dokola
+  }
+  ukazDron();
+});
 // Martin 2026-12-19: přetočit zpět (⏪) funguje stejně jako ⏩. Tlačítko směru, kterým se právě přehrává, je
 // zvýrazněné a ukazuje násobek; další klik na něj přepne rychlost 1× → 4× → 16× → 64× → 1× (pauzu nechá). Klik na druhé
 // tlačítko obrátí směr a pustí přehrávání tím směrem od 1× (jeho ztlumený násobek ukazuje 1×). Přehrát/pozastavit
@@ -789,16 +876,27 @@ function ukazPrehravani() {
 }
 const prepniSmer = (dozadu) => {
   rychlostZTempa = false;
+  drzimKonec = null;
   if (zpet === dozadu) rychlost = rychlost >= 64 ? 1 : rychlost * 4;   // aktivní směr: další rychlost
   else { zpet = dozadu; rychlost = 1; pauza = false; }                  // druhý směr: pustit od 1×
   ukazPrehravani();
 };
 // Martin 2026-12-20: „A ať se scéna na konci nerestartuje – chci mít čas si to prohlédnout.“ Na konci (delka) se
 // přehrávání zastaví na posledním stavu; přehrát pak pustí scénu znovu od začátku (natáčení videa jede dál smyčkou)
+// Martin 2026-12-22: „když je dron zapnutý, ať se scéna opakuje pořád dokola“ – s dronem se scéna na konci DRZET_KONEC s
+// drží na posledním stavu (dron se kolem něj kývá a začne se oddalovat k začátku) a pak jede znovu od začátku, dál
+// zvolenou rychlostí (tempo scény zase od svého začátku); bez dronu se zastaví jako dřív. Zpět se zastaví na začátku.
+const DRZET_KONEC = 3;                               // s diváka
+let drzimKonec = null;                               // s diváka do opakování (dron na konci scény), jinak null
 const naKonciSceny = () => !VIDEO && !zpet && pochod?.t !== undefined && Number.isFinite(pochod.delka) && pochod.t >= pochod.delka - 1e-9;
 function odZacatku() {
+  drzimKonec = null;
   pochod.restart();
   kour.vycisti(); prach.vycisti(); vycistiSipky(); zvuky?.vycisti(true);
+}
+function opakuj() {                                  // dron: scéna znovu od začátku
+  odZacatku();
+  if (pochod.tempo && !VIDEO) { rychlost = pochod.tempo[0][1]; rychlostZTempa = true; ukazPrehravani(); }
 }
 const prepniPauzu = () => {                                       // pozastaví a pustí v aktuálním směru
   if (pauza && naKonciSceny()) odZacatku();
@@ -827,7 +925,8 @@ document.getElementById("b_sbalit").addEventListener("click", (e) => {
   const sbaleny = p.classList.toggle("sbaleny");
   e.target.textContent = sbaleny ? tr("Ovládání") : tr("Skrýt ovládání");
   e.target.setAttribute("aria-expanded", String(!sbaleny));
-  nastavPohled(aktualniPohled);                    // volné místo se změnilo – šik znovu zarámovat
+  if (maDron()) nastavOdsazeni();                  // bitevní scéna: dron se přerámuje sám, ruční kamera zůstane
+  else nastavPohled(aktualniPohled);               // volné místo se změnilo – šik znovu zarámovat
 });
 
 // --- čas scény: dopředu i zpátky ----------------------------------------------------------------------------
@@ -909,6 +1008,10 @@ function snimek() {
         if (dtr < 0) zpatky(dtr);
         zvuky?.ticho();                              // přetáčení: ticho
         if (casSceny() <= 1e-9) { zpet = false; rychlost = 1; pauza = true; ukazPrehravani(); }   // na začátku scény se zastaví
+      } else if (drzimKonec !== null) {             // dron: konec scény se chvíli drží, pak scéna jede znovu (smyčka)
+        dtr = 0;
+        if (!dronLeti()) { drzimKonec = null; pauza = true; rychlost = 1; ukazPrehravani(); }   // dron vypnutý: zůstane na konci
+        else if ((drzimKonec -= dt) <= 0) opakuj();
       } else {
         // Martin 2026-12-16: jakmile začne nepřítel vyjíždět zpoza okraje terénu (pochod.tZpomalit, čas scénáře),
         // přehrávání se vrátí na 1× – jednou za průchod (scéna se dojede přesně do toho okamžiku); když divák pak zase
@@ -933,7 +1036,8 @@ function snimek() {
         if (doKonce) dtr = Math.max(0, konecSc - pochod.t);
         const t0 = pochod.t;
         pochod.update(dtr);
-        if (doKonce) { pauza = true; rychlost = 1; ukazPrehravani(); }
+        if (doKonce && dronLeti()) drzimKonec = DRZET_KONEC;   // s dronem dokola
+        else if (doKonce) { pauza = true; rychlost = 1; ukazPrehravani(); }
         const smycka = pochod.t < t0;
         if (smycka) { kour.vycisti(); prach.vycisti(); vycistiSipky(); zvuky?.vycisti(true); }   // scéna začala znovu (smyčka)
         vystrelyDoEfektu(pochod.t ?? 0);
@@ -949,6 +1053,11 @@ function snimek() {
       korouhve.update();
       camera.position.x += dx;                     // kamera jede se šikem
       controls.target.x += dx;
+    }
+    if (dronLeti()) {                              // bitevní scéna: kameru vede dron (čas diváka, ne scény)
+      const p = dron.krok(dt, kontextDronu());
+      camera.position.set(...p.kde);
+      controls.target.set(...p.cil);
     }
     const t0 = performance.now();
     dav.update(camera, dtScena);
@@ -977,6 +1086,7 @@ function snimek() {
 renderer.setAnimationLoop(snimek);
 sik = POCATECNI;                                     // scéna z adresy (nahoře u panelu)
 zapisAdresu();                                      // už při načítání: adresa (rozpracovaná → výchozí šik), titulek, vlajky
+ukazDron();                                         // bitevní scéna: místo pohledů tlačítko Dron
 Promise.all([pripravit(), krajina.postavit()]).then(() => {
   krajina.nastavStyl(false, scene);                 // obloha z 0 A.D. místo šedého pozadí
   nacitani.hidden = true;

@@ -4,7 +4,7 @@
 import { rng, nahodnaSrst } from "../vlckuv-heerzug/vojsko.js";
 import { sikPro, postavSik } from "./rad.js";
 import { jizda, nepratelsky } from "./jizda.js";
-import { Scenar } from "./scenar.js";
+import { Scenar, dronScenare } from "./scenar.js";
 import { CESKY } from "./texty.js";
 
 const HARCOVNIKU = 400, NEPRATEL = 600;                   // odhad
@@ -42,12 +42,17 @@ function postavHarc({ jezdci, sablonyVozu }, seed = 1490) {
 }
 
 function scenarHarc(st) {
-  const kroky = [{ trvani: 5, popis: "Harcovníci (Rácové a Vlaši, „té zběři“) volně před vozy, nepřítel před nimi." }];
+  // dron (dron.js): harcovníci s nepřítelem, když tisknou a stojí; vozy a haufy, když se pohnou za nimi
+  const kroky = [{ trvani: 5, popis: "Harcovníci (Rácové a Vlaši, „té zběři“) volně před vozy, nepřítel před nimi.",
+    dron: { faze: "harc", hlavni: ["harcovnici", "nepritel"], okoli: ["vozy", "haufy"] } }];
   for (let n = 1; n <= 2; n++) {
     kroky.push(
-      { trvani: 12, popis: "Troubí se – „kdyby zatrúbili, aby chutně tiskli“.", cile: { harcovnici: [n * KROK, 0], nepritel: [n * KROK, 0] } },
-      { trvani: 5, popis: "Bubnuje se – „kdyžby bubnovali, aby chutně stáli a dále nehonili“." },
-      { trvani: 14, popis: "„A s vozy vždy za nimi potiskati i s jinými haufy.“", cile: { vozy: [n * KROK, 0], haufy: [n * KROK, 0] } },
+      { trvani: 12, popis: "Troubí se – „kdyby zatrúbili, aby chutně tiskli“.", cile: { harcovnici: [n * KROK, 0], nepritel: [n * KROK, 0] },
+        dron: { faze: "tisknou", hlavni: ["harcovnici", "nepritel"] } },
+      { trvani: 5, popis: "Bubnuje se – „kdyžby bubnovali, aby chutně stáli a dále nehonili“.",
+        dron: { faze: "stoji", hlavni: ["harcovnici", "nepritel"], okoli: ["vozy"] } },
+      { trvani: 14, popis: "„A s vozy vždy za nimi potiskati i s jinými haufy.“", cile: { vozy: [n * KROK, 0], haufy: [n * KROK, 0] },
+        dron: { faze: "vozy za nimi", hlavni: ["vozy", "haufy"], okoli: ["harcovnici"] } },
     );
   }
   return new Scenar(st, kroky, { pauza: 5 });
@@ -65,6 +70,7 @@ export const HARC = {
   ],
   postav: postavHarc,
   pohyb: scenarHarc,
+  dron: dronScenare,                                     // kamera dron: co je v kroku scénáře důležité (krok.dron)
   vypis: (st, fmt) => [
     `<b>Harcovníci:</b> ${fmt(st.harcovniku - 1)} a velitel s korouhví`,
     `<b>Nepřítel:</b> ${fmt(NEPRATEL)} jezdců`,

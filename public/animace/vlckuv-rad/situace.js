@@ -5,6 +5,8 @@
 // data = { rozvrh, sablonyVozu, tymMeta, vuzMeta, jezdci }. Stavba = { kusy, jednotky, obrys?: { x0, x1, z0, z1 }, … }.
 // Řízení pohybu (pohyb) má update(dt), ujeto (posun kamery), vlastni = true a popis (co se právě děje).
 // aliasy = dřívější klíče scény, které vedou na ni (?scena=svycari → tazeni; Martin 2026-12-16 spojil dvě scény).
+// dron?(stavba, t, pochod) → nápověda pro kameru dron (dron.js – co je v čase t důležité); bitevní scéna ji má a místo
+// pohledů Celek, Plán, Špice dostane tlačítko Dron (Martin 2026-12-22).
 
 import { NAPRAVENI, KOROUHEV_KRATCE } from "./rad.js";
 import { postavNapraveni } from "./napraveni.js";

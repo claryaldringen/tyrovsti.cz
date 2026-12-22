@@ -117,6 +117,9 @@ export default {
     "Celek": "Gesamtansicht",
     "Plán": "Draufsicht",
     "Špice": "Spitze",
+    "Dron": "Drohne",
+    "Kamera létá jako dron tam, kde se právě něco děje (tažením obrazu se ovládá ručně)":
+      "Die Kamera fliegt wie eine Drohne dorthin, wo gerade etwas geschieht (durch Ziehen des Bildes steuert man sie selbst)",
     "Přehrávání": "Wiedergabe",
     "Na začátek": "Zum Anfang",
     "Přetočit zpět (1×, 4×, 16×, 64×)": "Zurückspulen (1×, 4×, 16×, 64×)",

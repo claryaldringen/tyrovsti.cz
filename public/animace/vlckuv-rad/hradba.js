@@ -824,6 +824,7 @@ export class Zavirani {
     ];
     const konecZavirani = Math.max(this.tH + T_HOTOVO + Math.max(0, this.tKone - this.tH), tStrelci + 5, this.tHaufy + T_HOTOVO);
     zavirani[zavirani.length - 1].trvani = konecZavirani - this.tH;
+    Object.assign(this, { konecBoku, konecZadku });       // (kamera dron – dronHradby)
     // Položení u vrchu: bez Turků – palbu, kroky a délku řídí vrch.js (zdroje palby, konec zavírání)
     if (G.VRCH) {
       Object.assign(this, { zdroje, konecZavirani, konecBoku, konecZadku, utok: null, kroky: zavirani, delka: konecZavirani });
@@ -1805,6 +1806,59 @@ export function postavHradbu({ rozvrh, sablonyVozu, jezdci }, seed = 1490, G = G
     obrys: { x0: Math.max(x0, XR + 30) + 10, x1: x1 - 10, z0: Math.min(z0, -W2 - 110) - 10, z1: Math.max(z1, W2 + 110) + 10 } };
 }
 
+// --- kamera dron (Martin 2026-12-22, dron.js): co je v čase t důležité. Časy z plánu zavírání (vůz: příjezd tU až
+// dotlačení tFin, houfnice: tU; konec boku, zadku a placu) a útoku (utok.tA a délky jeho kroků), polohy ze živých kusů.
+// Fáze: kolona (vozy stojí ve čtyřech řadách – přední část, kde se začne zavírat) → předek / zadek / plac (vozy, které
+// právě dojíždějí, vypřahají se a lidé je tlačí, a houfnice, které vjíždějí do mezer; kontext: koně na cestě na plac)
+// → Turci (vyjíždějí zpoza okraje a jedou na čelo hradby; spatří hradbu; salva a objíždění; stracence u zadku; odtah)
+// – útok má přednost před zavíráním, které běží souběžně → hotovo (zavřená hradba). Nic nemění.
+const DRON_PRED = 15, DRON_PO = 5;                        // s – vůz je „v akci“ od tU − DRON_PRED do tFin + DRON_PO
+function dronHradby(st, t, p) {
+  const G = p.G, V = p.vozy, U = p.utok;
+  const hradba = [[XR, -G.W2], [XR, G.W2], [G.XZ, -G.W2], [G.XZ, G.W2]], celo = hradba.slice(0, 2), zadek = hradba.slice(2);
+  // Turci: živí a vidět (za okrajem terénu schovaní), řídce (stačí na rozsah)
+  const jezdci = (jen) => {
+    const ven = [], gs = U.skupiny.filter((g) => !jen || jen(g)), n = gs.reduce((a, g) => a + g.jezdci.length, 0), krok = Math.max(1, Math.round(n / 1500));
+    for (const g of gs) for (let i = 0; i < g.jezdci.length; i += krok) { const q = g.jezdci[i]; if (!q.pad && !q.kun.skryt) ven.push(q.kun); }
+    return ven;
+  };
+  if (U && t >= U.tA) {
+    const h = [];
+    let s = U.tA;
+    for (const k of U.kroky) h.push((s += k.trvani));
+    const [tSpatri, tSalva, tZadek, tOdtah, tKonec] = h;
+    if (t < tKonec) {
+      // na příjezd a odtah od hradby (zpoza ní) – okraj terénu, zpoza kterého Turci vyjíždějí, je pak vzadu u obzoru
+      const tur = jezdci(), odHradby = [-1, -0.35];
+      if (t < tSpatri) return { faze: "turci jedou", hlavni: [...(tur.length ? tur : [[U.okraj, 0]]), ...celo], okoli: zadek, smer: odHradby };
+      if (t < tSalva) return { faze: "spatri hradbu", hlavni: [...tur, ...celo], smer: odHradby };
+      // Turci kolem hradby: víc shora (velký záběr, okraj terénu vzadu méně v obraze)
+      if (t < tZadek) return { faze: "salva a objizdeni", hlavni: tur.length ? tur : celo, okoli: hradba, sklon: 45 };
+      if (t < tOdtah) {
+        const str = jezdci((g) => g.oddil !== "voj");
+        return { faze: "zadek zavreny", hlavni: [...(str.length ? str : tur), ...zadek], okoli: tur, sklon: 45 };
+      }
+      if (tur.length) return { faze: "odtah", hlavni: tur, okoli: hradba, smer: odHradby };
+    }
+  }
+  // vozy stojí: přední část řad – kde se začne zavírat (celá kolona je přes 4 km)
+  if (t < p.t2) return { faze: "kolona", hlavni: p.rady.flatMap((r) => r.slice(0, r[0].krajni ? 50 : 10).map((w) => w.kusy.vuz)) };
+  if (t >= p.tH) return { faze: "hotovo", hlavni: hradba, sklon: 40 };
+  // zavírání: vozy a houfnice v akci; když zrovna žádné, ty, které na to přijdou nejdřív (a kdo za nimi do dvou minut)
+  const akce = [];
+  let dalsi = Infinity;
+  for (const w of V) {
+    if (!w) continue;
+    if (t >= w.tU - DRON_PRED && t <= w.tFin + DRON_PO) akce.push(w.kusy.vuz);
+    else if (w.tU - DRON_PRED > t) dalsi = Math.min(dalsi, w.tU);
+  }
+  for (const g of p.houf) if (t >= g.tU - 2 * DRON_PRED && t <= g.tU + T_VYPREZ + DRON_PO) akce.push(g.kusy.houfnice);
+  if (!akce.length) for (const w of V) if (w && w.tU <= dalsi + 120) akce.push(w.kusy.vuz);
+  const kone = V.filter((w) => w?.trasa && t >= w.trasa.k[0].t && t <= w.trasa.konec).map((w) => w.kusy.tym);
+  const faze = t < p.konecBoku ? "predek" : t < p.konecZadku ? "zadek" : "plac";
+  return { faze, hlavni: akce.length ? akce : hradba, okoli: kone };
+}
+
 export const HRADBA = {
   pocet: "hradba",
   nazev: "Vozy k boji",
@@ -1821,6 +1875,7 @@ export const HRADBA = {
   krajinaX: KRAJINA_X,                                   // krajina stojí (okraj terénu, za který Turci odjedou)
   postav: postavHradbu,
   pohyb: (st) => new Zavirani(st),
+  dron: dronHradby,                                      // kamera dron: co je kdy důležité
   vypis: (st, fmt) => [
     `<b>Vozy:</b> ${st.rady.map((q) => q.vozu).join(" · ")} = ${fmt(st.rady.reduce((a, q) => a + q.vozu, 0))}`,
     `<b>Houfnice:</b> ${st.jednotky.filter((j) => j.druh === "houfnice").length} – 10 vpředu, 4 vzadu, po 4 v bocích`,

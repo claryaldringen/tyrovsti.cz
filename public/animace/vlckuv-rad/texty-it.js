@@ -116,6 +116,9 @@ export default {
     "Celek": "Panoramica",
     "Plán": "Pianta",
     "Špice": "Punta",
+    "Dron": "Drone",
+    "Kamera létá jako dron tam, kde se právě něco děje (tažením obrazu se ovládá ručně)":
+      "La telecamera vola come un drone dove sta succedendo qualcosa (trascinando l’immagine la si guida a mano)",
     "Přehrávání": "Riproduzione",
     "Na začátek": "Torna all’inizio",
     "Přetočit zpět (1×, 4×, 16×, 64×)": "Riavvolgi (1×, 4×, 16×, 64×)",

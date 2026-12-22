@@ -4,7 +4,7 @@
 import { rng, nahodnaSrst } from "../vlckuv-heerzug/vojsko.js";
 import { sikPro, postavSik } from "./rad.js";
 import { jizda, nepratelsky } from "./jizda.js";
-import { Scenar } from "./scenar.js";
+import { Scenar, dronScenare } from "./scenar.js";
 import { CESKY } from "./texty.js";
 
 const LEZENI = { x: 600, z: 0, delka: 12, sirka: 6, R: 15 };   // ležení nepřítele: vozy po obvodu – odhad
@@ -58,10 +58,14 @@ function postavPicovniky({ jezdci, sablonyVozu }, seed = 1490) {
 
 function scenarPicovniky() {
   return (st) => new Scenar(st, [
-    { trvani: 6, popis: "Nepřátelé „silně na picování z vojska vytáhli“ – picovníci jsou daleko od ležení." },
-    { trvani: 35, popis: "„Trhněte svým vojskem mezi ně v prostřed.“", cile: { haufA: [450, 0], haufB: [450, 0] } },
-    { trvani: 12, popis: "„Jedni druhých nebudú moci retovati“ – ani ti z ležení, ani picovníci zpátky.", cile: { retujici: [0, 12], picovnici: [0, -40] } },
-    { trvani: 8, popis: "„Některé vždy ztepete.“", cile: { haufA: [450, -10], haufB: [450, 20] } },
+    { trvani: 6, popis: "Nepřátelé „silně na picování z vojska vytáhli“ – picovníci jsou daleko od ležení.",
+      dron: { faze: "picovnici", hlavni: ["picovnici", "retujici", "haufA", "haufB"], okoli: [""] } },
+    { trvani: 35, popis: "„Trhněte svým vojskem mezi ně v prostřed.“", cile: { haufA: [450, 0], haufB: [450, 0] },
+      dron: { faze: "vtrhnout", hlavni: ["haufA", "haufB"], okoli: ["retujici", "picovnici"] } },
+    { trvani: 12, popis: "„Jedni druhých nebudú moci retovati“ – ani ti z ležení, ani picovníci zpátky.", cile: { retujici: [0, 12], picovnici: [0, -40] },
+      dron: { faze: "retovat", hlavni: ["haufA", "haufB", "retujici", "picovnici"] } },
+    { trvani: 8, popis: "„Některé vždy ztepete.“", cile: { haufA: [450, -10], haufB: [450, 20] },
+      dron: { faze: "ztepete", hlavni: ["haufA", "haufB", "picovnici"], okoli: ["retujici"] } },
   ], { pauza: 6 });
 }
 
@@ -77,6 +81,7 @@ export const PICOVNICI = {
   ],
   postav: postavPicovniky,
   pohyb: scenarPicovniky(),
+  dron: dronScenare,                                     // kamera dron: co je v kroku scénáře důležité (krok.dron)
   vypis: (st, fmt) => [
     `<b>Ležení nepřítele:</b> ${st.jednotky.filter((j) => j.druh === "vuz").length} vozů`,
     `<b>Picovníci:</b> ${PICOVNIKU} v hloučcích, <b>z ležení</b> ${RETUJICICH}`,

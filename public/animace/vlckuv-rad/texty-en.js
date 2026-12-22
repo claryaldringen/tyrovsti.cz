@@ -112,6 +112,9 @@ export default {
     "Celek": "Overview",
     "Plán": "Plan",
     "Špice": "Front",
+    "Dron": "Drone",
+    "Kamera létá jako dron tam, kde se právě něco děje (tažením obrazu se ovládá ručně)":
+      "The camera flies like a drone to wherever something is happening (drag the view to control it yourself)",
     "Přehrávání": "Playback",
     "Na začátek": "Back to start",
     "Přetočit zpět (1×, 4×, 16×, 64×)": "Rewind (1×, 4×, 16×, 64×)",
