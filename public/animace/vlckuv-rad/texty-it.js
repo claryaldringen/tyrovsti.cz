@@ -303,12 +303,14 @@ export default {
       "“E poi puntate i vostri cannoni sulla fanteria e trattateli come vi aggrada.” Il campo davanti ai cannoni è libero: i cannoni staccati, girati con la bocca verso l’avanguardia svizzera – quelli interni sul suo fronte, quelli esterni di sbieco sul suo fianco –, sparano e ricaricano di continuo; ciascuno spara solo quando nessuno dei nostri è sulla sua linea di tiro. Chi molestava l’avanguardia si sposta verso il corpo principale svizzero.",
     "Za děly stojí zbylých 13 šiků: na jihu zadní šiky kolony a pěší posilců, na severu pěší tisíce.":
       "Dietro i cannoni stanno le restanti 13 schiere: a sud le schiere di coda della colonna e la fanteria dei rinforzi, a nord la fanteria dei mille.",
-    "Předvoj ztratil 250 mužů – desetinu – od šipek, salvy clony a koulí a rozběhne se sevřeně proti třem šikům naproti. Děla střílejí šikmo do jeho boků. Přes padlé nikdo nešlape – obcházejí je, a kdo se mezi nimi zasekne, zůstane kus za ostatními.":
-      "L’avanguardia ha perso 250 uomini – un decimo – per frecce, la salva dello schermo e palle di cannone, e si lancia di corsa, serrata, contro le tre schiere di fronte. I cannoni sparano di sbieco nei suoi fianchi. Nessuno calpesta i caduti – li aggirano, e chi resta bloccato tra di loro rimane un po’ indietro rispetto agli altri.",
-    "Střelci v předních řadách tří šiků střílejí z ručnic, jakmile mají předvoj na 50 m.":
-      "I tiratori nelle file di testa delle tre schiere sparano con gli schioppi appena l’avanguardia è a 50 m.",
-    "Předvoj narazí do tří šiků a tlačí se s nimi: přední řady proti sobě, zadní se natlačí za ně a šiky se dají o kus zatlačit. Do tlačenice děla nestřílejí.":
-      "L’avanguardia si scontra con le tre schiere e si spingono a vicenda: le file di testa l’una contro l’altra, quelle di coda premono dietro, e le schiere vengono respinte un poco. Nella mischia i cannoni non sparano.",
+    "Předvoj ztratil 250 mužů – desetinu – od šipek, salvy clony a koulí. Než se rozběhne, sevře se: krokem vpřed se srovná do pravidelného čtverce – užšího a mělčího než předtím, každá řada plná, bez děr – a padlé ze svých řad přitom překračuje. Děla dál střílejí šikmo do jeho boků; kde koule někoho srazí, zadní za ním postoupí na jeho místo.":
+      "L’avanguardia ha perso 250 uomini – un decimo – per frecce, la salva dello schermo e palle di cannone. Prima di lanciarsi di corsa si serra: avanzando al passo si riordina in un quadrato regolare – più stretto e meno profondo di prima, ogni fila piena, senza vuoti – scavalcando i propri caduti. I cannoni continuano a sparare di sbieco nei suoi fianchi; dove una palla abbatte un uomo, quello dietro di lui avanza al suo posto.",
+    "Sevřený čtverec se rozběhne proti třem šikům naproti a drží tvar: přes padlé překračuje, nikdo nezůstává pozadu. Děla střílejí šikmo do jeho boků.":
+      "Il quadrato serrato si lancia di corsa contro le tre schiere di fronte e mantiene la forma: scavalca i caduti e nessuno resta indietro. I cannoni sparano di sbieco nei suoi fianchi.",
+    "Střelci za pavézami tří šiků střílejí z ručnic, jakmile mají předvoj na 50 m – každý jindy: vystřelí, nabije a střílí znovu, až do srážky a pak dál zblízka v tlačenici.":
+      "I tiratori dietro i pavesi delle tre schiere sparano con gli schioppi appena l’avanguardia è a 50 m – ognuno per conto suo: spara, ricarica e spara di nuovo, fino all’urto e poi ancora a bruciapelo nella mischia.",
+    "Předvoj narazí do tří šiků a tlačí se s nimi: přední řady proti sobě, zadní se natlačí za ně a šiky se dají o kus zatlačit. Do tlačenice děla nestřílejí, střelci za pavézami střílejí dál zblízka.":
+      "L’avanguardia si scontra con le tre schiere e si spingono a vicenda: le file di testa l’una contro l’altra, quelle di coda premono dietro, e le schiere vengono respinte un poco. Nella mischia i cannoni non sparano, i tiratori dietro i pavesi continuano a sparare a bruciapelo.",
     "Tady scéna zatím končí.":
       "Qui la scena per ora finisce.",
   },

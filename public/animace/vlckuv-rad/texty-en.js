@@ -299,12 +299,14 @@ export default {
       "“And then drive your cannons upon the infantry, and deal with them, as you like.” The field in front of the cannons is clear: the unhitched cannons, turned with their muzzles to the Swiss vanguard – the inner ones at its front, the outer ones obliquely at its flank –, fire and reload again and again; each fires only when none of ours is in its line of fire. The harassers ride away from the vanguard to the Swiss main army.",
     "Za děly stojí zbylých 13 šiků: na jihu zadní šiky kolony a pěší posilců, na severu pěší tisíce.":
       "The remaining 13 ranks stand behind the cannons: in the south the rear ranks of the column and the reinforcements’ infantry, in the north the thousand’s infantry.",
-    "Předvoj ztratil 250 mužů – desetinu – od šipek, salvy clony a koulí a rozběhne se sevřeně proti třem šikům naproti. Děla střílejí šikmo do jeho boků. Přes padlé nikdo nešlape – obcházejí je, a kdo se mezi nimi zasekne, zůstane kus za ostatními.":
-      "The vanguard has lost 250 men – a tenth – to arrows, the screen’s volley and cannonballs, and breaks into a run, closed up, against the three ranks opposite. The cannons fire obliquely into its flanks. No one treads on the fallen – they go round them, and whoever gets stuck among them is left a little behind the others.",
-    "Střelci v předních řadách tří šiků střílejí z ručnic, jakmile mají předvoj na 50 m.":
-      "The shooters in the front rows of the three ranks fire their handguns as soon as the vanguard is within 50 m.",
-    "Předvoj narazí do tří šiků a tlačí se s nimi: přední řady proti sobě, zadní se natlačí za ně a šiky se dají o kus zatlačit. Do tlačenice děla nestřílejí.":
-      "The vanguard crashes into the three ranks and they push against each other: the front rows against one another, the rear ones press up behind them, and the ranks are pushed back a little. The cannons do not fire into the press.",
+    "Předvoj ztratil 250 mužů – desetinu – od šipek, salvy clony a koulí. Než se rozběhne, sevře se: krokem vpřed se srovná do pravidelného čtverce – užšího a mělčího než předtím, každá řada plná, bez děr – a padlé ze svých řad přitom překračuje. Děla dál střílejí šikmo do jeho boků; kde koule někoho srazí, zadní za ním postoupí na jeho místo.":
+      "The vanguard has lost 250 men – a tenth – to arrows, the screen’s volley and cannonballs. Before it breaks into a run, it closes up: stepping forward, it dresses into a regular square – narrower and shallower than before, every row full, with no gaps – stepping over its own fallen as it goes. The cannons keep firing obliquely into its flanks; where a ball knocks a man down, the man behind him steps up into his place.",
+    "Sevřený čtverec se rozběhne proti třem šikům naproti a drží tvar: přes padlé překračuje, nikdo nezůstává pozadu. Děla střílejí šikmo do jeho boků.":
+      "The closed-up square breaks into a run against the three ranks opposite and keeps its shape: it steps over the fallen and no one is left behind. The cannons fire obliquely into its flanks.",
+    "Střelci za pavézami tří šiků střílejí z ručnic, jakmile mají předvoj na 50 m – každý jindy: vystřelí, nabije a střílí znovu, až do srážky a pak dál zblízka v tlačenici.":
+      "The shooters behind the pavises of the three ranks fire their handguns as soon as the vanguard is within 50 m – each at his own moment: he fires, reloads and fires again, up to the clash and then on at close range in the press.",
+    "Předvoj narazí do tří šiků a tlačí se s nimi: přední řady proti sobě, zadní se natlačí za ně a šiky se dají o kus zatlačit. Do tlačenice děla nestřílejí, střelci za pavézami střílejí dál zblízka.":
+      "The vanguard crashes into the three ranks and they push against each other: the front rows against one another, the rear ones press up behind them, and the ranks are pushed back a little. The cannons do not fire into the press; the shooters behind the pavises keep firing at close range.",
     "Tady scéna zatím končí.":
       "The scene ends here for now.",
   },
