@@ -143,7 +143,8 @@ POHLEDY = {
     # voj šiku 8000 pod tureckou korouhví u čela zavřené hradby, z vozů se střílí (dým)
     "hradba": {"cas": 3883, "rychlost": 64, "kusy": "!k.skryt && k.px > -160 && k.px < 260 && Math.abs(k.pz) < 330", "azimut": 35, "vyska": 28, "zaber": 1.25},
     # řada 40 děl za clonou střílí na švýcarský předvoj, clona už odjela do boků (Martin 2026-12-21); zezadu přes řadu děl
-    "tazeni": {"cas": "st.plan.T_F + 18", "rychlost": 64, "kusy": "!k.skryt && !k.typ.startsWith('vozka') && k.px > st.plan.X_K - 40 && k.px < st.plan.X_K + 150 && Math.abs(k.pz - st.plan.zRady) < 150", "azimut": 165, "vyska": 22, "zaber": 1.25},
+    # Martin 2026-12-21 (útok čtverce): předvoj narazil do tří šiků naproti, děla po stranách, záloha za nimi
+    "tazeni": {"cas": "st.plan.T_SRAZKA + 4", "rychlost": 64, "kusy": "!k.skryt && !k.typ.startsWith('vozka') && k.px > st.plan.X_K - 50 && k.px < st.plan.X_K + 70 && Math.abs(k.pz) < 115", "azimut": 165, "vyska": 22, "zaber": 1.2},
     # hauf 7000 s pěšími a za ním valný hauf s králem
     "kral": {"kusy": "k.x > -1120 && k.x < -370", "azimut": 35, "vyska": 25, "zaber": 1.2},
     # haufek vskočí nepříteli ve hřbet, haufy za ním
