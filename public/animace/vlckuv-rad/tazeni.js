@@ -228,6 +228,9 @@
 // u stracenců; přes hlavy vlastních řad se nestřílí), střílí – za sevření, běhu, srážky i v tlačenici, i šikmo, na
 // nejbližšího, koho opravdu vidí; zasažený padne, kde stojí (za běhu mu ti, kdo před ním utíkají dál, nevadí – zadní ho
 // překročí a postoupí); kdo po srážce zůstane stát na padlém, smí. Šiky za děly střílejí přes děla, až postoupily.
+// Martin 2026-12-22e: „Pokud tam je mezera, tak ano.“ – ručnice haufu střílí mezerou mezi vlastními zástupy, jen když
+// koule projde mezi nimi a nikoho se nedotkne (R_TELA – skutečná šířka těla v ramenou, stejně u stracenců); v haufu
+// (zástupy po 0,52 m, řady po 0,6 m za sebou) ji ale nemá nikdo – ručnice haufu mlčí.
 // Srážka: čtverec chce o PRITLAK dál, než ho šiky pustí, a ty ustoupí o USTUP_F3; scéna skončí PO_SRAZCE po srážce.
 //
 // Průběh: 1. pochod obou vojsk proti sobě, švýcarská jízda před předvojem – korouhev předvoje na ose, praporec
@@ -645,9 +648,13 @@ const PRES_PRED_SRAZKOU = 1.0;         // s – tolik před srážkou už nikdo 
 // souvisle, ne salvami, a do konce scény vystřelí každý aspoň dvakrát
 const PREBITI_RUCNICE = [15, 25];       // s
 const ROZPTYL_STRELBY = 14;             // s
-const STRELEC_OD = 2;                   // m – vlastní pavézník a sousední pavézy: přes ně střelec střílí (dál nikdo z našich v ráně)
-const OD_HAUF = 0.6;                    // m – ručnice hlavního haufu: jen on sám (přes hlavy vlastních řad se nestřílí)
-const RANA_VOLNA = 0.3;                 // m – nikdo jiný (náš ani Švýcar blíž než cíl) tak blízko dráhy kulky (půl pavézy a kus)
+const STRELEC_OD = 2;                   // m – vlastní pavézník a sousední pavézy: přes ně střelec za pavézou střílí (dál nikdo z našich v ráně)
+// Martin 2026-12-22e (ručnice haufu mezerou mezi vlastními zástupy): „Pokud tam je mezera, tak ano.“ – mezera = koule
+// projde mezi našimi, aniž by se kohokoli dotkla: dál od osy každého, než je polovina šířky těla v ramenou (modely pěších
+// – trup a nadloktí ve výšce ramen 0,50–0,53 m). Stejně pro střelce za pavézou i ručnici hlavního haufu: ta vychází ze
+// střelcova místa (nevystupuje, přes hlavy nestřílí) a kromě něj samého ji nikdo z našich mít v dráze nesmí
+const R_TELA = 0.26;                    // m
+const SV_ZAKRYVA = 0.3;                 // m – Švýcar blíž než cíl tak blízko dráhy kulky cíl zakrývá (střelec ho nevidí)
 // (kdo je ze všech stran do OBKLICENI zavřený svými, ránu nemá nikdy – nestřílí; ostatním se předem spočítá, kterým
 // směrem jim stojí v ráně jejich šik – po SMERU_DILU stupně –, ať se dráha nemusí zkoušet)
 const OBKLICENI = 4, SMERU_DILU = 0.25;   // m, °
@@ -4176,6 +4183,7 @@ function postavTazeni({ jezdci, rozvrh, sablonyVozu }, seed = 1490) {
   // Martin 2026-12-22 (sevření): od útoku menší čtverec, do kterého se sevře (UT.ram)
   let UT = null;                                               // útok: { t0 – sevření, tB – rozběh, tS – srážka, s(t) – dráha, ram }
   let zalohaU = null;                                          // (x, z, r) → je do r někdo ze šiků za děly (až postoupí)? – kvůli ráně a pádu
+  let zalohaKolem = null;                                      // (x, z, f) → platí f(px, pz) pro někoho ze šiků za děly do 1 m kolem (x, z)?
   const sBeh = (t) => (UT && t > UT.t0 ? UT.s(t - UT.t0) : 0);
   const ramCtv0 = (t) => { const q = UT && t > UT.t0 ? UT.ram : C_[0].q, s = sBeh(t); return { x0: q.x0 - s, x1: q.x1 - s, z0: q.z0, z1: q.z1 }; };
   // rána bez padlých (ty určí simulace čtverce): dělo míří na místo na čele nebo boku, kde bude čtverec, až koule doletí
@@ -4525,27 +4533,40 @@ function postavTazeni({ jezdci, rozvrh, sablonyVozu }, seed = 1490) {
     };
     // Martin 2026-12-22d: „těm chlapům jde o život. Pokud vidí cíl a jsou schopná ho zasáhnout, měli by to udělat.“ –
     // střelec (sx, sz) v čase t (za pavézou i ručnice hlavního haufu) míří na nejbližšího živého do STREL_SIKU, kterého
-    // opravdu vidí a má volně v ráně: dál než od (STRELEC_OD za pavézou, OD_HAUF v haufu) od něj nikdo z našich a nikdo
-    // ze Švýcarů blíž než cíl do RANA_VOLNA od dráhy – kraj čtverce ani pole pavézy nehrají roli; nikoho takového nemá –
-    // null (počká). Martin 2026-12-22: zasáhne podle vzdálenosti (sanceRucnice) a zasažený padne vždycky – kde stojí,
-    // hlavou ke střelci, víc do strany nebo naznak, kam má místo (tělo nepřekryje nikoho živého, našeho ani dělo; za běhu
-    // ti, kdo před ním utíkají dál, nevadí); nemá-li kam (tlačenice), klesne na místě (rot: null)
-    const nasiU = (x, z, r, t) => {                            // někdo z našich (tři šiky naproti, šiky za děly) do r od (x, z)?
+    // opravdu vidí a má volně v ráně; nikoho takového nemá – null (počká). Martin 2026-12-22e: „Pokud tam je mezera, tak
+    // ano.“ – volná rána = mezera: koule ze střelcova místa projde k tělu cíle a nikoho z našich (dál než od – STRELEC_OD
+    // za pavézou, v haufu kromě něj samého nikdo) se nedotkne – každý je od dráhy dál než R_TELA (polovina šířky těla
+    // v ramenou); cíl nezakrývá nikdo ze Švýcarů blíž (SV_ZAKRYVA); kraj čtverce ani pole pavézy nehrají roli. Martin
+    // 2026-12-22: zasáhne podle vzdálenosti (sanceRucnice) a zasažený padne vždycky – kde stojí, hlavou ke střelci, víc
+    // do strany nebo naznak, kam má místo (tělo nepřekryje nikoho živého, našeho ani dělo; za běhu ti, kdo před ním
+    // utíkají dál, nevadí); nemá-li kam (tlačenice), klesne na místě (rot: null)
+    // (vzdálenost bodu (dx, dz) vůči střelci od dráhy – úsečky ve směru u od s0 do s1)
+    const odDrahy = (dx, dz, ux, uz, s0, s1) => { const p = Math.min(s1, Math.max(s0, dx * ux + dz * uz)); return vzd(dx - ux * p, dz - uz * p); };
+    // někdo z našich (tři šiky naproti, šiky za děly) blíž než R_TELA k dráze ze (sx, sz) ve směru u mezi s0 a s1 –
+    // kromě střelce samého (stojí v počátku dráhy); po 0,5 m dráhy v mřížce po 1 m kolem (kdo je do R_TELA od úsečky,
+    // je do 0,36 m od některého bodu)
+    const nasNaDraze = (sx, sz, ux, uz, s0, s1, t) => {
+      if (!(s1 > s0)) return false;
       const [nx, nz] = beh.nasi.p(t);
-      for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) for (const [px, pz] of beh.NM.get(`${Math.floor(x - nx) + a},${Math.floor(z - nz) + b}`) || []) if (vzd(px + nx - x, pz + nz - z) < r) return true;
-      return !!zalohaU && zalohaU(x, z, r);
+      const vDraze = (px, pz) => { const dx = px - sx, dz = pz - sz; return dx * dx + dz * dz > 0.0025 && odDrahy(dx, dz, ux, uz, s0, s1) < R_TELA; };
+      for (let s = s0; s < s1 + 0.5; s += 0.5) {
+        const ss = Math.min(s, s1), x = sx + ux * ss, z = sz + uz * ss;
+        for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) for (const [px, pz] of beh.NM.get(`${Math.floor(x - nx) + a},${Math.floor(z - nz) + b}`) || []) if (vDraze(px + nx, pz + nz)) return true;
+        if (zalohaKolem && zalohaKolem(x, z, vDraze)) return true;
+      }
+      return false;
     };
     const svycarU = (x, z, r, krome) => {                      // živý (i padající, ne sesunutý) Švýcar kromě krome do r od (x, z)?
       const cx = Math.floor(x / B), cz = Math.floor(z / B);
       for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) for (const j of mriz.get((cx + a + 50000) * 100000 + (cz + b + 50000)) || []) if (j !== krome && stoji[j] && !klesl[j] && vzd(X[j] - x, Z[j] - z) < r) return true;
       return false;
     };
+    // (náš – koule letí k tělu cíle; kdo jí stojí v dráze, než do něj vletí, toho by trefila místo něj. Švýcar blíž než
+    // cíl do SV_ZAKRYVA od dráhy cíl zakrývá – po 0,2 m dráhy, jako dřív)
     const volnaRana = (sx, sz, i, d, t, od) => {
       const ux = (X[i] - sx) / d, uz = (Z[i] - sz) / d;
-      for (let s = 0.5; s < d - 0.1; s += 0.2) {                  // (po 0,2 m – kdo je do RANA_VOLNA od dráhy, je do 0,33 od některého bodu)
-        const x = sx + ux * s, z = sz + uz * s;
-        if ((s >= od && nasiU(x, z, RANA_VOLNA + 0.03, t)) || (s < d - 0.4 && svycarU(x, z, RANA_VOLNA + 0.03, i))) return false;   // (náš i těsně u cíle)
-      }
+      if (nasNaDraze(sx, sz, ux, uz, od, d - R_TELA, t)) return false;
+      for (let s = 0.5; s < d - 0.4; s += 0.2) if (svycarU(sx + ux * s, sz + uz * s, SV_ZAKRYVA + 0.03, i)) return false;
       return true;
     };
     // kam zasažený padne (natočení hlavy, kde má nohy) – tam, kde stojí: napřed ke střelci, pak víc do strany, pak naznak
@@ -4645,22 +4666,25 @@ function postavTazeni({ jezdci, rozvrh, sablonyVozu }, seed = 1490) {
   // do konce scény na nejbližšího, koho mají volně v ráně (cilStrelce); zasáhnou podle vzdálenosti (sanceRucnice, Martin
   // 2026-12-22) a zasažený padne – nemá-li kam, klesne na místě. Martin 2026-12-22d: „těm chlapům jde o život. Pokud vidí
   // cíl a jsou schopná ho zasáhnout, měli by to udělat.“ – stejně střílí každý pěší střelec tří šiků i šiků za děly, i ručnice
-  // hlavního haufu, kdo má Švýcara do STREL_SIKU volně v ráně; přes hlavy vlastních řad se nestřílí (v haufu ho tak má jen
-  // ten, komu před ním nikdo z našich nestojí).
+  // hlavního haufu, kdo má Švýcara do STREL_SIKU volně v ráně; přes hlavy vlastních řad se nestřílí. Martin 2026-12-22e:
+  // „Pokud tam je mezera, tak ano.“ – ručnice haufu střílí mezerou mezi vlastními zástupy, jen když koule projde mezi
+  // nimi, aniž by se kohokoli dotkla (R_TELA – skutečná šířka těla v ramenou); tak ji ale v haufu nemá nikdo: zástupy
+  // stojí po 0,52 m – rameno na rameni (šířka těla 0,52 m) – a řady po 0,6 m přímo za sebou, takže přímo vpřed stojí
+  // vlastní zástup a šikmo mezi řadami je průchod jen asi 0,39 m; volno mají jen zadní řady dozadu, kde Švýcar není.
   const vPredvoji = new Set(ctverce[0].kusy);
   const F3 = PL.postup ? PL.postup.F3 : [];
   const rStrel = rng(seed + 4403), rZal = rng(seed + 4406), strelby = [];
   const STRELCI = /^pechota_(strelec_|kusinik_pistala)/;
   // kam střelci (sx, sz) stojí v ráně jeho vlastní šiky (tři šiky naproti, nebo šiky za děly – ti se vůči němu nehýbou;
   // body ve mřížce M po 1 m a v poli body): po SMERU_DILU stupně, od kolika metrů je ten směr jistě zavřený (celý díl leží
-  // do 0,3 m od někoho, kdo je dál než od + 0,3 – kdo je za ním, je dál v ráně); null – zavřený je každý směr do OBKLICENI
-  // (ránu nemá nikdy)
+  // blíž než R_TELA od někoho, kdo je dál než od + 0,3 – kdo je za ním, je dál v ráně; střelec sám se nepočítá); null –
+  // zavřený je každý směr do OBKLICENI (ránu nemá nikdy)
   const smeryStrelce = (sx, sz, M, body, od) => {
     const D = Math.round(360 / SMERU_DILU), sm = new Float32Array(D).fill(Infinity), cx = Math.floor(sx), cz = Math.floor(sz);
     const zavri = (px, pz, rOd, rDo) => {
       const dx = px - sx, dz = pz - sz, d = vzd(dx, dz);
       if (d < Math.max(od + 0.3, rOd) || d > rDo) return;
-      const th = (Math.atan2(dz, dx) * 180) / Math.PI, w = (Math.asin(Math.min(1, RANA_VOLNA / d)) * 180) / Math.PI;
+      const th = (Math.atan2(dz, dx) * 180) / Math.PI, w = (Math.asin(Math.min(1, R_TELA / d)) * 180) / Math.PI;
       for (let g = Math.ceil((th - w) / SMERU_DILU); (g + 1) * SMERU_DILU <= th + w; g++) { const i = ((g % D) + D) % D; if (d + 0.3 < sm[i]) sm[i] = d + 0.3; }
     };
     const R = Math.ceil(OBKLICENI);
@@ -4703,8 +4727,9 @@ function postavTazeni({ jezdci, rozvrh, sablonyVozu }, seed = 1490) {
     // střelci: od chvíle, kdy mají čtverec do STREL_SIKU (jmenovitě), každý kus po tom (do ROZPTYL_STRELBY s) vystřelí,
     // má-li koho volně v ráně (jinak to zkouší znovu), a pak po každém nabití (PREBITI_RUCNICE) znovu – až do konce scény
     // (další rána se plánuje po výstřelu, dalsiRana). Střelec za pavézou (stracence – každý hned za svým pavézníkem boku
-    // hrotu) přes ni a sousední pavézy střílí (STRELEC_OD), ručnice hlavního haufu jen tam, kde mu nikdo z našich nestojí
-    // (OD_HAUF); kdo je zavřený svými ze všech stran (smeryStrelce), ránu nemá nikdy
+    // hrotu) přes ni a sousední pavézy střílí (STRELEC_OD), ručnice hlavního haufu jen mezerou mezi vlastními (Martin
+    // 2026-12-22e – kromě něj samého nikdo z našich blíž než R_TELA k dráze); kdo je zavřený svými ze všech stran
+    // (smeryStrelce), ránu nemá nikdy
     UT.konecPalby = UT.tS + PO_SRAZCE;
     const mrizkaBodu = (body) => { const M = new Map(); for (const [x, z] of body) { const c = `${Math.floor(x)},${Math.floor(z)}`; if (!M.has(c)) M.set(c, []); M.get(c).push([x, z]); } return M; };
     const pocetStrelcu = { siky: 0, zaloha: 0, haufSiky: 0, haufZaloha: 0, haufVRane: 0 };
@@ -4718,7 +4743,7 @@ function postavTazeni({ jezdci, rozvrh, sablonyVozu }, seed = 1490) {
           if (dp > 0.8 || (p.x - k.x) / dp < 0.3) chybaStavby(`tazeni: střelec stracence ${zal ? "za děly " : ""}nemá před sebou pavézníka`);
         }
         pocetStrelcu[hauf ? (zal ? "haufZaloha" : "haufSiky") : zal ? "zaloha" : "siky"]++;
-        const od = hauf ? OD_HAUF : STRELEC_OD, smery = smeryStrelce(sx, sz, M, body, od);
+        const od = hauf ? 0 : STRELEC_OD, smery = smeryStrelce(sx, sz, M, body, od);
         if (!smery) continue;                                    // (zavřený svými – ránu nemá nikdy)
         if (hauf) pocetStrelcu.haufVRane++;
         let t50 = null;
@@ -4738,6 +4763,11 @@ function postavTazeni({ jezdci, rozvrh, sablonyVozu }, seed = 1490) {
       zalohaU = (x, z, r) => {
         const cx = Math.floor(x), cz = Math.floor(z);
         for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) for (const p of NZ.get(`${cx + a},${cz + b}`) || []) if (vzd(p[0] - x, p[1] - z) < r) return true;
+        return false;
+      };
+      zalohaKolem = (x, z, f) => {
+        const cx = Math.floor(x), cz = Math.floor(z);
+        for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) for (const p of NZ.get(`${cx + a},${cz + b}`) || []) if (f(p[0], p[1])) return true;
         return false;
       };
       for (const { pr, t1 } of zalV) pridejStrelce(pr, pr.tr.stav(1e9), NZ, bodyZ, Math.max(t0, t1), true, rZal);
@@ -4840,6 +4870,7 @@ function postavTazeni({ jezdci, rozvrh, sablonyVozu }, seed = 1490) {
     T_ROZVINUTI: Q.roz?.t1, T_ROZVINUTI_VPRED: Q.roz?.t2, T_ROZVINUTI_OD: Q.roz ? Math.min(...Q.roz.prvky.map((e) => e.pl.td)) : undefined, T_ZALOHA: PL.T_ZALOHA, T_UTOK: UT?.t0, T_SRAZKA: UT?.tS, T_TLACENICE: UT ? UT.tS + 12 : undefined, ZTRATY_UTOK,
     // Martin 2026-12-22: sevření (rozběh, mřížka, jmenovité čelo v čase) a střelci za pavézami (nabíjení)
     T_BEH: UT?.tB, STRELCU: UT?.strelcu, sevreni: UT ? { ...simPro(0).mrizka(), celo: (t) => C_[0].q.x1 - sBeh(t) } : undefined, PREBITI_RUCNICE,
+    R_TELA,                                                      // (Martin 2026-12-22e: mezera mezi našimi – polovina šířky těla)
     T_STRELBA_SIKU: Math.min(...vystrely.filter((v) => v.pesi && v.kdo === "PS").map((v) => v.t)), T_OBTEZ_PRYC: PL.T_OBTEZ_PRYC,
     // (Martin 2026-12-22: koně děl dozadu, šiky za děly těsně za děla a střílejí přes ně, clona po salvě obtěžuje)
     T_ODVOD: PL.T_ODVOD, T_ODVEDENO: PL.T_ODVEDENO, T_ZALOHA_VPRED: PL.zalohaVpred?.length ? Math.min(...PL.zalohaVpred.map((q) => q.t0)) : undefined,
@@ -5092,8 +5123,8 @@ export const POPISY = [
   ["T_F", "„A potom s pěšími naložíte, jakž sami chcete, svezúce děla na ně.“ Pole před děly je volné: vypřažená děla, otočená ústím na švýcarský předvoj – vnitřní na jeho čelo, vnější šikmo na bok –, střílejí a nabíjejí pořád dokola; vystřelí, jen když nikdo z našich není v ose výstřelu. Obtěžovatelé od předvoje odjedou k hlavnímu voji."],
   ["T_UTOK", "Předvoj ztratil 250 mužů – desetinu – od šipek, salvy clony a koulí. Než se rozběhne, sevře se: krokem vpřed se srovná do pravidelného čtverce – užšího a mělčího než předtím, každá řada plná, bez děr – a padlé ze svých řad přitom překračuje. Děla dál střílejí šikmo do jeho boků; kde koule někoho srazí, zadní za ním postoupí na jeho místo."],
   ["T_BEH", "Sevřený čtverec se rozběhne proti třem šikům naproti a drží tvar: přes padlé překračuje, nikdo nezůstává pozadu. Děla střílejí šikmo do jeho boků."],
-  ["T_STRELBA_SIKU", "Střelci za pavézami tří šiků střílejí z ručnic na každého, koho vidí do 50 m a nemají v ráně nikoho svého – na nejbližšího a každý jindy: vystřelí, nabije a střílí znovu, za běhu, při srážce i zblízka v tlačenici. Na 50 m zasáhne asi polovina ran, zblízka skoro každá; zasažený padne, kde stojí, a zadní ho překročí – v tlačenici, kde nemá kam, klesne na místě. Střelci v haufu mají před sebou i po stranách vlastní řady – přes hlavy svých se nestřílí."],
-  ["T_STRELBA_ZALOHY", "Střílejí i šiky za děly: střelci za pavézami boků hrotu přes děla na předvoj – i šikmo –, kdo ho má na 50 m a nikoho svého v ráně."],
+  ["T_STRELBA_SIKU", "Střelci za pavézami tří šiků střílejí z ručnic na každého, koho vidí do 50 m a nemají v ráně nikoho svého – na nejbližšího a každý jindy: vystřelí, nabije a střílí znovu, za běhu, při srážce i zblízka v tlačenici. Na 50 m zasáhne asi polovina ran, zblízka skoro každá; zasažený padne, kde stojí, a zadní ho překročí – v tlačenici, kde nemá kam, klesne na místě. Ručnice v haufu by střílely mezerou mezi svými, ale žádnou nemají: stojí rameno na rameni, řada těsně za řadou – a přes hlavy svých se nestřílí."],
+  ["T_STRELBA_ZALOHY", "Střílejí i šiky za děly: střelci za pavézami boků hrotu přes děla na předvoj – i šikmo –, kdo ho má na 50 m a nikoho svého v ráně. Ručnice v jejich haufech mlčí jako ve třech šicích – mezeru mezi svými nemají."],
   ["T_SRAZKA", "Předvoj narazí do tří šiků a tlačí se s nimi: přední řady proti sobě, zadní se natlačí za ně a šiky se dají o kus zatlačit. Do tlačenice děla nestřílejí, střelci za pavézami střílejí dál zblízka."],
   ["T_TLACENICE", "Tady scéna zatím končí."],
 ];
