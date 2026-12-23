@@ -149,9 +149,9 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { Krajina, PROSTREDI_0AD as P0, vyska, ZVLNENI } from "./krajina.js?v=7";
-import { Dav, MODELY } from "../vlckuv-heerzug/dav.js?v=6";
+import { Dav, MODELY } from "../vlckuv-heerzug/dav.js?v=7";
 import { VYCHOZI, PRED_SPICI, sikPro, postavVojsko, popiskySiku, obarviKorouhve, Pochod, NEPREBARVOVAT, RYCHLOST } from "./rad.js?v=26";
-import { situacePro, titulekSceny } from "./situace.js?v=121";
+import { situacePro, titulekSceny } from "./situace.js?v=122";
 import { VYCHOZI_JAZYK, JAZYKY, jazykZ, preklad, textySceny } from "./texty.js?v=8";
 import { sbirkaId, sbirkaSceny, sbirkaZAdresy } from "./sbirky.js?v=1";
 import { Kour } from "./kour.js?v=2";
@@ -514,7 +514,7 @@ async function pripravitTypy(st) {
 // souhrn do stavového řádku
 function souhrn(st) {
   const vozu = st.jednotky.filter((j) => j.druh === "vuz").length, jezdcu = st.jednotky.filter((j) => j.druh === "jezdec").length;
-  const pesich = st.kusy.filter((k) => k.typ.startsWith("pechota_")).length;
+  const pesich = st.kusy.filter((k) => k.typ.startsWith("pechota_") && !k.za).length;   // (k.za – druhá postava téhož muže, tazeni.js)
   return [vozu && tr("{0} vozů", fmt(vozu)), pesich && tr("{0} pěších", fmt(pesich)),
     jezdcu && (vozu || pesich ? tr("{0} jezdců", fmt(jezdcu)) : tr("{0} jezdců na koních", fmt(jezdcu)))].filter(Boolean).join(" · ");
 }

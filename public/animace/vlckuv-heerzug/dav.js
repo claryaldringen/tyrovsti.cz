@@ -707,7 +707,7 @@ export class Dav {
       const sx0 = t.stred.x, sy0 = t.stred.y, sz0 = t.stred.z, chody = t.chody;
       for (let j = 0; j < kusy.length; j++) {
         const k = kusy[j];
-        if (k.skryt) continue;                       // schovaný kus (nepřítel před příjezdem, za obzorem)
+        if (k.skryt || k.zastoupen) continue;        // schovaný kus (nepřítel před příjezdem, za obzorem); zastoupený jinou postavou (Vlčkův řád – sklopená píka)
         const s = k.s, co = Math.cos(k.prot), si = Math.sin(k.prot);
         const sx = k.px + (sx0 * co + sz0 * si) * s, sy = k.py + sy0 * s, sz = k.pz + (-sx0 * si + sz0 * co) * s;
         _koule.center.set(sx, sy, sz);
