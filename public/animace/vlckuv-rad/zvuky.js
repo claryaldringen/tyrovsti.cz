@@ -14,6 +14,11 @@
 // právě přehraný úsek se nepřehraje. Při 1× a 4× zazní každý výstřel palné zbraně, při 16× a 64× se prořeďují (méně
 // hlasů najednou i za sekundu, houfnice mají přednost). Kuše mají nejnižší přednost a nejvýš pár cvaknutí za sekundu
 // při každé rychlosti (u Švýcarů střílí stovky koněberců). Zvuk stav scény nemění (vlastní náhoda podle výstřelu).
+// Martin 2026-12-23: „cvakání kuší je moc hlasité. Stiš ho a přidej svist.“ – cvaknutí na třetinu a s každým
+// cvaknutím (ve stejném hlase – prořeďování, vzdálenost, propust, stereo, zpoždění i ticho při přetáčení společné)
+// hned po lupnutí tětivy svist šipky v letu, hlasitější než cvaknutí: šum přes úzké pásmo s klesající výškou a lehký
+// tón, zní po dobu letu (~0,6 s); při 4× jen po dobu letu v čase diváka, při 16× a 64× se nehraje (šipka přeletí za
+// pár snímků). Sám se svist nehlásí.
 // Čistý JS – test v Node s podvrženým AudioContextem (overit_zvuky.mjs).
 
 export const RYCHLOST_ZVUKU = 343;                  // m/s
@@ -23,12 +28,13 @@ export const TYPY = {
   houfnice: { priorita: 3, hlas: 1, ref: 300, max: 8000, delka: 2.6, variant: 4 },
   hákovnice: { priorita: 2, hlas: 0.8, ref: 110, max: 1500, delka: 0.65, variant: 5 },
   ručnice: { priorita: 1, hlas: 0.6, ref: 80, max: 1500, delka: 0.5, variant: 6 },
-  kuše: { priorita: 0, hlas: 0.22, ref: 25, max: 300, delka: 0.24, variant: 4 },
+  kuše: { priorita: 0, hlas: 0.075, ref: 25, max: 300, delka: 0.12, variant: 4 },   // Martin 2026-12-23: dřív 0,22
+  svist: { priorita: 0, hlas: 0.09, ref: 25, max: 300, delka: 0.62, variant: 4, doprovod: true },   // jen s cvaknutím
 };
 // Recepty syntézy (časy v s od výstřelu, frekvence v Hz): složka je šum přes filtr (sum: typ filtru BiquadFilter)
 // nebo oscilátor (ton: tvar vlny); f je frekvence filtru nebo tónu, [od, do] klesá exponenciálně za ramp s; obálka:
-// od (zpoždění), nabeh (náběh na hlas), spad (do kdy dozní na tisícinu). Varianta posune všechny frekvence o ±10 %
-// a časy o ±12 %.
+// od (zpoždění), nabeh (náběh na hlas), drz (do kdy hlas drží, nepovinné), spad (do kdy dozní na tisícinu). Varianta
+// posune všechny frekvence o ±10 % a časy o ±12 %.
 export const RECEPTY = {
   // ruční palné zbraně: krátké ostré štěknutí – prásknutí šumu vysoko, štěk s klesající výškou, krátký dozvuk
   ručnice: [
@@ -52,12 +58,17 @@ export const RECEPTY = {
     { sum: "lowpass", f: 380, q: 0.7, od: 0.005, nabeh: 0.03, spad: 2, hlas: 0.45 },     // dozvuk
     { sum: "lowpass", f: [260, 140], ramp: 1.2, q: 1, od: 0.18, nabeh: 0.25, spad: 2.4, hlas: 0.3 },   // zadunění
   ],
-  // kuše: tiché suché cvaknutí spouště, lupnutí tětivy o dřevo a jemný švih šipky
+  // kuše: tiché suché cvaknutí spouště a lupnutí tětivy o dřevo (švih šipky je svist níž)
   kuše: [
     { sum: "bandpass", f: 4500, q: 2.5, nabeh: 0.0004, spad: 0.012, hlas: 0.6 },         // spoušť
     { sum: "bandpass", f: 1600, q: 1.4, od: 0.022, nabeh: 0.0008, spad: 0.05, hlas: 1 }, // tětiva
     { ton: "sine", f: [210, 130], ramp: 0.03, od: 0.022, nabeh: 0.002, spad: 0.06, hlas: 0.35 },   // dřevo
-    { sum: "bandpass", f: [2600, 700], ramp: 0.15, q: 3, od: 0.03, nabeh: 0.05, spad: 0.2, hlas: 0.15 },   // švih
+  ],
+  // svist šipky v letu: hvízdavý šum přes úzké pásmo s klesající výškou (šipka odlétá), pod ním širší šelest a lehký tón
+  svist: [
+    { sum: "bandpass", f: [3400, 1500], ramp: 0.55, q: 7, nabeh: 0.07, drz: 0.28, spad: 0.6, hlas: 1 },     // hvízdnutí
+    { sum: "bandpass", f: [1300, 650], ramp: 0.55, q: 1.6, nabeh: 0.05, drz: 0.22, spad: 0.55, hlas: 0.3 },  // šelest
+    { ton: "sine", f: [2700, 1250], ramp: 0.55, od: 0.02, nabeh: 0.1, drz: 0.24, spad: 0.5, hlas: 0.03 },  // tón
   ],
 };
 // prořeďování podle rychlosti přehrávání: hlasů najednou nejvýš (z toho houfnic – mají své hlasy, ostatní zbytek),
@@ -72,6 +83,9 @@ export const limitPro = (rychlost) => LIMITY.find((l) => rychlost <= l.do);
 const REZERVA = 2;                                   // žetonů, které si houfnice smějí půjčit (přednost)
 const PORADI = { houfnice: 2, hákovnice: 1, ručnice: 1, kuše: 0 };   // kdo dřív dostane hlas, když jich je málo
 export const KUSE = { zaSekundu: 3, zasoba: 1, rezerva: 4 };   // cvaknutí kuší za sekundu při každé rychlosti
+// svist: začne po s po cvaknutí (lupnutí tětivy), zní nejvýš let s času scény (let šipky 25–35 m při 45 m/s, v čase
+// diváka let / rychlost, konec dozní za dozneni s), jen do rychlosti doRychlosti
+export const SVIST = { po: 0.022, let: 0.65, dozneni: 0.04, doRychlosti: 4 };
 const HLASITOST = 0.8;                               // celková
 const LATENCE = 0.01;                                // s – rezerva plánování v AudioContextu
 const KLIC = "tyrovsti-animace-zvuk";                // localStorage: "0" = vypnuto (výchozí zapnuto)
@@ -102,6 +116,7 @@ function slozka(o, sum, c, t0, p, l) {
   const od = t0 + (c.od || 0) * l, vrchol = od + c.nabeh * l, konec = od + c.spad * l;
   g.gain.setValueAtTime(0, od);
   g.gain.linearRampToValueAtTime(c.hlas, vrchol);
+  if (c.drz) g.gain.setValueAtTime(c.hlas, od + c.drz * l);   // drží, pak dozní
   g.gain.exponentialRampToValueAtTime(c.hlas * 0.001, konec);
   g.gain.setValueAtTime(0, konec + 0.001);
   const f = Array.isArray(c.f) ? c.f : [c.f];
@@ -224,7 +239,7 @@ export class Zvuky {
 
   // výstřel typu typ z bodu [x, y, z] v čase scény t (z kroku dopředu, který se právě přehrál)
   vystrel(typ, bod, t) {
-    if (!this._zapnuto || !this.zvuky || !TYPY[typ] || !bod) return;
+    if (!this._zapnuto || !this.zvuky || !TYPY[typ] || TYPY[typ].doprovod || !bod) return;
     const z = performance.now();
     const p = this.kamera.position, d = Math.hypot(bod[0] - p.x, bod[1] - p.y, bod[2] - p.z);
     if (d > TYPY[typ].max) this.naZahozeni?.({ typ, t, d }, "daleko");
@@ -343,12 +358,29 @@ export class Zvuky {
     if (st.pan) st.pan.value = pan;
     src.connect(lp).connect(g).connect(st).connect(this.vystup);
     src.start(kdy, varianta * Z.slot, Z.slot);
-    const konec = kdy + Z.slot / rate;
-    const hlas = { typ: v.typ, priorita: TYPY[v.typ].priorita, kdy, konec, g, src, pan: st, mizi: false };
+    let konec = kdy + Z.slot / rate, svist = null;
+    // kuše: svist šipky ve stejném hlase (stejná propust, stereo, ztlumení), hlasitost svistu vůči cvaknutí
+    const S = v.typ === "kuše" && rychlost <= SVIST.doRychlosti ? this.zvuky.svist : null;
+    if (S) {
+      const vs = Math.floor(r() * S.variant) % S.variant, s2 = ctx.createBufferSource(), gs = ctx.createGain();
+      const zs = zesileni("svist", d), kdyS = kdy + SVIST.po / rate, cele = S.slot / rate, D = Math.min(cele, SVIST.let / rychlost);
+      s2.buffer = S.buf;
+      s2.playbackRate.value = rate;
+      gs.gain.value = zs / zes;
+      if (D < cele) {                                  // zrychleně: jen po dobu letu, konec rychle dozní
+        gs.gain.setValueAtTime(zs / zes, kdyS + Math.max(0, D - SVIST.dozneni));
+        gs.gain.linearRampToValueAtTime(0, kdyS + D);
+      }
+      s2.connect(gs).connect(lp);
+      s2.start(kdyS, vs * S.slot, D * rate);
+      konec = Math.max(konec, kdyS + D);
+      svist = { kdy: kdyS, konec: kdyS + D, zesileni: zs, src: s2, g: gs, varianta: vs };
+    }
+    const hlas = { typ: v.typ, priorita: TYPY[v.typ].priorita, kdy, konec, g, src, svist: svist?.src ?? null, pan: st, mizi: false };
     this.hlasy.push(hlas);
     this._znejici++;
     if (hlas.priorita === 3) this._houfnic++;
-    this.naHlas?.({ hlas, typ: v.typ, t: v.t, tPrich: v.tPrich, kdy, konec, d, dVystrel: v.d, zesileni: zes, propust: fc, pan, rate, varianta, rychlost });
+    this.naHlas?.({ hlas, typ: v.typ, t: v.t, tPrich: v.tPrich, kdy, konec, d, dVystrel: v.d, zesileni: zes, propust: fc, pan, rate, varianta, rychlost, svist });
   }
 
   // hlas rychle ztlumit (za s) a zastavit; odpojí se při úklidu
@@ -364,6 +396,7 @@ export class Zvuky {
       h.g.gain.linearRampToValueAtTime(0, now + za);
       h.src.stop(Math.max(now + za + 0.01, h.kdy));
     } catch { /* už dohrál */ }
+    try { h.svist?.stop(Math.max(now + za + 0.01, h.kdy)); } catch { /* už dohrál */ }
     h.konec = Math.min(h.konec, Math.max(now + za + 0.02, h.kdy + 0.01));
   }
 
