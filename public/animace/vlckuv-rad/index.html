@@ -107,6 +107,8 @@
              background: var(--pergamen); border: 1px solid var(--okraj); border-radius: 4px; padding: 0 6px;
              font-size: 13px; line-height: 1.35; color: var(--inkoust); }
   .popisek b { font-weight: 500; color: var(--zvyrazneni); }
+  /* Martin 2026-12-23: počty živých nad jednotkami (jen s ?pocty) – malé, čitelné */
+  .popisek.pocet { font-family: var(--pismo-data); font-size: 11px; line-height: 1.4; padding: 0 4px; font-variant-numeric: tabular-nums; }
 </style>
 <script type="importmap">
 { "imports": {
@@ -571,9 +573,27 @@ let popisky = [];
 // Martin 2026-12-15: popisky ve scéně se nezobrazují vůbec (tlačítko Popisky zrušené už 2026-12-14); #popisky
 // zůstává prázdný (video ho skrývá podle id)
 const POPISKY = false;
+// Martin 2026-12-23: „můžeš dát nad každou jednotku label, kolik v ní je lidí, ať vidím ztráty?“ – jen dočasně pro něj:
+// s ?pocty v adrese visí ve scéně Velké vojsko proti Švýcarům nad každou jednotkou štítek s počtem živých (pocty.js –
+// jednotky, padlí, hloučky). Divák o nich neví: bez parametru se nic nenačte ani nezmění, žádné tlačítko ani text v panelu.
+const POCTY = params.has("pocty") ? await import("./pocty.js?v=1") : null;
+let pocty = null;                                    // Pocty (pocty.js) právě postavené scény, jinak null
+const VYSKA_POCTU = 6;                               // m – štítek nad těžištěm živých (jako popisky)
 function postavPopisky() {
   elPopisky.textContent = "";
   popisky = [];
+  pocty = null;
+  if (POCTY && sik.pocet === "tazeni") {             // štítky počtů: kus je bod nad těžištěm, posouvá ho obnovPocty
+    pocty = new POCTY.Pocty(stavba);
+    popisky = pocty.jednotky.map((j) => {
+      const el = document.createElement("div");
+      el.className = "popisek pocet";
+      el.style.visibility = "hidden";
+      elPopisky.appendChild(el);
+      return { el, j, n: -1, bod: new THREE.Vector3(0, VYSKA_POCTU, 0), patra: true, kus: { px: 0, py: 0, pz: 0, skryt: true } };
+    });
+    return;
+  }
   if (!POPISKY) return;
   const popisek = (html, x, z) => {
     const el = document.createElement("div");
@@ -586,8 +606,18 @@ function postavPopisky() {
   const stitky = sik.popisky ? sik.popisky(stavba, fmt, tr) : popiskySiku(sik, stavba, fmt, tr);
   popisky = stitky.map((q) => Object.assign(popisek(q.html, q.x, q.z), { kus: q.kus }));
 }
+// počty živých v čase scény a kde visí (pocty.js – počet z časů pádů, poloha z hloučků živých); text jen při změně
+function obnovPocty() {
+  pocty.update(Math.min(casSceny(), pochod.delka ?? Infinity), performance.now());
+  for (const p of popisky) {
+    const j = p.j;
+    Object.assign(p.kus, { px: j.x, py: j.y, pz: j.z, skryt: !j.vidim });
+    if (p.n !== j.n) { p.n = j.n; p.el.textContent = fmt(j.n); }
+  }
+}
 const _p = new THREE.Vector3();
 function kresliPopisky() {
+  if (pocty && pochod) obnovPocty();
   const u = pochod ? pochod.ujeto : 0, obsazeno = [], { vlevo, nahore } = kryto();
   const prekryva = (r) => obsazeno.some((o) => o[0] < r[2] && r[0] < o[2] && o[1] < r[3] && r[1] < o[3]);
   for (const p of popisky) {                          // pořadí = přednost (voj, resp. haufec první)
@@ -683,14 +713,16 @@ async function zvolSik(pocet) {
   obnovKameru();                                     // pohled, u bitevní scény dron
   zapisAdresu();
 }
+// Martin 2026-12-23: ?pocty v adrese zůstane – i po obnovení stránky a ve vlaječkách (canonical bez něj)
+const sPocty = (a) => (POCTY ? `${a}${a.includes("?") ? "&" : "?"}pocty` : a);
 // adresa stránky scény (hezká, jinak ?scena=), titulek jako og stránka scény (scripts/og-sceny.mjs), canonical a odkazy
 // vlajek na tutéž scénu v jiném jazyce
 function zapisAdresu() {
   const adresa = odkaz(sik.pocet);
-  if (location.pathname + location.search + location.hash !== adresa) history.replaceState(null, "", adresa);
+  if (location.pathname + location.search + location.hash !== sPocty(adresa)) history.replaceState(null, "", sPocty(adresa));
   document.title = REG.titulekSceny(sik, JAZYK);
   if (HEZKA) document.querySelector('link[rel="canonical"]')?.setAttribute("href", `https://tyrovsti.cz${adresa}`);
-  for (const [a, j] of jazykoveOdkazy) a.href = odkaz(sik.pocet, j);
+  for (const [a, j] of jazykoveOdkazy) a.href = sPocty(odkaz(sik.pocet, j));
 }
 
 // --- pohledy: podle rozměrů šiku ------------------------------------------------------------------------
