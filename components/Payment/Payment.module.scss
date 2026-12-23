@@ -19,3 +19,54 @@
   margin-top: 4px;
   max-width: 200px;
 }
+
+// odkaz „Chci potvrzení o daru“ – tlačítko vzhledu odkazu (globals.css: červené podtržené)
+.toggle {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #cc0000;
+  text-decoration: underline;
+  font-size: 0.9rem;
+  text-align: left;
+}
+
+.form {
+  max-width: 640px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: solid 1px #ddd;
+}
+
+.amount {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  > span {
+    white-space: nowrap;
+  }
+}
+
+.subheading {
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.note {
+  font-size: 0.85rem;
+  color: #555;
+}
+
+.thanks {
+  font-weight: bold;
+}
+
+// honeypot – pole pro roboty, člověk ho nevidí
+.trap {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}

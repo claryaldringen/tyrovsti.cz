@@ -81,6 +81,11 @@ module.exports = {
   // jazyky stránek Vlčkova řádu pro middleware.ts (staré adresy ?lang=) – vloží se při buildu
   env: { VLCKUV_RAD_JAZYKY: JAZYKY_STRANEK.join(',') },
 
+  // písmo pro PDF potvrzení o daru čte webhook ze souboru – do serverless funkce ho je potřeba přibalit
+  outputFileTracingIncludes: {
+    '/api/dar/webhook': ['./shared/dary/fonts/*.ttf'],
+  },
+
   images: {
     formats: ['image/avif', 'image/webp'],
     minimumCacheTTL: 31536000,

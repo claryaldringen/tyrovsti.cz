@@ -2,14 +2,13 @@ import React, { useEffect, useState } from 'react'
 import { QRCodeSVG } from 'qrcode.react'
 import { Button, ButtonGroup, Col, Row } from 'reactstrap'
 import { useLanguage } from '../Language'
-import { LANG_CS, LANG_DE } from '../../shared/constants'
+import { epcQr, SPOLEK, UCET } from '../../shared/dary/spolek'
+import { daryZapnute } from '../../shared/dary/prepinac'
+import { ZalozenyDar } from '../../shared/dary/validace'
+import { Language } from '../../types'
+import { DarForm } from './DarForm'
+import { TEXTS } from './texts'
 import styles from './Payment.module.scss'
-
-const ACCOUNT_NUMBER = '2803462929/2010'
-const IBAN = 'CZ3920100000002803462929'
-const IBAN_FORMATTED = 'CZ39 2010 0000 0028 0346 2929'
-const BIC = 'FIOBCZPPXXX'
-const RECIPIENT = 'Martin Zadražil'
 
 type PaymentMethod = 'cz' | 'sk' | 'eur'
 
@@ -20,76 +19,36 @@ const QR_CODES: Record<
   { value: string; level: 'L' | 'M' | 'Q' | 'H' }
 > = {
   // QR Platba (SPD) – české banky, Kč
-  cz: { value: `SPD*1.0*ACC:${IBAN}+${BIC}`, level: 'H' },
+  cz: { value: `SPD*1.0*ACC:${UCET.iban}+${UCET.bic}`, level: 'H' },
   // PAY by square 1.2.0 – slovenské banky, EUR. Řetězec je LZMA + base32hex,
-  // vygenerovaný knihovnou `bysquare` (v4) z modelu:
+  // vygenerovaný knihovnou `bysquare` (v4.2) z modelu:
   // { payments: [{ type: PaymentOptions.PaymentOrder, currencyCode: 'EUR',
-  //   beneficiary: { name: 'Martin Zadražil' },
-  //   bankAccounts: [{ iban: IBAN, bic: BIC }] }] }
-  // Při změně účtu je potřeba ho přegenerovat (encode z 'bysquare/pay').
+  //   beneficiary: { name: 'Týřovští z.s.' },
+  //   bankAccounts: [{ iban: UCET.iban, bic: UCET.bic }] }] }
+  // (jméno knihovna zbaví diakritiky). Při změně účtu nebo příjemce je potřeba
+  // ho přegenerovat (encode z 'bysquare/pay').
   sk: {
     value:
-      '080500003ON5BHR09CDQR6E8H9MJILNQBJDGP6A9CV9PDB58G978M5J30LHL71EU4NNFO4JUNS8PLJTVS9LK3LHE0GT4ILN5NV32A7224I71EJ4JH0RJG13519VVVO8PP000',
+      '0804S000E47P5GA09319N277MBD15FB1F4KPAIN7GJJ619PFTNAKQD2P28E60OQE0I9U6H1ES8AU1GPT380I7V205JTI6ACOKU9F73PNDIUQV66JEKTJ0DPVVU4JH000',
     level: 'M', // s H by byl kód na 128 px příliš hustý
   },
   // EPC QR (SEPA Credit Transfer, „GiroCode“) – banky v eurozóně, EUR.
   // Specifikace EPC069-12 předepisuje úroveň korekce M; jméno bez diakritiky
   // kvůli znakové sadě SEPA.
-  eur: {
-    value: [
-      'BCD',
-      '002',
-      '1',
-      'SCT',
-      BIC,
-      RECIPIENT.normalize('NFD').replace(/[̀-ͯ]/g, ''),
-      IBAN,
-    ].join('\n'),
-    level: 'M',
-  },
+  eur: { value: epcQr({}), level: 'M' },
 }
 
-const TEXTS = {
-  cs: {
-    intro:
-      'Pokud se vám tento článek líbil, zvažte prosím drobný finanční příspěvek. Psaní článků je časově značně náročné a děláme je ve svém volném čase.',
-    accountNumber: 'Číslo účtu',
-    recipient: 'Příjemce',
-    groupLabel: 'Země vaší banky',
-    tabs: { cz: 'CZ', sk: 'SK', eur: 'EUR' },
-    captions: {
-      cz: 'QR Platba pro české banky (Kč)',
-      sk: 'PAY by square pro slovenské banky (€)',
-      eur: 'SEPA platba z banky v eurozóně (€)',
-    },
-  },
-  de: {
-    intro:
-      'Wenn Ihnen dieser Artikel gefallen hat, erwägen Sie bitte eine kleine finanzielle Unterstützung. Das Schreiben von Artikeln ist sehr zeitaufwendig und wir tun es in unserer Freizeit.',
-    accountNumber: 'Kontonummer',
-    recipient: 'Empfänger',
-    groupLabel: 'Land Ihrer Bank',
-    tabs: { cz: 'CZ', sk: 'SK', eur: 'EUR' },
-    captions: {
-      cz: 'QR Platba für tschechische Banken (CZK)',
-      sk: 'PAY by square für slowakische Banken (€)',
-      eur: 'SEPA-Überweisung (GiroCode) aus dem Euroraum (€)',
-    },
-  },
-  en: {
-    intro:
-      'If you enjoyed this article, please consider making a small financial contribution. Writing articles is very time consuming and we do it in our free time.',
-    accountNumber: 'Account number',
-    recipient: 'Recipient',
-    groupLabel: 'Country of your bank',
-    tabs: { cz: 'CZ', sk: 'SK', eur: 'EUR' },
-    captions: {
-      cz: 'QR Platba for Czech banks (CZK)',
-      sk: 'PAY by square for Slovak banks (EUR)',
-      eur: 'SEPA transfer from a eurozone bank (EUR)',
-    },
-  },
+const LOCALES: Record<Language, string> = {
+  cs: 'cs-CZ',
+  en: 'en-GB',
+  de: 'de-DE',
+  it: 'it-IT',
 }
+
+const money = (lang: Language, amount: string, currency: 'CZK' | 'EUR') =>
+  new Intl.NumberFormat(LOCALES[lang], { style: 'currency', currency }).format(
+    Number(amount)
+  )
 
 // Výchozí záložka podle jazyků prohlížeče: čeština → CZ, slovenština → SK,
 // cokoli jiného → EUR (SEPA). Prochází celý seznam navigator.languages, aby
@@ -108,41 +67,75 @@ const detectMethod = (): PaymentMethod => {
 
 export const Payment = () => {
   const { lang } = useLanguage()
-  const texts =
-    lang === LANG_CS ? TEXTS.cs : lang === LANG_DE ? TEXTS.de : TEXTS.en
+  const texts = TEXTS[lang] || TEXTS.en
 
   // Statické stránky se renderují bez prohlížeče, takže první render vychází
   // z jazyka stránky a skutečný výchozí stav se doplní až po hydrataci.
   const [method, setMethod] = useState<PaymentMethod>(
-    lang === LANG_CS ? 'cz' : 'eur'
+    lang === 'cs' ? 'cz' : 'eur'
   )
+  // formulář „Chci potvrzení o daru“ (jen s NEXT_PUBLIC_DARY=1) a dar založený v Účtárně
+  const [formOpen, setFormOpen] = useState(false)
+  const [donation, setDonation] = useState<{
+    dar: ZalozenyDar
+    email: string
+  } | null>(null)
 
   useEffect(() => {
     setMethod(detectMethod())
   }, [])
 
-  const qr = QR_CODES[method]
+  const dar = donation?.dar
+  const qr = dar
+    ? { value: dar.qr[method], level: 'M' as const }
+    : QR_CODES[method]
+  const qrSize = dar ? 160 : 128
   const caption = texts.captions[method]
+  const eurAmount =
+    dar?.amountEur && method !== 'cz' ? money(lang, dar.amountEur, 'EUR') : null
 
   return (
     <Row className={styles.main}>
       <Col md={8}>
         <p>{texts.intro}</p>
+        {dar && (
+          <p className={styles.thanks} role="status">
+            {texts.dar.thanks(donation.email)}
+          </p>
+        )}
         {method === 'cz' ? (
           <p>
-            {texts.accountNumber}: <b>{ACCOUNT_NUMBER}</b>
+            {texts.accountNumber}: <b>{dar?.account || UCET.cislo}</b>
           </p>
         ) : (
           <>
             <p>
-              IBAN: <b>{IBAN_FORMATTED}</b>
+              IBAN: <b>{UCET.ibanCitelne}</b>
             </p>
             <p>
-              BIC/SWIFT: <b>{BIC}</b>
+              BIC/SWIFT: <b>{dar?.bic || UCET.bic}</b>
             </p>
+          </>
+        )}
+        <p>
+          {texts.recipient}: <b>{SPOLEK.nazev}</b>
+        </p>
+        {dar && (
+          <>
             <p>
-              {texts.recipient}: <b>{RECIPIENT}</b>
+              {texts.dar.vs}: <b>{dar.variableSymbol}</b>
             </p>
+            {method !== 'cz' && (
+              <p>
+                {texts.dar.message}: <b>/VS/{dar.variableSymbol}</b>
+              </p>
+            )}
+            {dar.amount && (
+              <p>
+                {texts.dar.amount}: <b>{money(lang, dar.amount, 'CZK')}</b>
+                {eurAmount && <> ({texts.dar.approx(eurAmount)})</>}
+              </p>
+            )}
           </>
         )}
       </Col>
@@ -151,6 +144,7 @@ export const Payment = () => {
           size="sm"
           aria-label={texts.groupLabel}
           className={styles.tabs}
+          style={{ width: qrSize }}
         >
           {METHODS.map((m) => (
             <Button
@@ -167,13 +161,33 @@ export const Payment = () => {
         </ButtonGroup>
         <QRCodeSVG
           value={qr.value}
-          size={128}
+          size={qrSize}
           level={qr.level}
           marginSize={1}
           title={caption}
         />
         <p className={styles.caption}>{caption}</p>
+        {daryZapnute() && !dar && (
+          <button
+            type="button"
+            className={styles.toggle}
+            aria-expanded={formOpen}
+            aria-controls="dar-potvrzeni"
+            onClick={() => setFormOpen(!formOpen)}
+          >
+            {texts.dar.toggle}
+          </button>
+        )}
       </Col>
+      {daryZapnute() && formOpen && !dar && (
+        <Col md={12} id="dar-potvrzeni">
+          <DarForm
+            lang={lang}
+            texts={texts.dar}
+            onCreated={(created, email) => setDonation({ dar: created, email })}
+          />
+        </Col>
+      )}
     </Row>
   )
 }

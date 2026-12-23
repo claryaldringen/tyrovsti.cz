@@ -77,6 +77,13 @@ Stránky skládají článkové komponenty, `HeadExtended` pro SEO/meta a sdíle
 
 Přesměrování starých rout jsou definována v `next.config.js` jako permanentní (301) redirecty.
 
+### Dary s potvrzením
+
+- `components/Payment/` – QR k daru (CZ SPAYD, SK PAY by square, EUR EPC) pod každým článkem a formulář „Chci potvrzení o daru“ (`DarForm`, texty cs/en/de/it v `texts.ts`). Formulář se ukáže jen s `NEXT_PUBLIC_DARY=1`.
+- `pages/api/dar/zalozit` založí v Účtárně požadavek na dar (VS) a vrátí řetězce QR, `pages/api/dar/webhook` po zaplacení vystaví PDF potvrzení a pošle ho e-mailem (skrytá kopie info@tyrovsti.cz). Web nemá databázi, číslo potvrzení je `D-<VS>`.
+- `shared/dary/` – údaje spolku a účtu (`spolek.ts`, účel daru `UCEL_DARU`), kontrola formuláře (`validace.ts`, sdílí prohlížeč i server), klient Účtárny, PDF (pdf-lib, písmo Noto Sans v `fonts/`, OFL) a pošta (nodemailer).
+- Proměnné prostředí a příkazy `vercel env add` jsou v `.env.example`.
+
 ## Nasazení
 
 Nasazeno na Vercel. Optimalizace obrázků formáty AVIF a WebP (konfigurace v `next.config.js`).

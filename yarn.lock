@@ -621,6 +621,33 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@pdf-lib/fontkit@npm:^1.1.1":
+  version: 1.1.1
+  resolution: "@pdf-lib/fontkit@npm:1.1.1"
+  dependencies:
+    pako: "npm:^1.0.6"
+  checksum: 10c0/cf8d07a3d895b6d62476d8e21213a896f4475f4444689aa864f7b18969df55950cccac3196c58fddc67a82df6703791bbf4074ac552a1cd4d77134877a88be4e
+  languageName: node
+  linkType: hard
+
+"@pdf-lib/standard-fonts@npm:^1.0.0":
+  version: 1.0.0
+  resolution: "@pdf-lib/standard-fonts@npm:1.0.0"
+  dependencies:
+    pako: "npm:^1.0.6"
+  checksum: 10c0/c683adfb764cd235a8370a0c1d5a8d7e90e3499ad33cdecfb92e4d48b0d36cfd038e3a875ebd0937a5646ee1578d793ab98f9c374be360c9a05d2699c1caedf4
+  languageName: node
+  linkType: hard
+
+"@pdf-lib/upng@npm:^1.0.1":
+  version: 1.0.1
+  resolution: "@pdf-lib/upng@npm:1.0.1"
+  dependencies:
+    pako: "npm:^1.0.10"
+  checksum: 10c0/9c300c513c1089e561c0cccac01f396a24efb9b0e9c922a39248cb09dfced70c05b9facdfce11a7f22cbedb4129593630a18111b90a57ef34ea4c3df98f2ac1d
+  languageName: node
+  linkType: hard
+
 "@pkgr/core@npm:^0.2.9":
   version: 0.2.9
   resolution: "@pkgr/core@npm:0.2.9"
@@ -1319,6 +1346,17 @@ __metadata:
   dependencies:
     fill-range: "npm:^7.1.1"
   checksum: 10c0/7c6dfd30c338d2997ba77500539227b9d1f85e388a5f43220865201e407e076783d0881f2d297b9f80951b4c957fcf0b51c1d2d24227631643c3f7c284b0aa04
+  languageName: node
+  linkType: hard
+
+"bysquare@npm:^4.2.0":
+  version: 4.2.0
+  resolution: "bysquare@npm:4.2.0"
+  dependencies:
+    lzma1: "npm:0.7.0"
+  bin:
+    bysquare: lib/cli.js
+  checksum: 10c0/89ffc108222d3e881e20c7c030384af535ce9686002dc0b0946acaf58a13e0e16caca0eaf2642caa314514c2af0ea69e49cf44f2075b74d4bc07f3b8f7428e33
   languageName: node
   linkType: hard
 
@@ -3485,6 +3523,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"lzma1@npm:0.7.0":
+  version: 0.7.0
+  resolution: "lzma1@npm:0.7.0"
+  checksum: 10c0/9b36739a14ddc38223a27aa65649c680c3ddc8d7c8026b20316f1bb91dc834bef9798a96ede91a8fbf885693f298f9153db68454c205c856888f48514a2de61b
+  languageName: node
+  linkType: hard
+
 "make-fetch-happen@npm:^15.0.0":
   version: 15.0.4
   resolution: "make-fetch-happen@npm:15.0.4"
@@ -3820,6 +3865,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"nodemailer@npm:^11.1.0":
+  version: 11.1.0
+  resolution: "nodemailer@npm:11.1.0"
+  checksum: 10c0/aecd0e7b8418422b7ecf69bee6ae9165b533429b2878f49cc5751e45dec8634fbf47e2aa9307dd0ecddc2a6834003a6dc0fd955e5a2870880afcca7056ab863e
+  languageName: node
+  linkType: hard
+
 "nopt@npm:^9.0.0":
   version: 9.0.0
   resolution: "nopt@npm:9.0.0"
@@ -4021,6 +4073,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"pako@npm:^1.0.10, pako@npm:^1.0.11, pako@npm:^1.0.6":
+  version: 1.0.11
+  resolution: "pako@npm:1.0.11"
+  checksum: 10c0/86dd99d8b34c3930345b8bbeb5e1cd8a05f608eeb40967b293f72fe469d0e9c88b783a8777e4cc7dc7c91ce54c5e93d88ff4b4f060e6ff18408fd21030d9ffbe
+  languageName: node
+  linkType: hard
+
 "parent-module@npm:^1.0.0":
   version: 1.0.1
   resolution: "parent-module@npm:1.0.1"
@@ -4072,6 +4131,18 @@ __metadata:
   version: 4.0.0
   resolution: "path-type@npm:4.0.0"
   checksum: 10c0/666f6973f332f27581371efaf303fd6c272cc43c2057b37aa99e3643158c7e4b2626549555d88626e99ea9e046f82f32e41bbde5f1508547e9a11b149b52387c
+  languageName: node
+  linkType: hard
+
+"pdf-lib@npm:^1.17.1":
+  version: 1.17.1
+  resolution: "pdf-lib@npm:1.17.1"
+  dependencies:
+    "@pdf-lib/standard-fonts": "npm:^1.0.0"
+    "@pdf-lib/upng": "npm:^1.0.1"
+    pako: "npm:^1.0.11"
+    tslib: "npm:^1.11.1"
+  checksum: 10c0/a9489a402880dacd1389a3e14ff8f6139d58e3bc82f26b0fcbd0798b841aee6ccb7fcfab0992b574e57b40404ced0330a7170b3c6467363461a9df5d9daec489
   languageName: node
   linkType: hard
 
@@ -5066,6 +5137,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"tslib@npm:^1.11.1":
+  version: 1.14.1
+  resolution: "tslib@npm:1.14.1"
+  checksum: 10c0/69ae09c49eea644bc5ebe1bca4fa4cc2c82b7b3e02f43b84bd891504edf66dbc6b2ec0eef31a957042de2269139e4acff911e6d186a258fb14069cd7f6febce2
+  languageName: node
+  linkType: hard
+
 "tslib@npm:^2.4.0":
   version: 2.6.2
   resolution: "tslib@npm:2.6.2"
@@ -5220,6 +5298,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "tyrovsti@workspace:."
   dependencies:
+    "@pdf-lib/fontkit": "npm:^1.1.1"
     "@popperjs/core": "npm:^2.11.8"
     "@types/node": "npm:^22.15.0"
     "@types/react": "npm:^19.2.14"
@@ -5227,6 +5306,7 @@ __metadata:
     "@typescript-eslint/eslint-plugin": "npm:^7.18.0"
     "@typescript-eslint/parser": "npm:^7.18.0"
     bootstrap: "npm:^5.3.8"
+    bysquare: "npm:^4.2.0"
     classnames: "npm:^2.5.1"
     eslint: "npm:^8.57.1"
     eslint-config-next: "npm:^15.5.12"
@@ -5237,6 +5317,8 @@ __metadata:
     eslint-plugin-react-hooks: "npm:^4.6.2"
     next: "npm:^15.5.12"
     next-sitemap: "npm:^4.2.3"
+    nodemailer: "npm:^11.1.0"
+    pdf-lib: "npm:^1.17.1"
     prettier: "npm:3.8.3"
     qrcode.react: "npm:^4.2.0"
     react: "npm:^19.2.4"

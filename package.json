@@ -60,10 +60,14 @@
     "singleQuote": true
   },
   "dependencies": {
+    "@pdf-lib/fontkit": "^1.1.1",
     "@popperjs/core": "^2.11.8",
     "bootstrap": "^5.3.8",
+    "bysquare": "^4.2.0",
     "classnames": "^2.5.1",
     "next": "^15.5.12",
+    "nodemailer": "^11.1.0",
+    "pdf-lib": "^1.17.1",
     "qrcode.react": "^4.2.0",
     "react": "^19.2.4",
     "react-dom": "^19.2.4",
