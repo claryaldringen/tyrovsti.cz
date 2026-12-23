@@ -274,8 +274,8 @@ export default {
       "The reinforcements strike its flank at a gallop: “Always attack the riders first, if you are stronger.” On impact their rank breaks up: the front rows clash with the pennon and fight, those behind ride around them, and each goes for a Swiss of his own.",
     "Praporec napadený z boku se brzy rozpadne. Posilci objíždějí za honci a obkličují korouhev předvoje.":
       "Struck in the flank, the pennon soon breaks. The reinforcements ride around behind the vanguard and close in on the vanguard banner.",
-    "Rozpadne se i korouhev předvoje: „Uzříte, že je od pěších odtržete a bohdá ztepete i polámete.“ Jednotliví jízdní prchají všemi směry.":
-      "The vanguard banner breaks too: “You'll see, you'll drive them away from the infantry, and God give, even slay them.” The riders flee one by one in all directions.",
+    "Rozpadne se i korouhev předvoje: „Uzříte, že je od pěších odtržete a bohdá ztepete i polámete.“ Jednotliví jízdní prchají všemi směry. Naši je honí, doženou a srážejí zezadu: kdo prchá, není připravený – padá, z útočníků jen asi každý pátý.":
+      "The vanguard banner breaks too: “You'll see, you'll drive them away from the infantry, and God give, even slay them.” The riders flee one by one in all directions. Our men chase them, catch up and cut them down from behind: a man in flight is not ready – he falls, while only about one attacker in five does.",
     "Posilci se sbírají: každý se vrací na své místo v šiku – kus jižněji, než udeřili. Jejich pěší mezitím pochodují za místo, kde budou stát stracence posilců.":
       "The reinforcements rally: each rides back to his place in the rank – a little further south than where they struck. Meanwhile their infantry marches on towards the spot behind where the reinforcements’ side squads will stand.",
     "Polovina koněberců a třetina honců zůstane u švýcarských pěších a obtěžuje je až do konce: koněberci ve skupinách po dvaceti najíždějí do týla šiků a každý vystřelí za jízdy z 10–15 m, honci – kopiníci – ve skupinkách po pěti až osmi dělají klamné útoky. Ostatní honci a koněberci jízdné honí, aby se znovu nesešli: prchající utíkají dál a naši za nimi, až všichni zmizí za okrajem krajiny.":
@@ -326,5 +326,9 @@ export default {
       "The vanguard crashes into the three ranks in front of the line of cannons and they push against each other: the front rows against one another, the rear ones press up behind them, and the ranks are pushed back a little. The cannons on both sides now have the stuck vanguard in the flank: each one, as soon as it has reloaded, fires into its flank – as close to the front as it can without the ball passing close by our ranks or the neighbouring cannons; only the inner southern cannon, standing right beside a rank, has no free shot. The shooters behind the pavises keep firing at close range.",
     "Tady scéna zatím končí.":
       "The scene ends here for now.",
+    "Předvoj ztratil přes 30 % mužů – a každá jednotka, jejíž ztráty přesáhnou 30 %, se dá na ústup. Než rozkaz projde čtvercem, běží ještě kus, pak zabrzdí; kdo to nestihne před našimi šiky, ještě narazí a z tlačenice se odlepí až po chvíli.":
+      "The vanguard has lost over 30 % of its men – and every unit whose losses exceed 30 % falls back. Before the order passes through the square it runs on a little, then it brakes; if it cannot stop before our ranks, it still crashes into them and breaks away from the press only after a while.",
+    "Předvoj ustupuje spořádaně ve formě: všichni se otočí ke své straně a celý čtverec jde krokem zpátky, přes své padlé překračuje. Děla i střelci za pavézami ho bijí dál, dokud ho mají na dostřel. Tady scéna zatím končí.":
+      "The vanguard withdraws in good order, keeping its formation: everyone turns towards his own side and the whole square walks back, stepping over its fallen. The cannons and the shooters behind the pavises keep hitting it as long as it is within range. The scene ends here for now.",
   },
 };

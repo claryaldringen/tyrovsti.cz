@@ -278,8 +278,8 @@ export default {
       "I rinforzi lo colpiscono al galoppo sul fianco: “Attaccate sempre prima i cavalieri, se siete più forti.” All’urto la loro schiera si scompone: le prime file si scontrano con il pennone e combattono, quelle dietro le aggirano e ognuno cerca il suo Svizzero.",
     "Praporec napadený z boku se brzy rozpadne. Posilci objíždějí za honci a obkličují korouhev předvoje.":
       "Colpito sul fianco, il pennone presto si sfalda. I rinforzi aggirano l’avanguardia alle spalle e stringono lo stendardo dell’avanguardia.",
-    "Rozpadne se i korouhev předvoje: „Uzříte, že je od pěších odtržete a bohdá ztepete i polámete.“ Jednotliví jízdní prchají všemi směry.":
-      "Si sfalda anche lo stendardo dell’avanguardia: “Vedrete, li separerete dalla fanteria, e Dio conceda, li abbatterete.” I cavalieri fuggono uno per uno in tutte le direzioni.",
+    "Rozpadne se i korouhev předvoje: „Uzříte, že je od pěších odtržete a bohdá ztepete i polámete.“ Jednotliví jízdní prchají všemi směry. Naši je honí, doženou a srážejí zezadu: kdo prchá, není připravený – padá, z útočníků jen asi každý pátý.":
+      "Si sfalda anche lo stendardo dell’avanguardia: “Vedrete, li separerete dalla fanteria, e Dio conceda, li abbatterete.” I cavalieri fuggono uno per uno in tutte le direzioni. I nostri li inseguono, li raggiungono e li abbattono alle spalle: chi fugge non è pronto – cade, degli attaccanti solo uno su cinque circa.",
     "Posilci se sbírají: každý se vrací na své místo v šiku – kus jižněji, než udeřili. Jejich pěší mezitím pochodují za místo, kde budou stát stracence posilců.":
       "I rinforzi si radunano: ognuno torna al suo posto nella schiera – un po’ più a sud di dove hanno colpito. Intanto la loro fanteria marcia verso il punto dietro a dove staranno le squadre laterali dei rinforzi.",
     "Polovina koněberců a třetina honců zůstane u švýcarských pěších a obtěžuje je až do konce: koněberci ve skupinách po dvaceti najíždějí do týla šiků a každý vystřelí za jízdy z 10–15 m, honci – kopiníci – ve skupinkách po pěti až osmi dělají klamné útoky. Ostatní honci a koněberci jízdné honí, aby se znovu nesešli: prchající utíkají dál a naši za nimi, až všichni zmizí za okrajem krajiny.":
@@ -330,5 +330,9 @@ export default {
       "L’avanguardia si scontra con le tre schiere davanti alla linea dei cannoni e si spingono a vicenda: le file di testa l’una contro l’altra, quelle di coda premono dietro, e le schiere vengono respinte un poco. L’avanguardia incastrata è sul fianco dei cannoni di entrambi i lati: ognuno, appena ha ricaricato, spara nel suo fianco – il più vicino possibile al fronte, dove la palla non passa a ridosso delle nostre schiere né dei cannoni vicini; solo il cannone interno meridionale, che sta proprio accanto a una schiera, non ha un tiro libero. I tiratori dietro i pavesi continuano a sparare a bruciapelo.",
     "Tady scéna zatím končí.":
       "Qui la scena per ora finisce.",
+    "Předvoj ztratil přes 30 % mužů – a každá jednotka, jejíž ztráty přesáhnou 30 %, se dá na ústup. Než rozkaz projde čtvercem, běží ještě kus, pak zabrzdí; kdo to nestihne před našimi šiky, ještě narazí a z tlačenice se odlepí až po chvíli.":
+      "L’avanguardia ha perso oltre il 30 % degli uomini – e ogni unità le cui perdite superano il 30 % si ritira. Prima che l’ordine attraversi il quadrato, corre ancora un tratto, poi frena; se non ce la fa prima delle nostre schiere, le urta comunque e si stacca dalla mischia solo dopo un po’.",
+    "Předvoj ustupuje spořádaně ve formě: všichni se otočí ke své straně a celý čtverec jde krokem zpátky, přes své padlé překračuje. Děla i střelci za pavézami ho bijí dál, dokud ho mají na dostřel. Tady scéna zatím končí.":
+      "L’avanguardia si ritira in buon ordine, mantenendo la formazione: tutti si voltano verso la propria parte e l’intero quadrato torna indietro al passo, scavalcando i suoi caduti. I cannoni e i tiratori dietro i pavesi continuano a colpirla finché è a tiro. Qui la scena per ora finisce.",
   },
 };
