@@ -536,6 +536,7 @@ const PRAH_USTUPU = 0.3;
 const VYJEZD_PO = 5, REAKCE_STOP = 4;                                              // s, s
 const V_PROUD = 8, A_PROUD = 1.5, R_PROUD = 30, R_SMYCKA = 35;                     // m/s, m/s², m, m
 const KONTAKT_BOK = 3.4, KLAM_BOK = 15, PRESAH = 25, VYHYB_T = 2.5;                // m, m, m, s
+const BLIZKO_JIZDA = 40, KLID_POHNE = 12, ZASTIHNE = 3;                            // m, s, s – čtverec se po klidu pohne; houf ho zastihne v pohybu
 // pravidlo srážky jezdce se čtvercem (Martin 2026-12-23/24): čtverec stojí a krajní zástupy míří k jízdě – 50 na 50, padne
 // kůň s jezdcem, nebo jeden muž; čtverec jde (nebo se ještě neotočil) – nepřipravený: jezdec srazí 1–3 muže z kraje
 // (SRAZI_NEPR) a kůň padne asi v 1 z 5 (UTOCNIK_PADNE). Dotek: kůň vnitřní řady do DOSAH_CTVERCE od krajních mužů
@@ -2256,7 +2257,7 @@ function postavTazeni({ jezdci, rozvrh, sablonyVozu }, seed = 1490) {
     for (const Z of PL.zaver) {
       if (!Z.vyjel) continue;
       const T = ctverce[Z.c], p = T.trasa.stav(t), q = sevP(Z.c, p), ok = Z.sg > 0 ? q.z1 : q.z0, sH = Z.sHlava(t);
-      const pripr = t >= Z.T_STOP + OTOC_T;
+      const pripr = Z.stani.some(([a, b]) => t >= a + OTOC_T && t < b);   // (stojí a bok míří píkami k jízdě)
       let kraj = null;
       for (const [i, P_] of Z.pruchody.entries()) {
         if (P_.typ === "klam" || sH < P_.s0) continue;
@@ -3892,39 +3893,105 @@ let rovne, oblouk;
       if (T_C === null) { T.trasa.k = trasa0; chybaStavby(`tazeni: houf ${c === 1 ? "tisíc" : "posilci"} nedojede k boku čtverce`); continue; }
       // (Martin 2026-12-24: „Jakmile se čtverec zastaví a bok, kterým k proudu stojí, sklopí píky, zbytek houfu do toho boku
       // už nenajíždí. Uhne, projede jen klamně“ – kdo je na průjezdu, uhne za VYHYB_T ven, kdo k němu teprve jede, jede rovnou
-      // dál od boku; vnitřní řada pak KLAM_BOK od krajních mužů)
-      const T_PRIPR = T_STOP + OTOC_T, PR0 = pruchody[0], kde0 = kde, VYHYB = KLAM_BOK - KONTAKT_BOK;
-      kde = (j, t) => {
-        if (!(t > T_PRIPR)) return kde0(j, t);
-        const sj = sHlava(t) - j.hl, [x, z, f] = bod(sj);
-        const eS = sj < PR0.s0 ? plynule((sj - PR0.s0 + 25) / 25) : sj > PR0.s1 ? 1 - plynule((sj - PR0.s1) / 25) : 1, lat = j.lat + sg * VYHYB * plynule((t - T_PRIPR) / VYHYB_T) * eS;
+      // dál od boku; vnitřní řada pak KLAM_BOK od krajních mužů. „Stojící čtverec po chvíli bez jízdy nablízku (KLID_POHNE)
+      // zkusí jít dál … Houf ve smyčce si najetí načasuje tak, aby ho zastihl v pohybu, a udeří do boku, kde nejsou sklopené
+      // píky … Čtverec zastaví, houf uhne a krouží dál. Tím se to opakuje.“ Čtverec jde dál po své trase (na křídlo), kde
+      // přestal; nablízku = jezdec houfu do BLIZKO_JIZDA od jeho rámu. Houf: za týlem ven, po vnější čáře zpátky (když by
+      // přijel dřív, než se čtverec pohne, jede tam pomaleji), před čelem dovnitř na čáru podél boku, kde čtverec bude)
+      const VYHYB = KLAM_BOK - KONTAKT_BOK, hlMax = Math.max(...jezdci.map((j) => j.hl)), q0 = sevP(c, pStop);
+      // hlava: časy a dráhy (po úsecích stálé rychlosti) – zatím jako dosud, prodlužuje se
+      const TT = [], SS = [];
+      for (let tt = T_H; tt < T_H + tA; tt += 0.25) { TT.push(tt); SS.push(sHlava(tt)); }
+      TT.push(T_H + tA); SS.push(sA);
+      const sH = (t) => {
+        const n = TT.length - 1;
+        if (t <= TT[0]) return 0;
+        if (t >= TT[n]) return SS[n] + V_PROUD * (t - TT[n]);
+        let lo = 0, hi = n;
+        while (hi - lo > 1) { const m = (lo + hi) >> 1; if (TT[m] <= t) lo = m; else hi = m; }
+        return SS[lo] + ((SS[hi] - SS[lo]) * (t - TT[lo])) / (TT[hi] - TT[lo]);
+      };
+      const tH = (s_) => { const n = SS.length - 1; if (s_ >= SS[n]) return TT[n] + (s_ - SS[n]) / V_PROUD; let lo = 0, hi = n; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (SS[m] <= s_) lo = m; else hi = m; } return TT[lo] + ((TT[hi] - TT[lo]) * (s_ - SS[lo])) / (SS[hi] - SS[lo] || 1); };
+      const pomalu = (sA_, sB, dt_) => { const t0_ = tH(sA_); while (TT[TT.length - 1] > t0_ + 1e-9) { TT.pop(); SS.pop(); } TT.push(t0_, t0_ + dt_); SS.push(sA_, sB); };   // (od sA_ do sB za dt_)
+      // průjezdy (naraz – doopravdy, pak uhne) a stání čtverce
+      const prujezdy = [{ ...pruchody[0], tPripr: T_STOP + OTOC_T }], stani = [[T_STOP, Infinity]];
+      const kdeV = (j, t) => {
+        const sj = sH(t) - j.hl, [x, z, f] = bod(sj);
+        let lat = j.lat;
+        for (const P_ of prujezdy) {
+          if (!(t > P_.tPripr) || sj < P_.s0 - 25 || sj > P_.s1 + 25) continue;
+          const eS = sj < P_.s0 ? plynule((sj - P_.s0 + 25) / 25) : sj > P_.s1 ? 1 - plynule((sj - P_.s1) / 25) : 1;
+          lat += sg * VYHYB * plynule((t - P_.tPripr) / VYHYB_T) * eS;
+        }
         return [x - Math.sin(f) * lat, z + Math.cos(f) * lat, f];
       };
-      // trasa čtverce: do T_STOP jako dosud, pak stojí (hledí k nám)
-      const kf = trasa0.filter((q) => q.t < T_STOP - 1e-9);
-      kf.push(KF_SV(T_STOP, pStop), KF_SV(T_END + 600, pStop));
-      T.trasa.k = kf; T.trasa.i = 0;
-      const q0 = sevP(c, pStop), sStop = 0;
-
+      // čtverec: postup po původní trase (tau – „čas na trase“), mezi stáními
+      const tauZ = (t) => { let tau = t; for (const [a, b] of stani) { if (t <= a) break; tau -= Math.min(t, b) - a; } return tau; };
+      const polohaCtv = (t) => trasaStav(tauZ(t));
+      const vzorek = jezdci.filter((j, i) => i % 3 === 0 || Math.abs(j.lat + sg * hw) < 1.2);
+      const nablizku = (t) => { const q = sevP(c, polohaCtv(t)); return vzorek.some((j) => { const [x, z] = kdeV(j, t); return odObd(q, x, z) < BLIZKO_JIZDA; }); };
       const xW = q0.x1 - PRESAH, xE2 = q0.x0 + PRESAH;
-      let typ = "klam";
-      const sKonec = sHlava(T_END) + Math.max(...jezdci.map((j) => j.hl)) + 50;
-      while (S[S.length - 1] < sKonec) {
-        const zIn = pruchody[pruchody.length - 1].z, zN = typ === "klam" ? zF : zL;
-        oblouk(sg * Math.PI, Math.abs(zO - zIn) / 2);
+      const sKonec = () => sH(T_END) + hlMax + 50;
+      for (let k = 0; k < 12 && S[S.length - 1] < sKonec(); k++) {
+        const Pk = prujezdy[prujezdy.length - 1], [tS] = stani[stani.length - 1];
+        // smyčka: za týlem ven, po vnější čáře zpátky
+        oblouk(sg * Math.PI, Math.abs(zO - Pk.z) / 2);
+        const sVnejsi = S[S.length - 1];
         rovne(X[X.length - 1] - xW);
+        const sVnejsiKonec = S[S.length - 1];
+        // kdy je kolem čtverce volno (nikdo z houfu do BLIZKO_JIZDA) – pak za KLID_POHNE vyrazí
+        let tVolno = null;
+        for (let t = tS + 1; t < T_END; t += 0.5) if (!nablizku(t)) { let ok_ = true; for (let u = 0.5; u <= KLID_POHNE; u += 0.5) if (nablizku(t + u)) { ok_ = false; break; } if (ok_) { tVolno = t; break; } }
+        if (tVolno === null) break;
+        const tPohne = tVolno + KLID_POHNE;
+        stani[stani.length - 1][1] = tPohne;
+        // čára dalšího průjezdu: kde bude bok, až čtverec kus ujde (ZASTIHNE)
+        const pP = polohaCtv(tPohne + ZASTIHNE + 2), qP = sevP(c, pP), okP = sg > 0 ? qP.z1 : qP.z0, zN = okP + sg * (KONTAKT_BOK + hw);
         oblouk(sg * Math.PI, Math.abs(zO - zN) / 2);
-        const a = S[S.length - 1];
-        rovne(xE2 - X[X.length - 1]);
-        pruchody.push({ s0: a, s1: S[S.length - 1], typ, z: zN });
-        // (Martin 2026-12-24: do boku, který míří píkami k jízdě, se už nenajíždí – další průjezdy podél něj jen klamně)
+        const s0N = S[S.length - 1];
+        rovne(Math.max(10, qP.x0 + PRESAH - X[X.length - 1]));
+        const s1N = S[S.length - 1];
+        // načasování: hlava vjede do BLIZKO_JIZDA až po tom, co se čtverec pohne – jinak jede po vnější čáře pomaleji
+        let sVjede = s0N;
+        for (let s_ = sVnejsi; s_ < s1N; s_ += 1) { const [x, z] = bod(s_); if (odObd(sevP(c, pP), x, z) < BLIZKO_JIZDA + 5) { sVjede = s_; break; } }
+        const tVjedePrir = tH(sVjede);
+        if (tVjedePrir < tPohne + 1) {
+          const sPA = Math.max(sVnejsi, sH(tVolno)), sPB = Math.min(sVnejsiKonec, sVjede);
+          if (sPB > sPA + 5) pomalu(sPA, sPB, (sPB - sPA) / V_PROUD + (tPohne + 1 - tVjedePrir));
+        }
+        // první dotek: vnitřní jezdec čela u boku jdoucího čtverce
+        let tC = null;
+        for (let t = tPohne; t < T_END; t += 0.1) {
+          const [x, z] = kdeV(vnitrni, t), q = sevP(c, polohaCtv(t));
+          if (sH(t) >= s0N - 30 && x >= q.x1 - 1 && x <= q.x0 + 1 && sg * (z - (sg > 0 ? q.z1 : q.z0)) <= DOSAH_CTVERCE) { tC = t; break; }
+        }
+        if (tC === null) { stani[stani.length - 1][1] = Infinity; break; }
+        const tSt = tC + REAKCE_STOP;
+        stani.push([tSt, Infinity]);
+        prujezdy.push({ s0: s0N, s1: s1N, typ: "naraz", z: zN, tC, tPripr: tSt + OTOC_T });
       }
+      kde = kdeV;
+      pruchody.length = 0; pruchody.push(...prujezdy);
+      // trasa čtverce: po původní trase, při stáních stojí (hledí k nám)
+      {
+        const kf = trasa0.filter((q) => q.t < stani[0][0] - 1e-9);
+        for (let i = 0; i < stani.length; i++) {
+          const [a, b] = stani[i], p_ = polohaCtv(a);
+          kf.push(KF_SV(a, p_));
+          if (!Number.isFinite(b)) { kf.push(KF_SV(T_END + 600, p_)); break; }
+          kf.push(KF_SV(b, p_));
+          const konecJ = i + 1 < stani.length ? stani[i + 1][0] : T_END + 600;
+          for (let tt = b + 0.5; tt < konecJ; tt += 0.5) kf.push(KF_SV(tt, polohaCtv(tt)));
+        }
+        T.trasa.k = kf; T.trasa.i = 0;
+      }
+      const sStop = 0, T_STOP_ = stani[0][0];
       // kde houf jezdí ve smyčkách (pro ostatní volné jezdce): od čáry podél boku ven za vnější čáru, od xW − R do xE + R
       // (cestu ke čtverci ne – vede před naším křídlem, kde jezdí clona; kdo tam je, toho proud odstrčí)
       const zona = { x0: xE2 + R_SMYCKA + hw + 10, x1: xW - R_SMYCKA - hw - 10 };
       if (sg > 0) Object.assign(zona, { z0: ok + 1.5, z1: zO + hw + 10 }); else Object.assign(zona, { z0: zO - hw - 10, z1: ok - 1.5 });
       const vyjezd = { x0: X[Math.round(sVen / DS_P)] + 5, x1: xH - Math.max(...jezdci.map((j) => j.hl)) - 5, z0: Math.min(zA, zL - hw) - 5, z1: Math.max(zB, zL + hw) + 5 };
-      PL.zaver.push({ c, sg, sdVen, jm: c === 1 ? "tisíc" : "posilci", T_H, T_C, T_STOP, sStop, jezdci, kde, sHlava, pruchody, hw, ok0: ok, zL, zF, zO,
+      PL.zaver.push({ c, sg, sdVen, jm: c === 1 ? "tisíc" : "posilci", T_H, T_C, T_STOP, sStop, jezdci, kde, sHlava: sH, stani, pruchody, hw, ok0: ok, zL, zF, zO,
         zona: { ...zona, krome: "zaver" }, vyjezd: { ...vyjezd, krome: "zaver" }, tVyjezd: T_H + (sVen + Math.max(...jezdci.map((j) => j.hl))) / V_PROUD + tA });
     }
     if (PL.zaver.length) { PL.T_VYJEZD_HOUFU = Math.min(...PL.zaver.map((Z) => Z.T_H)); PL.T_NARAZ_BOK = Math.min(...PL.zaver.map((Z) => Z.T_C)); PL.T_PRISPENDLENO = Math.max(...PL.zaver.map((Z) => Z.T_STOP)); }
@@ -6603,7 +6670,7 @@ let rovne, oblouk;
     const kopiNa = ctverce.map(() => ({ 0: [], [-Math.PI / 2]: [], [Math.PI / 2]: [], [Math.PI]: [] }));
     for (const V of PL.vypady) pridej(V.c, 0, V.t0 - 0.3, V.t0 + V.T + OTOC_T);
     // (Martin 2026-12-24, závěr: krajní čtverec po zastavení – krajní zástupy na straně houfu čelem k jízdě, píky sklopené)
-    for (const Z of PL.zaver || []) { pridej(Z.c, Z.sdVen, Z.T_STOP, Infinity); kopiNa[Z.c][Z.sdVen].push([Z.T_STOP + OTOC_T, Infinity]); }
+    for (const Z of PL.zaver || []) for (const [a, b] of Z.stani) { pridej(Z.c, Z.sdVen, a, b); kopiNa[Z.c][Z.sdVen].push([a + OTOC_T, b]); }
     for (const G of SKUP) for (const A of G.historie) {
       if (G.typ === "strelci" && A.strely?.length) pridej(A.ctv, 0, Math.min(...A.strely) - 0.3, Math.max(Math.max(...A.strely), A.t + STREL_NAJEZD) + STREL_STOJI + STREL_POMALU - OTOC_T);
       if (G.typ === "kopi" && A.strana !== undefined) {
@@ -7187,7 +7254,7 @@ export const POPISY = [
   ["T_VYJEZD_HOUFU", "Tisíc a posilci vyrazí na krajní čtverce, které jsou ještě na cestě na křídla: každý houf jede jako proud – jezdec za jezdcem po stopě čela, každý na svém místě v řadě – a stočí se na čáru podél jejich boku."],
   ["T_NARAZ_BOK", "Tisíc projíždí hlavnímu voji podél boku na dotek a vnitřní řada se s krajními muži sráží. Čtverec jde a jeho krajní zástupy k jízdě nemíří: každý jezdec srazí jednoho až tři muže, kůň padne jen asi v jednom případě z pěti. Za chvíli čtverec zastaví, krajní zástupy se obrátí proti jízdě a sklopí píky – zbytek houfu do nich už nenajíždí: uhne a projede kolem jen klamně, 15 m od nich. Posilci totéž dělají zadnímu voji."],
   ["T_NARAZ_ZADNI", "Posilci dojeli zadní voj ještě na cestě a projíždějí mu podél boku: dokud jde, srazí každý jednoho až tři muže; jakmile zastaví a bok sklopí píky, uhnou a jedou kolem jen klamně. Předvoj zatím ustupuje pod palbou děl a střelců."],
-  ["T_PRISPENDLENO", "Oba krajní čtverce stojí. Houfy kolem nich jezdí ve smyčkách a projíždějí podél boku jen klamně, 15 m od sklopených pík, takže se čtverce nemohou vydat na naši pěchotu a děla."],
+  ["T_PRISPENDLENO", "Krajní čtverce stojí. Houfy kolem nich krouží ve smyčkách a podél boku se sklopenými píkami projíždějí jen klamně. Když je chvíli žádná jízda nablízku, čtverec zkusí jít dál k našemu vojsku – houf si najetí načasuje, zastihne ho v pohybu a udeří mu do boku, kde píky sklopené nejsou. Čtverec zase zastaví, houf uhne a krouží dál."],
 ];
 // platí poslední krok, jehož čas už nastal
 const popisKroku = (plan, t) => {
