@@ -582,8 +582,9 @@ const POPISKY = false;
 // s ?pocty v adrese visí ve scéně Velké vojsko proti Švýcarům nad každou jednotkou štítek s počtem živých (pocty.js –
 // jednotky, padlí, hloučky). Divák o nich neví: bez parametru se nic nenačte ani nezmění, žádné tlačítko ani text v panelu.
 const POCTY = params.has("pocty") ? await import("./pocty.js?v=1") : null;
-// Martin 2026-12-24: pro ladění začne scéna později – ?od=<s> od daného času, samotné ?od těsně před dokončením
-// rozestavení českého vojska (30 s před příchodem, plán scény T_PRICHOD); jen scény s vlastním pohybem, divák o tom neví
+// Martin 2026-12-24: pro ladění začne scéna později – ?od=<s> od daného času, samotné ?od na konci jízdní potyčky
+// (15 s před koncem honby, plán scény T_KLID – „chci se podívat, jak se tam ta pěchota, jízdní a děla rovnají“), bez něj
+// 30 s před příchodem vojska (T_PRICHOD); jen scény s vlastním pohybem, divák o tom neví
 const OD = params.get("od");
 let pocty = null;                                    // Pocty (pocty.js) právě postavené scény, jinak null
 const VYSKA_POCTU = 6;                               // m – štítek nad těžištěm živých (jako popisky)
@@ -721,7 +722,7 @@ async function zvolSik(pocet) {
     }
     pochod.update(0);
     if (OD !== null && pochod.vlastni) {               // ?od (ladění): skok do času, výstřely ze skoku se zahodí
-      const t0 = OD !== "" && Number.isFinite(+OD) ? +OD : (stavba.plan?.T_PRICHOD ?? 30) - 30;
+      const t0 = OD !== "" && Number.isFinite(+OD) ? +OD : (stavba.plan?.T_KLID !== undefined ? stavba.plan.T_KLID - 15 : (stavba.plan?.T_PRICHOD ?? 30) - 30);
       if (t0 > 0) { pochod.update(t0); if (pochod.vystrely) pochod.vystrely.length = 0; }
     }
     // tempo scény od začátku; scéna bez tempa po scéně s tempem zase od 1× (rychlost, kterou zvolil divák, zůstane)
