@@ -194,6 +194,21 @@ const sablona = fs.readFileSync(
 )
 const hlava = sablona.slice(0, sablona.indexOf('</head>'))
 if (!sablona.includes('</head>')) chyba('index.html nemá </head>')
+// Martin 2026-12-24: v řádku autorů (#autori) datum a čas sestavení webu, ať je vidět, že je na webu nová verze.
+// Vercel staví v UTC, proto pevně pražský čas; formát podle jazyka stránky.
+const VERZE = '<span id="verze"></span>'
+const SESTAVENO = new Date()
+if (sablona.split(VERZE).length !== 2)
+  chyba(`v index.html má být ${VERZE} právě jednou`)
+const verze = (jazyk) =>
+  `<span id="verze"> · ${new Intl.DateTimeFormat(jazyk, {
+    timeZone: 'Europe/Prague',
+    day: 'numeric',
+    month: 'numeric',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+  }).format(SESTAVENO)}</span>`
 const meta = (jm, attr = 'property') =>
   new RegExp(`<meta ${attr}="${jm}" content="[^"]*">`)
 const TAGY = {
@@ -268,7 +283,10 @@ function stranka(sb, jazyk, { klic, titulek, popis }) {
     `${adresa.slice(A.ZAKLADY[jazyk].length + 1)}.html`
   )
   fs.mkdirSync(path.dirname(soubor), { recursive: true })
-  fs.writeFileSync(soubor, h + sablona.slice(hlava.length))
+  fs.writeFileSync(
+    soubor,
+    h + sablona.slice(hlava.length).replace(VERZE, verze(jazyk))
+  )
 }
 for (const sb of sbirky) {
   const vystup = path.join(KOREN, 'public', sb.adresar, 'sceny')
