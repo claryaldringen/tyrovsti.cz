@@ -103,6 +103,10 @@
   #nacitani.chyba .text { color: var(--zvyrazneni); white-space: normal; }
   /* popisky oddílů ve scéně */
   #popisky { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
+  /* Martin 2026-12-24: čas scény nahoře uprostřed, ať může říct, kdy se děje něco divného (jen vývojový režim) */
+  #cas_sceny { position: fixed; top: 8px; left: 50%; transform: translateX(-50%); z-index: 3; pointer-events: none;
+    font: 600 15px var(--pismo-data); font-variant-numeric: tabular-nums; color: #3a2a1a;
+    background: rgba(245, 238, 222, 0.88); padding: 3px 10px; border-radius: 4px; }
   .popisek { position: absolute; left: 0; top: 0; transform: translate(-50%, -100%); white-space: nowrap;
              background: var(--pergamen); border: 1px solid var(--okraj); border-radius: 4px; padding: 0 6px;
              font-size: 13px; line-height: 1.35; color: var(--inkoust); }
@@ -142,6 +146,7 @@
   <div id="stav"></div>
 </div>
 <div id="popisky"></div>
+<div id="cas_sceny" hidden></div>
 <div id="nacitani" role="status"><div class="text" data-t>Načítám jízdu…</div><div class="lista"><div></div></div></div>
 <script type="module">
 import * as THREE from "three";
@@ -619,7 +624,20 @@ function obnovPocty() {
   }
 }
 const _p = new THREE.Vector3();
+// čas scény nahoře (jen vývojový režim, scény s vlastním pohybem, ne při natáčení): minuty:sekundy a sekundy
+const elCasSceny = document.getElementById("cas_sceny");
+let casSceny_s = -1;
+function obnovCasSceny() {
+  const ukaz = VYVOJ && !VIDEO && !!pochod?.vlastni;
+  if (elCasSceny.hidden === ukaz) elCasSceny.hidden = !ukaz;
+  if (!ukaz) return;
+  const t = Math.max(0, Math.floor(casSceny()));
+  if (t === casSceny_s) return;
+  casSceny_s = t;
+  elCasSceny.textContent = `${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")} · ${t} s`;
+}
 function kresliPopisky() {
+  obnovCasSceny();
   if (pocty && pochod) obnovPocty();
   const u = pochod ? pochod.ujeto : 0, obsazeno = [], { vlevo, nahore } = kryto();
   const prekryva = (r) => obsazeno.some((o) => o[0] < r[2] && r[0] < o[2] && o[1] < r[3] && r[1] < o[3]);
