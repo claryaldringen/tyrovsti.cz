@@ -611,7 +611,7 @@ const PRED_PRICHODEM = 10;                               // s
 // k ní otočily) VYPAD_D ven proti ní – jezdci musí ujet –, chvíli stojí (VYPAD_STOJI) a krokem couvá na své místo,
 // čelem k nepříteli. Jak daleko: běžící nesmí doběhnout nikoho z našich (VYPAD_ODSTUP před čelem výpadu) – jinak kratší,
 // pod VYPAD_MIN se nevybíhá. Před útokem předvoje (VYPAD_PRED_UTOKEM) už ne. Odhady
-const VYPAD_D = [20, 30], VYPAD_MIN = 10, V_VYBEH = 3.5, V_ZPET_VYPAD = 1.5, VYPAD_STOJI = 1.5, VYPAD_ODSTUP = 3, VYPAD_REAKCE = 0.5, VYPAD_PRED_UTOKEM = 10;
+const VYPAD_D = [20, 30], VYPAD_MIN = 10, VYPAD_CEKA = 8, V_VYBEH = 3.5, V_ZPET_VYPAD = 1.5, VYPAD_STOJI = 1.5, VYPAD_ODSTUP = 3, VYPAD_REAKCE = 0.5, VYPAD_PRED_UTOKEM = 10;
 const V_SV_RYCHLE = 1.5, A_SV = 0.3, A_SV_STOP = 1.5;   // m/s, m/s², m/s² – zrychlený krok; zastaví se rychle (namíří)
 const REAKCE_VOJ = 4;                  // s – hlavní (zadní) voj zrychlí tolik po tom, co vidí zrychlit voj před sebou
 const DOHLED_VOJE = 1000;              // m – na tolik hlavní voj pozná náš hlavní voj (tisíc koní na rovném poli), zadní posilce
@@ -6358,24 +6358,26 @@ function postavTazeni({ jezdci, rozvrh, sablonyVozu }, seed = 1490) {
     const rVy = rng(seed + 4903), jezdciVen = sim.ag.filter((a) => NASI_ROLE.has(a.role));
     for (const G of SKUP) if (G.typ === "strelci") for (const A of G.historie) {
       if (!A.strely?.length) continue;
-      const c = A.ctv, t0 = Math.max(...A.strely) + VYPAD_REAKCE, T = ctverce[c];   // (po poslední ráně skupiny – jezdci už odjíždějí)
+      const c = A.ctv, T = ctverce[c];
+      let t0 = Math.max(...A.strely) + VYPAD_REAKCE;   // (po poslední ráně skupiny – jezdci už odjíždějí; vyběhne, jakmile jsou kus od týla – VYPAD_CEKA)
       if (c === 0 && UT && t0 + 60 > UT.t0 - VYPAD_PRED_UTOKEM) continue;
       if (PL.vypady.some((V) => V.c === c && t0 < V.t0 + V.T + 2)) continue;   // (dřívější výpad se ještě nevrátil)
-      const ok = (d) => {
+      const ok = (d, t0) => {
         const tVen = d / V_VYBEH;
         for (let tt = t0; tt <= t0 + tVen + VYPAD_STOJI; tt += 0.5) {
           const q = sevP(c, T.trasa.stav(tt)), cX = q.x0 + d * plynule(Math.min(1, (tt - t0) / tVen));
           for (const a of jezdciVen) {
             if (tt < a.t0 || a.mrtvy <= tt || !a.stopa.t.length) continue;
             const [x, z] = a.stopa.stav(tt);
-            if (z > q.z0 - 3 && z < q.z1 + 3 && x > q.x0 - 1 && x < cX + VYPAD_ODSTUP + R_JEZDCE) return false;
+            if (z > q.z0 - 3 && z < q.z1 + 3 && x > q.x0 - 1 && x < cX + VYPAD_ODSTUP + R_JEZDCE) { if (globalThis.LADIT_VYPADY) ok.kdo = [a.role, a.obtez ? "o" : "", +(tt - t0).toFixed(1), +(x - q.x0).toFixed(1), +(z - (q.z0 + q.z1) / 2).toFixed(1), +vzd(a.stopa.stav(tt + 0.5)[0] - x, a.stopa.stav(tt + 0.5)[1] - z).toFixed(1)]; return false; }
           }
         }
         return true;
       };
-      let d = VYPAD_D[0] + (VYPAD_D[1] - VYPAD_D[0]) * rVy();
-      while (d >= VYPAD_MIN && !ok(d)) d -= 2;
-      if (globalThis.LADIT_VYPADY) globalThis.LADIT_VYPADY.push({ c, t0: +t0.toFixed(1), d: +d.toFixed(1) });
+      const d0 = VYPAD_D[0] + (VYPAD_D[1] - VYPAD_D[0]) * rVy();
+      let d = 0;
+      for (const tCek = t0 + VYPAD_CEKA; t0 <= tCek; t0 += 0.5) { d = d0; while (d >= VYPAD_MIN && !ok(d, t0)) d -= 2; if (d >= VYPAD_MIN) break; }
+      if (globalThis.LADIT_VYPADY) globalThis.LADIT_VYPADY.push({ c, t0: +t0.toFixed(1), d: +d.toFixed(1), kdo: ok.kdo });
       if (d < VYPAD_MIN) continue;
       const tVen = d / V_VYBEH, V = { c, t0, d, tVen, T: tVen + VYPAD_STOJI + d / V_ZPET_VYPAD, sk: SKUP.indexOf(G) };
       PL.vypady.push(V);
