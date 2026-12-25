@@ -553,6 +553,13 @@ const PADLI_V_CESTE = true;
 const PRAH_USTUPU = 0.3;
 const SOK_POLOCAS = 60, SOK_ZLOM = 0.1, SOK_VZDY = 0.5;   // s, podíl síly, podíl síly
 const SOK_V_POTYCCE = false;
+// Martin 2026-12-25 (pravidlo zlomu platí pro všechny jednotky – i krajní voje): hlavní a zadní voj se hodnotí stejně jako
+// předvoj – za útoku (výběh hlavního voje na clonu a běh na houf, do doběhu) ne, jinak ano; kdo se zlomí, ustupuje
+// spořádaně krokem ve formě ke své straně (REAKCE_USTUP, otočí se za OTOC_T, V_USTUP – jako předvoj dřív, než utíkal).
+// Scénář: kdy se zlomí, je napevno (ZLOM_KRAJ – podle šoku spočítaného z ran děl, střelců a šipek; jízda i stavba pak
+// s ústupem počítají od začátku): zadní voj má při doběhu šok přes práh (zlomí se hned, jak doběhne), hlavní voj ho
+// přesáhne až po doběhu pod palbou vnějších děl. Scéna skončí nejdřív PO_USTUPU po začátku ústupu
+const ZLOM_KRAJ = { 1: 1074.5, 2: "dobeh" };   // s (od začátku scény), nebo "dobeh" – zlomí se, jak doběhne
 // šok jednotky v čase t z časů pádů (seřazených) – a zlomí ji? (N – původní síla)
 const sokVCase = (casy, t) => { let S = 0; for (const ti of casy) { if (ti > t) break; S += Math.pow(0.5, (t - ti) / SOK_POLOCAS); } return S; };
 const zlomena = (casy, N, t) => { let n = 0; for (const ti of casy) { if (ti > t) break; n++; } return n > SOK_VZDY * N || sokVCase(casy, t) > SOK_ZLOM * N; };
@@ -4915,6 +4922,18 @@ let rovne, oblouk;
         Object.assign(PL, { T_VYBEH_HLAVNI: tV0, T_ZATNE_HLAVNI: tK, T_UTOK_HLAVNI: tU, cilHlavni: { x1: Q.X_K + UTOK_PRED, z0: zCil[c] - hw, z1: zCil[c] + hw } });
         kfC = kf;
       }
+      // (Martin 2026-12-25 – ZLOM_KRAJ) zlomený voj ustupuje spořádaně: stojí REAKCE_USTUP + OTOC_T (rozkaz projde, otočí se),
+      // pak jde krokem V_USTUP (rozejde se A_SV) zpátky ke své straně (+x)
+      const tZ = ZLOM_KRAJ[c] === "dobeh" ? PL.dobeh?.[c] : ZLOM_KRAJ[c];
+      if (Number.isFinite(tZ)) {
+        const p0 = trasaZ(kfC.map((q) => ({ ...q, p: [...q.p] }))).stav(tZ), t1 = tZ + REAKCE_USTUP + OTOC_T, kfU = kfC.filter((q) => q.t < tZ - 1e-9);
+        kfU.push(KF_SV(tZ, [p0[0], p0[1]]), KF_SV(t1, [p0[0], p0[1]]));
+        const tA_ = V_USTUP / A_SV, sA_ = (V_USTUP * tA_) / 2;
+        for (let u = 0.5; t1 + u <= T_KONEC_PLAN; u += 0.5) kfU.push(KF_SV(t1 + u, [p0[0] + (u < tA_ ? (A_SV * u * u) / 2 : sA_ + V_USTUP * (u - tA_)), p0[1]]));
+        kfC = kfU;
+        (PL.ustupKraj ??= {})[c] = { t: tZ, tU: t1 };
+        for (const k of T.kusy) (k.otoc ??= []).unshift([tZ + REAKCE_USTUP, Infinity, Math.PI]);
+      }
       T.trasa.k = kfC; T.trasa.i = 0;
     }
     (PL.cestyPotycky ??= [])[0] = j0.kf.map((q) => ({ ...q, p: [...q.p] }));
@@ -9033,6 +9052,8 @@ let rovne, oblouk;
       if (UT && UT.t30 !== undefined && sims.has(0) && simPro(0).chumel().prvni !== undefined && Math.floor(tb / 0.5) !== Math.floor(ta / 0.5)) odChumlu(tb);   // (CH_…)
       // (Martin 2026-12-25 – CH_…: scéna skončí, až z chumlu stojí srovnaný čtverec)
       if (UT && sims.has(0)) { const tK = simPro(0).chumel().tKonec; if (Number.isFinite(tK) && tK > UT.konec) UT.konec = UT.konecPalby = tK; }
+      // (Martin 2026-12-25 – ZLOM_KRAJ: i ústup zlomeného krajního voje je chvíli vidět)
+      if (UT && PL.ustupKraj) for (const U_ of Object.values(PL.ustupKraj)) if (U_.tU + PO_USTUPU > UT.konec) UT.konec = UT.konecPalby = U_.tU + PO_USTUPU;
     }
     // (Martin 2026-12-25 – OBT_PO …: obtékající do OBT_UTEK od děla – obsluha uteče, dělo už nevystřelí)
     { const F = sims.has(0) ? simPro(0).obtek() : null;
@@ -9176,8 +9197,11 @@ let rovne, oblouk;
   for (const h of hromadyP) sklop(h.k, h.th, Infinity);
   // sloučit (krátké mezery a krátká sklopení pryč – pikenýr by kopím mával) a ke každému, kdo kdy sklopí, druhá postava
   const dvojnici = [];
-  for (const T of ctverce) for (const k of T.kusy) {
+  for (const [c, T] of ctverce.entries()) for (const k of T.kusy) {
     if (!k.sklop) continue;
+    // (Martin 2026-12-25 – ZLOM_KRAJ: zlomený krajní voj se otočí a ustupuje – píky vzhůru)
+    const U_ = PL.ustupKraj?.[c];
+    if (U_) k.sklop = k.sklop.map(([a, b]) => [a, Math.min(b, U_.t + REAKCE_USTUP)]).filter(([a, b]) => b > a);
     const L = k.sklop.sort((p, q) => p[0] - q[0]), M = [];
     for (const [a, b] of L) { if (M.length && a <= M[M.length - 1][1] + SKLOP_MEZERA) M[M.length - 1][1] = Math.max(M[M.length - 1][1], b); else M.push([a, b]); }
     k.sklop = M.filter(([a, b]) => b - a >= SKLOP_NEJMIN);
@@ -9254,6 +9278,16 @@ let rovne, oblouk;
   // (popis kroku zálohy za děly: Martin 2026-12-25 – clona čeká, až je vojsko zformované, záloha tedy postupuje dřív, než
   // clona vyjede a děla začnou střílet; dřív se ukazovala až POPIS_DELA po první ráně)
   plan.T_ZALOHA_UKAZ = plan.T_ZALOHA_VPRED;
+  // (Martin 2026-12-25 – ZLOM_KRAJ) zlom krajních vojů: kdy, se ztrátami a šokem v tu chvíli; kroky popisu
+  if (PL.ustupKraj) {
+    plan.zlomKraj = {};
+    for (const [c, U_] of Object.entries(PL.ustupKraj)) {
+      const ks = ctverce[c].kusy, ts = ks.map((k) => k.padTs).filter((x) => x <= U_.t).sort((a, b) => a - b);
+      plan.zlomKraj[c] = { t: +U_.t.toFixed(1), tU: +U_.tU.toFixed(1), ztraty: ts.length, z: ks.length, sok: +sokVCase(ts, U_.t).toFixed(0) };
+      PL.ustupy.push({ jm: ctverce[c].jm, t: U_.t, ztraty: ts.length, z: ks.length, tU: U_.tU });
+    }
+    plan.T_ZLOM_HLAVNI = PL.ustupKraj[1]?.t; plan.T_ZLOM_ZADNI = PL.ustupKraj[2]?.t;
+  }
   // (Martin 2026-12-25 – CH_…) chumel a čtverec za hranicí dostřelu: kdy je v chumlu první, kdy se srovnává, kdy stojí;
   // kolik mužů, kde (čelo čtverce od řady děl)
   if (sims.has(0)) {
@@ -9783,6 +9817,9 @@ export const POPISY = [
   ["T_UTOK_KRAJ", "Hlavní a zadní voj vidí, že se předvoj žene do útoku, a vrhnou se také – každý během rovnou na houf, proti kterému se řadil: zadní voj na posilce a hlavní voj, jakmile se předvoj rozběhne, z místa za předvojem na tisíc. Naše houfy stojí na svých místech; vnější děla střílejí na krajní čtverce, jakmile je mají na dostřel."],
   ["T_DOBEH_HLAVNI", "Hlavní voj doběhl až těsně k tisíci – asi 10 m před jeho čelo – a zastavil: tady by narazil. Srážku scéna zatím neukazuje."],
   ["T_DOBEH_ZADNI", "Zadní voj doběhl až těsně k posilcům – asi 10 m před jejich čelo – a zastavil: tady by narazil."],
+  // (Martin 2026-12-25 – ZLOM_KRAJ: krajní voje se hodnotí podle šoku)
+  ["T_ZLOM_ZADNI", "Zadní voj doběhl k posilcům, ale cestou pod palbou děl přišel v krátké době o tolik mužů, že se zlomí: jakmile se zastaví, obrátí se a spořádaně krokem ustupuje ve formě zpátky ke své straně."],
+  ["T_ZLOM_HLAVNI", "Hlavní voj stojí před tisícem pod palbou vnějších děl a ztráty v krátké době přesáhnou, co snese – zlomí se: obrátí se a spořádaně krokem ustupuje ve formě zpátky ke své straně."],
   ["T_CTVEREC_HOTOVO", "Čtverec ze zbytku předvoje stojí srovnaný za hranicí dostřelu a čeká. Tady scéna zatím končí."],
   // (Martin 2026-12-25: houfy zatím nevyjíždějí – kroky níž se neukážou)
   ["T_VYJEZD_HOUFU", "Jakmile se krajní čtverce vrhnou, vyrazí proti nim naše houfy – tisíc proti hlavnímu voji, posilci proti zadnímu –, aby je udržely daleko od pěchoty a děl: každý jede jako proud – jezdec za jezdcem po stopě čela, každý na svém místě v řadě – a stočí se na čáru podél boku svého čtverce. Vnější děla střílejí na krajní čtverce, jakmile je mají na dostřel."],
@@ -9816,6 +9853,7 @@ const DRON_TAZENI = [
   ["T_VYJEZD_HOUFU", "houfy"], ["T_NARAZ_BOK", "naraz do boku"], ["T_NARAZ_ZADNI", "naraz zadni"],   // (Martin 2026-12-24: tisíc a posilci jako proud podél boku krajních čtverců)
   ["T_DOBEH_HLAVNI", "houfy"],                           // (Martin 2026-12-25: houfy stojí, krajní čtverce k nim doběhnou)
   ["T_CHUMEL", "chumel"],                                 // (Martin 2026-12-25 – CH_…: chumel za hranicí dostřelu, z něj čtverec)
+  ["T_ZLOM_ZADNI", "zlom kraje"], ["T_CTVEREC", "chumel"], ["T_ZLOM_HLAVNI", "zlom kraje"], ["T_CTVEREC_HOTOVO", "konec"],   // (Martin 2026-12-25 – ZLOM_KRAJ)
 ];
 function dronTazeni(st, t, p) {
   const P = st.plan;
@@ -9892,6 +9930,8 @@ function dronTazeni(st, t, p) {
     "naraz zadni": () => ({ hlavni: [...ctv(2), ...jadro(tel("posilci"), 200)], okoli: [...predvoj()] }),
     "naraz do boku": () => ({ hlavni: [...ctv(1), ...jadro(tel("tisíc"), 150)], okoli: [...ctv(2), ...jadro(tel("posilci"), 200)] }),
     chumel: () => ({ hlavni: jadro(chumel(), 120), okoli: [] }),
+    "zlom kraje": () => ({ hlavni: [...ctv(1), ...ctv(2)], okoli: jadro(chumel(), 120) }),
+    konec: () => ({ hlavni: [...jadro(chumel(), 120), ...ctv(1), ...ctv(2)], okoli: [] }),
   };
   const n = S[f[1]]();
   return { faze: f[1], ...n, hlavni: n.hlavni.length ? n.hlavni : [...vojsko(), ...predvoj()] };
