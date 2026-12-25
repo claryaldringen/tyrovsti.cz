@@ -1177,7 +1177,7 @@ const OBTEKANI = true;                 // (Martin 2026-12-25 zvolil „nechat po
 // BOJ_ZA_BOK stranou) – za T_SKLESNE, krokem T_VKROK. Pravidlo 30 % platí i pro naše šiky (BOJ_30 – jen hlídá a hlásí)
 const BOJ_DT = 0.5, BOJ_DOTEK = 1.1, BOJ_PRED = (60 * Math.PI) / 180, BOJ_CELO = [30, 60], BOJ_BOK = [5, 10], BOJ_UTOCNIK = 0.2;   // s, m, rad, s, s, –
 const BOJ_ZA = 1.2, BOJ_ZA_BOK = 0.35;   // m
-const BOJ_ZAP = false;
+const BOJ_ZAP = true;
 
 const vzd = (dx, dz) => Math.sqrt(dx * dx + dz * dz);             // rychlejší než Math.hypot
 const odBodu = (ax, az, bx, bz, x, z) => {                     // vzdálenost bodu (x, z) od úsečky A–B
