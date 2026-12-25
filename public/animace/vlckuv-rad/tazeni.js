@@ -707,6 +707,10 @@ const SKUPINA_STREL = 20;
 const OTOC_RAD = 3, OTOC_ZASTUPU = 2, OTOC_T = 1.5;     // –, –, s
 const STREL_NAJEZD = 6, STREL_STOJI = 10, STREL_POMALU = 10, V_SV_POMALU = 0.6;   // s, s, s, m/s
 const STREL_CYKLUS = 30, STREL_PAUZA = [5, 15];        // s – od vyražení nejdřív zpátky nabitá a sražená, pak ještě chvíli
+// Martin 2026-12-25 („Přijde mi, že jízdní střelci nabíjejí dlouho, možná dokonce déle než střelci z arkebuz.“): kuši na koni
+// napne kozí nožkou za 12–15 s, a to za jízdy krokem nebo klusem cestou zpátky – po potyčce (od POCHOD_OD) je smyčka skupiny
+// u předvoje (výjezd, výstřel, odjezd a napnutí cestou, návrat) STREL_CYKLUS_PO; potyčka zůstává, jak byla
+const STREL_CYKLUS_PO = 20;                            // s
 const SBER_ZA = [110, 140];                            // ° od čela – kde se skupina střelců srazí (šikmo za týlem, z cesty vojům za ním)
 const SBER_TYL = 48;                                   // m – skupina najíždí do týlu odsud (za zadní řadou; z dostřelu kuší jako BEZPECI_PESI)
 // (plánované skupiny čekají v řadách přímo za týlem, SBER_KROK za sebou – dvacet koní se na šíři zadní řady vejde
@@ -1248,7 +1252,7 @@ const BOJ_ZAP = true;
 // „Náraz předvoje do pavéz a na tři šiky musí zůstat.“ – před srážkou houfec vyjede, jen když předvoj podle odhadu
 // (NAJ_ODHAD) ani s jeho ranami nezlomí dřív, než narazí; jinak počká až na náraz (Martin 2026-12-25: zrušeno – za útoku se
 // zlom nevyhodnocuje, nájezdy jezdí volně)
-const NAJ_NABIJENI = [27, 33], NAJ_D = [16, 23], NAJ_ODS = 1.2, NAJ_NAJEZD = 10, NAJ_V = 8, NAJ_V_ODJ = 7;   // s, m, m, m, m/s, m/s
+const NAJ_NABIJENI = [12, 15], NAJ_D = [16, 23], NAJ_ODS = 1.2, NAJ_NAJEZD = 10, NAJ_V = 8, NAJ_V_ODJ = 7;   // s, m, m, m, m/s, m/s
 // Martin 2026-12-25 („…místo aby odjela do stran, tak odjíždí zpátky, čímž blokuje děla“): po ráně se každý čtvrtobratem
 // (NAJ_OTOC_R) obrátí ke kraji podél stěny, na kterou střílel, a řada jede za svým krajním jezdcem – bok podél boku k týlu,
 // týl podél týla ven k rohu; za rohem se týl obrátí dozadu (NAJ_TYL_R, přední řada vně zadní, NAJ_MEZERA) a bok uhne o tolik
@@ -1256,6 +1260,7 @@ const NAJ_NABIJENI = [27, 33], NAJ_D = [16, 23], NAJ_ODS = 1.2, NAJ_NAJEZD = 10,
 // vnitřního souboru) ke svým místům, NAJ_ROVNE rovně a vějířem každý na své místo nabíjet (místa si houfec rozdělí podle
 // toho, kudy kdo přijede – vějíře se nekříží). Odhady
 const NAJ_OTOC_R = 4, NAJ_TYL_R = 3.7, NAJ_MEZERA = 2.5, NAJ_UHNI_L = 9, NAJ_ROVNE = 4, NAJ_KOLO_R = 4;   // m
+const NAJ_PO_NAVRATU = 2;                  // s – houfec vyjede znovu nejdřív tolik po návratu posledního (Martin 2026-12-25: napíná cestou)
 const NAJ_CEKA = [[10, 70], [30, 66]], NAJ_MISTO = 4.5, NAJ_STRIDA = 25, NAJ_DOSTREL = 30, NAJ_R = 0.8, NAJ_PRIPRAVENO = 0.85;   // m (za týlem, od boku), m, s, m, m, – (houfec vyjede, až je tolik nabitých; ostatní příště)
 // Martin 2026-12-25 (honba po zlomu – planHonba; koně na pikách – naPikach). Odhady
 const HONBA_DO = 25, HONBA_OD_JADRA = 10, HONBA_OD_KRAJE = 15, HONBA_DOSAH = 4, HONBA_PADNE = 0.1, HONBA_PRUJEZD = 8, HONBA_VEN = 14, D_PIKY = 3.5;   // s, m, m, m, –, m, m, m
@@ -4755,6 +4760,8 @@ let rovne, oblouk;
       const od = t + zpozdeni(g), okna = PL.svOkna[c];
       okna.push({ od, do: od + delka(g), typ: g.typ === "strelci" ? "pomalu" : "stoji", zdroj: g.typ, sk: sk.indexOf(g), ut: t });   // (palba zezadu nezastaví – jde pomaleji; ut – kdy skupina vyrazila)
       if (g.typ === "strelci") okna.push({ od: od + STREL_STOJI, do: od + STREL_STOJI + STREL_POMALU, typ: "pomalu", zdroj: g.typ, sk: sk.indexOf(g), ut: t });
+      // (STREL_CYKLUS_PO jen u předvoje – plánuje ho znovu pochodPredvoje; u krajních vojů by kratší smyčka změnila jejich
+      // cesty, a tím i to, kam padají jezdci v potyčce – vCesteCtvercu)
       g.ready = t + (g.typ === "strelci" ? STREL_CYKLUS + jitSv(STREL_PAUZA) : KOPI_CYKLUS + jitSv(KOPI_PAUZA));
       return od + delka(g);
     };
@@ -4902,7 +4909,7 @@ let rovne, oblouk;
     for (let i = 0; i < 40; i++) { W.push(jit(POCHOD_KROK)); B.push(jit(POCHOD_SERIE)); D.push(Array.from({ length: 12 }, () => jit(POCHOD_ROZESTUP))); }
     const zacatek = Math.max(T0, ...okna0.filter((o) => o.typ === "stoji").map((o) => o.do));   // (dosavadní stání dobíhá)
     const rozvrh = (s, kW, tDoslo = Infinity) => {
-      const okna = okna0.map((o) => ({ ...o })), utoky = [], pripr = new Map(u0.map((g) => [g, posledni(g) + (g.typ === "kopi" ? KOPI_CYKLUS + 4 : STREL_CYKLUS + 8)]));
+      const okna = okna0.map((o) => ({ ...o })), utoky = [], pripr = new Map(u0.map((g) => [g, posledni(g) + (g.typ === "kopi" ? KOPI_CYKLUS + 4 : STREL_CYKLUS_PO + 8)]));
       const kopiUtok = (a) => {
         const g = kopi.slice().sort((p, q) => pripr.get(p) - pripr.get(q))[0], t = Math.max(a, pripr.get(g));
         utoky.push({ g, t }); pripr.set(g, t + KOPI_CYKLUS + 4);
@@ -4912,7 +4919,7 @@ let rovne, oblouk;
       // série od b0 (stojí od b0) do konce posledního klamného útoku, aspoň do b1
       const serie = (b0, b1, j) => {
         const gS = strel.filter((g) => pripr.get(g) <= b0 + 2).sort((p, q) => pripr.get(p) - pripr.get(q))[0];
-        if (gS) { const t = b0 + 2; utoky.push({ g: gS, t }); pripr.set(gS, t + STREL_CYKLUS + 8); okna.push({ od: t + 1.5, do: t + STREL_OKNO, typ: "stoji", zdroj: "strelci", sk: sk.indexOf(gS), ut: t }); }
+        if (gS) { const t = b0 + 2; utoky.push({ g: gS, t }); pripr.set(gS, t + STREL_CYKLUS_PO + 8); okna.push({ od: t + 1.5, do: t + STREL_OKNO, typ: "stoji", zdroj: "strelci", sk: sk.indexOf(gS), ut: t }); }
         let a = b0 - KOPI_REAKCE, konec = b0, k = 0;
         while (konec < b1) { konec = Math.max(konec, kopiUtok(a)); a += D[j % D.length][k++ % 12]; }
         return konec;
@@ -5308,7 +5315,7 @@ let rovne, oblouk;
             zmenCtv(G.fronta);
             const pripr = zivi.filter((a) => a.fazeS === "sber" && t >= a.nabito).length;
             if (!G.akt && t >= G.dalsi && FRONTA[G.fronta].indexOf(G) < SKUPIN_NAJEZD && pripr >= 0.7 * zivi.length) {
-              G.akt = { t, ctv: G.fronta }; G.historie.push(G.akt); G.dalsi = t + STREL_CYKLUS; G.najel = true;
+              G.akt = { t, ctv: G.fronta }; G.historie.push(G.akt); G.dalsi = t + (t >= POCHOD_OD ? STREL_CYKLUS_PO : STREL_CYKLUS); G.najel = true;
             }
           }
         }
@@ -6426,7 +6433,7 @@ let rovne, oblouk;
             k_(a, (dx / dw) * V, (dz / dw) * V); a.zrych = undefined;
             return;
           }
-          Object.assign(a, { uBoku: t, nabito: Math.max(a.nabito ?? t, t + jit(NAJ_NABIJENI)), kfi: Math.atan2(a.z - bz, a.x - bx), cm: [bx, bz], tBok: t });
+          Object.assign(a, { uBoku: t, nabito: (a.strilel ?? t) + jit(NAJ_NABIJENI), kfi: Math.atan2(a.z - bz, a.x - bx), cm: [bx, bz], tBok: t });   // (napíná za jízdy – od výstřelu)
         }
         const om = (a.ksm * V_KROUZI) / NAJ_R, fi = a.kfi + om * (t - a.uBoku), tx = bx + NAJ_R * Math.cos(fi), tz = bz + NAJ_R * Math.sin(fi);
         let vx = -Math.sin(fi) * NAJ_R * om + 0.5 * (tx - a.x), vz = Math.cos(fi) * NAJ_R * om + 0.5 * (tz - a.z);
@@ -6468,7 +6475,7 @@ let rovne, oblouk;
             k_(a, (dx / dw) * v + mvx, (dz / dw) * v + mvz);
             continue;
           }
-          Object.assign(a, { uBoku: t, nabito: t + jit(NAJ_NABIJENI), kfi: Math.atan2(a.z - bz, a.x - bx) });
+          Object.assign(a, { uBoku: t, nabito: (a.strilel ?? t) + jit(NAJ_NABIJENI), kfi: Math.atan2(a.z - bz, a.x - bx) });   // (Martin 2026-12-25: napíná za jízdy – od výstřelu)
         }
         const om = (a.ksm * V_KROUZI) / NAJ_R, fi = a.kfi + om * (t - a.uBoku), tx = bx + NAJ_R * Math.cos(fi), tz = bz + NAJ_R * Math.sin(fi);
         let vx = -Math.sin(fi) * NAJ_R * om + 0.5 * (tx - a.x), vz = Math.cos(fi) * NAJ_R * om + 0.5 * (tz - a.z);
@@ -8648,7 +8655,8 @@ let rovne, oblouk;
       a.najezdu = (a.najezdu ?? 0) + 1;
     });
     najRany.sort((p, q) => p.t - q.t);
-    H.t = tZnovu + NAJ_NABIJENI[0] + (NAJ_NABIJENI[1] - NAJ_NABIJENI[0]) * rNaj();
+    // (Martin 2026-12-25: kuši napne cestou zpátky – houfec vyjede znovu, až je zpátky a nabitý)
+    H.t = Math.max(tZnovu + NAJ_PO_NAVRATU, tV + NAJ_NABIJENI[0] + (NAJ_NABIJENI[1] - NAJ_NABIJENI[0]) * rNaj());
   };
   // (Martin 2026-12-25 – NAJ_…) předvoj se dal na ústup: místa, kde clona nabíjí, se přepočtou podle toho, kde teď je a kam
   // jde (jinak by do čekajících vešel) – každý od chvíle, kdy na místě je, jede krokem na nové a tam krouží
@@ -9493,7 +9501,7 @@ export const POPISY = [
   ["T_ODVOD", "Vozatajové odvádějí vypřažená spřežení zpátky průjezdem, kterým jejich dělo přijelo: kus rovně dozadu, uličkou před šiky ke středu průjezdu a průjezdem za šiky, kde zůstanou stát v zástupu. Prostředkem nikdo nejde – šikům za děly nikdo nestojí v ráně."],
   ["T_VYBEH_UKAZ", "Velitel hlavního voje pochopil, co clona chystá, a jeho voj vyrazí poklusem jako sevřený čtverec – přední řady se sklopenými píkami – rovně na pravé křídlo clony. Jezdci zadní řady, kteří ho mají nejblíž, se k němu otočí, najedou na něj, z 25–30 m vystřelí a uhnou doleva na severozápad. Voj se zastaví asi 30 m za týlem předvoje a zatne se – i bok ke cloně sklopí píky."],
   ["T_CLONA1", "Celá clona je naráz na svých místech: přední řada 17 m od krajních mužů předvoje, zadní 25 m, sousedé v řadě střídavě o kus hlouběji – zadní řada střílí mezerami přední. Za jízdy vystřelí všichni naráz, každý na muže v čele nebo v boku přímo před sebou – kromě těch, kdo se otočili proti hlavnímu voji. Jižní polovina se hned obrátí ke svému kraji a řada jede za svým krajním jezdcem podél stěny, na kterou střílela – od čela podél čela za roh a podél boku, od boku podél boku k týlu – a za týlem se rozjedou nabíjet. Severní polovina se obrátí ven a odcválá po vnější straně nejsevernější dráhy děl k tisíci – od týla předvoje ji odřízl hlavní voj. Zpátky k nám ani do drah děl nejede nikdo."],
-  ["T_BOK", "Jižní polovina clony odcválá za jižní roh předvoje, mimo dráhy děl, a tam krokem natahuje kuše; v sedle to trvá asi půl minuty. Místa jdou s předvojem. Severní polovina nabíjí před čelem tisíce a k předvoji se vrátí, až se dá na útěk."],
+  ["T_BOK", "Jižní polovina clony odcválá za jižní roh předvoje, mimo dráhy děl, a kuše napíná už cestou krokem nebo klusem – kozí nožkou to v sedle trvá 12–15 s. Místa jdou s předvojem. Severní polovina nabíjí před čelem tisíce a k předvoji se vrátí, až se dá na útěk."],
   ["T_NAJEZD", "Nabitý houfec jižní poloviny clony vyjede znovu: rozvine se ve dvou řadách podél zadní půlky boku a týla předvoje, každý na své místo, najede cvalem, za jízdy vystřelí, obrátí se ke kraji a řada jede za svým krajním jezdcem podél stěny, na kterou střílela, za roh a dozadu nabíjet; druhý houfec na té straně vyjede po něm. Tak pořád dokola, i po nárazu – vždy jen tam, kam nestřílejí děla. Když se předvoj dá na útěk, houfce prchající honí – i severní polovina, která přijede od tisíce: každý najede na svého, kterého dostihne, srazí ho (sám padne asi v jednom případě z deseti) a odjede kus stranou nabíjet; sevřenému jádru, které ještě neutíká, i krajním vojům se vyhýbají – kdo by se dostal na dosah pík, padne i s koněm."],
   ["T_CLONA_OBTEZ", "Kdo z clony nabil, přidá se ke skupině na své straně a jede s ní hned na nejbližší Švýcary, kam nestřílejí děla – do týla hlavního nebo zadního voje. Předvoj nechává dělům."],
   ["T_F", "„A potom s pěšími naložíte, jakž sami chcete, svezúce děla na ně.“ Vypřažená děla, otočená ústím na švýcarský předvoj, střílejí, jakmile ho mají na dostřel – asi 260 m – a volnou dráhu: když dělostřelec pálí, nesmí být v ose výstřelu nikdo z našich, ani jezdec clony. Kam jezdci dojedou, než koule doletí, předvídat nemůže – kdo do dráhy vjede, toho koule srazí i s koněm, stejně jako Švýcary. Každé míří na střed čtverce, jen s malým rozptylem – koule vletí do čtverce a letí jím napříč ke středu. Pak střílejí a nabíjejí pořád dokola. Do hustého čtverce koule skoro vždy trefí – i na 260 m devět ran z deseti, blíž ještě víc – a proletí několika řadami: srazí tři až šest mužů v čáře za sebou."],
