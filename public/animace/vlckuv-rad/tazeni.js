@@ -541,8 +541,20 @@ const ODSTUP_TEL = 2 * 2.2 + 2 * 1.55 + 0.6, V_Z_BOJE = 2.5, D_DOTEK = BOJ_DO, U
 // by se kudy po boji jde vojsko (koridor) nepadalo – srážka by tam nerozhodovala
 const PADLI_V_CESTE = true;
 // Martin 2026-12-23: „A jakákoli jednotka, jejíž ztráty přesáhnou 30 %, se dá na ústup.“ Pěší (čtverce, šiky) ustupují
-// spořádaně krokem ve formě ke své straně (nepřítel je smí dál bít), jízda se rozpráší a prchá k okraji mapy
+// spořádaně krokem ve formě ke své straně (nepřítel je smí dál bít), jízda se rozpráší a prchá k okraji mapy. Martin
+// 2026-12-25 (pravidlo zlomu – nahradilo pevných 30 %): „Bod zlomu, kdy se jednotka dá na ústup, by měl být funkcí času.
+// Když těch 30 % ztratí během dlouhé doby, tak to morálku příliš neovlivní, když během krátké doby, jednotka se dá na
+// útěk.“ – každý padlý přidá jednotce šok 1, šok se vytrácí s poločasem SOK_POLOCAS: S(t) = Σ 0,5^((t − tᵢ)/SOK_POLOCAS);
+// jakmile S přesáhne SOK_ZLOM původní síly, jednotka se dá na ústup; ztráty přes SOK_VZDY ji zlomí vždycky. Za útoku
+// (předvoj, krajní voje) se do nárazu nevyhodnocuje (Martin: „Když je předvoj už takhle blízko a útočí, tak k nárazu
+// dojde.“), po něm hned. V jízdní potyčce (do jejího konce – T_KLID) platí, je-li SOK_V_POTYCCE, jinak jako dřív PRAH_USTUPU
+// (potyčka je zafixovaná)
 const PRAH_USTUPU = 0.3;
+const SOK_POLOCAS = 60, SOK_ZLOM = 0.1, SOK_VZDY = 0.5;   // s, podíl síly, podíl síly
+const SOK_V_POTYCCE = false;
+// šok jednotky v čase t z časů pádů (seřazených) – a zlomí ji? (N – původní síla)
+const sokVCase = (casy, t) => { let S = 0; for (const ti of casy) { if (ti > t) break; S += Math.pow(0.5, (t - ti) / SOK_POLOCAS); } return S; };
+const zlomena = (casy, N, t) => { let n = 0; for (const ti of casy) { if (ti > t) break; n++; } return n > SOK_VZDY * N || sokVCase(casy, t) > SOK_ZLOM * N; };
 // Martin 2026-12-24 (etapa 2, závěr – varianta (i), houf jako proud): „Naše hlavní jízdní houfy jim zaútočí do boků
 // (čtverec v pohybu → velké ztráty pěších), donutí je zastavit a pak na ně opakovaně útočí nebo klamně útočí, aby se
 // čtverce nemohly vydat k naší pěchotě a dělům.“ Krajní čtverce (hlavní a zadní voj) jsou ještě na cestě na křídla, tisíc
@@ -972,7 +984,7 @@ const V_BEH = 3, A_BEH = 0.8;          // m/s, m/s² – čtverec běží (sevř
 const PRITLAK = 2.5;                   // m – po srážce se zadní řady natlačí (o tolik chtějí dál, než je šiky pustí)
 const USTUP_F3 = 2, T_USTUP = 12;      // m, s – tři šiky se v tlačenici dají o kus zatlačit (odhad)
 const PO_SRAZCE = 25;                  // s – scéna skončí tolik po srážce (Martin: „rozumnou chvíli po začátku tlačenice“)
-// Martin 2026-12-23 (pravidlo 30 %): čtverec, který ztratí přes PRAH_USTUPU, se dá na ústup – „spořádaně krokem ve formě
+// Martin 2026-12-23 (pravidlo zlomu – Martin 2026-12-25: šok, zlomena): zlomený čtverec se dá na ústup – „spořádaně krokem ve formě
 // ke své straně“. Rozkaz projde čtvercem za REAKCE_USTUP; kdo běží, zabrzdí (A_BRZDA) – nestihne-li to před našimi,
 // narazí a ustoupí z tlačenice, až se po ní (TLAC_NEJMIN) odlepí. Pak se všichni otočí (OTOC_T) a celý čtverec jde krokem
 // (V_USTUP, rozejde se A_SV) zpátky, padlé překračuje; děla a střelci ho bijí dál. Scéna skončí PO_USTUPU po jeho začátku
@@ -1163,18 +1175,18 @@ const vkrokPosun = (k, t) => {
 // cestou na své místo u děl na své straně (před lafetou OBT_U_DELA, po OBT_MISTO; napřed nejbližší děla) – během V_OBT,
 // padlé překračuje. Děla, která je mají do OBT_DOSAH před sebou, střílejí do jejich hloučku zblízka; šiky za děly a střelci
 // od boků tří šiků do nich pálí. Jakmile je Švýcar do OBT_UTEK od děla, obsluha uteče za děla k šikům (V_OBSL_UTEK, nejdál
-// UTEK_DO za lafetu) a dělo už nevystřelí; Švýcaři se u děl zastaví. Pravidlo 30 % platí – předvoj pak ustupuje celý,
+// UTEK_DO za lafetu) a dělo už nevystřelí; Švýcaři se u děl zastaví. Pravidlo zlomu platí – předvoj pak ustupuje celý,
 // i ti obtékající
 const OBT_PO = 1, OBT_PODIL = 0.4, V_OBT = 3, OBT_VEN = 2, OBT_MISTO = 0.9, OBT_U_DELA = [2.2, 7.5], OBT_DOSAH = 80, OBT_UTEK = 12;   // s, –, m/s, m, m, m, m, m
 const V_OBSL_UTEK = 3.5, UTEK_DO = [4, 20], UTEK_OD = 1.0;   // m/s, m (za lafetou), m (od šiků, děl a ostatních)
-const OBTEKANI = true;                 // (Martin 2026-12-25 zvolil „nechat podle pravidel“: předvoj má při srážce asi 28 % ztrát – přejde 30 % a otočí se dřív, než obtékající dojdou k dělům)
+const OBTEKANI = true;                 // (Martin 2026-12-25 zvolil „nechat podle pravidel“: předvoj se po nárazu zlomí a otočí dřív, než obtékající dojdou k dělům)
 // Martin 2026-12-25 (boj zblízka pěchoty – „Pro pěchotu má platit stejné pravidlo srážky jako pro jízdu“): po srážce
 // každých BOJ_DT se hledají dvojice – Švýcar a náš pěší do BOJ_DOTEK od sebe (každý nejvýš v jedné, nejbližší napřed).
 // Čelem proti sobě (každý má druhého do BOJ_PRED od směru, kam hledí): v dvojici padne jeden z nich, 50 na 50, zhruba jednou
 // za BOJ_CELO s (náhodně – kdy, je z exponenciálního rozdělení se střední dobou z toho rozmezí). Kdo druhému vpadl do boku
 // nebo do zad (on má druhého před sebou, druhý jeho ne): padne zasažený, útočník jen v BOJ_UTOCNIK případů, za BOJ_BOK s.
 // Padlý Švýcar sklesne a zadní mu vkročí na místo (sklesni), náš klesne a na jeho místo vkročí muž za ním (BOJ_ZA, nejvýš
-// BOJ_ZA_BOK stranou) – za T_SKLESNE, krokem T_VKROK. Pravidlo 30 % platí i pro naše šiky (BOJ_30 – jen hlídá a hlásí)
+// BOJ_ZA_BOK stranou) – za T_SKLESNE, krokem T_VKROK. Pravidlo zlomu platí i pro naše šiky (jen hlídá a hlásí)
 const BOJ_DT = 0.5, BOJ_DOTEK = 1.1, BOJ_PRED = (60 * Math.PI) / 180, BOJ_CELO = [30, 60], BOJ_BOK = [5, 10], BOJ_UTOCNIK = 0.2;   // s, m, rad, s, s, –
 const BOJ_ZA = 1.2, BOJ_ZA_BOK = 0.35;   // m
 const BOJ_ZAP = true;
@@ -1187,7 +1199,8 @@ const BOJ_ZAP = true;
 // jízdy vystřelí na nejbližšího Švýcara, kterého má volně v ráně, obrátí se ke kraji (NAJ_OBRAT) a odjede zpátky na své
 // místo nabíjet; tak dokola – i po srážce a při ústupu předvoje (týl a boky zůstávají mimo dráhy děl). Martin 2026-12-25:
 // „Náraz předvoje do pavéz a na tři šiky musí zůstat.“ – před srážkou houfec vyjede, jen když předvoj podle odhadu
-// (NAJ_ODHAD) ani s jeho ranami nepřejde 30 % dřív, než narazí; jinak počká až na náraz
+// (NAJ_ODHAD) ani s jeho ranami nezlomí dřív, než narazí; jinak počká až na náraz (Martin 2026-12-25: zrušeno – za útoku se
+// zlom nevyhodnocuje, nájezdy jezdí volně)
 const NAJ_NABIJENI = [27, 33], NAJ_D = [16, 23], NAJ_ODS = 1.2, NAJ_NAJEZD = 10, NAJ_OBRAT = 5, NAJ_VEN = 6, NAJ_V = 8, NAJ_V_ODJ = 7;   // s, m, m, m, m, m, m/s, m/s
 const NAJ_CEKA = [[10, 70], [30, 66]], NAJ_MISTO = 4.5, NAJ_STRIDA = 25, NAJ_DOSTREL = 30, NAJ_R = 0.8, NAJ_PRIPRAVENO = 0.85;   // m (za týlem, od boku), m, s, m, m, – (houfec vyjede, až je tolik nabitých; ostatní příště)
 const NAJ_ODHAD = { dela: 5, salva: 85, poSalve: 1.5, rezerva: 15, zasah: 0.45 };   // padlých/s, padlých, padlých/s, padlých, na ránu
@@ -2665,7 +2678,7 @@ function postavTazeni({ jezdci, rozvrh, sablonyVozu }, seed = 1490) {
       if (f === null) k_(a, 0.5 * a.vx, 0.5 * a.vz); else k_(a, Math.cos(f) * V_Z_BOJE, Math.sin(f) * V_Z_BOJE);
     }
   };
-  // --- Martin 2026-12-23 (pravidlo 30 %): „A jakákoli jednotka, jejíž ztráty přesáhnou 30 %, se dá na ústup.“ Jednotky
+  // --- Martin 2026-12-23 (pravidlo 30 %, od 2026-12-25 zlom podle šoku – SOK_…): „A jakákoli jednotka, jejíž ztráty přesáhnou 30 %, se dá na ústup.“ Jednotky
   // jako štítky počtů (pocty.js): tělesa stavby – koněberci napřed a zbylé dvě stě jsou jeden oddíl, šik střelců tisíce
   // po skupinách zase jeden; skupiny z jednotky (obtěžovatelé, clona) se počítají k ní. Ztráty = padlí do t (i ti, kdo
   // padnou až po zásahu šipkou). Jízda se rozpráší a prchá (švýcarská korouhev a praporec jako při rozpadu), pěší
@@ -2690,7 +2703,9 @@ function postavTazeni({ jezdci, rozvrh, sablonyVozu }, seed = 1490) {
     for (const J of jednotky30().values()) {
       if (!J.jizda || J.ustup !== undefined) continue;
       const n = ztratyDo(J, t);
-      if (n <= PRAH_USTUPU * J.clenove.length) continue;
+      // (Martin 2026-12-25: zlom podle šoku – v potyčce jako dřív 30 %, je-li zafixovaná)
+      if (!SOK_V_POTYCCE && !(T_KLID !== null && t > T_KLID)) { if (n <= PRAH_USTUPU * J.clenove.length) continue; }
+      else if (!zlomena(J.clenove.map((k) => k.padTs).filter((x) => x <= t).sort((a, b) => a - b), J.clenove.length, t)) continue;
       J.ustup = t;
       PL.ustupy.push({ jm: J.jm, t, ztraty: n, z: J.clenove.length });
       if (J.jm === "korouhev předvoje" && !PL.volni400) {
@@ -2699,7 +2714,7 @@ function postavTazeni({ jezdci, rozvrh, sablonyVozu }, seed = 1490) {
       else if (!J.nep) rozprasNase(J, t);
     }
   };
-  // naše jízda přes 30 %: rozpráší se – každý od nepřítele a ke své straně, pak k okraji mapy na své straně osy (odjezd
+  // zlomená naše jízda: rozpráší se – každý od nepřítele a ke své straně, pak k okraji mapy na své straně osy (odjezd
   // níž); ze skupin obtěžovatelů vypadne. (Kdo ještě jede v šiku – voj, stracenec –, ten zatím neumí: PL.ustupNeumim)
   const rozprasNase = (J, t) => {
     const cl = new Set(J.clenove);
@@ -5228,7 +5243,7 @@ let rovne, oblouk;
       if (!(un && t > un.t0)) poz[u.svHouf].set(u, p);       // zasažený, který vyrazil ven, už k houfu nepatří
     }
     for (const g of [400, 200]) if (poz[g].size) poz.ram[g] = rozsah([...poz[g].values()].map(([x, z]) => ({ x, z })));
-    // Martin 2026-12-23: srážky (kdo se koho dotkne, kdo padne) a pravidlo 30 % (kdo se dá na ústup)
+    // Martin 2026-12-23: srážky (kdo se koho dotkne, kdo padne) a pravidlo zlomu (kdo se dá na ústup)
     if (PL.tlac) { kontakty(t); dopadni(t, [...analyt[400], ...analyt[200]].map(([x, z, , u]) => [u, [x, z]])); }
     ustupy30(t);
     const ramyCtv = ramCtvercu(t, 0, 0), ramPV = ramyCtv[0];   // (Martin 2026-12-23: čtverce jdou – sevřený obrys v čase)
@@ -6125,7 +6140,7 @@ let rovne, oblouk;
       if (m === px) k_(a, v, 0); else if (m === mx) k_(a, -v, 0); else if (m === pz) k_(a, 0, v); else k_(a, 0, -v);
       if (a.role === "S" && a.dojel === undefined) a.fi = Math.atan2(a.cv[1], a.cv[0]);
     }
-    // (Martin 2026-12-23, pravidlo 30 %: naše rozprášená jízda prchá – od nepřítele, za chvíli k okraji mapy na své straně
+    // (Martin 2026-12-23, pravidlo zlomu: naše rozprášená jízda prchá – od nepřítele, za chvíli k okraji mapy na své straně
     // osy; dojezd za okraj v odjezdu níž)
     for (const a of sim.ag) {
       if (a.rozpr === undefined || a.mrtvy !== undefined || a.umira !== undefined) continue;
@@ -7035,7 +7050,7 @@ let rovne, oblouk;
       const vTlacenici = tA > beh.U.tS + DOST_PO_SRAZCE && !(beh.U.tU !== undefined && tB > beh.U.tU);
       if ((beh.zmena || tA >= beh.srovnat) && (tA < beh.U.tS - DORAZ_PRED_SRAZKOU || vTlacenici)) { beh.zmena = false; beh.srovnat = tA + SROVNAT_PO; srovnej(tA); }
       const zivi = beh.zivi = beh.zivi.filter((i) => !padl[i]);
-      // (Martin 2026-12-23, pravidlo 30 %: ústup – celý čtverec krokem zpátky ve formě, padlé překračuje; koho koule
+      // (Martin 2026-12-23, pravidlo zlomu: ústup – celý čtverec krokem zpátky ve formě, padlé překračuje; koho koule
       // dostihne, padne, kde je)
       if (beh.U.tU !== undefined && tB > beh.U.tU) {
         const xrU = q.x1 - sBeh(tB), sU = sBeh(beh.U.tU);
@@ -7397,7 +7412,8 @@ let rovne, oblouk;
       PL.boj.nasich++;
       const S = (PL.boj.siky[pr.T.jm] ??= { padlo: 0, z: pr.T.kusy.length });
       S.padlo++;
-      if (S.padlo > PRAH_USTUPU * S.z && S.t30 === undefined) S.t30 = t;   // (pravidlo 30 % – hlídá se)
+      (S.casy ??= []).push(t);
+      if (S.t30 === undefined && zlomena(S.casy, S.z, t)) S.t30 = t;   // (Martin 2026-12-25: zlom podle šoku – hlídá se)
       // na jeho místo vkročí muž za ním (od směru, kam hledí), ve stejném šiku, kdo ještě stojí a nebojuje
       const [ux, uz] = dir(kde[2]);
       let nej = null, dn = Infinity;
@@ -7802,7 +7818,7 @@ let rovne, oblouk;
     strelby.splice(i, 0, sb);
   };
   const letici = [];                                             // zásahy ve vzduchu: [výstřel, dělo]
-  // Martin 2026-12-23 (pravidlo 30 %): ztráty čtverce do t; ústup předního čtverce za útoku (REAKCE_USTUP … PO_USTUPU) –
+  // Martin 2026-12-23 (pravidlo zlomu): ztráty čtverce do t; ústup předního čtverce za útoku (REAKCE_USTUP … PO_USTUPU) –
   // jmenovitá dráha čela s(u) se od rozkazu změní: dál, než rozkaz projde, pak brzdí a stojí (nebo narazí – tlačenice
   // TLAC_NEJMIN), pak jde zpátky (s klesá); všichni se otočí, píky vzhůru
   const konecZaveru = () => (PL.zaver?.length ? Math.max(...PL.zaver.map((Z) => Z.T_STOP)) + PO_ZASTAVENI : PL.dobeh?.some(Number.isFinite) ? Math.max(...PL.dobeh.filter(Number.isFinite)) + PO_DOBEHU : -Infinity);
@@ -8026,10 +8042,13 @@ let rovne, oblouk;
         D.o.d.utek = t1; D.t = Infinity; D.R = null;
         PL.T_OPUSTENO ??= t1; PL.opustena = (PL.opustena ?? 0) + 1;
       } }
-    // (Martin 2026-12-23, pravidlo 30 %: přední čtverec, který za útoku ztratí přes 30 %, se dá na ústup)
+    // (Martin 2026-12-23, pravidlo zlomu: přední čtverec, který se zlomí, se dá na ústup)
     // (Martin 2026-12-25: „Když je předvoj už takhle blízko a útočí, tak k nárazu dojde.“ – za útoku se pravidlo nevyhodnocuje,
     // o ústupu se rozhoduje až po nárazu do pavéz)
-    if (UT && UT.t30 === undefined && t1 >= UT.tS && ztratyCtverce(0, t1) > PRAH_USTUPU * ctverce[0].kusy.length) { zacniUstup(t1); najPrepocet(t1); }
+    if (UT && UT.t30 === undefined && t1 >= UT.tS && Math.floor(t1 / 0.5) !== Math.floor(t / 0.5)) {   // (Martin 2026-12-25: zlom podle šoku – po nárazu hned)
+      const casy = ctverce[0].kusy.map((k) => k.padTs).filter((x) => x <= t1).sort((a, b) => a - b);
+      if (zlomena(casy, ctverce[0].kusy.length, t1)) { zacniUstup(t1); najPrepocet(t1); UT.sok = +sokVCase(casy, t1).toFixed(1); }
+    }
     // (Martin 2026-12-23: předvoj vyběhne na první ránu děl – REAKCE_DELA po ní)
     // (Martin 2026-12-25: vyprovokovaný clonou, která projíždí před ním – UTOK_PO_VYPADU)
     if (!UT && F3.length && t1 >= PL.T_UTOK_PLAN) utok(PL.T_UTOK_PLAN, t1);
@@ -8730,8 +8749,8 @@ export const POPISY = [
   ["T_OBTEKANI", "Zadní řady předvoje v tlačenici nemají s kým bojovat – nečekají a valí se po obou stranách tří šiků dopředu na děla: napřed naráz bokem ven za bok čtverce, pak každý nejkratší cestou k dělům na své straně. Děla do nich pálí zblízka, šiky za děly a střelci od boků tří šiků také."],
   ["T_OPUSTENO", "Švýcaři doběhli k dělům: obsluha uteče za děla k šikům a Švýcaři se u děl zastaví – zabírají je."],
   ["T_TLACENICE", "Tady scéna zatím končí."],
-  // (Martin 2026-12-23: pravidlo 30 % – „A jakákoli jednotka, jejíž ztráty přesáhnou 30 %, se dá na ústup.“)
-  ["T_30_PREDVOJ", "Předvoj narazil a teprve teď se rozhoduje o ústupu: ztratil přes 30 % mužů – a každá jednotka, jejíž ztráty přesáhnou 30 %, se dá na ústup, jakmile je to po nárazu možné. Za útoku se to nevyhodnocuje – když je předvoj už takhle blízko a útočí, k nárazu dojde; kdyby se těsně před ním otočil, bylo by to pro něj ještě horší. Z tlačenice se odlepí až po chvíli."],
+  // (Martin 2026-12-23: pravidlo zlomu – od 2026-12-25 podle šoku, SOK_…)
+  ["T_30_PREDVOJ", "Předvoj narazil a teprve teď se rozhoduje o ústupu – za útoku se to nevyhodnocuje: když je už takhle blízko a útočí, k nárazu dojde. Rozhoduje šok: každý padlý ho zvýší a časem se vytrácí, za minutu klesne na polovinu. Předvoj přišel o mnoho mužů v krátké době – šok přesáhl desetinu jeho síly –, a tak se dá na ústup, jakmile je to po nárazu možné; ztráty rozložené do dlouhé doby by ho tolik nezlomily. Z tlačenice se odlepí až po chvíli."],
   ["T_USTUP_PREDVOJ", "Předvoj ustupuje spořádaně ve formě: všichni se otočí ke své straně a celý čtverec jde krokem zpátky, přes své padlé překračuje. Vnitřní děla i střelci za pavézami ho bijí dál, dokud ho mají na dostřel. Krajní čtverce zatím běží na naše houfy a vnější děla do nich střílejí, kam dostřelí."],
   ["T_UTOK_KRAJ", "Hlavní a zadní voj vidí, že se předvoj žene do útoku, a vrhnou se také – každý během rovnou na houf, proti kterému se řadil: hlavní voj na tisíc, zadní na posilce. Naše houfy stojí na svých místech; vnější děla střílejí na krajní čtverce, jakmile je mají na dostřel."],
   ["T_DOBEH_HLAVNI", "Hlavní voj doběhl až těsně k tisíci – asi 10 m před jeho čelo – a zastavil: tady by narazil. Srážku scéna zatím neukazuje."],
@@ -8764,7 +8783,7 @@ const DRON_TAZENI = [
   ["zacatek", "pochod"], ["T_NAJ", "koneberci"], ["T_KV", "jizda vyrazi"], ["T_HK", "srazka jizdy"], ["T_PK", "posilci do boku"],
   ["T_BR_V", "rozpad"], ["T_HON", "obtezovani"], ["T_ZAVRENO_SV", "svycari vyrazi"], ["T_VIDI_H", "razeni"], ["T_J", "postup"], ["T_VYJEZD", "vnejsi stracence"],
   ["T_ROZVINUTI_VPRED", "rozvinuti"], ["T_ODVOD", "kone a zaloha"], ["T_VYPAD", "vypad clony"], ["T_F", "dela"], ["T_UTOK", "utok predvoje"], ["T_SRAZKA", "tlacenice"],
-  ["T_USTUP_PREDVOJ", "ustup predvoje"],                  // (Martin 2026-12-23: pravidlo 30 % – předvoj ustupuje ve formě)
+  ["T_USTUP_PREDVOJ", "ustup predvoje"],                  // (Martin 2026-12-23: pravidlo zlomu – předvoj ustupuje ve formě)
   ["T_VYJEZD_HOUFU", "houfy"], ["T_NARAZ_BOK", "naraz do boku"], ["T_NARAZ_ZADNI", "naraz zadni"],   // (Martin 2026-12-24: tisíc a posilci jako proud podél boku krajních čtverců)
   ["T_DOBEH_HLAVNI", "houfy"],                           // (Martin 2026-12-25: houfy stojí, krajní čtverce k nim doběhnou)
 ];
