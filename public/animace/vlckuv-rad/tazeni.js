@@ -1178,6 +1178,71 @@ const OBTEKANI = true;                 // (Martin 2026-12-25 zvolil „nechat po
 const BOJ_DT = 0.5, BOJ_DOTEK = 1.1, BOJ_PRED = (60 * Math.PI) / 180, BOJ_CELO = [30, 60], BOJ_BOK = [5, 10], BOJ_UTOCNIK = 0.2;   // s, m, rad, s, s, –
 const BOJ_ZA = 1.2, BOJ_ZA_BOK = 0.35;   // m
 const BOJ_ZAP = true;
+// Martin 2026-12-25 („Švýcarské čtverce dostupují své padlé, tj. když ve čtverci vznikne mezera, např. v důsledku
+// dělostřelby, okolní vojáci ji dostoupí, aby byl čtverec zase celistvý.“): ve všech třech čtvercích za pochodu, ve stání,
+// v běhu i v tlačenici – mezeru po padlém zaplní muž za ním ve stejném zástupu, za ním se posune další a tak dál dozadu
+// (DOST_REAKCE po pádu, krokem za DOST_KROK); mezery se tak přesunou do poslední řady a ta se srazí k sobě (DOST_BOK) – ke
+// středu nebo k zástupům, kde chybí nejméně lidí: kratší zástupy doplní zadní muži sousedních zástupů, každý jen o zástup
+// vedle (řetězem), takže čtverec je pořád souvislý, jen o něco mělčí. Padlí leží, kde padli; kdo postupuje, je překročí.
+// (Předvoj od začátku palby děl vede simulace čtverce – ve stání totéž po svém, za běhu a v tlačenici srovnej; jinde místa
+// v čase – k.dost.)
+const DOST_REAKCE = 0.4, DOST_KROK = 1.6, DOST_BOK = 1.6, V_DOSTUP = 0.7, DOST_PO_SRAZCE = 2;   // s, s, s, m/s, s (v tlačenici až chvíli po nárazu)
+// rozvrh čtverce: kdo stojí na kterém místě (řada r od čela, zástup c); padl(k, ts) – přeskupí a vrátí přesuny
+// [[k, dr, dc, t0, t1], …]
+class RozvrhCtverce {
+  constructor(kusy) {
+    this.F = 0;
+    for (const k of kusy) this.F = Math.max(this.F, Math.round(k.ci) + 1);
+    this.zast = Array.from({ length: this.F }, () => []);
+    this.misto = new Map();
+    for (const k of kusy) { const c = Math.round(k.ci); this.misto.set(k, [k.ri, c]); this.zast[c].push(k); }
+    for (const a of this.zast) { a.sort((p, q) => p.ri - q.ri); a.forEach((k, r) => { this.misto.get(k)[0] = r; }); }
+    this.n = kusy.length;
+  }
+  padl(kp, ts) {
+    const m = this.misto.get(kp);
+    if (!m) return [];
+    const [r0, c0] = m, a = this.zast[c0], out = [];
+    this.misto.delete(kp); this.n--;
+    a.splice(a.indexOf(kp), 1);
+    // zástup: kdo stál za ním, postoupí o řadu
+    const tA = ts + DOST_REAKCE;
+    for (let r = r0; r < a.length; r++) { this.misto.get(a[r])[0] = r; out.push([a[r], -1, 0, tA, tA + DOST_KROK]); }
+    // poslední řada: zástupy po R1, zbytek (zb) v souvislém úseku – tam, kde už jsou delší (u středu, je-li jich víc)
+    const F = this.F, n = this.n, R1 = Math.floor(n / F), zb = n - R1 * F, len = this.zast.map((q) => q.length);
+    let w0 = 0;
+    if (zb > 0) {
+      let nej = -1, dn = Infinity;
+      for (let w = 0; w + zb <= F; w++) {
+        let sh = 0;
+        for (let j = w; j < w + zb; j++) if (len[j] > R1) sh++;
+        const d = Math.abs(w + zb / 2 - F / 2);
+        if (sh > nej || (sh === nej && d < dn)) { nej = sh; dn = d; w0 = w; }
+      }
+    }
+    const cil = (j) => R1 + (zb > 0 && j >= w0 && j < w0 + zb ? 1 : 0);
+    // přebytky a chybějící po zástupech – v pořadí zleva doprava spárované; každý pár řetězem: zadní muž každého
+    // zástupu mezi nimi o zástup blíž
+    const zdroje = [], cile = [];
+    for (let j = 0; j < F; j++) { for (let q = cil(j); q < len[j]; q++) zdroje.push(j); for (let q = len[j]; q < cil(j); q++) cile.push(j); }
+    const tB = tA + DOST_KROK;
+    for (let e = 0; e < zdroje.length; e++) {
+      const s = zdroje[e], d = cile[e], sg = Math.sign(d - s);
+      for (let j = d - sg; sg ? (sg > 0 ? j >= s : j <= s) : false; j -= sg) {
+        const z = this.zast[j], k = z.pop(), mk = this.misto.get(k), rN = this.zast[j + sg].length;
+        out.push([k, rN - mk[0], sg, tB, tB + DOST_BOK]);
+        mk[0] = rN; mk[1] = j + sg; this.zast[j + sg].push(k);
+      }
+    }
+    return out;
+  }
+}
+// posun kusu podle rozvrhu (k.dost) v čase t při rozestupech sx, sz
+const dostPosun = (k, t, sx, sz) => {
+  let x = 0, z = 0;
+  for (const [t0, t1, dr, dc] of k.dost || []) { if (t <= t0) continue; const e = plynule((t - t0) / (t1 - t0)); x += dr * sx * e; z += dc * sz * e; }
+  return [x, z];
+};
 
 const vzd = (dx, dz) => Math.sqrt(dx * dx + dz * dz);             // rychlejší než Math.hypot
 const odBodu = (ax, az, bx, bz, x, z) => {                     // vzdálenost bodu (x, z) od úsečky A–B
@@ -2136,7 +2201,27 @@ function postavTazeni({ jezdci, rozvrh, sablonyVozu }, seed = 1490) {
     return L;
   });
   const naKraji = (i, ziv) => { const out = []; for (const L of kraje[i]) { const k = L.m.find(ziv); if (k) out.push([k, L.ven]); } return out; };
-  const pesiPoloha = (k, t) => { const e = plynule((t - T_STOP) / T_ZAVRIT), [dx, dz] = ctverce[k.ctv].trasa.stav(t); return [k.x + dx + k.zav[0] * e + vypadX(k, t), k.z + dz + k.zav[1] * e]; };
+  const pesiPoloha = (k, t) => {
+    const e = plynule((t - T_STOP) / T_ZAVRIT), [dx, dz] = ctverce[k.ctv].trasa.stav(t), [ox, oz] = k.dost ? dostPosun(k, t, SV_POCHOD[0] + (SV_SEVRENE[0] - SV_POCHOD[0]) * e, SV_POCHOD[1] + (SV_SEVRENE[1] - SV_POCHOD[1]) * e) : [0, 0];
+    return [k.x + dx + k.zav[0] * e + vypadX(k, t) + ox, k.z + dz + k.zav[1] * e + oz];
+  };
+  // (Martin 2026-12-25 – DOST_REAKCE …) rozvrh čtverce c podle padlých do tDo: od začátku, po pořadí, jak padali (k.dost);
+  // polohy padlých se pak přepočtou podle nového rozvrhu (padají z místa, kde opravdu stáli). → rozvrh (stav po posledním)
+  const rozvrhy = [];
+  const dostupuj = (c, tDo = Infinity) => {
+    const T = ctverce[c], R = new RozvrhCtverce(T.kusy);
+    for (const k of T.kusy) k.dost = undefined;
+    for (const k of T.kusy.filter((q) => q.padTs < tDo).sort((a, b) => a.padTs - b.padTs)) for (const [q, dr, dc, t0, t1] of R.padl(k, k.padTs)) (q.dost ??= []).push([t0, t1, dr, dc]);
+    rozvrhy[c] = R;
+    return R;
+  };
+  const prepocitejPadle = (c, tDo = Infinity) => {
+    for (const p of pesiPadli) {
+      if (p.k.ctv !== c || !p.k.nep || !(p.ts < tDo) || p.k.sem) continue;
+      const [x, z] = pesiPoloha(p.k, p.ts);
+      if (p.x0 !== undefined) { p.x0 = x; p.z0 = z; } else if (p.sipka || p.jezdec !== undefined) { p.x = x; p.z = z; }
+    }
+  };
   const ramCtverce = ctverce.map((T) => rozsah(T.kusy));
 
   // --- volní jezdci (honicka.js): dvě stě, honci, od srážky korouhev, po rozpadu i praporec ------------------------
@@ -6192,6 +6277,9 @@ let rovne, oblouk;
   // výstřelu skrz čtverec: srazí každého, kdo má střed do PRUH od její dráhy, po PADNE_RANOU mužích ztratí sílu a zastaví se u posledního (zpomaluje
   // rovnoměrně z V_KOULE – padají postupně, jak postupuje; krajní děla střílejí šikmo, jejich průsek jde čtvercem napříč).
   // Ostatní rány minou – dopadnou před čtverec, přeletí ho nebo jdou vedle – a dokutálejí se, aniž někoho srazí.
+  // (Martin 2026-12-25 – DOST_REAKCE …) čtverce dostoupí své padlé: rozvrh z padlých do teď (předvoj jen do začátku palby –
+  // pak ho vede simulace čtverce), padlí padají z místa, kde opravdu stáli
+  for (const c of [0, 1, 2]) { const tDo = c === 0 && PL.postup ? PL.T_ODPRAZENO : Infinity; dostupuj(c, tDo); prepocitejPadle(c, tDo); }
   const osy = PL.osyDel ?? (PL.postup ? osyPalby() : []);
   if (PL.postup && PL.T_VOLNO === undefined) chybaStavby("tazeni: clona neodjede z pole palby děl");
   const T_PAL0 = PL.postup ? PL.T_ODPRAZENO : Infinity;        // (děla vypřažená a otočená – odtud se palba počítá)
@@ -6438,7 +6526,7 @@ let rovne, oblouk;
     // dostihne-li ho dřív koule, srazí ho ona a šipka nikoho)
     const ve = new Set(T.kusy), pozde = new Map();
     for (const p of pesiPadli) if (p.sipka && ve.has(p.k) && p.ts > T_PAL0) pozde.set(p.k, p);
-    const ks = T.kusy.filter((k) => !zasazeni.has(k) || pozde.has(k)), n = ks.length;
+    const ks = T.kusy.filter((k) => !zasazeni.has(k) || pozde.has(k)), n = ks.length, ksI = new Map(ks.map((k, i) => [k, i]));
     const cekaSipka = ks.map((k, i) => [i, pozde.get(k)]).filter(([, p]) => p).sort((a, b) => a[1].ts - b[1].ts);
     const predbehlaKoule = (k) => { const p = pozde.get(k); if (!p) return; pozde.delete(k); const j = pesiPadli.indexOf(p); if (j >= 0) pesiPadli.splice(j, 1); padloP--; };
     const X = new Float64Array(n), Z = new Float64Array(n), stoji = new Uint8Array(n).fill(1), padl = new Uint8Array(n), tsPad = new Float64Array(n);
@@ -6483,12 +6571,12 @@ let rovne, oblouk;
         for (let b = Math.floor((Math.min(fz, fz + 1.8 * uz) - 0.3) / B); b <= Math.floor((Math.max(fz, fz + 1.8 * uz) + 0.3) / B); b++) vloz(telaM, (a + 50000) * 100000 + (b + 50000), c);
     };
     for (const p of pesiPadli) if (ve.has(p.k) && pozde.get(p.k) !== p) { const [ux, uz] = dir(p.rot); pridejTelo(p.x, p.z, ux, uz); }   // (padlí od šipek a salvy)
-    const volno = (i, x, z, t) => {
+    const volno = (i, x, z, t, presTela = false) => {          // (presTela – kdo dostupuje, padlé překročí: Martin 2026-12-25)
       const cx = Math.floor(x / B), cz = Math.floor(z / B);
       for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) {
         const c = (cx + a + 50000) * 100000 + (cz + b + 50000);
         for (const j of mriz.get(c) || []) if (j !== i && stoji[j] && vzd(X[j] - x, Z[j] - z) < 0.5) return false;
-        for (const tl of telaM.get(c) || []) if (odTela(tl, x, z) < 0.27) return false;
+        if (!presTela) for (const tl of telaM.get(c) || []) if (odTela(tl, x, z) < 0.27) return false;
       }
       for (const k of kapsle) if (t <= k.t1 && odAB(k.A, k.B, x, z) < 0.5) return false;
       return true;
@@ -6702,8 +6790,33 @@ let rovne, oblouk;
       K.stop = [gx + mx * sN, gz + mz * sN]; K.tStop = tPred;
       if (beh) kapsle.push({ A: [gx, gz], B: K.stop, t1: K.tDopad + 0.3 });   // (při běhu do dráhy koule nikdo nevběhne)
       const sA = Math.min(obeti[0].s, sN);
-      if (!beh) semknout.push({ t: K.tStop + 0.75 + SEMKNOUT_PO, A: [gx + mx * sA, gz + mz * sA], B: [gx + mx * sN, gz + mz * sN] });
+      if (!beh) for (const c of obeti) dostupS(c.i, tsPad[c.i]);   // (Martin 2026-12-25: dostoupí padlé – dřív se kolem průseku jen semkli)
+      void sA;
       return true;
+    };
+    // (Martin 2026-12-25 – DOST_REAKCE …) ve stání: padl i – podle rozvrhu čtverce (pokračuje od začátku palby) dostoupí
+    // zadní v zástupu a srazí se poslední řada; každý přesun ve svůj čas (semknout) jde na místo o dr řad a dc zástupů dál
+    // od toho, kde stál při začátku palby (X0, Z0), krokem V_DOSTUP – padlé překračuje
+    const X0 = Float64Array.from(X), Z0 = Float64Array.from(Z), offR = new Float64Array(n), offC = new Float64Array(n);
+    const rozvrh = rozvrhy[ctverce.indexOf(T)];
+    for (let i = 0; i < n; i++) {                               // (kdo při začátku palby ještě dostupoval, dojde – na celé místo)
+      const k = ks[i];
+      if (!k.dost) continue;
+      const [a0, b0] = dostPosun(k, T_PAL0, SV_SEVRENE[0], SV_SEVRENE[1]), [a1, b1] = dostPosun(k, Infinity, SV_SEVRENE[0], SV_SEVRENE[1]);
+      if (Math.abs(a1 - a0) + Math.abs(b1 - b0) < 1e-6) continue;
+      X0[i] += a1 - a0; Z0[i] += b1 - b0;
+      cil.set(i, { x: X0[i], z: Z0[i], blok: 0, dost: true }); kfPush(i, T_PAL0, X[i], Z[i]);
+    }
+    const dostupS = (i, ts) => {
+      if (!rozvrh) return;
+      for (const [k, dr, dc, t0] of rozvrh.padl(ks[i], ts)) { const j = ksI.get(k); if (j !== undefined) semknout.push({ t: t0, dost: true, j, dr, dc }); }
+    };
+    const zacniDostup = (S, t) => {
+      const j = S.j;
+      offR[j] += S.dr; offC[j] += S.dc;
+      if (padl[j] || !stoji[j]) return;
+      cil.delete(j); cil.set(j, { x: X0[j] + offR[j] * SV_SEVRENE[0], z: Z0[j] + offC[j] * SV_SEVRENE[1], blok: 0, dost: true });
+      kfPush(j, t, X[j], Z[j]);
     };
     const zacniSemknuti = (S, t) => {
       const ax = S.B[0] - S.A[0], az = S.B[1] - S.A[1], L2 = ax * ax + az * az, nove = [];
@@ -6848,7 +6961,7 @@ let rovne, oblouk;
     // někdo z mřížky padl: zástupy se dorazí (zadní postoupí), plné řady doplní zadní řada, zbytek se srovná doprostřed
     const srovnej = (t) => {
       const { F } = beh, xr = q.x1 - sBeh(t), stare = new Map();
-      const zivi = beh.zivi.filter((i) => !padl[i]), zast = Array.from({ length: F }, () => []);
+      const vse = beh.zivi.filter((i) => !padl[i]), zivi = vse.filter((i) => !jeObt(i)), zast = Array.from({ length: F }, () => []);   // (obtékající jdou jinam)
       for (const i of zivi) { stare.set(i, [beh.rada[i], beh.zast[i]]); zast[beh.zast[i]].push(i); }
       // (v zástupu po pořadí, jak kdo opravdu je – kdo se zdržel za tím, kdo měl jít po něm, ho nepředbíhá, místa si vymění)
       for (const a of zast) { a.sort((x, y) => X[x] - X[y]); a.forEach((i, r) => { beh.rada[i] = r; }); }
@@ -6868,7 +6981,7 @@ let rovne, oblouk;
         const rx = X[i] - xr, o = beh.od[i], d = vzd(mistoX(i) - rx, mistoZ(i) - Z[i]), d0 = vzd(r0 * DX - rx, zcM + (j0 - (F - 1) / 2) * DZ - Z[i]);
         beh.od[i] = { rx, z: Z[i], t, dur: Math.max(DORAZ, o.t + o.dur - t, Math.max(0, d - d0) / V_DORAZ) };
       }
-      beh.zivi = zivi;
+      beh.zivi = vse;
     };
     // padající v čase t (za útoku): padá jako na stránce (T_PADANI, z místa A na nohy B, hlavou z r0 do r1) – co je z něj
     // níž než H_PREKROC, to kdo jde za ním překročí; brání jen část těla, která je ještě výš (od nohou dál), zpočátku celý
@@ -6884,7 +6997,9 @@ let rovne, oblouk;
     const krokBehu = (tA, tB) => {
       const { nasi, dela } = beh, NM = nmT(tA);
       // (po ztrátě hned, jinak po SROVNAT_PO – kdo se zdržel, nemusí předbíhat toho, kdo jde po něm)
-      if ((beh.zmena || tA >= beh.srovnat) && tA < beh.U.tS - DORAZ_PRED_SRAZKOU) { beh.zmena = false; beh.srovnat = tA + SROVNAT_PO; srovnej(tA); }
+      // (Martin 2026-12-25 – DOST_REAKCE …: dostupují i v tlačenici – chvíli po nárazu; při ústupu ne)
+      const vTlacenici = tA > beh.U.tS + DOST_PO_SRAZCE && !(beh.U.tU !== undefined && tB > beh.U.tU);
+      if ((beh.zmena || tA >= beh.srovnat) && (tA < beh.U.tS - DORAZ_PRED_SRAZKOU || vTlacenici)) { beh.zmena = false; beh.srovnat = tA + SROVNAT_PO; srovnej(tA); }
       const zivi = beh.zivi = beh.zivi.filter((i) => !padl[i]);
       // (Martin 2026-12-23, pravidlo 30 %: ústup – celý čtverec krokem zpátky ve formě, padlé překračuje; koho koule
       // dostihne, padne, kde je)
@@ -7050,6 +7165,8 @@ let rovne, oblouk;
         const [i, p] = cekaSipka.shift();
         if (padl[i] || pozde.get(ks[i]) !== p) continue;
         padl[i] = 1; tsPad[i] = p.ts;
+        if (!beh || t1 <= beh.U.t0) dostupS(i, p.ts);            // (Martin 2026-12-25: dostoupí padlého – ve stání)
+        else if (beh.rada[i] >= 0) beh.zmena = true;             // (za běhu se zástupy dorazí)
         if (cil.delete(i) || kf.has(i)) kfPush(i, p.ts, X[i], Z[i]);
         // (ven padne, je-li tam volno – mezitím se kolem mohli semknout; jinak klesne na místě)
         const [ux, uz] = dir(p.rot), telo = { x: X[i] + 0.9 * ux, z: Z[i] + 0.9 * uz, ux, uz };
@@ -7067,16 +7184,16 @@ let rovne, oblouk;
         return;
       }
       semknout.sort((a, b) => a.t - b.t);
-      while (semknout.length && semknout[0].t <= t) zacniSemknuti(semknout.shift(), t);
+      while (semknout.length && semknout[0].t <= t) { const S = semknout.shift(); if (S.dost) zacniDostup(S, t); else zacniSemknuti(S, t); }
       for (const [i, c] of cil) {
         const dx = c.x - X[i], dz = c.z - Z[i], d = vzd(dx, dz);
         if (d < 1e-3) { cil.delete(i); continue; }
-        const st = Math.min(d, V_SEMKNUTI * SEM_DT), nx = X[i] + (dx / d) * st, nz = Z[i] + (dz / d) * st;
-        if (volno(i, nx, nz, t)) {
+        const st = Math.min(d, (c.dost ? V_DOSTUP : V_SEMKNUTI) * SEM_DT), nx = X[i] + (dx / d) * st, nz = Z[i] + (dz / d) * st;
+        if (volno(i, nx, nz, t, !!c.dost)) {
           const q0 = kl(X[i], Z[i]), q1 = kl(nx, nz);
           X[i] = nx; Z[i] = nz;
           if (q0 !== q1) { const a = mriz.get(q0); a.splice(a.indexOf(i), 1); vloz(mriz, q1, i); }
-        } else if (++c.blok > 10) cil.delete(i);
+        } else if (++c.blok > (c.dost ? 40 : 10)) cil.delete(i);
         kfPush(i, t1, X[i], Z[i]);
       }
     };
@@ -7439,6 +7556,7 @@ let rovne, oblouk;
         zasazeni.add(k); k.padTs = c_.ts;
         pesiPadli.push({ k, ts: c_.ts, x: R.G[0] + R.m[0] * c_.sf, z: R.G[1] + R.m[1] * c_.sf, rot: smerPohybu(-R.m[0], -R.m[1]), delo: v, x0, z0, rot0: th + k.rot - (k.zakladRot || 0), voj: c });
       }
+      dostupuj(c);                                               // (Martin 2026-12-25: zadní dostoupí průsek)
     }
     potvrd(v, D);
     return true;
@@ -7751,6 +7869,7 @@ let rovne, oblouk;
     if (!UT && F3.length && t1 >= PL.T_UTOK_PLAN) utok(PL.T_UTOK_PLAN, t1);
   }
   for (const S of sims.values()) S.hotovo();
+  for (const c of [1, 2]) prepocitejPadle(c);                     // (Martin 2026-12-25: rozvrh krajních vojů je hotový – padlí podle něj)
   vystrely.sort((a, b) => a.t - b.t);
   const Q = PL.postup || {};
   if (!(Q.T_PRICHOD < Infinity)) chybaStavby("tazeni: vojsko po boji nedojde ke Švýcarům");
@@ -8223,7 +8342,10 @@ class PohybTazeni {
           if (t >= k.padTs) continue;
           const ot = k.otoc ? otoceni(k.otoc, t) : 0;     // (Martin 2026-12-23: zadní řady a krajní zástupy čelem k jízdě)
           if (k.sem && t > k.sem[0][0]) { const [x, z] = semPoloha(k, t); this.posun(k, x, z, th + k.rot - k.zakladRot + ot); }   // semknutí po zásahu
-          else this.posun(k, k.x + dx + k.zav[0] * e + vypadX(k, t), k.z + dz + k.zav[1] * e, th + k.rot - k.zakladRot + ot);   // (vypadX – výpad zadních řad)
+          else {                                         // (vypadX – výpad zadních řad; Martin 2026-12-25: dostupují padlé – k.dost)
+            const [ox, oz] = k.dost ? dostPosun(k, t, SV_POCHOD[0] + (SV_SEVRENE[0] - SV_POCHOD[0]) * e, SV_POCHOD[1] + (SV_SEVRENE[1] - SV_POCHOD[1]) * e) : [0, 0];
+            this.posun(k, k.x + dx + k.zav[0] * e + vypadX(k, t) + ox, k.z + dz + k.zav[1] * e + oz, th + k.rot - k.zakladRot + ot);
+          }
         }
       } else {
         const pres = T.preslapuje && t > P.T_NAJ ? presl(T.trasa.stani(t), t) : 0;   // (tisíc, když čeká)
