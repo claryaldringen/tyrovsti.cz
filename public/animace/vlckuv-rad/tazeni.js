@@ -933,6 +933,21 @@ const UTOK_PO_VYPADU = CLONA_DOJEZD + CLONA_REAKCE;   // s
 // střílejí NA_VOJ_PO po tom (místo T_NA_VOJ), mají-li je v dostřelu a volnou dráhu; scéna skončí PO_ZASTAVENI po tom, co
 // houfy zastavily oba krajní čtverce (je-li to po ústupu předvoje)
 const NA_VOJ_PO = 10, PO_ZASTAVENI = 30, UTOK_PRED = 10;  // s, s, m (čtverec doběhne čelem tolik před čelo houfu)
+// Martin 2026-12-25 („V čase 880 už veliteli hlavního voje musí dojít, co má clona za lubem, a hlavní voj popoběhne, aby
+// se střetl s pravým křídlem clony. Koně na pravém křídle clony by na to měli nějak reagovat.“ – zvolil „vypálit na něj
+// a uhnout“): hlavní voj vyrazí VOJ_VYBEH_PO po výpadu clony poklusem (V_POKLUS, rozběh A_BEH) jako sevřený čtverec – přední
+// řady se sklopenými píkami – rovně na pravé (severní) křídlo clony; jakmile na něj jezdci najedou, zastaví se čelem
+// VOJ_PRED_TYLEM za týlem předvoje a zatne se (čelo a bok ke cloně sklopí píky); s rozběhem předvoje (T_UTOK_PLAN +
+// T_SEVRENI_CTV) se vrhne na tisíc jako dřív. Pravé křídlo clony: zadní řada u boku, kdo má voj do KARAKOL_VYBER, se
+// k vojsku otočí, jakmile ho má do KARAKOL_OTOC, najede na něj, vystřelí z KARAKOL_STREL (nejblíž KARAKOL_ODJEZD) a uhne
+// doleva na severozápad (KARAKOL_OTACENI); ostatní vystřelí na předvoj jako dřív a obrátí se ven (SEVER_OBRAT rad/s). Celé
+// křídlo pak jede po vnější straně nejsevernější dráhy děl (SEVER_TRASA od ní, míří SEVER_PRED před sebe) k tisíci a nabije
+// před jeho čelem na sever (SEVER_MISTA – od čela a od severního kraje hlavního voje, až u tisíce stane); k předvoji
+// se vrátí až po jeho zlomu (honba – dosah HONBA_DO_SEVER). Odhady
+const VOJ_VYBEH_PO = 2, V_POKLUS = 2.75, VOJ_PRED_TYLEM = 30;   // s, m/s, m
+const KARAKOL_VYBER = 55, KARAKOL_OTOC = 42, KARAKOL_STREL = 29, KARAKOL_ODJEZD = 26, KARAKOL_DOSTREL = 36, KARAKOL_OTACENI = 2.2;   // m, …, rad/s
+const SEVER_OBRAT = 1.8, SEVER_TRASA = 22, SEVER_PRED = 40, SEVER_KONEC = 55;   // rad/s, m, m, m (konec trasy – od děla po dráze)
+const SEVER_MISTA = { od: 11, odVoje: 12, krok: 4.5, n: 11 }, HONBA_DO_SEVER = 45;   // m, m, m, –, s
 // Martin 2026-12-25: „Nevyrážej zatím s těmi českými jízdními houfy – ani s hlavními, ani s vnějšími stracenci, to musíme
 // udělat jinak.“ – tisíc a posilci po traverzu stojí na svých místech (žádný úder do boku, smyčky ani klamné průjezdy),
 // vnější stracence nevyjedou obtěžovat a zůstanou u své jízdy. Krajní čtverce se dál vrhnou s předvojem, houfy na ně
@@ -2564,7 +2579,8 @@ function postavTazeni({ jezdci, rozvrh, sablonyVozu }, seed = 1490) {
       cestaCtv = new Set();
       // (Martin 2026-12-25 – POCHOD_…: i cesty, jak byly před pochodem předvoje – PL.cestyPotycky –, ať potyčka zůstane, jak je;
       // běh krajních vojů na houfy jen ten dřívější – je skoro stejný)
-      const trasy = [...ctverce.map((T, i) => [i, T.trasa, i && PL.cestyPotycky?.[i] ? PL.T_UTOK_KRAJ : T.trasa.konec + 1]), ...(PL.cestyPotycky || []).map((k, i) => k && [i, trasaZ(k), k[k.length - 1].t + 1]).filter(Boolean)];
+      // (Martin 2026-12-25 – VOJ_VYBEH_PO …: hlavní voj, jak šel před výběhem na clonu – PL.trasaHlavni158)
+      const trasy = [...ctverce.map((T, i) => [i, i === 1 && PL.trasaHlavni158 ? trasaZ(PL.trasaHlavni158) : T.trasa, i && PL.cestyPotycky?.[i] ? PL.T_UTOK_KRAJ : T.trasa.konec + 1]), ...(PL.cestyPotycky || []).map((k, i) => k && [i, trasaZ(k), k[k.length - 1].t + 1]).filter(Boolean)];
       for (const [i, tr, tDo] of trasy) for (let tt = PL.T_PK; tt <= tDo; tt += 2) {
         const q = sevP(i, tr.stav(tt));
         for (let a = Math.floor((q.x1 - OD_CTVERCE) / 5); a <= Math.floor((q.x0 + OD_CTVERCE) / 5); a++) for (let b = Math.floor((q.z0 - OD_CTVERCE) / 5); b <= Math.floor((q.z1 + OD_CTVERCE) / 5); b++) cestaCtv.add(a * 100003 + b);
@@ -4835,7 +4851,24 @@ let rovne, oblouk;
       (PL.dobeh ??= [])[c] = M.dobeh;                          // (Martin 2026-12-25: doběhne UTOK_PRED před čelo houfu a stojí)
       // (Martin 2026-12-25 – POCHOD_…: cesta, jak byla před pochodem předvoje – jen pro místa, kam v potyčce nepadají jezdci)
       (PL.cestyPotycky ??= [])[c] = naMisto(qP.x1, PL.T_VYPAD + CLONA_DOJEZD_DRIV + CLONA_REAKCE + REAKCE_VOJ).kf;
-      T.trasa.k = M.kf; T.trasa.i = 0;
+      let kfC = M.kf;
+      if (c === 1) {                                           // (Martin 2026-12-25 – VOJ_VYBEH_PO …: popoběhne na pravé křídlo clony)
+        PL.trasaHlavni158 = M.kf.map((q) => ({ ...q, p: [...q.p] }));   // (jen vCesteCtvercu – potyčka zůstane, jak je)
+        const tV0 = PL.T_VYPAD + VOJ_VYBEH_PO, p0 = trasaZ(M.kf.map((q) => ({ ...q, p: [...q.p] }))).stav(tV0);
+        const xCil = qP.x0 - POCHOD_BLIZ + VOJ_PRED_TYLEM, L = Math.max(0, p0[0] + q0.x1 - xCil);   // (čelo VOJ_PRED_TYLEM za týlem předvoje)
+        const ta = V_POKLUS / A_BEH, sa = (V_POKLUS * ta) / 2, td = V_POKLUS / A_SV_STOP, sd = (V_POKLUS * td) / 2, tc = Math.max(0, (L - sa - sd) / V_POKLUS);
+        const s = (u) => (u <= ta ? (A_BEH * u * u) / 2 : u <= ta + tc ? sa + V_POKLUS * (u - ta) : Math.min(L, sa + V_POKLUS * tc + V_POKLUS * (u - ta - tc) - (A_SV_STOP * (u - ta - tc) ** 2) / 2));
+        const Tb = ta + tc + td, kf = M.kf.filter((q) => q.t < tV0 - 1e-9);
+        for (let u = 0; u < Tb; u += 0.5) kf.push(KF_SV(tV0 + u, [p0[0] - s(u), p0[1]]));
+        // stojí zatnutý, s rozběhem předvoje (nejdřív jako dřív, T_UTOK_KRAJ) se vrhne během na tisíc
+        const pK = [p0[0] - L, p0[1]], tK = tV0 + Tb, tU = Math.max(PL.T_UTOK_KRAJ, PL.T_UTOK_PLAN + T_SEVRENI_CTV, tK + 2);
+        kf.push(KF_SV(tK, pK), KF_SV(tU, pK));
+        const cil = [Q.X_K + UTOK_PRED - q0.x1, zCil[c] - (q0.z0 + q0.z1) / 2], rU = jdiSv(kf, tU, pK, 0, [cil], () => V_BEH, T_KONEC_PLAN);
+        PL.dobeh[c] = rU.doslo ? rU.t : Infinity;
+        Object.assign(PL, { T_VYBEH_HLAVNI: tV0, T_ZATNE_HLAVNI: tK, T_UTOK_HLAVNI: tU, cilHlavni: { x1: Q.X_K + UTOK_PRED, z0: zCil[c] - hw, z1: zCil[c] + hw } });
+        kfC = kf;
+      }
+      T.trasa.k = kfC; T.trasa.i = 0;
     }
     (PL.cestyPotycky ??= [])[0] = j0.kf.map((q) => ({ ...q, p: [...q.p] }));
     pochodPredvoje(sk, j0.kf);
@@ -6107,6 +6140,42 @@ let rovne, oblouk;
           Object.assign(a, { t0, kin: true, r: CLONA_R });
         });
       }
+      // (Martin 2026-12-25 – VOJ_VYBEH_PO …) pravé (severní) křídlo clony a hlavní voj, který na ně běží: zadní řada u boku –
+      // kdo má voj u svého místa do KARAKOL_VYBER – odbočí ze své cesty, jakmile ho má do KARAKOL_OTOC (dál ho vede simulace –
+      // ridSever: najede, vystřelí, uhne doleva); ostatní dojedou na místo salvy a vystřelí na předvoj jako dřív, pak je
+      // simulace obrátí ven a vede po vnější straně nejsevernější dráhy děl k tisíci – každého v jeho pásu (lat: od
+      // dráhy SEVER_TRASA a víc, podle toho, jak daleko od ní byl na místě salvy – pásy se nekříží). Cesta každého končí, kde
+      // ho převezme simulace
+      if (PL.T_VYBEH_HLAVNI !== undefined) {
+        const voj = (tt) => sevP(1, ctverce[1].trasa.stav(tt));
+        const o = (PL.osyDel ??= osyPalby()).filter((d) => !d.jih).sort((d1, d2) => d2.C[1] - d1.C[1])[0];
+        const Lo = vzd(o.Q[0] - o.C[0], o.Q[1] - o.C[1]), u = [(o.Q[0] - o.C[0]) / Lo, (o.Q[1] - o.C[1]) / Lo], nv = u[0] >= 0 ? [-u[1], u[0]] : [u[1], -u[0]];
+        const dL = (x, z) => (x - o.C[0]) * nv[0] + (z - o.C[1]) * nv[1];
+        PL.karakol = { jezdcu: 0, vystrelilo: 0, padloMuzu: 0, nejbliz: Infinity, nasiNaPikach: 0 };
+        const sev = AC.filter((a) => !a.jih && a.dr);
+        for (const a of sev) {
+          const D = a.dr;
+          let iK = D.iS, kar = false;
+          if (D.rada === 1 && !D.cel && odObd(voj(D.tS), D.X[D.iS], D.Z[D.iS]) <= KARAKOL_VYBER) {
+            kar = true;
+            for (let i = 0; i <= D.iS; i++) if (odObd(voj(D.T[i]), D.X[i], D.Z[i]) <= KARAKOL_OTOC) { iK = i; break; }
+            D.bezSalvy = true; PL.karakol.jezdcu++;
+          }
+          const n = Math.max(2, iK + 1);
+          D.X.length = n; D.Z.length = n; D.T.length = n; D.E = null;
+          a.sever = { f: kar ? "kar" : "obrat", dL0: dL(D.X[D.iS] ?? D.X[n - 1], D.Z[D.iS] ?? D.Z[n - 1]) };
+        }
+        const ost = sev.filter((a) => a.sever.f === "obrat"), dLmin = Math.min(...ost.map((a) => a.sever.dL0));
+        for (const a of ost) a.sever.lat = SEVER_TRASA + 0.4 * (a.sever.dL0 - dLmin);
+        // místa před tisícem na sever od místa, kam doběhne hlavní voj (nejdřív nejvzdálenější od konce trasy)
+        const cH = PL.cilHlavni, M0 = [PL.postup.X_K + SEVER_MISTA.od, cH.z1 + SEVER_MISTA.odVoje], mistaS = [];
+        for (let i = 0; i < SEVER_MISTA.n; i++) for (let j = 0; j < SEVER_MISTA.n; j++) mistaS.push([M0[0] + i * SEVER_MISTA.krok + ((j % 2) * SEVER_MISTA.krok) / 2, M0[1] + j * SEVER_MISTA.krok]);
+        const E = [o.C[0] + nv[0] * SEVER_TRASA + u[0] * SEVER_KONEC, o.C[1] + nv[1] * SEVER_TRASA + u[1] * SEVER_KONEC];
+        mistaS.sort((p, q2) => vzd(q2[0] - E[0], q2[1] - E[1]) - vzd(p[0] - E[0], p[1] - E[1]));
+        // (kudy najíždějí na voj: od týlového rohu předvoje k čelu voje kus nad jeho jižním rohem – všichni rovnoběžně)
+        const vq = voj(PL.T_ZATNE_HLAVNI), karSmer = Math.atan2(vq.z0 + 10 - (q.z1 + CLONA_D[1]), vq.x1 - q.x0);
+        PL.sever = { C: o.C, u, n: nv, mista: mistaS, E, karSmer };
+      }
       // místa v bocích: za krajem fronty (BOK_OD), mřížka po KROK_BOKU; nejvzdálenější od středu se obsadí první
       const mista = (sg) => {
         const out = [], z0 = sg < 0 ? PL.postup.fz0 - BOK_OD : PL.postup.fz1 + BOK_OD;
@@ -6281,7 +6350,7 @@ let rovne, oblouk;
       // nejvíc přímo před sebou; nemá-li volnou ránu (nikoho našeho v dráze šipky), zkusí to ještě CLONA_OKNO
       for (const a of AC) {
         const D = a.dr;
-        if (!D || D.strilel || a.mrtvy !== undefined || a.u.role !== "strelec" || t < D.tS - SIM_DT / 2) continue;
+        if (!D || D.strilel || D.bezSalvy || a.mrtvy !== undefined || a.u.role !== "strelec" || t < D.tS - SIM_DT / 2) continue;   // (bezSalvy – vystřelí na hlavní voj: ridSever)
         if (t > D.tS + CLONA_OKNO) { D.strilel = true; if (globalThis.LADIT_TAZENI) globalThis.LADIT_TAZENI.push(`tazeni: jezdec clony nevystřelil (${a.x.toFixed(1)}, ${a.z.toFixed(1)}, řada ${D.rada}, ${D.cel ? "čelo" : "bok"}, cílů ${D.cilu}, zakryto ${D.zakryto})`); continue; }
         let cil = null, nej = Infinity;
         D.cilu = D.zakryto = 0;
@@ -6299,6 +6368,72 @@ let rovne, oblouk;
         Object.assign(a, { miri: null, strilel: t, nabito: t + jit(NABIJENI) });
         D.strilel = true;
       }
+      // (Martin 2026-12-25 – VOJ_VYBEH_PO …) pravé křídlo clony po převzetí simulací – a.sever.f: kar (najede na hlavní voj,
+      // z KARAKOL_STREL vystřelí na nejbližšího muže, kterého má před sebou volně v ráně, a uhne), uhyb (obrátí se doleva na
+      // severozápad podél dráhy děl), obrat (po salvě se obrátí ven), ven (šikmo od dráhy děl, až je ve svém pásu lat),
+      // trasa (ve svém pásu podél dráhy k tisíci), misto (na své místo před tisícem, tam nabije a krokem krouží)
+      const ridSever = (a) => {
+        const S = a.sever, PS = PL.sever, v = vzd(a.vx, a.vz), h = v > 0.5 ? Math.atan2(a.vz, a.vx) : -a.h;
+        const jed = (cilU, V, smer = 0, w = SEVER_OBRAT) => {   // natočí se k cilU (smer 1 doleva, −1 doprava – i přes půlobrat) nejvýš w rad/s
+          let d = zabal(cilU - h);
+          if (smer > 0 && d < -Math.PI / 2) d += 2 * Math.PI;
+          if (smer < 0 && d > Math.PI / 2) d -= 2 * Math.PI;
+          const f = h + Math.max(-w * dt, Math.min(w * dt, d));
+          k_(a, Math.cos(f) * V, Math.sin(f) * V); a.zrych = 9;
+          return Math.abs(d);
+        };
+        const dLa = (a.x - PS.C[0]) * PS.n[0] + (a.z - PS.C[1]) * PS.n[1], sA = (a.x - PS.C[0]) * PS.u[0] + (a.z - PS.C[1]) * PS.u[1];
+        const UZ = Math.atan2(-PS.u[1], -PS.u[0]);                 // (podél dráhy k našim)
+        if (S.f === "kar") {
+          const q = sevP(1, ctverce[1].trasa.stav(t)), cx = Math.max(q.x1, Math.min(q.x0, a.x)), cz = Math.max(q.z0, Math.min(q.z1, a.z)), d = vzd(cx - a.x, cz - a.z);
+          PL.karakol.nejbliz = Math.min(PL.karakol.nejbliz, d);
+          if (S.strilel === undefined && d <= KARAKOL_STREL && a.u.role === "strelec" && t >= a.nabito) {
+            let best = null;
+            for (const [k] of naKraji(1, (k) => !(k.padTs <= t) && !zasazeni.has(k))) {
+              const [x, z] = pesiPoloha(k, t), dd = vzd(x - a.x, z - a.z);
+              if (dd > KARAKOL_DOSTREL || Math.abs(zabal(Math.atan2(z - a.z, x - a.x) - h)) > Math.PI / 3) continue;
+              if (!best || dd < best.d) best = { x, z, d: dd };
+            }
+            if (best && volna(a, best.x, best.z)) {
+              a.ctv = 1; a.miri = { t0: t, h: smerPohybu(best.x - a.x, best.z - a.z), d: best.d, tx: best.x, tz: best.z };
+              const n0 = pesiPadli.length;
+              a.vystrelil ??= t; strelP(a, t);
+              if (pesiPadli.length > n0) PL.karakol.padloMuzu++;
+              Object.assign(a, { miri: null, strilel: t, nabito: t + jit(NABIJENI) });
+              S.strilel = t; S.d = best.d; PL.karakol.vystrelilo++; PL.karakol.t0 ??= t;
+            }
+          }
+          if (S.strilel === undefined && d > KARAKOL_ODJEZD) { jed(PS.karSmer, V_K); return; }   // (všichni stejným směrem – nesbíhají se)
+          S.f = "uhyb"; S.lat = Math.max(SEVER_TRASA, dLa);
+        }
+        if (S.f === "uhyb") { if (jed(UZ, V_K_DAL, 1, KARAKOL_OTACENI) < 0.2) S.f = "trasa"; return; }
+        // (ven – šikmo od dráhy děl; u boku přes západ: kdo je víc u týla, dojel na místo později a obrací se za sousedy)
+        if (S.f === "obrat") { if (jed(UZ - 0.9, 6, a.dr?.cel ? 1 : -1) < 0.2) S.f = "ven"; return; }
+        if (S.f === "ven") { if (dLa < S.lat) { jed(UZ - 0.9, 8.5); return; } S.f = "trasa"; }
+        if (S.f === "trasa") {
+          if (sA > SEVER_KONEC + 15) {
+            const s_ = Math.max(SEVER_KONEC, sA - SEVER_PRED), l = Math.max(S.lat ?? SEVER_TRASA, SEVER_TRASA), bx = PS.C[0] + PS.n[0] * l + PS.u[0] * s_, bz = PS.C[1] + PS.n[1] * l + PS.u[1] * s_;
+            jed(Math.atan2(bz - a.z, bx - a.x), 8.5, 0, 1.2);
+            return;
+          }
+          S.f = "misto"; S.m = PS.mista.shift() ?? [PS.E[0], PS.E[1] + 60];
+        }
+        // na místo před tisícem; tam nabije a krokem krouží
+        const [bx, bz] = S.m, d = vzd(bx - a.x, bz - a.z);
+        if (a.uBoku === undefined) {
+          if (d > 2) {
+            const w = obchvat(a, [bx, bz], ctvT.map((q) => [q, 15]), t), dx = w[0] - a.x, dz = w[1] - a.z, dw = vzd(dx, dz) || 1, V = Math.max(V_NABIJI, Math.min(d > 40 ? V_K_DAL : V_K, 0.6 * d));
+            k_(a, (dx / dw) * V, (dz / dw) * V); a.zrych = undefined;
+            return;
+          }
+          Object.assign(a, { uBoku: t, nabito: Math.max(a.nabito ?? t, t + jit(NAJ_NABIJENI)), kfi: Math.atan2(a.z - bz, a.x - bx), cm: [bx, bz], tBok: t });
+        }
+        const om = (a.ksm * V_KROUZI) / NAJ_R, fi = a.kfi + om * (t - a.uBoku), tx = bx + NAJ_R * Math.cos(fi), tz = bz + NAJ_R * Math.sin(fi);
+        let vx = -Math.sin(fi) * NAJ_R * om + 0.5 * (tx - a.x), vz = Math.cos(fi) * NAJ_R * om + 0.5 * (tz - a.z);
+        const vv = vzd(vx, vz);
+        if (vv > 2.5) { vx *= 2.5 / vv; vz *= 2.5 / vv; }
+        k_(a, vx, vz);
+      };
       for (const a of AC) {
         if (a.mrtvy !== undefined || t < a.t0 || a.sk || a.rozpr !== undefined) continue;   // (kdo nabil, jede se skupinou)
         if (a.dr && !a.dr.hotovo) continue;                  // (ještě na své dráze – poloha výš)
@@ -6314,6 +6449,7 @@ let rovne, oblouk;
           if (q === 0) k_(a, -Math.cos(a.h) * 3, Math.sin(a.h) * 3); else k_(a, sg * Math.sin(a.h) * 3, sg * Math.cos(a.h) * 3);
           continue;
         }
+        if (a.sever) { ridSever(a); continue; }               // (Martin 2026-12-25 – VOJ_VYBEH_PO …: pravé křídlo clony)
         // (Martin 2026-12-25 – NAJ_…) na své místo za rohem předvoje na své straně (jde s předvojem – jmenovitě); tam nabije
         // a krokem krouží; nájezdy pak vede palba (najezd)
         if (a.tBok === undefined) {
@@ -8283,7 +8419,7 @@ let rovne, oblouk;
     const A = AC.filter((a) => (a.jih ? -1 : 1) === sg && a.cm && a.uBoku !== undefined && a.mrtvy === undefined).sort((p, q) => p.cm[0] - q.cm[0] || p.cm[1] - q.cm[1]);
     for (let h = 0; h < 2; h++) {
       const cl = A.filter((_, i) => i % 2 === h), tn = cl.map((a) => a.nabito).sort((p, q) => p - q);
-      if (cl.length) najHoufce.push({ sg, h, cl, t: tn[Math.min(tn.length - 1, Math.floor(NAJ_PRIPRAVENO * tn.length))] + 1 + h * NAJ_STRIDA });
+      if (cl.length) najHoufce.push({ sg, h, cl, t: tn[Math.min(tn.length - 1, Math.floor(NAJ_PRIPRAVENO * tn.length))] + 1 + h * NAJ_STRIDA, sever: sg > 0 && PL.sever !== undefined });   // (sever – pravé křídlo čeká u tisíce na zlom: VOJ_VYBEH_PO …)
     }
   }
   // stopa od t0 nahrazená body [[t, x, z, h], …] (do t0 původní)
@@ -8321,7 +8457,7 @@ let rovne, oblouk;
         const Dx = p.x - P0[0], Dz = p.z - P0[1], A_ = p.vx * p.vx + p.vz * p.vz - NAJ_V * NAJ_V, B_ = 2 * (Dx * p.vx + Dz * p.vz), C_ = Dx * Dx + Dz * Dz, disc = B_ * B_ - 4 * A_ * C_;
         if (A_ >= 0 || disc < 0) continue;
         const tau = (-B_ - Math.sqrt(disc)) / (2 * A_) + 0.5;
-        if (!(tau > 0) || tau > HONBA_DO) continue;
+        if (!(tau > 0) || tau > (H.sever ? HONBA_DO_SEVER : HONBA_DO)) continue;   // (pravé křídlo jede od tisíce – dál)
         const I = [p.x + p.vx * tau, p.z + p.vz * tau];
         if (!volno([P0[0], P0[1]], I)) continue;
         best = { p, I };
@@ -8555,7 +8691,7 @@ let rovne, oblouk;
   };
   for (let t = T_PAL0; t < (UT ? UT.konec : T_KONEC()); t += SEM_DT) {
     if (PL.postup && !sims.has(0) && t + 1e-9 >= T_SIM0) simPro(0);   // (předvoj stojí na svém místě – odtud ho vede simulace čtverce)
-    for (const H of najHoufce) if (H.t <= t) (UT && UT.t30 !== undefined && t >= UT.t30 ? planHonba : planNajezd)(H, t);   // (Martin 2026-12-25: nabitý houfec clony vyjede – po zlomu honit prchající)
+    for (const H of najHoufce) if (H.t <= t) { const zlom = UT && UT.t30 !== undefined && t >= UT.t30; if (zlom || !H.sever) (zlom ? planHonba : planNajezd)(H, t); }   // (Martin 2026-12-25: nabitý houfec clony vyjede – po zlomu honit prchající)
     const t1 = t + SEM_DT;
     for (;;) {                                                   // děla nabitá do t1, podle času
       let D = null;
@@ -8726,6 +8862,13 @@ let rovne, oblouk;
     for (const V of PL.vypady) pridej(V.c, 0, V.t0 - 0.3, V.t0 + V.T + OTOC_T);
     // (Martin 2026-12-24, závěr: krajní čtverec po zastavení – krajní zástupy na straně houfu čelem k jízdě, píky sklopené)
     for (const Z of PL.zaver || []) for (const [a, b] of Z.stani) { pridej(Z.c, Z.sdVen, a, b); kopiNa[Z.c][Z.sdVen].push([a + OTOC_T, b]); }
+    // (Martin 2026-12-25 – VOJ_VYBEH_PO …) hlavní voj běží na clonu s píkami sklopenými vpředu; zastaví se a zatne – krajní
+    // zástupy na boku ke cloně (jih) se otočí ven a sklopí taky; zvednou, až se vrhne na tisíc
+    if (PL.T_VYBEH_HLAVNI !== undefined) {
+      kopiNa[1][Math.PI].push([PL.T_VYBEH_HLAVNI + 2, PL.T_UTOK_HLAVNI]);
+      pridej(1, Math.PI / 2, PL.T_ZATNE_HLAVNI - 1, PL.T_UTOK_HLAVNI);
+      kopiNa[1][Math.PI / 2].push([PL.T_ZATNE_HLAVNI - 1 + OTOC_T, PL.T_UTOK_HLAVNI]);
+    }
     for (const G of SKUP) for (const A of G.historie) {
       if (G.typ === "strelci" && A.strely?.length) pridej(A.ctv, 0, Math.min(...A.strely) - 0.3, Math.max(Math.max(...A.strely), A.t + STREL_NAJEZD) + STREL_STOJI + STREL_POMALU - OTOC_T);
       if (G.typ === "kopi" && A.strana !== undefined) {
@@ -8832,7 +8975,7 @@ let rovne, oblouk;
     // Martin 2026-12-22: sevření (rozběh, mřížka, jmenovité čelo v čase) a střelci za pavézami (nabíjení)
     T_BEH: UT?.tB, T_SALVA: UT?.tSalva, T_STAZENI: UT?.tStah, T_STAZENO: UT?.tStah1, T_SRAZKA_SIKY: Number.isFinite(UT?.tS2) ? UT.tS2 : undefined,   // (Martin 2026-12-25: hrot tří šiků se po nárazu stáhne do mezer, pak srážka se samotnými šiky)
     boj: PL.boj,   // (Martin 2026-12-25: boj zblízka pěchoty – dvojice, padlí obou stran, ztráty šiků)
-    honba: PL.honba, naPikach: PL.naPikach, kouleNasi: PL.kouleNasi, T_OBTEKANI: sims.has(0) ? simPro(0).obtT0() : undefined, obtekajicich: sims.has(0) ? simPro(0).obtPocet() : 0, T_OPUSTENO: PL.T_OPUSTENO, opustena: PL.opustena ?? 0,   // (Martin 2026-12-25: zadní řady obtékají na děla)
+    honba: PL.honba, naPikach: PL.naPikach, kouleNasi: PL.kouleNasi, T_VYBEH_HLAVNI: PL.T_VYBEH_HLAVNI, T_ZATNE_HLAVNI: PL.T_ZATNE_HLAVNI, T_UTOK_HLAVNI: PL.T_UTOK_HLAVNI, T_KARAKOL: PL.karakol?.t0, karakol: PL.karakol, T_OBTEKANI: sims.has(0) ? simPro(0).obtT0() : undefined, obtekajicich: sims.has(0) ? simPro(0).obtPocet() : 0, T_OPUSTENO: PL.T_OPUSTENO, opustena: PL.opustena ?? 0,   // (Martin 2026-12-25: zadní řady obtékají na děla)
     salva: { strelcu: PL.salvaStrelcu ?? 0, bezRany: PL.salvaBezRany ?? 0 }, STRELCU: UT?.strelcu,
     // (Martin 2026-12-22f: tři šiky postupují před řadu děl – od, do; o kolik; zastřílení a blízkost děl)
     T_F3_VPRED: UT?.vpred[0], T_F3_NA_MISTE: UT?.vpred[1], F3_VPRED, PADNE_ZBLIZKA, ZASAH_KOULE, ZASAH_DALEKO, ZASAH_BLIZKO, ROZPTYL_MIRENI, ZASTRILENO_ROZPTYL, sevreni: UT ? { ...simPro(0).mrizka(), celo: (t) => C_[0].q.x1 - sBeh(t) } : undefined, PREBITI_RUCNICE,
@@ -8855,6 +8998,8 @@ let rovne, oblouk;
   // (popis kroku zálohy za děly: Martin 2026-12-25 – clona čeká, až je vojsko zformované, záloha tedy postupuje dřív, než
   // clona vyjede a děla začnou střílet; dřív se ukazovala až POPIS_DELA po první ráně)
   plan.T_ZALOHA_UKAZ = plan.T_ZALOHA_VPRED;
+  // (Martin 2026-12-25 – VOJ_VYBEH_PO …: výběh hlavního voje na clonu – až po začátku palby děl, ten se ukazuje POPIS_DELA)
+  plan.T_VYBEH_UKAZ = PL.T_VYBEH_HLAVNI !== undefined ? Math.max(PL.T_VYBEH_HLAVNI, (T_F < Infinity ? T_F : -Infinity) + POPIS_DELA) : undefined;
   // (Martin 2026-12-23: sklesnutí v tlačenici, píky, obsluha děl – pro test)
   Object.assign(plan, { T_SKLESNE, T_VKROK, HROMADA_A, HROMADA_B, S_HROMADY, D_ZAPAD, C_HROMADY, PIKA, PIKA_VYPAD, SV_PESI, SKLOP_RAD, SKLOP_RAD_KOPI, KOPI_REAKCE, KOPI_OKNO, OBSLUHA_PALBA, OBSLUHA_POCHOD, OBSLUHA_TYP, STRED_HOUFNICE });
   const st = { kusy, jednotky, telesa, dela, poradi, padli, pesiPadli, vystrely, plan, prvky: pesi, ctverce, useky, agenti: sim.ag, sloty, dvojnici, obsluha, hromady: hromadyP,
@@ -9346,9 +9491,10 @@ export const POPISY = [
   // nejdřív a za jízdy; děla střílejí, jakmile mají volnou dráhu; záloha za děly se ukáže, až děla chvíli střílejí)
   ["T_VYPAD", "Za clonou je všechno zformované: děla vypřažená a natočená, koně odvedení průjezdy za šiky a šiky za děly těsně za děly. Teprve teď clona vyjede – obě řady naráz – cvalem přes pole k švýcarskému předvoji a cestou se rozvine: každá polovina do dvou širokých řad kolem své půlky předvoje, po celé šíři čela i po celé délce boku. Jezdci u čela jedou rovně, jezdci u boku se stočí jako kolo kolem společného středu a najedou na bok kolmo. Každý jede na své místo v řadě; kdo to má blíž, jede pomaleji, ať řada drží."],
   ["T_ODVOD", "Vozatajové odvádějí vypřažená spřežení zpátky průjezdem, kterým jejich dělo přijelo: kus rovně dozadu, uličkou před šiky ke středu průjezdu a průjezdem za šiky, kde zůstanou stát v zástupu. Prostředkem nikdo nejde – šikům za děly nikdo nestojí v ráně."],
-  ["T_CLONA1", "Celá clona je naráz na svých místech: přední řada 17 m od krajních mužů předvoje, zadní 25 m, sousedé v řadě střídavě o kus hlouběji – zadní řada střílí mezerami přední. Za jízdy vystřelí všichni naráz, každý na muže v čele nebo v boku přímo před sebou. Hned se obrátí ke svému kraji a řada jede za svým krajním jezdcem podél stěny, na kterou střílela – od čela podél čela za roh a podél boku, od boku podél boku k týlu – a za týlem se rozjedou nabíjet; zpátky k nám ani do drah děl nejede nikdo."],
-  ["T_BOK", "Clona odcválá do stran – jižní polovina k jihu, severní k severu – za rohy předvoje, mimo dráhy děl, a tam krokem natahuje kuše; v sedle to trvá asi půl minuty. Místa jdou s předvojem."],
-  ["T_NAJEZD", "Nabitý houfec clony vyjede znovu: rozvine se ve dvou řadách podél zadní půlky boku a týla předvoje, každý na své místo, najede cvalem, za jízdy vystřelí, obrátí se ke kraji a řada jede za svým krajním jezdcem podél stěny, na kterou střílela, za roh a dozadu nabíjet; druhý houfec na té straně vyjede po něm. Tak pořád dokola, i po nárazu – vždy jen tam, kam nestřílejí děla. Když se předvoj dá na útěk, houfce prchající honí: každý najede na svého, kterého dostihne, srazí ho (sám padne asi v jednom případě z deseti) a odjede kus stranou nabíjet; sevřenému jádru, které ještě neutíká, i krajním vojům se vyhýbají – kdo by se dostal na dosah pík, padne i s koněm."],
+  ["T_VYBEH_UKAZ", "Velitel hlavního voje pochopil, co clona chystá, a jeho voj vyrazí poklusem jako sevřený čtverec – přední řady se sklopenými píkami – rovně na pravé křídlo clony. Jezdci zadní řady, kteří ho mají nejblíž, se k němu otočí, najedou na něj, z 25–30 m vystřelí a uhnou doleva na severozápad. Voj se zastaví asi 30 m za týlem předvoje a zatne se – i bok ke cloně sklopí píky."],
+  ["T_CLONA1", "Celá clona je naráz na svých místech: přední řada 17 m od krajních mužů předvoje, zadní 25 m, sousedé v řadě střídavě o kus hlouběji – zadní řada střílí mezerami přední. Za jízdy vystřelí všichni naráz, každý na muže v čele nebo v boku přímo před sebou – kromě těch, kdo se otočili proti hlavnímu voji. Jižní polovina se hned obrátí ke svému kraji a řada jede za svým krajním jezdcem podél stěny, na kterou střílela – od čela podél čela za roh a podél boku, od boku podél boku k týlu – a za týlem se rozjedou nabíjet. Severní polovina se obrátí ven a odcválá po vnější straně nejsevernější dráhy děl k tisíci – od týla předvoje ji odřízl hlavní voj. Zpátky k nám ani do drah děl nejede nikdo."],
+  ["T_BOK", "Jižní polovina clony odcválá za jižní roh předvoje, mimo dráhy děl, a tam krokem natahuje kuše; v sedle to trvá asi půl minuty. Místa jdou s předvojem. Severní polovina nabíjí před čelem tisíce a k předvoji se vrátí, až se dá na útěk."],
+  ["T_NAJEZD", "Nabitý houfec jižní poloviny clony vyjede znovu: rozvine se ve dvou řadách podél zadní půlky boku a týla předvoje, každý na své místo, najede cvalem, za jízdy vystřelí, obrátí se ke kraji a řada jede za svým krajním jezdcem podél stěny, na kterou střílela, za roh a dozadu nabíjet; druhý houfec na té straně vyjede po něm. Tak pořád dokola, i po nárazu – vždy jen tam, kam nestřílejí děla. Když se předvoj dá na útěk, houfce prchající honí – i severní polovina, která přijede od tisíce: každý najede na svého, kterého dostihne, srazí ho (sám padne asi v jednom případě z deseti) a odjede kus stranou nabíjet; sevřenému jádru, které ještě neutíká, i krajním vojům se vyhýbají – kdo by se dostal na dosah pík, padne i s koněm."],
   ["T_CLONA_OBTEZ", "Kdo z clony nabil, přidá se ke skupině na své straně a jede s ní hned na nejbližší Švýcary, kam nestřílejí děla – do týla hlavního nebo zadního voje. Předvoj nechává dělům."],
   ["T_F", "„A potom s pěšími naložíte, jakž sami chcete, svezúce děla na ně.“ Vypřažená děla, otočená ústím na švýcarský předvoj, střílejí, jakmile ho mají na dostřel – asi 260 m – a volnou dráhu: když dělostřelec pálí, nesmí být v ose výstřelu nikdo z našich, ani jezdec clony. Kam jezdci dojedou, než koule doletí, předvídat nemůže – kdo do dráhy vjede, toho koule srazí i s koněm, stejně jako Švýcary. Každé míří na střed čtverce, jen s malým rozptylem – koule vletí do čtverce a letí jím napříč ke středu. Pak střílejí a nabíjejí pořád dokola. Do hustého čtverce koule skoro vždy trefí – i na 260 m devět ran z deseti, blíž ještě víc – a proletí několika řadami: srazí tři až šest mužů v čáře za sebou."],
   ["T_ZALOHA_UKAZ", "Za děly stojí osm šiků s průjezdy mezi sebou: hned vedle tří šiků naproti předvoji po jednom šiku z konce kolony – naproti bokům předvoje –, dál na jihu jižní šik z konce kolony a vnitřní pěší posilců, na severu vnitřní pěší tisíce. Vnější pěší zůstávají po bocích své jízdy. Jakmile šikům za děly odejdou zpředu poslední koně, postoupí až těsně za děla – místo pro obsluhu a zpětný ráz nechají."],
@@ -9365,7 +9511,7 @@ export const POPISY = [
   // (Martin 2026-12-23: pravidlo zlomu – od 2026-12-25 podle šoku, SOK_…)
   ["T_30_PREDVOJ", "Předvoj narazil a teprve teď se rozhoduje o ústupu – za útoku se to nevyhodnocuje: když je už takhle blízko a útočí, k nárazu dojde. Rozhoduje šok: každý padlý ho zvýší a časem se vytrácí, za minutu klesne na polovinu. Předvoj přišel o mnoho mužů v krátké době – šok přesáhl desetinu jeho síly –, a tak se zlomí; ztráty rozložené do dlouhé doby by ho tolik nezlomily. Z vřavy začnou napřed utíkat jednotlivci."],
   ["T_USTUP_PREDVOJ", "Předvoj se rozpadá v útěk: napřed utíkají jednotlivci, hlavně ze zadních a krajních řad, pak celé skupinky a nakonec se dá na útěk celý chumel – každý zpátky ke svým, svou cestou a svou rychlostí. Vnitřní děla, střelci za pavézami i clona je bijí dál, dokud je mají na dostřel. Krajní čtverce zatím běží na naše houfy a vnější děla do nich střílejí, kam dostřelí."],
-  ["T_UTOK_KRAJ", "Hlavní a zadní voj vidí, že se předvoj žene do útoku, a vrhnou se také – každý během rovnou na houf, proti kterému se řadil: hlavní voj na tisíc, zadní na posilce. Naše houfy stojí na svých místech; vnější děla střílejí na krajní čtverce, jakmile je mají na dostřel."],
+  ["T_UTOK_KRAJ", "Hlavní a zadní voj vidí, že se předvoj žene do útoku, a vrhnou se také – každý během rovnou na houf, proti kterému se řadil: zadní voj na posilce a hlavní voj, jakmile se předvoj rozběhne, z místa za předvojem na tisíc. Naše houfy stojí na svých místech; vnější děla střílejí na krajní čtverce, jakmile je mají na dostřel."],
   ["T_DOBEH_HLAVNI", "Hlavní voj doběhl až těsně k tisíci – asi 10 m před jeho čelo – a zastavil: tady by narazil. Srážku scéna zatím neukazuje."],
   ["T_DOBEH_ZADNI", "Zadní voj doběhl až těsně k posilcům – asi 10 m před jejich čelo – a zastavil: tady by narazil. Tady scéna zatím končí."],
   // (Martin 2026-12-25: houfy zatím nevyjíždějí – kroky níž se neukážou)
