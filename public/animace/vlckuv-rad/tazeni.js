@@ -4165,6 +4165,10 @@ function postavTazeni({ jezdci, rozvrh, sablonyVozu }, seed = 1490) {
         const zJ = zVojJ + KRAJNI_K_JIZDE + W_SIK3 / 2, zS = zVojS - KRAJNI_K_JIZDE - W_SIK3 / 2, pruh = HOUF_B + OD_ZASTUPU + POL_CLOVEKA;
         if (zJ + W_SIK3 / 2 > zPr(gN, true) - pruh || zS - W_SIK3 / 2 < zPr(gN, false) + pruh) chybaStavby("tazeni: krajní šik se mezi vnější průjezd a jízdu nevejde");
         cilSik.set(sikyJ[gN], zJ); cilSik.set(sikyS[gN], zS);
+        // (Martin 2026-12-25, snímek s červenými X: „Šiky označené červeným x jsou stále moc vzadu. Ať se chovají stejně jako
+        // ty tři šiky uprostřed.“ – oba krajní šiky stojí čelem na nápravách děl jako tři šiky naproti předvoji, do strany
+        // zůstanou u své jízdy; s nimi pak postoupí a střílejí – utok)
+        PL.siky47 = [{ pr: sikyJ[gN], c: 2 }, { pr: sikyS[gN], c: 1 }];
         PL.krajniSiky = { jih: [sikyJ[gN].T.jm, +zJ.toFixed(1), +zVojJ.toFixed(1), +zPr(gN, true).toFixed(1)], sever: [sikyS[gN].T.jm, +zS.toFixed(1), +zVojS.toFixed(1), +zPr(gN, false).toFixed(1)] };
       }
       // děla: zástupy (stejné z v koloně, od přední řady), každý do svého průjezdu – jižní polovina na jih (nejjižnější do
@@ -4197,12 +4201,12 @@ function postavTazeni({ jezdci, rozvrh, sablonyVozu }, seed = 1490) {
       const tlSiku = (pr) => { const z0 = trK(pr.kf.map(copy)).stav(AnS.includes(pr) ? T_J : T_R0)[1]; return Math.max(30, (M_R * Math.abs(cilSik.get(pr) - ctr(pr) - z0)) / V_LAT_SIK); };
       for (const [pr, zc] of cilSik) {
         const t0 = AnS.includes(pr) ? T_J : T_R0, tr = trK(pr.kf.map(copy)), [, z0] = tr.stav(t0);
-        const xK = (F3.includes(pr) ? XS : XZ) - pr.ram.x0, zK = zc - ctr(pr);
+        const jakF3 = F3.includes(pr) || PL.siky47.some((q) => q.pr === pr), xK = (jakF3 ? XS : XZ) - pr.ram.x0, zK = zc - ctr(pr);   // (krajní šiky 4 a 7 jako tři šiky – siky47)
         // (prostřední šik z konce kolony jde na jih stejně dlouho jako jižní vedle něj – ať ho nedožene)
         const TL = pr === s15 ? Math.max(tlSiku(s15), tlSiku(s14)) : tlSiku(pr);
         // (dopředu jako dosud, než je v pruhu – šiky z konce kolony, až jim zástupy děl uvolnily pruh)
         const ts = Math.max(t0 + TL, R3.includes(pr) ? volnoOd(Math.min(pr.ram.z0 + z0, pr.ram.z0 + zK) - POL_CLOVEKA, Math.max(pr.ram.z1 + z0, pr.ram.z1 + zK) + POL_CLOVEKA) : -Infinity);
-        const te = T_PRICHOD - (F3.includes(pr) ? F3_HOTOVO : ZALOHA_HOTOVA), xs = tr.stav(ts)[0], fx = dojdi(xs, xs - tr.stav(ts - 1)[0], ts, xK, te);
+        const te = T_PRICHOD - (jakF3 ? F3_HOTOVO : ZALOHA_HOTOVA), xs = tr.stav(ts)[0], fx = dojdi(xs, xs - tr.stav(ts - 1)[0], ts, xK, te);
         const kf = pr.kf.filter((q) => q.t < t0 - 1e-9).map(copy);
         let vm = 0, xp = null;
         for (let tt = t0; ; tt += 0.5) {
@@ -7800,7 +7804,7 @@ let rovne, oblouk;
     // houf, mohla do něj pálit děla z boků.“ – jakmile předvoj vyráží, tři šiky naproti postoupí krokem o F3_VPRED před
     // řadu děl (všechny tři stejně, rovně, čelem k nepříteli) a předvoj narazí do nich tam
     const pfV = profil0(F3_VPRED, 0, V_ZALOHA_VPRED, A_F3_VPRED, A_F3_VPRED);
-    for (const pr of F3) {
+    for (const pr of [...F3, ...(PL.siky47 || []).map((q) => q.pr)]) {   // (Martin 2026-12-25: krajní šiky 4 a 7 jako tři šiky)
       const [x0, z0] = pr.tr.stav(tNyni), kf = pr.tr.k.filter((k) => k.t < tNyni - 1e-9);
       kf.push({ t: tNyni, p: [x0, z0], smer: 0 });
       for (let u = 0.5; ; u += 0.5) { const uu = Math.min(u, pfV.T); kf.push({ t: tNyni + uu, p: [x0 + pfV.s(uu), z0], smer: 0 }); if (uu >= pfV.T) break; }
@@ -7890,6 +7894,15 @@ let rovne, oblouk;
       }
     };
     { const M = mrizkaBodu(nasi.body), stah1 = { M: mrizkaBodu(nasi.body1), body: nasi.body1 }; for (const pr of F3) pridejStrelce(pr, pr.tr.stav(t0), M, nasi.body, t0, false, rStrel, stah1); }
+    // (Martin 2026-12-25: krajní šiky 4 a 7 střílejí jako tři šiky – na krajní voj, který se vrhl na jejich jízdu (jižní na
+    // zadní, severní na hlavní): od chvíle, kdy ho mají do STREL_SIKU, každý střelec po nabití znovu na nejbližšího muže
+    // čtverce před sebou – strelNaVoj)
+    for (const { pr, c } of PL.siky47 || []) for (const k of pr.T.kusy) {
+      if (!STRELCI.test(k.typ)) continue;
+      let t50 = null;
+      for (let tt = t0; tt < UT.konecPalby; tt += 0.5) { const [px, pz] = pr.tr.stav(tt); if (odObd(ramCtvercu(tt)[c], k.x + px, k.z + pz) <= STREL_SIKU) { t50 = tt; break; } }
+      if (t50 !== null) dalsiRana({ k, pr, voj: c, zal: true, hauf: k.cast !== "stracence" }, t50 + ROZPTYL_STRELBY * rZal());
+    }
     // Martin 2026-12-22 (záloha střílí přes děla): šiky za děly postoupily těsně za děla; jejich střelci střílejí přes děla
     // (jsou nízko) – stejně jako střelci tří šiků, od chvíle, kdy mají čtverec do STREL_SIKU a šik už stojí za děly; kdo má
     // nepřítele volně v ráně (nikdo z našich mu v ráně nestojí). Martin 2026-12-22d: pole pavézy nehraje roli – kdo vidí,
@@ -7914,6 +7927,31 @@ let rovne, oblouk;
     UT.strelcu = pocetStrelcu;
   };
   // (další rána střelce za pavézou v čase t – do fronty podle času, je-li ještě před koncem)
+  // (Martin 2026-12-25 – siky47) rána střelce krajního šiku na krajní voj c: na nejbližšího živého muže čtverce, kterého má
+  // do STREL_SIKU před sebou (ne za zády); zásah podle vzdálenosti (sanceRucnice) – zasažený padne, kde stál, a zadní ve
+  // čtverci dostoupí; pak nabije (PREBITI_RUCNICE), nikoho v dosahu – zkusí to znovu za chvíli
+  const strelNaVoj = (sb) => {
+    const c = sb.voj, [ex, ez] = sb.pr.tr.stav(sb.t), sx = sb.k.x + ex, sz = sb.k.z + ez, rr = rZal;
+    let cil = null, dc = STREL_SIKU;
+    for (const k2 of ctverce[c].kusy) {
+      if (k2.padTs <= sb.t || zasazeni.has(k2)) continue;
+      const [x, z] = pesiPoloha(k2, sb.t), d = vzd(x - sx, z - sz);
+      if (d < dc && x - sx > -0.3 * d) { dc = d; cil = [k2, x, z]; }
+    }
+    if (!cil) { dalsiRana(sb, sb.t + STRELBA_ZNOVU[0] + (STRELBA_ZNOVU[1] - STRELBA_ZNOVU[0]) * rr()); return; }
+    const [k2, x, z] = cil, v = { t: sb.t, kuse: true, pesi: true, kdo: "PZ", hauf: sb.hauf, typ: sb.k.typ, s: sb.k.s, x: sx, z: sz, smer: smerPohybu(x - sx, z - sz), dolet: dc, kus: sb.k, voj: c };
+    v.zasah = rr() < sanceRucnice(dc);
+    vystrely.push(v);
+    if (v.zasah) {
+      const ts = sb.t + dc / V_KULKY, [x0, z0] = pesiPoloha(k2, ts), th = ctverce[c].trasa.stav(ts)[2];
+      zasazeni.add(k2); k2.padTs = ts;
+      pesiPadli.push({ k: k2, ts, x: x0, z: z0, rot: smerPohybu(sx - x0, sz - z0), strelec: v, x0, z0, rot0: th + k2.rot - (k2.zakladRot || 0), voj: c });
+      PL.strelbaNaVoj ??= { 1: 0, 2: 0 };
+      PL.strelbaNaVoj[c]++;
+      dostupuj(c);
+    }
+    dalsiRana(sb, sb.t + PREBITI_RUCNICE[0] + (PREBITI_RUCNICE[1] - PREBITI_RUCNICE[0]) * rr());
+  };
   const dalsiRana = (sb, t) => {
     if (!(t < UT.konecPalby)) return;
     sb.t = t;
@@ -8189,6 +8227,7 @@ let rovne, oblouk;
         const sb = strelby.shift(), rr = sb.zal ? rZal : rStrel, [ex, ez] = sb.pr.tr.stav(sb.t), S = sb.stah;
         // (Martin 2026-12-25 – STAH_PO …: kdo se z křídla stahuje, střílí, až stojí v mezeře – odtud, kam tam má volno)
         if (sb.k.padTs <= sb.t) continue;                          // (Martin 2026-12-25: padl v boji zblízka)
+        if (sb.voj) { strelNaVoj(sb); continue; }                  // (krajní šiky 4 a 7 na krajní voj)
         if (S && sb.t > S.t0 && sb.t < S.t1) { dalsiRana(sb, S.t1 + STRELBA_ZNOVU[1] * rr()); continue; }
         const po = S && sb.t >= S.t1;
         if (po && !S.smery) continue;                              // (v mezeře zavřený svými – už nestřílí)
