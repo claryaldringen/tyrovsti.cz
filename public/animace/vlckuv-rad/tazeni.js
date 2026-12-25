@@ -501,6 +501,7 @@ const T_TRAVERZ = 323, V_TRAVERZ = 1;  // s, m/s
 // F3_HOTOVO před příchodem; dělo se za šiky rozjíždí, až je celé PRED_PRUJEZDEM před nimi, a DOJEZD_ROVNE před místem jede
 // rovně; zástup děl jde do strany nejblíž OD_ZASTUPU od šiku (kraj kola od krajních mužů)
 const PRUJEZDU_DEL = 5, V_LAT_SIK = 0.7, V_LAT_DEL = 1.2, A_LAT_DEL = 0.08, ZALOHA_HOTOVA = 60, F3_HOTOVO = 30, PRED_PRUJEZDEM = 2, DOJEZD_ROVNE = 3, OD_ZASTUPU = 2;
+const KRAJNI_K_JIZDE = 2;              // m – nejvnější šik za děly od voje své jízdy (středy krajních mužů a koní; Martin 2026-12-25)
 // koně od děl (planOdvoduB): ulička mezi spřeženími a šiky za děly – střed spřežení ODVOD_ULICKA za krajem spřežení od
 // předních mužů
 const ODVOD_ULICKA = 1.5;              // m
@@ -3969,6 +3970,17 @@ function postavTazeni({ jezdci, rozvrh, sablonyVozu }, seed = 1490) {
       const sikyJ = [s15, s14, ...AnS], sikyS = [s16, ...BnS];    // od vnitřního (pěší za stracencem v zástupu: přední blíž ke středu)
       if (NA_STRANU % PRUJEZDU_DEL || NA_STRANU / PRUJEZDU_DEL !== sikyJ.length || sikyJ.length !== sikyS.length) chybaStavby("tazeni: průjezdy a šiky za děly nesedí");
       const cilSik = new Map([...sikyJ.map((pr, g) => [pr, zSik(g, true)]), ...sikyS.map((pr, g) => [pr, zSik(g, false)]), ...F3.map((pr, i) => [pr, zF3(i)])]);
+      // (Martin 2026-12-25, snímek se šipkami: „Posunou se jen dva krajní šiky v řadě za děly“ – nejvnější šik za děly na
+      // každé straně jde ven ke své jízdě – jižní k posilcům, severní k tisíci – a stojí hned vedle jejich voje (krajní muži
+      // KRAJNI_K_JIZDE od krajních koní), za vnějším průjezdem; řada pěších šiků tak sahá až k jízdě. Ostatní šiky, děla
+      // a průjezdy zůstanou, kde jsou)
+      {
+        const gN = sikyJ.length - 1, zVojJ = kf1[kf1.length - 1].p[1] + oV1.z1, zVojS = kfTB[kfTB.length - 1].p[1] + oVoj.z0;
+        const zJ = zVojJ + KRAJNI_K_JIZDE + W_SIK3 / 2, zS = zVojS - KRAJNI_K_JIZDE - W_SIK3 / 2, pruh = HOUF_B + OD_ZASTUPU + POL_CLOVEKA;
+        if (zJ + W_SIK3 / 2 > zPr(gN, true) - pruh || zS - W_SIK3 / 2 < zPr(gN, false) + pruh) chybaStavby("tazeni: krajní šik se mezi vnější průjezd a jízdu nevejde");
+        cilSik.set(sikyJ[gN], zJ); cilSik.set(sikyS[gN], zS);
+        PL.krajniSiky = { jih: [sikyJ[gN].T.jm, +zJ.toFixed(1), +zVojJ.toFixed(1), +zPr(gN, true).toFixed(1)], sever: [sikyS[gN].T.jm, +zS.toFixed(1), +zVojS.toFixed(1), +zPr(gN, false).toFixed(1)] };
+      }
       // děla: zástupy (stejné z v koloně, od přední řady), každý do svého průjezdu – jižní polovina na jih (nejjižnější do
       // nejvnějšího), severní na sever; v zástupu napřed to, které jede nejdál od středu průjezdu, střídavě na obě strany
       const zastupy = [];
