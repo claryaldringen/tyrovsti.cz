@@ -131,6 +131,7 @@
     <button data-pohled="plan" data-t>Plán</button>
     <button data-pohled="spice" data-t>Špice</button>
     <button id="b_dron" class="aktivni" aria-pressed="true" title="Kamera létá jako dron tam, kde se právě něco děje (tažením obrazu se ovládá ručně)" hidden data-t>Dron</button>
+    <button id="b_pocty" aria-pressed="false" title="Počty živých nad jednotkami (jen vývojový režim)" hidden>Počty</button>
     <span id="kazeta" class="kazeta" role="group" aria-label="Přehrávání" hidden>
       <button id="k_zacatek" title="Na začátek" aria-label="Na začátek"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="3" width="2" height="10"/><path d="M13.5 3v10L5.5 8z"/></svg></button>
       <button id="k_zpet" title="Přetočit zpět (1×, 4×, 16×, 64×)" aria-label="Přetočit zpět (1×, 4×, 16×, 64×)" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M15 3.5v9L8.5 8zM8 3.5v9L1.5 8z"/></svg><span class="nasobek">1×</span></button>
@@ -563,6 +564,7 @@ function ukazVyvoj() {
 }
 function vypisSik() {
   ukazVyvoj();
+  ukazPocty();
   document.getElementById("citat").textContent = textySceny(sik, tr).citat;
   const elZdroje = document.getElementById("autori_sceny");   // Martin 2026-12-18: zdroje dat scény (výškopis, cesta a potok)
   elZdroje.innerHTML = sik.atribuce ? tr(sik.atribuce) : "";
@@ -581,7 +583,25 @@ const POPISKY = false;
 // Martin 2026-12-23: „můžeš dát nad každou jednotku label, kolik v ní je lidí, ať vidím ztráty?“ – jen dočasně pro něj:
 // s ?pocty v adrese visí ve scéně Velké vojsko proti Švýcarům nad každou jednotkou štítek s počtem živých (pocty.js –
 // jednotky, padlí, hloučky). Divák o nich neví: bez parametru se nic nenačte ani nezmění, žádné tlačítko ani text v panelu.
-const POCTY = params.has("pocty") ? await import("./pocty.js?v=1") : null;
+// Martin 2026-12-25: „udělej mi na to tlačítko“ – ve vývojovém režimu tlačítko Počty (štítky zapne i vypne, ?pocty v
+// adrese jde s ním); modul se načte až při prvním zapnutí
+let POCTY = null, poctyZap = params.has("pocty");
+const nactiPocty = async () => (POCTY ??= await import("./pocty.js?v=1"));
+if (poctyZap) await nactiPocty();
+const umiPocty = () => sik?.pocet === "tazeni";
+const elPocty = document.getElementById("b_pocty");
+function ukazPocty() {
+  elPocty.hidden = !(VYVOJ && umiPocty());
+  elPocty.classList.toggle("aktivni", poctyZap);
+  elPocty.setAttribute("aria-pressed", String(poctyZap));
+}
+elPocty.addEventListener("click", async () => {
+  poctyZap = !poctyZap;
+  if (poctyZap) await nactiPocty();
+  ukazPocty();
+  if (stavba && pochod) postavPopisky();
+  zapisAdresu();
+});
 // Martin 2026-12-24: pro ladění začne scéna později – ?od=<s> od daného času, samotné ?od na konci jízdní potyčky
 // (15 s před koncem honby, plán scény T_KLID – „chci se podívat, jak se tam ta pěchota, jízdní a děla rovnají“), bez něj
 // 30 s před příchodem vojska (T_PRICHOD); jen scény s vlastním pohybem, divák o tom neví
@@ -592,7 +612,7 @@ function postavPopisky() {
   elPopisky.textContent = "";
   popisky = [];
   pocty = null;
-  if (POCTY && sik.pocet === "tazeni") {             // štítky počtů: kus je bod nad těžištěm, posouvá ho obnovPocty
+  if (poctyZap && POCTY && umiPocty()) {             // štítky počtů: kus je bod nad těžištěm, posouvá ho obnovPocty
     pocty = new POCTY.Pocty(stavba);
     popisky = pocty.jednotky.map((j) => {
       const el = document.createElement("div");
@@ -745,7 +765,7 @@ async function zvolSik(pocet) {
 }
 // Martin 2026-12-23: ?pocty v adrese zůstane – i po obnovení stránky a ve vlaječkách (canonical bez něj)
 // ?od (ladění) zůstane stejně
-const sPocty = (a) => [POCTY ? "pocty" : "", OD !== null ? (OD ? `od=${encodeURIComponent(OD)}` : "od") : ""]
+const sPocty = (a) => [poctyZap ? "pocty" : "", OD !== null ? (OD ? `od=${encodeURIComponent(OD)}` : "od") : ""]
   .filter(Boolean).reduce((u, q) => `${u}${u.includes("?") ? "&" : "?"}${q}`, a);
 // adresa stránky scény (hezká, jinak ?scena=), titulek jako og stránka scény (scripts/og-sceny.mjs), canonical a odkazy
 // vlajek na tutéž scénu v jiném jazyce
