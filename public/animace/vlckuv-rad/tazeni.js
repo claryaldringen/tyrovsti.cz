@@ -194,8 +194,8 @@
 // kolem čela i boku předvoje, každý na své místo, salva a obrat ke kraji – CLONA_D …; do boku a dál jako dosud.)
 // Děla se T_VYPREZ po příchodu vypřáhnou (koně úkrokem do mezery, mezerou ODJEZD_KONI za nápravu – Martin 2026-12-22: pak je
 // vozatajové odvedou za vojsko, planOdvodu) a otočí ústím na cíl. Palba (Martin 2026-12-23: „Děla – ano jak navrhuješ“ –
-// nečeká na celou clonu): každé dělo střílí, jakmile je vypřažené a má volnou dráhu, na předvoj (na čelo a šikmo na bok –
-// cilNaCtverci) pořád dokola s přebíjením (PREBITI) – vystřelí, jen když nikdo z našich (ani obtěžovatelé a clona, která
+// nečeká na celou clonu): každé dělo střílí, jakmile je vypřažené a má volnou dráhu, na předvoj (Martin 2026-12-25: na
+// jeho střed – mirNaStred) pořád dokola s přebíjením (PREBITI) – vystřelí, jen když nikdo z našich (ani obtěžovatelé a clona, která
 // odjíždí podél fronty) není na dráze koule (POLE_PALBY) po celou dobu letu, jinak zkusí znovu (PALBA_ZNOVU); koule letí V_LETU
 // a při dopadu zvíří prach; skoro každá rána (sanceKoule) vletí do čtverce a udělá průsek (PADNE_RANOU v pruhu PRUH,
 // padají postupně), ostatní minou (před čtverec, přes něj, vedle); Martin 2026-12-22f: „A když střílejí děla druhou salvu,
@@ -213,8 +213,8 @@
 // nestřílí, je-li kdokoli z našich (i pěší) na dráze koule, a do tlačenice už ne (Martin 2026-12-22f: padlo, viz níž);
 // ostatní čtverce stojí. Výklad: tři šiky
 // z čela kolony stojí vedle sebe naproti čelu předvoje (krajní muži křídel kus za jeho krajními zástupy – PRESAH_F3),
-// čelem na nápravách děl; po každé straně 20 děl v řadě (rozestup jako v koloně), natočená na čelo (vnitřní) a šikmo na
-// bok (vnější – cilNaCtverci). Za děly (ZA_RADOU; Martin 2026-12-22: až koně odejdou, postoupí těsně za děla –
+// čelem na nápravách děl; po každé straně 20 děl v řadě (rozestup jako v koloně), natočená na předvoj (cilNaCtverci –
+// jen plán, kudy jezdci nejezdí; při ráně dělo míří na střed čtverce – mirNaStred). Za děly (ZA_RADOU; Martin 2026-12-22: až koně odejdou, postoupí těsně za děla –
 // ZA_DELY_ZALOHA) na jihu zadní šiky kolony a pěší posilců, na severu pěší tisíce; vnitřní
 // pěší přijdou ve svém pruhu vedle voje za řadu děl a za děla přejdou po příchodu, vnější od vyjetí svého stracence
 // zpomalí (V_ZPET), nechají voj přejít, za jeho zadkem přejdou na vnitřní stranu (SIKMO_ZA) a jdou za děla (zaloha –
@@ -244,10 +244,9 @@
 // Srážka: čtverec chce o PRITLAK dál, než ho šiky pustí, a ty ustoupí o USTUP_F3; scéna skončí PO_SRAZCE po srážce.
 // Martin 2026-12-22f: „Vysuň ty tři pěší české prostřední útvary mírně vpřed – aby když se o ně zasekne švýcarský houf,
 // mohla do něj pálit děla z boků.“ – jakmile předvoj vyráží, tři šiky naproti postoupí krokem o F3_VPRED před řadu děl
-// (proč až tehdy a proč tolik – u F3_VPRED) a předvoj se zasekne o ně tam. Od útoku dělo, kterému by koule na bod míření
-// šla kolem šiků nebo sousedních děl, míří dál po obvodu čtverce – po čele ven a za rohem po boku dozadu (volnyBod); po
-// srážce tak jen do boků zaseknutého čtverce, co nejblíž k čelu, kam má volnou ránu (na skutečné boky – v tlačenici se
-// vyboulí), a střílí do konce scény; nikdy s naším na dráze koule – ani na průseku (od útoku hlídá dráhu až tam, kde by
+// (proč až tehdy a proč tolik – u F3_VPRED) a předvoj se zasekne o ně tam. Dělo, kterému by koule na střed čtverce šla
+// kolem šiků, jezdců nebo sousedních děl, míří na nejbližší bod vedle středu, kam má volno (mirNaStred); po srážce tak
+// do boků zaseknutého čtverce, co nejblíž ke středu (na skutečné boky – v tlačenici se vyboulí), a střílí do konce scény; nikdy s naším na dráze koule – ani na průseku (od útoku hlídá dráhu až tam, kde by
 // koule vyšla ze čtverce), ani na dráze minutí (rána do boku jde vedle za zadním rohem – před čelem jsou naši).
 // Martin 2026-12-23 (jízdní střelci): „všichni jízdní střelci umí střílet za jízdy, nemusí kvůli tomu zastavit“, „Jízdní
 // střelec, pokud má možnost, přijede tak blízko, aby bezpečně trefil. Tomu by měla odpovídat i čísla.“ a „švýcaři většinou
@@ -923,7 +922,7 @@ const V_LETU = 125;                     // m/s – koule letí od ústí k dopad
 // Martin 2026-12-21 (průseky) – odhady: zásah srazí PADNE_RANOU mužů v pruhu PRUH od dráhy koule (pruh asi 1 m; Martin
 // 2026-12-25 „Jen přesnější koule“: koule proletí několika řadami a srazí 3–6 mužů v čáře – dřív 3–8), koule
 // dopadne DOPAD_PRED před čelo, pak rovnoměrně zpomaluje z V_KOULE (dlouhou dráhu přes padlé urazí za KOULE_NEJDEL s) a
-// zastaví se u posledního padlého; bod míření na čele rozptýlený o ROZPTYL_MIRENI do stran; minutí (MINUTI) dopadnou před
+// zastaví se u posledního padlého; bod míření (střed čtverce) rozptýlený o ROZPTYL_MIRENI napříč dráhou; minutí (MINUTI) dopadnou před
 // čtverec (KRATKA před čelem), přeletí ho (DLOUHA za ním) nebo jdou vedle (MINE_VEDLE od boku) a dokutálejí se (KUTALENI),
 // nikoho nesrazí. Živí se SEMKNOUT_PO po posledním pádu semknou: kdo je do SEMKNOUT_DO od průseku, postoupí krokem
 // V_SEMKNUTI k padlým (necouvá – jen dopředu a do stran), nejvýš SEMKNUTI_MAX, a zůstane SEMKNUTI_OD od osy průseku
@@ -946,7 +945,7 @@ const KROK_BOKU = 9;                   // m – místa v bocích po tolika (kon�
 const VYKLIDIT = 300;                  // s – nejdéle po výpadu, než je pole palby volné (jinak chyba stavby)
 const T_VYPREZ = 0.5;                  // s – po příchodu se děla začnou vypřahat
 const ODJEZD_KONI = 6.5;               // m – vypřažení koně couvnou mezerou tak daleko za nápravu, pak se otočí k nepříteli
-const MIRENI_STRED = 8, MIRENI_BOK = 0.6;   // m, podíl – děla míří na čelo od tolika od středu (na své straně; vnitřním děly jinak stojí v cestě krajní muži tří šiků) po bok do 0,6 hloubky čtverce
+const MIRENI_STRED = 8, MIRENI_BOK = 0.6;   // m, podíl – osy děl v plánu (kudy jezdci nejezdí): na čelo od tolika od středu (na své straně) po bok do 0,6 hloubky čtverce (při ráně míří dělo na střed – mirNaStred)
 const MINUTI_OD = 2.5;                  // m – koule, která mine běžící čtverec, nejde blíž k živému (opozdilci za čtvercem)
 const POLE_PESI = 3.6;                  // m – pěší (středy mužů) blíž k dráze koule před ústím – dělo nevystřelí
 const POLE_DELA = 2.5;                  // m – jiné dělo blíž k dráze koule (před ústím) – dělo nevystřelí
@@ -955,8 +954,8 @@ const OTOC_K_RANE = 2;                 // s – dělo se před výstřelem nato�
 // „pravidla jsou jenom k tomu, aby scénář nepůsobil nelogicky“): od T_NA_VOJ (těsně po začátku ústupu předvoje) se vnější
 // děla (dál než VNEJSI_DELA od boku předvoje) obrátí na krajní čtverec na své straně – severní na hlavní, jižní na zadní
 // voj –, je-li v dostřelu (Martin: „390 m už se mi zdá moc. Těch 250 je tak na hraně.“ – DOSTREL_DELA); jinak střílejí dál
-// na předvoj. Míří na jeho čelo proti sobě (nejblíž MIRENI_VOJ od rohu), vystřelí jen s volnou dráhou, jinak počká. Na nový
-// cíl dělo není zastřílené (rozptyl míření).
+// na předvoj. Míří na jeho střed (Martin 2026-12-25 – mirNaStred; dostřel se měří na čelo proti sobě, nejblíž MIRENI_VOJ
+// od rohu), vystřelí jen s volnou dráhou, jinak počká. Na nový cíl dělo není zastřílené (rozptyl míření).
 // Martin 2026-12-25 („Děla mi přijdou nějaká neúčinná.“ – zvolil „Jen přesnější koule“, bez broků): do hustého švýcarského
 // čtverce koule skoro vždy trefí – na předvoj i krajní voje, i první rána: do ZASAH_KOULE[0][0] m ZASAH_KOULE[0][1], na
 // dostřel ZASAH_KOULE[1][1], mezi tím rovnoměrně (pokles se vzdáleností jen mírný; dřív od 100 m klesala na polovinu
@@ -6099,9 +6098,9 @@ let rovne, oblouk;
   // a nečeká na celou clonu), střílí na nejbližší švýcarský čtverec v dostřelu pořád dokola s přebíjením – vystřelí, jen
   // když nikdo z našich není na dráze koule (od ústí po dopad, u minutí až po místo, kde se zastaví – po celou dobu letu,
   // i jezdci clony, kteří odjíždějí podél fronty; jinak zkusí znovu za PALBA_ZNOVU). T_F je skutečná první rána. Míří na
-  // čelo a šikmo na bok předního čtverce (cilNaCtverci).
+  // střed předního čtverce (Martin 2026-12-25 – mirNaStred).
   // Martin 2026-12-21: „Mám za to, že koule by měla ve formaci vytvořit průsek.“ Bod míření se u každé rány rozptýlí do
-  // stran (ROZPTYL_MIRENI). Rána, která trefí (sanceKoule), dopadne těsně před čelo (DOPAD_PRED) a koule letí v ose
+  // stran (ROZPTYL_MIRENI – Martin 2026-12-25: napříč dráhou u středu). Rána, která trefí (sanceKoule), dopadne těsně před čelo (DOPAD_PRED) a koule letí v ose
   // výstřelu skrz čtverec: srazí každého, kdo má střed do PRUH od její dráhy, po PADNE_RANOU mužích ztratí sílu a zastaví se u posledního (zpomaluje
   // rovnoměrně z V_KOULE – padají postupně, jak postupuje; krajní děla střílejí šikmo, jejich průsek jde čtvercem napříč).
   // Ostatní rány minou – dopadnou před čtverec, přeletí ho nebo jdou vedle – a dokutálejí se, aniž někoho srazí.
@@ -6155,15 +6154,42 @@ let rovne, oblouk;
     const mira = smerPohybu(A[0] - o.C[0], A[1] - o.C[1]), [ux, uz] = dir(mira);
     return { mira, M: [o.C[0] + 2 * STRED_HOUFNICE * ux, o.C[1] + 2 * STRED_HOUFNICE * uz] };
   };
-  // Martin 2026-12-22f (šiky vpřed, děla do boků): od útoku stojí tři šiky před řadou děl. Dělo, kterému by koule na jeho
-  // bod míření (cilNaCtverci) šla kolem šiků blíž než POLE_PESI nebo kolem jiného děla blíž než POLE_DELA, míří dál po
-  // obvodu čtverce – po čele ven k rohu a za ním po boku dozadu – na první bod, kam má volnou ránu (KROK_OBVODU); do
-  // zaseknutého čtverce (čelo na šicích) tak jen do boku, co nejblíž k čelu. Po obvodu ven a dozadu se dráha od šiků
-  // i od sousedních děl jen vzdaluje (koule jde víc vpřed). → s, nebo null (volnou ránu nemá nikam)
-  const KROK_OBVODU = 0.5;
-  const volnyBod = (o, q, s0, t) => {
-    for (let s = s0; s <= sBoku(q) - 1; s += KROK_OBVODU) { const A = bodObvodu(q, o.jih, s).A; if (!pesiADela(ustiK(o, A).M, A, t, o.d)) return s; }
-    return null;
+  // Martin 2026-12-25 („Mám pocit, že děla nějak divně postřelují okraje čtverce, místo aby mířila na jeho střed.“): každé
+  // dělo míří na střed čtverce – na těžiště živých, kde bude, až koule doletí –, takže koule vletí do čtverce a letí jím
+  // napříč ke středu (srazí, koho potká – PADNE_RANOU …). Rozptyl jen malý, napříč dráhou u středu (ROZPTYL_MIRENI,
+  // zastřílené dělo ZASTRILENO_ROZPTYL z toho), ať nejdou všechny rány do jedné čáry. Jen když by koule šla těsně kolem
+  // našich (jezdci, šiky, voje, sousední děla – vOse; obsluha stojí mimo dráhy koulí sousedních děl – umistiObsluhu),
+  // zamíří dělo na nejbližší bod napříč (po KROK_STREDU), kam má volno, co nejblíž ke středu (a o rozptyl dál od něj, ať ani
+  // náhradní rány nejdou do jedné čáry); na okraj čtverce jen, když jinam nejde. Dřív mířila na čelo a bok proti sobě
+  // (cilNaCtverci, volnyBod, krajní voje MIRENI_VOJ od rohu) – většina zásahů šla do rohů a boků.
+  const KROK_STREDU = 0.5;
+  const paprsekCtv = (q, C, m) => {                               // paprsek od C ve směru m obdélníkem q: [vstup, výstup] po něm, nebo null
+    let s0 = -Infinity, s1 = Infinity;
+    for (const [p, dd, a, b] of [[C[0], m[0], q.x1, q.x0], [C[1], m[1], q.z0, q.z1]]) {
+      if (Math.abs(dd) < 1e-12) { if (p < a || p > b) return null; continue; }
+      const u = (a - p) / dd, w = (b - p) / dd;
+      s0 = Math.max(s0, Math.min(u, w)); s1 = Math.min(s1, Math.max(u, w));
+    }
+    return s0 > 0 && s1 > s0 + 0.5 ? [s0, s1] : null;
+  };
+  // dělo o míří na těžiště P čtverce v obdélníku q (rozptyl R_); volno(m, s, M) – je ta dráha volná a vede přes živé?
+  // → { m – směr, s – [vstup, výstup] od děla, M – ústí, mira, d – posun od těžiště napříč, stred – míří na střed }, nebo
+  // null (volno nemá nikam)
+  const mirNaStred = (o, P, q, R_, volno) => {
+    const L = vzd(P[0] - o.C[0], P[1] - o.C[1]) || 1, nn = [-(P[1] - o.C[1]) / L, (P[0] - o.C[0]) / L];
+    const zkus = (d) => {
+      const { mira, M } = ustiK(o, [P[0] + nn[0] * d, P[1] + nn[1] * d]), m = dir(mira), s = paprsekCtv(q, o.C, m);
+      return s && volno(m, s, M) ? { m, s, M, mira, d } : null;
+    };
+    const r0 = (2 * rK() - 1) * R_;
+    let b = zkus(r0);
+    if (b) return { ...b, stred: true };
+    const dMax = Math.max(...[[q.x0, q.z0], [q.x0, q.z1], [q.x1, q.z0], [q.x1, q.z1]].map(([x, z]) => Math.abs((x - P[0]) * nn[0] + (z - P[1]) * nn[1])));
+    const sg0 = r0 < 0 ? -1 : 1;
+    for (let k = 0; k * KROK_STREDU < dMax && !b; k++) for (const sg of k ? [sg0, -sg0] : [1]) if ((b = zkus(sg * k * KROK_STREDU))) break;
+    if (!b) return null;
+    if (b.d === 0) return { ...b, stred: true };
+    return { ...(zkus(b.d + Math.sign(b.d) * rK() * R_) || b), stred: false };
   };
   const rK = rng(seed + 3651), meziK = ([a, b]) => a + (b - a) * rK();
   const C_ = ctverceKonec();
@@ -6174,54 +6200,49 @@ let rovne, oblouk;
   let zalohaKolem = null;                                      // (x, z, f) → platí f(px, pz) pro někoho ze šiků za děly do 1 m kolem (x, z)?
   const sBeh = (t) => (UT && t > UT.t0 ? UT.s(t - UT.t0) : 0);
   const ramCtv0 = (t) => { const q = UT && t > UT.t0 ? UT.ram : C_[0].q, s = sBeh(t); return { x0: q.x0 - s, x1: q.x1 - s, z0: q.z0, z1: q.z1 }; };
-  // rána bez padlých (ty určí simulace čtverce): dělo míří na místo na čele nebo boku, kde bude čtverec, až koule doletí
-  // (cilNaCtverci; od útoku volnyBod); výsledek, ústí M, natočení mira, směr m, dopad G, konec hlídané dráhy E (zásah:
-  // dopad, minutí: místo S, kde se koule zastaví), od útoku u zásahu i E2 – kde by koule vyšla ze čtverce (průsek jde
-  // nejdál tam); n – kolikátá je to rána děla (0 – první, Martin 2026-12-22f: pak je zastřílené). null – od útoku nemá
-  // volnou ránu nikam (zkusí to znovu za PALBA_ZNOVU)
+  // rána bez padlých (ty určí simulace čtverce): dělo míří na střed – těžiště živých, kde bude, až koule doletí (mirNaStred);
+  // výsledek, ústí M, natočení mira, směr m, dopad G (těsně před vstupem do čtverce), konec hlídané dráhy E (zásah: dopad,
+  // minutí: místo S, kde se koule zastaví), u zásahu i E2 – kde by koule vyšla ze čtverce (průsek jde nejdál tam); n –
+  // kolikátá je to rána děla (0 – první, Martin 2026-12-22f: pak je zastřílené). null – předvoj z dostřelu nebo volnou ránu
+  // nemá nikam (zkusí to znovu za PALBA_ZNOVU)
   const rana = (o, tV, n = 0) => {
     const utoci = UT && tV > UT.t0;
-    const cil = (q) => { const s0 = sObvodu(q, o.u), s = utoci ? volnyBod(o, q, s0, tV) : s0; return s === null ? null : { s, posun: s > s0 + 1e-9, c: bodObvodu(q, o.jih, s) }; };
     // (po srážce na skutečné boky – v tlačenici se vyboulí za jmenovité)
     const ramK = (tt) => { const q = ramCtv0(tt); return UT && tt >= UT.tS ? simPro(0).obrys(q) : q; };
-    let q = ramK(tV), b = cil(q);
+    const T0 = simPro(0).tezisto();
+    if (!T0) return null;
+    const tez = (tt) => [T0.P[0] - (sBeh(tt) - sBeh(T0.t)), T0.P[1]];   // (těžiště jde s čelem – za běhu i na ústupu)
+    let q = ramK(tV), P = tez(tV);
+    const tA = tV + Math.max(0, vzd(P[0] - o.C[0], P[1] - o.C[1]) - (q.x0 - q.x1) / 2) / V_LETU;
+    q = ramK(tA); P = tez(tA);
+    const dx = P[0] - T0.P[0];
+    const R_ = ROZPTYL_MIRENI * (n ? ZASTRILENO_ROZPTYL : 1);
+    const po = (B, m, s) => [B[0] + m[0] * s, B[1] + m[1] * s];
+    {                                                          // (Martin 2026-12-25: předvoj z dostřelu – děla čekají)
+      const m = dir(ustiK(o, P).mira), s = paprsekCtv(q, o.C, m);
+      if (s && s[0] - 2 * STRED_HOUFNICE > DOSTREL_DELA) return null;
+    }
+    const b = mirNaStred(o, P, q, R_, (m, s, M) => s[0] - 2 * STRED_HOUFNICE <= DOSTREL_DELA && simPro(0).naDraze(po(o.C, m, s[0] - DOPAD_PRED[1]), m, dx) && !vOse(M, po(o.C, m, s[1]), tV, o.d, tV + s[0] / V_LETU));
     if (!b) return null;
-    q = ramK(tV + vzd(b.c.A[0] - o.C[0], b.c.A[1] - o.C[1]) / V_LETU); b = cil(q);
-    if (!b) return null;
-    let c = b.c;
-    const { mira, M } = ustiK(o, c.A);
-    if (vzd(c.A[0] - M[0], c.A[1] - M[1]) > DOSTREL_DELA) return null;   // (Martin 2026-12-25: předvoj z dostřelu – děla čekají)
+    const { m, M, mira, s } = b, A = po(o.C, m, s[0]), E2 = po(o.C, m, s[1]), dA = s[0] - 2 * STRED_HOUFNICE;
     const smer = (B) => { const d = vzd(B[0] - M[0], B[1] - M[1]); return [(B[0] - M[0]) / d, (B[1] - M[1]) / d]; };
-    const po = (P, m, s) => [P[0] + m[0] * s, P[1] + m[1] * s];
     let u = rK(), vysledek = "zasah";
-    // bod míření rozptýlený podél strany (čelo do stran, bok dopředu a dozadu); zastřílené dělo (od druhé rány) méně. Od
-    // útoku dělo, které míří dál po obvodu (volnyBod), míří ještě o rozptyl dál – ať rozptýlená rána zůstane volná
-    const R_ = ROZPTYL_MIRENI * (n ? ZASTRILENO_ROZPTYL : 1), r_ = (2 * rK() - 1) * R_;
-    let A;
-    if (b.posun) { c = bodObvodu(q, o.jih, Math.min(sBoku(q) - 1, b.s + R_ + r_)); A = c.A; }
-    else A = c.celo ? [q.x1, Math.max(q.z0 + 1, Math.min(q.z1 - 1, c.A[1] + r_))] : [Math.max(q.x1 + 1, Math.min(q.x0 - 1, c.A[0] + r_)), c.A[1]];
     // Martin 2026-12-25: skoro každá koule trefí (sanceKoule); Martin 2026-12-22f: zblízka je průsek delší (PADNE_ZBLIZKA)
-    // – plynule podle vzdálenosti od ústí k bodu míření (blizkostDela)
-    const dA = vzd(A[0] - M[0], A[1] - M[1]), w = blizkostDela(dA);
-    const pZ = sanceKoule(dA);
+    // – plynule podle vzdálenosti od ústí ke čtverci (blizkostDela)
+    const w = blizkostDela(dA), pZ = sanceKoule(dA);
     const padne = [PADNE_RANOU[0] + (PADNE_ZBLIZKA[0] - PADNE_RANOU[0]) * w, PADNE_RANOU[1] + (PADNE_ZBLIZKA[1] - PADNE_RANOU[1]) * w];
     if (u >= pZ) { u = (u - pZ) / (1 - pZ); for (const [jm, p] of MINUTI) { vysledek = jm; if ((u -= p) < 0) break; } }
-    const info = { M, mira, vzd: dA, pZ, padne, rozptyl: R_, bok: !c.celo };
-    const m = smer(A), kut = meziK(KUTALENI);
-    if (vysledek === "zasah") {
-      const G = po(A, m, -meziK(DOPAD_PRED));
-      if (!utoci) return { vysledek, m, G, E: G, ...info };
-      const lx = m[0] > 1e-9 ? (q.x0 - A[0]) / m[0] : m[0] < -1e-9 ? (q.x1 - A[0]) / m[0] : Infinity, lz = m[1] > 1e-9 ? (q.z1 - A[1]) / m[1] : m[1] < -1e-9 ? (q.z0 - A[1]) / m[1] : Infinity;
-      return { vysledek, m, G, E: G, E2: po(A, m, Math.min(lx, lz)), ...info };
-    }
+    const bok = Math.abs(A[0] - q.x1) > 1e-6;                  // (vletí do boku, ne čelem)
+    const info = { M, mira, vzd: dA, pZ, padne, rozptyl: R_, bok, stred: b.stred, odStredu: b.d };
+    const kut = meziK(KUTALENI);
+    if (vysledek === "zasah") { const G = po(A, m, -meziK(DOPAD_PRED)); return { vysledek, m, G, E: G, E2, ...info }; }
     let R = null;
     if (vysledek === "dlouha") {                               // přes čtverec: dopadne za ním, daleko od ostatních čtverců
-      const lx = m[0] > 1e-9 ? (q.x0 - A[0]) / m[0] : Infinity, lz = m[1] > 1e-9 ? (q.z1 - A[1]) / m[1] : m[1] < -1e-9 ? (q.z0 - A[1]) / m[1] : Infinity;
-      const G = po(A, m, Math.min(lx, lz) + meziK(DLOUHA)), S = po(G, m, kut);
+      const G = po(E2, m, meziK(DLOUHA)), S = po(G, m, kut);
       if (C_.every((Cj, j) => !j || (odObd(Cj.q, G[0], G[1]) > 3 && odObd(Cj.q, S[0], S[1]) > 3))) R = { vysledek, m, G, S };
     } else if (vysledek === "vedle") {                         // vedle: mine roh na straně děla (u boku před čelem), zastaví se aspoň 2,5 m od čtverce
       // (Martin 2026-12-22f: od útoku stojí před čelem naši – rána do boku jde vedle za zadním rohem)
-      const B = c.celo ? [q.x1, o.jih ? q.z0 - meziK(MINE_VEDLE) : q.z1 + meziK(MINE_VEDLE)] : utoci ? [q.x0 + meziK(MINE_VEDLE), c.A[1]] : [q.x1 - meziK(MINE_VEDLE), c.A[1]], mv = smer(B);
+      const B = !bok ? [q.x1, o.C[1] < (q.z0 + q.z1) / 2 ? q.z0 - meziK(MINE_VEDLE) : q.z1 + meziK(MINE_VEDLE)] : utoci ? [q.x0 + meziK(MINE_VEDLE), A[1]] : [q.x1 - meziK(MINE_VEDLE), A[1]], mv = smer(B);
       let G = po(B, mv, -meziK([2, 10]));
       while (odObd(q, G[0], G[1]) < 2.5) G = po(G, mv, -0.5);
       let L = 0;
@@ -6235,28 +6256,46 @@ let rovne, oblouk;
     return { ...R, E: R.S, ...info };
   };
   // Martin 2026-12-24 (děla na kterýkoli čtverec – DOSTREL_DELA …): rána na hlavní (c = 1) nebo zadní voj (c = 2). Míří na
-  // jeho čelo proti sobě (rovně, u kraje k rohu nejblíž MIRENI_VOJ), kde bude, až koule doletí; rozptyl a průsek jako
-  // u předvoje, koule, která mine, dopadne před čelo (vedle a za týlem jezdí naši); zásah dopadne těsně před čelo a koule letí rovně čtvercem – srazí, kdo má střed do PRUH od její
-  // dráhy, po pořadí, jak je potká (padne ten, koho dostihne; zpomaluje a zastaví se u posledního, za ním kdo stojí v pruhu,
-  // má od ní PRUH). Kdo má padnout později jinak (jízda), toho koule nesrazí – zastaví se před ním. Polohy mužů z trasy
-  // čtverce (jde, nebo stojí); padlí se nesemykají – čtverec jde přes ně dál. null – mimo dostřel, nebo by zásah nikoho
-  // nesrazil (zkusí znovu); E – konec hlídané dráhy (kde se koule zastaví), obeti – kdo padne a kdy
+  // jeho střed (Martin 2026-12-25 – mirNaStred; dřív na čelo proti sobě, nejblíž MIRENI_VOJ od rohu), kde bude, až koule
+  // doletí; rozptyl a průsek jako u předvoje, koule, která mine, dopadne před čtverec (vedle a za týlem jezdí naši); zásah
+  // dopadne těsně před čtverec a koule letí rovně čtvercem – srazí, kdo má střed do PRUH od její dráhy, po pořadí, jak je
+  // potká (padne ten, koho dostihne; zpomaluje a zastaví se u posledního, za ním kdo stojí v pruhu, má od ní PRUH). Kdo má
+  // padnout později jinak (jízda), toho koule nesrazí – zastaví se před ním. Polohy mužů z trasy čtverce (jde, nebo stojí);
+  // padlí se nesemykají – čtverec jde přes ně dál. null – mimo dostřel, nebo by zásah nikoho nesrazil, nebo volnou ránu
+  // nemá nikam (zkusí znovu); E – konec hlídané dráhy (kde se koule zastaví), obeti – kdo padne a kdy
   const ramVoje = (c, t) => sevP(c, ctverce[c].trasa.stav(t));
   const ranaVoj = (o, tV, c, n = 0) => {
-    const cil = (q) => [q.x1, Math.max(q.z0 + MIRENI_VOJ, Math.min(q.z1 - MIRENI_VOJ, o.C[1]))];
-    let q = ramVoje(c, tV), A0 = cil(q);
-    q = ramVoje(c, tV + vzd(A0[0] - o.C[0], A0[1] - o.C[1]) / V_LETU); A0 = cil(q);
-    const { mira, M } = ustiK(o, A0);
-    if (vzd(A0[0] - M[0], A0[1] - M[1]) > DOSTREL_DELA) return null;
-    const R_ = ROZPTYL_MIRENI * (n ? ZASTRILENO_ROZPTYL : 1), A = [q.x1, Math.max(q.z0 + 1, Math.min(q.z1 - 1, A0[1] + (2 * rK() - 1) * R_))];
-    const dA = vzd(A[0] - M[0], A[1] - M[1]), w = blizkostDela(dA), m = [(A[0] - M[0]) / dA, (A[1] - M[1]) / dA];
+    const zivi = (tt) => { const a = []; for (const k of ctverce[c].kusy) if (!(k.padTs <= tt)) a.push([k, ...pesiPoloha(k, tt)]); return a; };
+    const tez = (a) => [a.reduce((x, p) => x + p[1], 0) / a.length, a.reduce((x, p) => x + p[2], 0) / a.length];
+    let q = ramVoje(c, tV), Z0 = zivi(tV);
+    if (!Z0.length) return null;
+    let P = tez(Z0);
+    const tA = tV + Math.max(0, vzd(P[0] - o.C[0], P[1] - o.C[1]) - (q.x0 - q.x1) / 2) / V_LETU;
+    q = ramVoje(c, tA); Z0 = zivi(tA);
+    if (!Z0.length) return null;
+    P = tez(Z0);
+    const po = (B, mm, s) => [B[0] + mm[0] * s, B[1] + mm[1] * s];
+    const m0 = dir(ustiK(o, P).mira), s0 = paprsekCtv(q, o.C, m0);
+    if (!s0 || s0[0] - 2 * STRED_HOUFNICE > DOSTREL_DELA) return null;
+    const w0 = blizkostDela(s0[0] - 2 * STRED_HOUFNICE), nejvic = Math.floor(PADNE_RANOU[1] + (PADNE_ZBLIZKA[1] - PADNE_RANOU[1]) * w0);
+    // (dráha je volná, vede-li přes živé a nikdo z našich není kolem ní až tam, kde by se koule nejdál zastavila)
+    const volno = (mm, s, M) => {
+      if (s[0] - 2 * STRED_HOUFNICE > DOSTREL_DELA) return false;
+      const G = po(o.C, mm, s[0] - DOPAD_PRED[1]), ss = [];
+      for (const [, x, z] of Z0) { const dx = x - G[0], dz = z - G[1], sp = dx * mm[0] + dz * mm[1]; if (sp > -0.3 && Math.abs(dx * mm[1] - dz * mm[0]) < PRUH) ss.push(sp); }
+      if (!ss.length) return false;
+      ss.sort((a, b) => a - b);
+      return !vOse(M, po(G, mm, ss[Math.min(ss.length, nejvic) - 1] + 1), tV, o.d, tV + s[0] / V_LETU + KOULE_NEJDEL);
+    };
+    const R_ = ROZPTYL_MIRENI * (n ? ZASTRILENO_ROZPTYL : 1), b = mirNaStred(o, P, q, R_, volno);
+    if (!b) return null;
+    const { m, M, mira, s } = b, A = po(o.C, m, s[0]), dA = s[0] - 2 * STRED_HOUFNICE, w = blizkostDela(dA);
     const pZ = sanceKoule(dA);
     const padne = [PADNE_RANOU[0] + (PADNE_ZBLIZKA[0] - PADNE_RANOU[0]) * w, PADNE_RANOU[1] + (PADNE_ZBLIZKA[1] - PADNE_RANOU[1]) * w];
-    const po = (P, mm, s) => [P[0] + mm[0] * s, P[1] + mm[1] * s];
     let u = rK(), vysledek = "zasah";
     if (u >= pZ) { u = (u - pZ) / (1 - pZ); for (const [jm, p] of MINUTI) { vysledek = jm; if ((u -= p) < 0) break; } }
-    if (vysledek !== "zasah") vysledek = "kratka";             // (vedle a za týlem jezdí naši – koule, která mine, dopadne před čelo)
-    const info = { M, mira, vzd: dA, pZ, padne, rozptyl: R_, bok: false, ctv: c }, kut = meziK(KUTALENI);
+    if (vysledek !== "zasah") vysledek = "kratka";             // (vedle a za týlem jezdí naši – koule, která mine, dopadne před čtverec)
+    const info = { M, mira, vzd: dA, pZ, padne, rozptyl: R_, bok: Math.abs(A[0] - q.x1) > 1e-6, ctv: c, stred: b.stred, odStredu: b.d }, kut = meziK(KUTALENI);
     if (vysledek === "zasah") {
       const G = po(A, m, -meziK(DOPAD_PRED)), tD = tV + vzd(G[0] - M[0], G[1] - M[1]) / V_LETU, kand = [];
       for (const k of ctverce[c].kusy) {
@@ -7108,7 +7147,23 @@ let rovne, oblouk;
     const mrizka = () => beh && { F: beh.F, R: beh.R, zbytek: beh.zb, n0: beh.n0, zc: zcM, DX, DZ, DORAZ };
     // (Martin 2026-12-23, píky: kus → řada v mřížce v čase; hromady sklesnutých)
     const vpreduV = () => new Map([...vpreduHist].map(([i, a]) => [ks[i], a]));
-    return { zasah, krok, hotovo, zacniBeh, cilStrelce, zasahStrelcem, blizko, mrizka, obrys, vpredu: vpreduV, hromady: () => hromady };
+    // (Martin 2026-12-25 – děla míří na střed: těžiště živých a čas, ke kterému platí)
+    let tSim = T_PAL0;
+    const tezisto = () => {
+      let sx = 0, sz = 0, c = 0;
+      for (let i = 0; i < n; i++) if (stoji[i] && !padl[i]) { sx += X[i]; sz += Z[i]; c++; }
+      return c ? { P: [sx / c, sz / c], t: tSim } : null;
+    };
+    // (je někdo živý v pruhu koule od A ve směru m? – polohy posunuté o dx, kam čtverec mezitím postoupí)
+    const naDraze = (A, m, dx) => {
+      for (let i = 0; i < n; i++) {
+        if (!stoji[i] || padl[i]) continue;
+        const ex = X[i] + dx - A[0], ez = Z[i] - A[1];
+        if (ex * m[0] + ez * m[1] > -0.3 && Math.abs(ex * m[1] - ez * m[0]) < PRUH) return true;
+      }
+      return false;
+    };
+    return { zasah, krok: (t, t1) => { krok(t, t1); tSim = t1; }, hotovo, zacniBeh, cilStrelce, zasahStrelcem, blizko, mrizka, obrys, vpredu: vpreduV, hromady: () => hromady, tezisto, naDraze };
   };
   const sims = new Map(), simPro = (ci) => { if (!sims.has(ci)) sims.set(ci, simCtverce(ctverce[ci], C_[ci].q)); return sims.get(ci); };
   // děla: každé na přední čtverec (osyPalby), znovu natočené ke každé ráně (miry – od kdy, kam)
@@ -7142,7 +7197,7 @@ let rovne, oblouk;
     const tS = R.obeti ? Math.max(tD, R.tE) : tD + (2 * vzd(R.S[0] - R.G[0], R.S[1] - R.G[1])) / V_KOULE;
     if (vOse(R.M, R.E, D.t, o.d, tS)) { D.t += PALBA_ZNOVU; PL.cekaniDel[c] += PALBA_ZNOVU; return false; }
     const v = { t: D.t, zdroj: "houfnice", bod: [R.M[0], 1.2, R.M[1]], smer: R.mira, delo: o.d, cilBod: R.E, rana: D.n,
-      koule: { vysledek: R.vysledek, dopad: R.G, smer: R.m, tDopad: tD, stop: R.E, tStop: tS, ctv: c, vzd: R.vzd, sance: R.pZ, padne: R.padne, rozptyl: R.rozptyl, bok: false, konecDrahy: R.E } };
+      koule: { vysledek: R.vysledek, dopad: R.G, smer: R.m, tDopad: tD, stop: R.E, tStop: tS, ctv: c, vzd: R.vzd, sance: R.pZ, padne: R.padne, rozptyl: R.rozptyl, bok: R.bok, stred: R.stred, odStredu: R.odStredu, konecDrahy: R.E } };
     const S = PL.palbaVoje[c];
     S.ran++; S.t0 ??= D.t;
     if (R.obeti) {
@@ -7346,7 +7401,7 @@ let rovne, oblouk;
       if (vOse(R.M, R.E2 ?? R.E, D.t, o.d, R.S ? tD + (2 * vzd(R.S[0] - R.G[0], R.S[1] - R.G[1])) / V_KOULE : tD)) { D.t += PALBA_ZNOVU; PL.cekaniDel[0] += PALBA_ZNOVU; continue; }
       const v = { t: D.t, zdroj: "houfnice", bod: [R.M[0], 1.2, R.M[1]], smer: R.mira, delo: o.d, cilBod: R.E, rana: D.n,
         koule: { vysledek: R.vysledek, dopad: R.G, smer: R.m, tDopad: tD, stop: R.S || null, tStop: R.S ? tD + (2 * vzd(R.S[0] - R.G[0], R.S[1] - R.G[1])) / V_KOULE : null, ctv: 0,
-          vzd: R.vzd, sance: R.pZ, padne: R.padne, rozptyl: R.rozptyl, bok: R.bok, konecDrahy: R.E2 ?? R.E } };
+          vzd: R.vzd, sance: R.pZ, padne: R.padne, rozptyl: R.rozptyl, bok: R.bok, stred: R.stred, odStredu: R.odStredu, konecDrahy: R.E2 ?? R.E } };
       if (R.vysledek === "zasah") { letici.push([v, D]); D.t = Infinity; }   // dělo čeká, jestli koule smí dopadnout
       else potvrd(v, D);
     }
@@ -8018,13 +8073,13 @@ export const POPISY = [
   ["T_CLONA1", "Celá clona je naráz na svých místech: přední řada 17 m od krajních mužů předvoje, zadní 25 m, sousedé v řadě střídavě o kus hlouběji – zadní řada střílí mezerami přední. Za jízdy vystřelí všichni naráz, každý na muže v čele nebo v boku přímo před sebou. Hned se obrátí ke svému kraji – od čela k rohu, od boku k týlu –, odjedou ven a obloukem šikmo zpátky k nám, mimo dráhy děl, a dál do boku nabíjet."],
   ["T_BOK", "Clona odcválá do boku – jižní polovina za jižní kraj fronty, severní za severní, z dosahu palby děl. Tam krokem natáhne kuši."],
   ["T_CLONA_OBTEZ", "Kdo z clony nabil, přidá se ke skupině na své straně a jede s ní hned na nejbližší Švýcary, kam nestřílejí děla – do týla hlavního nebo zadního voje. Předvoj nechává dělům."],
-  ["T_F", "„A potom s pěšími naložíte, jakž sami chcete, svezúce děla na ně.“ Vypřažená děla, otočená ústím na švýcarský předvoj – vnitřní na jeho čelo, vnější šikmo na bok –, střílejí, jakmile ho mají na dostřel – asi 260 m – a volnou dráhu: dokud koule letí, není v ose výstřelu nikdo z našich, ani jezdec clony, který odjíždí. Pak střílejí a nabíjejí pořád dokola. Do hustého čtverce koule skoro vždy trefí – i na 260 m devět ran z deseti, blíž ještě víc – a proletí několika řadami: srazí tři až šest mužů v čáře za sebou."],
+  ["T_F", "„A potom s pěšími naložíte, jakž sami chcete, svezúce děla na ně.“ Vypřažená děla, otočená ústím na švýcarský předvoj, střílejí, jakmile ho mají na dostřel – asi 260 m – a volnou dráhu: dokud koule letí, není v ose výstřelu nikdo z našich, ani jezdec clony, který odjíždí. Každé míří na střed čtverce, jen s malým rozptylem – koule vletí do čtverce a letí jím napříč ke středu. Pak střílejí a nabíjejí pořád dokola. Do hustého čtverce koule skoro vždy trefí – i na 260 m devět ran z deseti, blíž ještě víc – a proletí několika řadami: srazí tři až šest mužů v čáře za sebou."],
   ["T_ZALOHA_UKAZ", "Za děly stojí osm šiků s průjezdy mezi sebou: hned vedle tří šiků naproti předvoji po jednom šiku z konce kolony – naproti bokům předvoje –, dál na jihu jižní šik z konce kolony a vnitřní pěší posilců, na severu vnitřní pěší tisíce. Vnější pěší zůstávají po bocích své jízdy. Jakmile šikům za děly odejdou zpředu poslední koně, postoupí až těsně za děla – místo pro obsluhu a zpětný ráz nechají."],
   ["T_UTOK", "Clona předvoj zpředu i z boků zasypala šipkami – vyprovokovaný předvoj vyrazí do útoku na naše vojsko, i když je zatím z dostřelu děl, a clona mu uhne z cesty. Než se rozběhne, sevře se: krokem vpřed se srovná do pravidelného čtverce – užšího a mělčího než předtím, každá řada plná, bez děr – a padlé ze svých řad přitom překračuje. Tři šiky naproti mu vyjdou krokem 15 m vstříc, před řadu děl: až se o ně zasekne, budou ho mít děla z obou stran z boku."],
-  ["T_BEH", "Sevřený čtverec se rozběhne proti třem šikům naproti a drží tvar, pět předních řad sklopí píky: přes padlé překračuje, nikdo nezůstává pozadu. Jakmile je na dostřel, děla střílejí šikmo do jeho boků – čím je blíž, tím ničivěji: pod 30 m srazí koule až dvakrát víc mužů; kde koule někoho srazí, zadní za ním postoupí na jeho místo. Dělo, kterému by rána na čelo šla těsně kolem našich šiků, míří víc do boku."],
+  ["T_BEH", "Sevřený čtverec se rozběhne proti třem šikům naproti a drží tvar, pět předních řad sklopí píky: přes padlé překračuje, nikdo nezůstává pozadu. Jakmile je na dostřel, děla střílejí na jeho střed – čím je blíž, tím ničivěji: pod 30 m srazí koule až dvakrát víc mužů; kde koule někoho srazí, zadní za ním postoupí na jeho místo. Dělo, kterému by rána na střed šla těsně kolem našich šiků, jezdců nebo sousedních děl, zamíří na nejbližší místo vedle středu, kam má volno."],
   ["T_STRELBA_SIKU", "Střelci za pavézami tří šiků střílejí z ručnic na každého, koho vidí do 50 m a nemají v ráně nikoho svého – na nejbližšího a každý jindy: vystřelí, nabije a střílí znovu, za běhu, při srážce i zblízka v tlačenici. Na 50 m zasáhne asi polovina ran, zblízka skoro každá; zasažený padne, kde stojí, a zadní ho překročí – v tlačenici, kde nemá kam padnout, sklesne k zemi a muž za ním mu vkročí na místo. Ručnice v haufu by střílely mezerou mezi svými, ale žádnou nemají: stojí rameno na rameni, řada těsně za řadou – a přes hlavy svých se nestřílí."],
   ["T_STRELBA_ZALOHY", "Střílejí i šiky za děly: střelci za pavézami boků hrotu přes děla na předvoj – i šikmo –, kdo ho má na 50 m a nikoho svého v ráně; dva šiky hned vedle tří šiků naproti mají jeho boky šikmo před sebou. Ručnice v jejich haufech mlčí jako ve třech šicích – mezeru mezi svými nemají."],
-  ["T_SRAZKA", "Předvoj narazí do tří šiků před řadou děl a tlačí se s nimi: přední řady proti sobě, zadní se natlačí za ně a šiky se dají o kus zatlačit. Zaseknutý předvoj mají děla z obou stran z boku: každé, jakmile nabije, střílí do jeho boku – co nejblíž k čelu, kam koule nejde těsně kolem našich šiků ani sousedních děl; jen vnitřní jižní dělo, které stojí hned u šiku, volnou ránu nemá. Střelci za pavézami střílejí dál zblízka."],
+  ["T_SRAZKA", "Předvoj narazí do tří šiků před řadou děl a tlačí se s nimi: přední řady proti sobě, zadní se natlačí za ně a šiky se dají o kus zatlačit. Zaseknutý předvoj mají děla z obou stran z boku: ke středu by koule šla přes naše šiky, a tak každé, jakmile nabije, míří na nejbližší místo ke středu, kam koule nejde těsně kolem našich šiků ani sousedních děl – do boku. Střelci za pavézami střílejí dál zblízka."],
   ["T_TLACENICE", "Tady scéna zatím končí."],
   // (Martin 2026-12-23: pravidlo 30 % – „A jakákoli jednotka, jejíž ztráty přesáhnou 30 %, se dá na ústup.“)
   ["T_30_PREDVOJ", "Předvoj ztratil přes 30 % mužů – a každá jednotka, jejíž ztráty přesáhnou 30 %, se dá na ústup. Než rozkaz projde čtvercem, běží ještě kus, pak zabrzdí; kdo to nestihne před našimi šiky, ještě narazí a z tlačenice se odlepí až po chvíli."],
