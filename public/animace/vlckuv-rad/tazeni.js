@@ -1154,6 +1154,9 @@ const A_F3_VPRED = 0.4;                // m/s² – rozchod a zastavení
 const STAH_PO = 4, STAH_ZASTUP = [0.7, 1.45], STAH_ZA_CELEM = 6.5, STAH_ZA_DELEM = 1.5;   // s, m, m, m
 const STAH_TLAK = 0.6, V_TLAK2 = 1.2;   // –, m/s
 const V_STAH = 2.5, STAH_MIN = 3, STAH_OTOC = 0.6;   // m/s, s, s (otočí se ke kroku a na konci zpátky k nepříteli)
+// Martin 2026-12-25 (hrot jen couvne – planCouvnuti, nahrazuje hady): o kolik (nejméně, nejvíc), čelo hrotu nejméně tolik
+// před čelem haufu, krajní vedle šiku o kus ven, krokem. Odhady
+const COUV_ZAP = true, COUV_HROT = [3, 5], COUV_OD_HAUFU = 1.2, COUV_VEN = 0.6, V_COUV = 1.1;   // –, m, m, m, m/s
 // bod na lomené čáře P (A – délky po ní od začátku) ve vzdálenosti a: [x, z, natočení úseku]
 const naCeste = (P, A, a) => {
   const n = P.length;
@@ -1167,6 +1170,7 @@ const naCeste = (P, A, a) => {
 // stál s0, o kolik ujde D, od t0 do t1): posun proti k.x, k.z a natočení (od toho, jak stál, po cestě, na konci k nepříteli)
 const stahPoloha = (k, t) => {
   const S = k.stah, e = plynule((t - S.t0) / (S.t1 - S.t0)), [x, z, h] = naCeste(S.P, S.A, S.s0 + S.D * e), r0 = k.rot - (k.zakladRot || 0);
+  if (S.couv) return [x - k.x, z - k.z, r0];                  // (couvá čelem k nepříteli)
   const r = t < S.t0 + STAH_OTOC ? uhel(r0, h, plynule((t - S.t0) / STAH_OTOC)) : t < S.t1 - STAH_OTOC ? h : uhel(h, 0, plynule((t - S.t1 + STAH_OTOC) / STAH_OTOC));
   return [x - k.x, z - k.z, r];
 };
@@ -7849,7 +7853,30 @@ let rovne, oblouk;
   // se střelci křídla; had jde po čáře, kde stojí, přes konec křídla a podél boku šiku dozadu (zástup od x0) – každý ujde
   // stejně (D), aby celý had stál v zástupu. k.stah = { P, A – cesta v soustavě šiku, s0 – kde na ní stojí, D, T – jak
   // dlouho jde, dx, dz – kam dojde; t0, t1 – kdy, doplní utok }. → [{ k, pr }]
+  // (Martin 2026-12-25: „Mají sice ustoupit do mezer, ale ne v zástupu jako čůráci. Mají prostě jen spolu s pavézníky
+  // couvnout několik kroků zpět, aby byli i nadále schopni střílet.“) – místo hadů podél boků celý hrot (pavézníci,
+  // sudličníci za čelem i střelci v křídlech) couvne naráz rovně dozadu o COUV_HROT, čelem k nepříteli a pořád v řadě
+  // (čelo jen tolik, ať zůstane COUV_OD_HAUFU před čelem haufu); krajní, kdo stojí vedle šiku, couvnou do mezery
+  // a o COUV_VEN ven. Jde se krokem V_COUV, nejméně STAH_MIN
+  const planCouvnuti = () => {
+    const out = [];
+    F3.forEach((pr) => {
+      const ks = pr.T.kusy, zc = (pr.ram.z0 + pr.ram.z1) / 2, hrot = ks.filter((k) => ["hrot-čelo", "hrot-bok", "sudličníci1", "stracence"].includes(k.cast));
+      const xP2 = Math.max(...ks.filter((k) => k.cast === "pavéznici2").map((k) => k.x)), zB = Math.max(...ks.filter((k) => k.cast === "boky").map((k) => Math.abs(k.z - zc)));
+      const cela = hrot.filter((k) => Math.abs(k.z - zc) <= zB + 0.2);   // (kdo je před haufem, ne vedle něj)
+      const d = Math.max(COUV_HROT[0], Math.min(COUV_HROT[1], Math.min(...cela.map((k) => k.x)) - xP2 - COUV_OD_HAUFU));
+      const T = Math.max(STAH_MIN, d / V_COUV);
+      for (const k of hrot) {
+        const vedle = Math.abs(k.z - zc) > zB + 0.2, dz = vedle ? Math.sign(k.z - zc) * COUV_VEN : 0;
+        const P = [[k.x, k.z], [k.x - d, k.z + dz]], A = [0, vzd(d, dz)];
+        k.stah = { P, A, s0: 0, D: A[1], T, dx: -d, dz, couv: true };
+        out.push({ k, pr });
+      }
+    });
+    return out;
+  };
   const planStazeni = (tA) => {
+    if (COUV_ZAP) return planCouvnuti(tA);
     const out = [];
     F3.forEach((pr, i) => {
       const ks = pr.T.kusy, zc = (pr.ram.z0 + pr.ram.z1) / 2, [ex, ez] = pr.tr.stav(tA);
@@ -9053,7 +9080,7 @@ export const POPISY = [
   ["T_BEH", "Sevřený čtverec se rozběhne proti třem šikům naproti a drží tvar, pět předních řad sklopí píky: přes padlé překračuje, nikdo nezůstává pozadu. Jakmile je na dostřel, děla střílejí na jeho střed – čím je blíž, tím ničivěji: pod 30 m srazí koule až dvakrát víc mužů; kde koule někoho srazí, zadní za ním postoupí na jeho místo. Dělo, kterému by rána na střed šla těsně kolem našich šiků, jezdců nebo sousedních děl, zamíří na nejbližší místo vedle středu, kam má volno."],
   ["T_STRELBA_SIKU", "Předvoj je asi 50 m od tří šiků naproti – salva: všichni střelci z ručnic za pavézami, kdo ho mají volně v ráně, vystřelí naráz – tři šiky naproti i šiky za děly, ti přes děla a šikmo na jeho boky – a podél celé řady se zakouří. Do hustého čtverce se skoro nemíjí: kdo netrefí muže, na kterého mířil, trefí jiného za ním – na 50 m srazí asi sedm ran z deseti, blíž víc – a v čele předvoje padne najednou celá vrstva. Zasažený padne, kde stojí, a zadní ho překročí. Ručnice v haufech by střílely mezerou mezi svými, ale žádnou nemají: stojí rameno na rameni, řada těsně za řadou – a přes hlavy svých se nestřílí."],
   ["T_STRELBA_ZALOHY", "Střelci mezitím nabili – ručnice trvá asi 30–40 s – a střílejí znovu, každý zvlášť, jakmile má nabito a předvoj volně v ráně: tři šiky naproti zblízka, šiky za děly přes děla, i šikmo. Do hustého čtverce se dál skoro nemíjí; v tlačenici, kde zasažený nemá kam padnout, sklesne k zemi a muž za ním mu vkročí na místo. Kdo v salvě ránu neměl, vystřelí, jakmile ji má."],
-  ["T_STAZENI", "Chvíli po nárazu se hrot každého ze tří šiků stáhne – střelci a pavézníci z křídel i pavézníci a sudličníci z čela –, aby jim nehrozil boj zblízka: každá polovina hrotu jako had po své čáře, přes konec křídla a podél boku svého šiku dozadu; kdo stojí mezi šiky, do mezery k sousednímu šiku, krajní ven vedle děl, nikdo skrz šik. Každá polovina stojí ve dvou zástupech podél boku. Předvoj se natlačí za nimi a srazí se se samotnými šiky; z mezer střílí dál, kdo má volnou ránu."],
+  ["T_STAZENI", "Chvíli po nárazu hrot každého ze tří šiků couvne – střelci a pavézníci z křídel i pavézníci a sudličníci z čela, všichni naráz o několik kroků zpátky, čelem k nepříteli a pořád v řadě; krajní, kdo stojí vedle šiku, couvnou do mezery mezi šiky. Předvoj se natlačí za nimi a srazí se se samotnými šiky; střelci střílejí dál."],
   ["T_SRAZKA", "Předvoj narazí do tří šiků před řadou děl a tlačí se s nimi: přední řady proti sobě, zadní se natlačí za ně a šiky se dají o kus zatlačit. Zaseknutý předvoj mají děla z obou stran z boku: ke středu by koule šla přes naše šiky, a tak každé, jakmile nabije, míří na nejbližší místo ke středu, kam koule nejde těsně kolem našich šiků ani sousedních děl – do boku. Střelci za pavézami střílejí dál zblízka."],
   ["T_SRAZKA_SIKY", "Předvoj se srazil se samotnými šiky a v tlačenici se bojuje zblízka: čelo proti čelu se bijí dvojice – v každé padne jeden z nich, zhruba jednou za 30–60 s, takže obě strany ztrácejí zhruba stejně; kdo druhému vpadne do boku nebo do zad, srazí ho a sám padne jen asi v jednom případě z pěti. Padlý Švýcar sklesne a zadní mu vkročí na místo, za našeho padlého vkročí muž za ním."],
   ["T_OBTEKANI", "Po nárazu přestane být předvoj pravidelný čtverec – je z něj vřava: každý se tlačí dopředu ke svým v čele a k nepříteli, každý svou cestou, jindy a jinak rychle; zadní se tlačí na přední, a kdo nemá kam, ukročí do strany, takže se dav po bocích rozlévá podél tří šiků a dál k dělům. Děla do nich pálí zblízka, šiky za děly a střelci od boků tří šiků také."],
