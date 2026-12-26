@@ -155,9 +155,9 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { Krajina, PROSTREDI_0AD as P0, vyska, ZVLNENI } from "./krajina.js?v=7";
-import { Dav, MODELY } from "../vlckuv-heerzug/dav.js?v=7";
+import { Dav, MODELY } from "../vlckuv-heerzug/dav.js?v=8";
 import { VYCHOZI, PRED_SPICI, sikPro, postavVojsko, popiskySiku, obarviKorouhve, Pochod, NEPREBARVOVAT, RYCHLOST } from "./rad.js?v=26";
-import { situacePro, titulekSceny } from "./situace.js?v=182";
+import { situacePro, titulekSceny } from "./situace.js?v=183";
 import { VYCHOZI_JAZYK, JAZYKY, jazykZ, preklad, textySceny } from "./texty.js?v=8";
 import { sbirkaId, sbirkaSceny, sbirkaZAdresy } from "./sbirky.js?v=1";
 import { Kour } from "./kour.js?v=2";
@@ -542,6 +542,10 @@ async function pripravitTypy(st) {
       const m = metaTypu[t] || { cyklus_m: 1.36, cyklus_s: 1 };
       // chodící pěšák umí i klidový postoj (stojí nohy u sebe, ne zastavený v kroku – Dav, k.stoji)
       cfg = { perioda: m.cyklus_s, krok: m.cyklus_m, prebarvit: !NEPREBARVOVAT.test(t), klid: m.cyklus_m > 0 };
+      if (st.chodiVPostoji?.includes(t)) {                 // (sklopená píka v pohybu: nohy z chodícího modelu)
+        const z = t.replace(/_stoji$/, ""), [ch, mz] = await Promise.all([nacti(z), meta(z)]);
+        if (ch && mz) cfg = { ...cfg, perioda: mz.cyklus_s, krok: mz.cyklus_m, klid: true, chuze: ch };
+      }
     } else if (t.startsWith("tym_")) cfg = { perioda: CYKLUS_KONE, krok: KROK_KONE, srst: "tym" };
     else if (t.startsWith("vozka_")) cfg = { perioda: CYKLUS_KONE, krok: KROK_KONE };
     else if (t.startsWith("vuz_")) cfg = { kola: zaklad?.vuzMeta[t]?.kola || {} };

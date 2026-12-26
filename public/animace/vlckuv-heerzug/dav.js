@@ -309,6 +309,13 @@ const _m = new THREE.Matrix4(), _k = new THREE.Matrix4(), _pre = new THREE.Matri
 const _frustum = new THREE.Frustum(), _koule = new THREE.Sphere();
 const _e = new THREE.Euler(), _q = new THREE.Quaternion(), _s3 = new THREE.Vector3();
 const stejne = (a, b) => a.length === b.length && a.every((x, i) => Math.abs(x - b[i]) < 1e-5);
+const NOHY = /^(upperleg|lowerleg)\d*[LR]\.|^Pesak\.position/;   // stopy klipu chůze: nohy a zdvih těla
+function klipSNohama(stoj, chuze) {
+  const k = chuze.animations[0], nohy = k.tracks.filter((t) => NOHY.test(t.name)).map((t) => t.clone()), jm = new Set(nohy.map((t) => t.name));
+  const chodidla = ["footL", "footR"].map((b) => chuze.scene.getObjectByName(b)).filter(Boolean).map((o) => new THREE.QuaternionKeyframeTrack(`${o.name}.quaternion`, [0], o.quaternion.toArray()));
+  for (const t of chodidla) jm.add(t.name);
+  return new THREE.AnimationClip("chuze", k.duration, [...nohy, ...chodidla, ...stoj.animations[0].tracks.filter((t) => !jm.has(t.name)).map((t) => t.clone())]);
+}
 const PRAVA_NOHA = /^(pelvis|upperleg\d*|lowerleg\d*|foot|toe[\d-]*)\.R$/;   // kosti pravé nohy pěšáka (web_pesak.py)
 
 // klip chodu na kořeni jiného souboru (kůň z kun_jezdecky*.glb): jen stopy uzlů, které tam jsou (jinak hlásí chybu)
@@ -395,7 +402,8 @@ export class Dav {
     root.traverse((o) => { if (o.isMesh) meshe.push(o); });
 
     // zapečení animace: snímek f v čase f / n periody
-    const klip = cfg.perioda && gltf.animations.length ? smycka(gltf.animations[0], cfg.perioda) : null;
+    // (cfg.chuze – chodící model na téže kostře: postoj bez chůze (sklopená píka) dostane jeho nohy, stojí svým postojem)
+    const klip = cfg.perioda && gltf.animations.length ? smycka(cfg.chuze ? klipSNohama(gltf, cfg.chuze) : gltf.animations[0], cfg.perioda) : null;
     const n = klip ? Math.max(2, Math.round(cfg.perioda * FPS)) : 1;
     // Martin 2026-12-14: stojící pěší mají stát, ne být zastavení uprostřed kroku. Pěšák z web_pesak.py má ve fázi 1/4
     // levou a ve fázi 3/4 pravou nohu na zemi pod pánví (nohy se míjejí, ruce nekmitají, pánev stejně vysoko), druhá
@@ -458,7 +466,8 @@ export class Dav {
       zapecKotvy(f);
       if (f === 0 && sChody && hrbetKroku) posun = hrbetKroku[0].clone().invert().multiply(telo.matrixWorld);
     }
-    if (klid) { zapec(0.25 * cfg.perioda, n); zapec(0.75 * cfg.perioda, n, true); }
+    if (klid && cfg.chuze) { mixer.stopAllAction(); mixer.clipAction(gltf.animations[0]).play(); mixer.setTime(0); zapec(null, n); }
+    else if (klid) { zapec(0.25 * cfg.perioda, n); zapec(0.75 * cfg.perioda, n, true); }
     if (mixer) { mixer.stopAllAction(); mixer.uncacheRoot(root); }
     if (sChody) {
       const poKroku = stavUzlu(root);
