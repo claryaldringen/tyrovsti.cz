@@ -157,7 +157,7 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { Krajina, PROSTREDI_0AD as P0, vyska, ZVLNENI } from "./krajina.js?v=7";
 import { Dav, MODELY } from "../vlckuv-heerzug/dav.js?v=7";
 import { VYCHOZI, PRED_SPICI, sikPro, postavVojsko, popiskySiku, obarviKorouhve, Pochod, NEPREBARVOVAT, RYCHLOST } from "./rad.js?v=26";
-import { situacePro, titulekSceny } from "./situace.js?v=167";
+import { situacePro, titulekSceny } from "./situace.js?v=168";
 import { VYCHOZI_JAZYK, JAZYKY, jazykZ, preklad, textySceny } from "./texty.js?v=8";
 import { sbirkaId, sbirkaSceny, sbirkaZAdresy } from "./sbirky.js?v=1";
 import { Kour } from "./kour.js?v=2";
@@ -417,11 +417,33 @@ window.LADENI = { camera, controls, renderer, dav, zvuky, get sipky() { return s
   get dron() { return dron; }, get dronZap() { return dronZap; }, kontextDronu: () => kontextDronu() };
 
 const nacitani = document.getElementById("nacitani");
+// (Martin 2026-12-26) postup je jeden od začátku do vykreslené scény: každá část načítání má svůj úsek lišty
+let usek = [0, 1];
 const postup = (text, podil) => {
+  podil = usek[0] + (usek[1] - usek[0]) * podil;
   nacitani.querySelector(".text").textContent = text;
   nacitani.querySelector(".lista div").style.width = `${Math.round(100 * podil)}%`;
 };
 const dalsiSnimek = () => new Promise((ok) => requestAnimationFrame(() => ok()));
+// pustí prohlížeč ke slovu (překreslí se, reaguje); jede i v záložce na pozadí, kde requestAnimationFrame stojí
+const kanal = new MessageChannel(), cekaji = [];
+kanal.port1.onmessage = () => cekaji.shift()?.();
+const pust = () => new Promise((ok) => { cekaji.push(ok); kanal.port2.postMessage(0); });
+// velká situace se staví desítky sekund: po kouskách, ať je vidět, jak je daleko (null = mezitím zvolená jiná scéna)
+async function postavPostupne(s, data, plati) {
+  const g = s.postavPostupne(data);
+  let od = performance.now(), podil = 0;
+  for (;;) {
+    const k = g.next();
+    if (k.done) return k.value;
+    podil = Math.max(podil, k.value);
+    if (performance.now() - od < 80) continue;
+    postup(tr("Počítám bitvu… {0} %", Math.floor(100 * podil)), podil);
+    await pust();
+    if (!plati()) return null;
+    od = performance.now();
+  }
+}
 
 async function pripravit() {
   const metaJ = await Promise.all(JEZDCI.map((j) => meta(j)));
@@ -515,7 +537,6 @@ async function pripravitTypy(st) {
     postup(tr("Připravuji {0}… {1} / {2}", t.replace(/_/g, " "), i + 1, typy.length), (typy.length + i + 1) / celkem);
     await dalsiSnimek();
   }
-  nacitani.hidden = true;
 }
 // souhrn do stavového řádku
 function souhrn(st) {
@@ -688,6 +709,7 @@ async function zvolSik(pocet) {
   const moje = ++volba, novy = scenaPodle(pocet);
   if (!jezdci) { sik = novy; return; }
   let nova = null;
+  const zacatek = !stavba && usek[0] === 0 && usek[1] < 1 ? usek[1] : 0;   // (první scéna navazuje na načtené základní modely)
   if (novy.postav) {                                 // situace: stavba až s připravenými modely (smyčka čte sik i stavbu)
     try {
       await novy.nacti?.();                          // data situace (reliéf Vydřiduchu u vrchu)
@@ -695,9 +717,18 @@ async function zvolSik(pocet) {
       krajina.nastavKopec(novy.kopec || null);      // situace u vrchu má vlastní reliéf, ostatní ne
       const z = await nactiZaklad();
       if (moje !== volba) return;
-      nova = novy.postav({ ...z, jezdci, vyska });   // vyska: terén (situace na kopci)
+      nacitani.hidden = false;
+      nacitani.classList.remove("chyba");
+      usek = [zacatek, novy.postavPostupne ? 0.85 : zacatek];
+      if (novy.postavPostupne) {
+        postup(tr("Počítám bitvu… {0} %", 0), 0);
+        nova = await postavPostupne(novy, { ...z, jezdci, vyska }, () => moje === volba);
+        if (!nova) return;
+      } else nova = novy.postav({ ...z, jezdci, vyska });   // vyska: terén (situace na kopci)
+      usek = [usek[1], 1];
       nova.vyska ||= vyska;                          // scénář vede kusy po terénu (mimo rovný pás se zvlní)
       await pripravitTypy(nova);
+      if (moje === volba) { postup(tr("Stavím vojsko…"), 1); await dalsiSnimek(); await dalsiSnimek(); }
     } catch (e) {
       console.error(e);
       nacitani.hidden = false;
@@ -711,6 +742,7 @@ async function zvolSik(pocet) {
   if (!nova && !stavba?.vojsko) {
     nacitani.hidden = false;
     nacitani.classList.remove("chyba");
+    usek = [0, 1];
     postup(tr("Stavím vojsko…"), 1);
     await dalsiSnimek();
     await dalsiSnimek();
@@ -1168,12 +1200,12 @@ function snimek() {
   }
 }
 renderer.setAnimationLoop(snimek);
+if (POCATECNI?.postav) usek = [0, POCATECNI.postavPostupne ? 0.15 : 0.5];   // (zbytek lišty: výpočet a modely scény – zvolSik)
 sik = POCATECNI;                                     // scéna z adresy (nahoře u panelu)
 zapisAdresu();                                      // už při načítání: adresa (rozpracovaná → výchozí šik), titulek, vlajky
 ukazDron();                                         // bitevní scéna: místo pohledů tlačítko Dron
 Promise.all([pripravit(), krajina.postavit()]).then(() => {
   krajina.nastavStyl(false, scene);                 // obloha z 0 A.D. místo šedého pozadí
-  nacitani.hidden = true;
   nastavPohled(params.get("pohled") || "celek");
   zvolSik(sik.pocet);
   window.HOTOVO = true;
