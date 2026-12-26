@@ -583,10 +583,12 @@ function ukazVyvoj() {
   el.textContent = rozpracovana ? tr("Vývojový režim: tuto scénu návštěvníci nevidí. Vypnout: ?vse=0") : "";
   el.hidden = !rozpracovana;
 }
+// pasáž z pramene v panelu – už při načítání, ať má divák co číst
+function vypisCitat(s) { document.getElementById("citat").textContent = textySceny(s, tr).citat; }
 function vypisSik() {
   ukazVyvoj();
   ukazPocty();
-  document.getElementById("citat").textContent = textySceny(sik, tr).citat;
+  vypisCitat(sik);
   const elZdroje = document.getElementById("autori_sceny");   // Martin 2026-12-18: zdroje dat scény (výškopis, cesta a potok)
   elZdroje.innerHTML = sik.atribuce ? tr(sik.atribuce) : "";
   elZdroje.hidden = !sik.atribuce;
@@ -717,6 +719,7 @@ async function zvolSik(pocet) {
       krajina.nastavKopec(novy.kopec || null);      // situace u vrchu má vlastní reliéf, ostatní ne
       const z = await nactiZaklad();
       if (moje !== volba) return;
+      vypisCitat(novy);
       nacitani.hidden = false;
       nacitani.classList.remove("chyba");
       usek = [zacatek, novy.postavPostupne ? 0.85 : zacatek];
@@ -1202,6 +1205,7 @@ function snimek() {
 renderer.setAnimationLoop(snimek);
 if (POCATECNI?.postav) usek = [0, POCATECNI.postavPostupne ? 0.15 : 0.5];   // (zbytek lišty: výpočet a modely scény – zvolSik)
 sik = POCATECNI;                                     // scéna z adresy (nahoře u panelu)
+vypisCitat(sik);
 zapisAdresu();                                      // už při načítání: adresa (rozpracovaná → výchozí šik), titulek, vlajky
 ukazDron();                                         // bitevní scéna: místo pohledů tlačítko Dron
 Promise.all([pripravit(), krajina.postavit()]).then(() => {
