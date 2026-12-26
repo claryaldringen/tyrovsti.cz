@@ -1152,19 +1152,17 @@ KONEC_POSUNY.sort((p, q) => Math.hypot(p[0], 1.5 * p[1]) - Math.hypot(q[0], 1.5 
 // Martin 2026-12-22: „Čeští střelci za pavézami by měli střílet neustále, i na krátkou vzdálenost.“ – střelec z píšťaly
 // po výstřelu znovu nabije (odměřený prach, koule, upěchovat, prach na pánvičku, doutnák) – zkušený střelec 2–4 rány
 // za minutu (odhad); první výstřel každý jindy (míří, selže mu zápal, …), rozložený skoro přes celé nabíjení – palba jde
-// souvisle, ne salvami, a do konce scény vystřelí každý aspoň dvakrát (Martin 2026-12-25: první rána je salva – SALVA_OD)
-// (Martin 2026-12-25 – salva, SALVA_OD: ručnice nabíjejí asi 30–40 s; dřív 15–25 s)
+// souvisle, ne salvami, a do konce scény vystřelí každý aspoň dvakrát (první ránu dá, jakmile má Švýcara na dostřel – PRVNI_RANA)
+// (Martin 2026-12-25: ručnice nabíjejí asi 30–40 s; dřív 15–25 s)
 const PREBITI_RUCNICE = [30, 40];       // s
-const ROZPTYL_STRELBY = 14;             // s
-// Martin 2026-12-25 („Taky mi přijde, že salva od arkebuzírů má malý účinek.“ – scénář): jakmile se předvoj přiblíží
-// na SALVA_OD k čelu tří šiků naproti, vystřelí naráz (každý do SALVA_ROZTRH s) všichni pěší střelci z ručnic ve všech
-// šicích, kdo ho má do SALVA_DOSAH volně v ráně – tři šiky naproti, dva šiky za děly vedle nich i další šiky za děly
-// (přes děla jako dosud); kdo ránu nemá, střílí později jako dřív. Pak nabíjejí (PREBITI_RUCNICE) a střílejí dál
-// jednotlivě. Do hustého čtverce se skoro nemíjí: kdo netrefí muže, na kterého mířil (sanceRucnice), trefí jiného za ním
+// Martin 2026-12-26 (salva bez povelu): každý střelec z ručnice vystřelí, jakmile má Švýcara do STREL_SIKU (tam skoro
+// jistě trefí) volně v ráně – do PRVNI_RANA s; nemá-li ránu, zkouší to po PRVNI_ZNOVU s (po PRVNI_HLEDA s po STRELBA_ZNOVU). Pak nabíjí (PREBITI_RUCNICE)
+// a střílí dál. SALVA_OD jen označuje chvíli, kdy je předvoj na dostřel tří šiků naproti (T_SALVA).
+// (Martin 2026-12-25) Do hustého čtverce se skoro nemíjí: kdo netrefí muže, na kterého mířil (sanceRucnice), trefí jiného za ním
 // (nejbližšího, kdo je dál po dráze kulky do ZA_CILEM od ní, nejvýš ZA_CILEM_DAL za cílem) – padne celkem asi
 // ZASAH_DO_CTVERCE (na 50 m 70 %, blíž víc, dál méně); každý zásah srazí jednoho muže. Platí pro každou ránu z ručnice
 // do předvoje (salva i jednotlivé rány po ní).
-const SALVA_OD = 50, SALVA_DOSAH = 90, SALVA_ROZTRH = 1.5;   // m, m, s
+const SALVA_OD = 50, PRVNI_RANA = 0.6, PRVNI_ZNOVU = [0.1, 0.4], PRVNI_HLEDA = 3;   // m, s, s, s
 const ZASAH_DO_CTVERCE = [[10, 0.95], [50, 0.7], [100, 0.5]];   // [m, podíl ran, které někoho srazí]
 const ZA_CILEM = 0.4, ZA_CILEM_DAL = 4;                         // m
 const sanceDoCtverce = (d) => {
@@ -8494,7 +8492,7 @@ let rovne, oblouk;
   // ustoupí o USTUP_F3. „V českých formacích je spousta střelců, takže ti budou od 50 m střílet.“ – Martin 2026-12-22:
   // „Čeští střelci za pavézami by měli střílet neustále, i na krátkou vzdálenost.“ – střelci za pavézami jsou stracence
   // tří šiků (výklad 3a: každý hned za svým pavézníkem boku hrotu); od chvíle, kdy mají čtverec do STREL_SIKU (každý jindy,
-  // do ROZPTYL_STRELBY s), střílejí pořád dokola – po každém výstřelu nabijí (PREBITI_RUCNICE) – přes srážku a tlačenici až
+  // do PRVNI_RANA s), střílejí pořád dokola – po každém výstřelu nabijí (PREBITI_RUCNICE) – přes srážku a tlačenici až
   // do konce scény na nejbližšího, koho mají volně v ráně (cilStrelce); zasáhnou podle vzdálenosti (sanceRucnice, Martin
   // 2026-12-22) a zasažený padne – nemá-li kam, klesne na místě. Martin 2026-12-22d: „těm chlapům jde o život. Pokud vidí
   // cíl a jsou schopná ho zasáhnout, měli by to udělat.“ – stejně střílí každý pěší střelec tří šiků i šiků za děly, i ručnice
@@ -8522,7 +8520,7 @@ let rovne, oblouk;
     const R = Math.ceil(OBKLICENI);
     for (let a = -R; a <= R; a++) for (let b = -R; b <= R; b++) for (const [px, pz, p] of M.get(`${cx + a},${cz + b}`) || []) zavri(px, pz, 0, OBKLICENI, p);
     if (sm.every((x) => x < Infinity)) return null;
-    for (const [px, pz, p] of body) zavri(px, pz, OBKLICENI + 1e-9, Math.max(STREL_SIKU, SALVA_DOSAH) + 1, p);
+    for (const [px, pz, p] of body) zavri(px, pz, OBKLICENI + 1e-9, STREL_SIKU + 1, p);
     return sm;
   };
   // (Martin 2026-12-25 – STAH_PO …) kudy se stáhne hrot každého ze tří šiků (šiky stojí od tA, kam postoupily): každá
@@ -8649,8 +8647,7 @@ let rovne, oblouk;
     nasi.kusy = F3.flatMap((pr) => pr.T.kusy.map((k) => ({ k, pr })));   // (Martin 2026-12-25: boj zblízka – kdo z našich kde stojí)
     const delaK = osy.map((o) => [o.C[0], o.C[1], 2.5]);
     simPro(0).zacniBeh(UT, nasi, delaK, tNyni);
-    // (Martin 2026-12-25: kdo má předvoj při salvě – UT.tSalva – do SALVA_DOSAH, vystřelí v ní; ostatní jako dřív)
-    // střelci: od chvíle, kdy mají čtverec do STREL_SIKU (jmenovitě), každý kus po tom (do ROZPTYL_STRELBY s) vystřelí,
+    // střelci: od chvíle, kdy mají čtverec do STREL_SIKU (jmenovitě), každý kus po tom (do PRVNI_RANA s) vystřelí,
     // má-li koho volně v ráně (jinak to zkouší znovu), a pak po každém nabití (PREBITI_RUCNICE) znovu – až do konce scény
     // (další rána se plánuje po výstřelu, dalsiRana). Střelec za pavézou (stracence – každý hned za svým pavézníkem boku
     // hrotu) přes ni a sousední pavézy střílí (STRELEC_OD), ručnice hlavního haufu jen mezerou mezi vlastními (Martin
@@ -8674,13 +8671,10 @@ let rovne, oblouk;
         if (hauf) pocetStrelcu.haufVRane++;
         // (Martin 2026-12-25 – STAH_PO …: střelec z křídla hrotu, který se stáhne – odkud a kam má pak volno)
         const stah = k.stah && stah1 ? { ...k.stah, smery: smeryStrelce(sx + k.stah.dx, sz + k.stah.dz, stah1.M, stah1.body, od, odP) } : undefined;
-        // (Martin 2026-12-25: kdo má předvoj při salvě do SALVA_DOSAH, vystřelí v salvě – ostatní, jakmile ho mají do STREL_SIKU)
-        const tS = UT.tSalva;
-        if (tS >= tOd) { const [px, pz] = pr.tr.stav(tS); if (odObd(ramCtv0(tS), k.x + px, k.z + pz) <= SALVA_DOSAH) { dalsiRana({ k, pr, od, odP, smery, zal, hauf, stah, salva: true, volno: jezdecVolno }, tS + SALVA_ROZTRH * rr()); PL.salvaStrelcu = (PL.salvaStrelcu ?? 0) + 1; continue; } }
         let t50 = null;                                          // (kde střelec v tu chvíli stojí – tři šiky postupují, Martin 2026-12-22f)
         for (let tt = tOd; tt < UT.konecPalby; tt += 0.1) { const [px, pz] = pr.tr.stav(tt); if (odObd(ramCtv0(tt), k.x + px, k.z + pz) <= STREL_SIKU) { t50 = tt; break; } }
         if (t50 === null) continue;
-        dalsiRana({ k, pr, od, odP, smery, zal, hauf, stah, volno: jezdecVolno }, Math.max(t50, tS + SALVA_ROZTRH) + ROZPTYL_STRELBY * rr());
+        dalsiRana({ k, pr, od, odP, smery, zal, hauf, stah, volno: jezdecVolno }, t50 + PRVNI_RANA * rr());
       }
     };
     { const M = mrizkaBodu(nasi.body), stah1 = { M: mrizkaBodu(nasi.body1), body: nasi.body1 }; for (const pr of F3) pridejStrelce(pr, pr.tr.stav(t0), M, nasi.body, t0, false, rStrel, stah1); }
@@ -8689,15 +8683,16 @@ let rovne, oblouk;
     // čtverce před sebou – strelNaVoj)
     // (Martin 2026-12-25 – STRELEC_PAVEZY …: i tady jen s volnou ranou – kdo stojí uprostřed šiku nebo za vlastními řadami,
     // nestřílí; kam mu stojí v ráně jeho šik, se spočítá předem v soustavě šiku – šik se neotáčí)
-    for (const { pr, c } of [...(PL.siky47 || []), ...(PL.strSik ? [{ pr: PL.strSik, c: 1 }] : [])]) {   // (Martin 2026-12-26 – STR_…: i první šik, který dostoupil na místo stracence)
-      const bodyL = pr.T.kusy.map((k) => [k.x, k.z, PAVEZNIK.test(k.typ) ? 1 : 0]), ML = mrizkaBodu(bodyL);
+    for (const { pr, c, od: odT = t0 } of [...(PL.siky47 || []), ...(PL.strSik ? [{ pr: PL.strSik, c: 1 }] : []), ...(PL.T_FINTA_PESI ? PL.strSiky.slice(1).map((pr) => ({ pr, c: 1, od: PL.T_FINTA_PESI[1] })) : [])]) {   // (Martin 2026-12-26 – STR_…: i šiky, které dostoupily na místo stracence a tisíce)
+      const bodyL = pr.T.kusy.map((k) => [k.x, k.z, PAVEZNIK.test(k.typ) ? 1 : 0]), ML = mrizkaBodu(bodyL), kdy = [];   // (kdy: [čas, posun šiku, rám voje] – pro všechny střelce šiku stejné)
+      for (let tt = Math.max(t0, odT); tt < UT.konecPalby + 150; tt += 0.1) { const [px, pz] = pr.tr.stav(tt); kdy.push([tt, px, pz, ramCtvercu(tt)[c]]); }
       for (const k of pr.T.kusy) {
       if (!STRELCI.test(k.typ)) continue;
       const hauf = k.cast !== "stracence", od = hauf ? 0 : STRELEC_OD, smery = smeryStrelce(k.x, k.z, ML, bodyL, od, STRELEC_PAVEZY ? STRELEC_OD : od);
       if (!smery) { pocetStrelcu.zavreni47 = (pocetStrelcu.zavreni47 ?? 0) + 1; continue; }   // (zavřený svými – ránu nemá nikdy)
       let t50 = null;
-      for (let tt = t0; tt < UT.konecPalby; tt += 0.5) { const [px, pz] = pr.tr.stav(tt); if (odObd(ramCtvercu(tt)[c], k.x + px, k.z + pz) <= STREL_SIKU) { t50 = tt; break; } }
-      if (t50 !== null) dalsiRana({ k, pr, voj: c, zal: true, hauf, smery }, t50 + ROZPTYL_STRELBY * rZal());
+      for (const [tt, px, pz, q] of kdy) if (odObd(q, k.x + px, k.z + pz) <= STREL_SIKU) { t50 = tt; break; }
+      if (t50 !== null) dalsiRana({ k, pr, voj: c, zal: true, hauf, smery, prisel: odT > t0 }, t50 + PRVNI_RANA * rZal());
       }
     }
     // Martin 2026-12-22 (záloha střílí přes děla): šiky za děly postoupily těsně za děla; jejich střelci střílejí přes děla
@@ -8730,6 +8725,7 @@ let rovne, oblouk;
   // (PREBITI_RUCNICE), nikoho v ráně – zkusí to znovu za chvíli
   const strelNaVoj = (sb) => {
     const c = sb.voj, [ex, ez] = sb.pr.tr.stav(sb.t), sx = sb.k.x + ex, sz = sb.k.z + ez, rr = rZal, sm = sb.smery, D = sm.length, kand = [];
+    if (odObd(ramCtvercu(sb.t)[c], sx, sz) > STREL_SIKU) { bezRany(sb, rr); return; }
     for (const k2 of ctverce[c].kusy) {
       if (k2.padTs <= sb.t || zasazeni.has(k2)) continue;
       const [x, z] = pesiPoloha(k2, sb.t), d = vzd(x - sx, z - sz);
@@ -8739,7 +8735,7 @@ let rovne, oblouk;
     kand.sort((a, b) => a[0] - b[0]);
     let cil = null, dc = STREL_SIKU;
     for (const [d, k2, x, z] of kand.slice(0, 60)) if (jezdecVolno(sx, sz, x, z, sb.t)) { cil = [k2, x, z]; dc = d; break; }
-    if (!cil) { dalsiRana(sb, sb.t + STRELBA_ZNOVU[0] + (STRELBA_ZNOVU[1] - STRELBA_ZNOVU[0]) * rr()); return; }
+    if (!cil) { bezRany(sb, rr); return; }
     const [k2, x, z] = cil, v = { t: sb.t, kuse: true, pesi: true, kdo: "PZ", hauf: sb.hauf, typ: sb.k.typ, s: sb.k.s, x: sx, z: sz, smer: smerPohybu(x - sx, z - sz), dolet: dc, kus: sb.k, voj: c };
     v.zasah = rr() < sanceRucnice(dc);
     vystrely.push(v);
@@ -8751,10 +8747,12 @@ let rovne, oblouk;
       PL.strelbaNaVoj[c]++;
       dostupuj(c);
     }
+    sb.ran = (sb.ran || 0) + 1;
     dalsiRana(sb, sb.t + PREBITI_RUCNICE[0] + (PREBITI_RUCNICE[1] - PREBITI_RUCNICE[0]) * rr());
   };
+  const bezRany = (sb, rr) => { const [a, b] = sb.ran || sb.t > (sb.od0 ??= sb.t) + PRVNI_HLEDA ? STRELBA_ZNOVU : PRVNI_ZNOVU; dalsiRana(sb, sb.t + a + (b - a) * rr()); };   // (nikoho v ráně nemá)
   const dalsiRana = (sb, t) => {
-    if (!(t < UT.konecPalby)) return;
+    if (!(t < UT.konecPalby) && !sb.voj) return;           // (na krajní voj se střílí do konce scény, ať se protáhne jakkoli)
     sb.t = t;
     let i = strelby.length;
     while (i > 0 && strelby[i - 1].t > t) i--;
@@ -9651,23 +9649,23 @@ let rovne, oblouk;
         const sb = strelby.shift(), rr = sb.zal ? rZal : rStrel, [ex, ez] = sb.pr.tr.stav(sb.t), S = sb.stah;
         // (Martin 2026-12-25 – STAH_PO …: kdo se z křídla stahuje, střílí, až stojí v mezeře – odtud, kam tam má volno)
         if (sb.k.padTs <= sb.t) continue;                          // (Martin 2026-12-25: padl v boji zblízka)
-        if (sb.pr.strPryc !== undefined && sb.t > sb.pr.strPryc) continue;   // (Martin 2026-12-26 (4): šik odešel na místo tisíce)
+        if (!sb.prisel && sb.pr.strPryc !== undefined && sb.t > sb.pr.strPryc) continue;   // (Martin 2026-12-26 (4): šik odešel na místo tisíce)
         if (sb.voj) { strelNaVoj(sb); continue; }                  // (krajní šiky 4 a 7 na krajní voj)
         if (S && sb.t > S.t0 && sb.t < S.t1) { dalsiRana(sb, S.t1 + STRELBA_ZNOVU[1] * rr()); continue; }
         // (Martin 2026-12-25 – STRELEC_PAVEZY …: ručnice tří šiků nestřílí, dokud hrot couvá – couvající by jim šli do rány)
         if (!S && !sb.zal && sb.t > UT.tStah && sb.t < UT.tStah1) { dalsiRana(sb, UT.tStah1 + STRELBA_ZNOVU[1] * rr()); continue; }
         const po = S && sb.t >= S.t1;
         if (po && !S.smery) continue;                              // (v mezeře zavřený svými – už nestřílí)
-        const sx = sb.k.x + ex + (po ? S.dx : 0), sz = sb.k.z + ez + (po ? S.dz : 0), c = simPro(0).cilStrelce(sx, sz, sb.t, po ? { od: sb.od, odP: sb.odP, smery: S.smery, volno: sb.volno } : sb, sb.salva ? SALVA_DOSAH : STREL_SIKU);
-        if (!c) { if (sb.salva) PL.salvaBezRany = (PL.salvaBezRany ?? 0) + 1; sb.salva = false; dalsiRana(sb, sb.t + STRELBA_ZNOVU[0] + (STRELBA_ZNOVU[1] - STRELBA_ZNOVU[0]) * rr()); continue; }   // (v salvě ránu nemá – střílí později jako dřív)
-        const v = { t: sb.t, kuse: true, pesi: true, kdo: sb.zal ? "PZ" : "PS", hauf: sb.hauf, typ: sb.k.typ, s: sb.k.s, x: sx, z: sz, smer: smerPohybu(c.x - sx, c.z - sz), dolet: c.d, kus: sb.k, salvaPesich: !!sb.salva };
+        const sx = sb.k.x + ex + (po ? S.dx : 0), sz = sb.k.z + ez + (po ? S.dz : 0), c = simPro(0).cilStrelce(sx, sz, sb.t, po ? { od: sb.od, odP: sb.odP, smery: S.smery, volno: sb.volno } : sb, STREL_SIKU);
+        if (!c) { bezRany(sb, rr); continue; }
+        const v = { t: sb.t, kuse: true, pesi: true, kdo: sb.zal ? "PZ" : "PS", hauf: sb.hauf, typ: sb.k.typ, s: sb.k.s, x: sx, z: sz, smer: smerPohybu(c.x - sx, c.z - sz), dolet: c.d, kus: sb.k };
         // (Martin 2026-12-25: do hustého čtverce se skoro nemíjí – kdo netrefí, na koho mířil, trefí jiného za ním)
         const u = rr(), pC = sanceDoCtverce(c.d), cil = u < Math.min(pC, sanceRucnice(c.d)) ? c : u < pC ? simPro(0).zaCilem(sx, sz, c.i, sb.t) || c : null;
         v.zasah = !!cil;
         if (cil && cil !== c) Object.assign(v, { zaCilem: true, dolet: cil.d });
         vystrely.push(v);
         if (cil && !simPro(0).zasahStrelcem(cil.i, sb.t + cil.d / V_KULKY, cil.pad, v)) chybaStavby("tazeni: zásah z ručnice nikoho nesrazil");
-        sb.salva = false;
+        sb.ran = (sb.ran || 0) + 1;
         dalsiRana(sb, sb.t + PREBITI_RUCNICE[0] + (PREBITI_RUCNICE[1] - PREBITI_RUCNICE[0]) * rr());
       }
       for (const S of sims.values()) S.krok(ta, tb);
@@ -9894,7 +9892,7 @@ let rovne, oblouk;
     T_BEH: UT?.tB, T_SALVA: UT?.tSalva, T_STAZENI: UT?.tStah, T_STAZENO: UT?.tStah1, T_SRAZKA_SIKY: Number.isFinite(UT?.tS2) ? UT.tS2 : undefined,   // (Martin 2026-12-25: hrot tří šiků se po nárazu stáhne do mezer, pak srážka se samotnými šiky)
     boj: PL.boj,   // (Martin 2026-12-25: boj zblízka pěchoty – dvojice, padlí obou stran, ztráty šiků)
     honba: PL.honba, naPikach: PL.naPikach, kouleNasi: PL.kouleNasi, T_VYBEH_HLAVNI: PL.T_VYBEH_HLAVNI, T_ZATNE_HLAVNI: PL.T_ZATNE_HLAVNI, T_UTOK_HLAVNI: PL.T_UTOK_HLAVNI, T_KARAKOL: PL.karakol?.t0, T_PREHRAD: PL.T_PREHRAD, T_FINTA: PL.T_FINTA, stazeni: PL.stazeni, clonaSever: PL.clonaSever, T_FINTA_STOP: PL.T_FINTA_STOP, fintaVypady: PL.fintaVypady, fintaPochod: PL.fintaPochod, strety: PL.strety, T_FINTA_PESI: PL.T_FINTA_PESI, fintaPadlo: FIN && FIN.ag.filter((a) => a.mrtvy !== undefined).length, stracenci: STR && { ...PL.stracenci, ran: STR.ran, padlo: STR.padlo }, karakol: PL.karakol, T_OBTEKANI: sims.has(0) ? simPro(0).obtT0() : undefined, obtekajicich: sims.has(0) ? simPro(0).obtPocet() : 0, T_OPUSTENO: PL.T_OPUSTENO, opustena: PL.opustena ?? 0,   // (Martin 2026-12-25: zadní řady obtékají na děla)
-    salva: { strelcu: PL.salvaStrelcu ?? 0, bezRany: PL.salvaBezRany ?? 0 }, STRELCU: UT?.strelcu,
+    STRELCU: UT?.strelcu,
     // (Martin 2026-12-22f: tři šiky postupují před řadu děl – od, do; o kolik; zastřílení a blízkost děl)
     T_F3_VPRED: UT?.vpred[0], T_F3_NA_MISTE: UT?.vpred[1], F3_VPRED, PADNE_ZBLIZKA, PADNE_KOULE, PADNE_ROZPTYL, ZASAH_KOULE, ZASAH_DALEKO, ZASAH_BLIZKO, ROZPTYL_MIRENI, ZASTRILENO_ROZPTYL, sevreni: UT ? { ...simPro(0).mrizka(), celo: (t) => C_[0].q.x1 - sBeh(t) } : undefined, PREBITI_RUCNICE,
     R_TELA,                                                      // (Martin 2026-12-22e: mezera mezi našimi – polovina šířky těla)
@@ -9902,7 +9900,7 @@ let rovne, oblouk;
     // (Martin 2026-12-22: koně děl dozadu, šiky za děly těsně za děla a střílejí přes ně, clona po salvě obtěžuje)
     T_ODVOD: PL.T_ODVOD, T_ODVEDENO: PL.T_ODVEDENO, T_ZALOHA_VPRED: PL.zalohaVpred?.length ? Math.min(...PL.zalohaVpred.map((q) => q.t0)) : undefined,
     T_ZALOHA_ZA_DELY: PL.zalohaVpred?.length ? Math.max(...PL.zalohaVpred.map((q) => q.t1)) : undefined, zalohaVpred: (PL.zalohaVpred || []).map((q) => ({ jm: q.pr.T.jm, t0: q.t0, t1: q.t1 })),
-    T_STRELBA_ZALOHY: Math.min(...vystrely.filter((v) => v.pesi && !v.salvaPesich).map((v) => v.t)), T_CLONA_OBTEZ: PL.T_CLONA_OBTEZ, T_NAJEZD: PL.najezdy?.length ? Math.min(...PL.najezdy.map((W) => W.tV)) : undefined, najezdy: PL.najezdy, ZA_DELY_ZALOHA, zF3: Q.zF3, jmenaF3: (Q.F3 || []).map((pr) => pr.T.jm), T_VYPAD: PL.T_VYPAD, T_BOK: Math.min(...sim.ag.filter((a) => a.role === "C" && a.u.role === "strelec" && a.uBoku !== undefined).map((a) => a.uBoku)),
+    T_STRELBA_ZALOHY: Math.min(...vystrely.filter((v) => v.pesi).map((v) => v.t)), T_CLONA_OBTEZ: PL.T_CLONA_OBTEZ, T_NAJEZD: PL.najezdy?.length ? Math.min(...PL.najezdy.map((W) => W.tV)) : undefined, najezdy: PL.najezdy, ZA_DELY_ZALOHA, zF3: Q.zF3, jmenaF3: (Q.F3 || []).map((pr) => pr.T.jm), T_VYPAD: PL.T_VYPAD, T_BOK: Math.min(...sim.ag.filter((a) => a.role === "C" && a.u.role === "strelec" && a.uBoku !== undefined).map((a) => a.uBoku)),
     // (Martin 2026-12-23: clona po řadách – salvy řad: začátek, konec, kolik bylo na dostřel; první rána každé řady; děla
     // začnou střílet – volná osa některého děla, kdy odjedou obtěžovatelé)
     T_DELA: PL.T_DELA, T_CLONA_PRYC: PL.T_CLONA_PRYC, T_CLONA1: prvniRanaRady(false), T_CLONA2: prvniRanaRady(true), VOLNA_RANA, CLONA_NEJDELE,
