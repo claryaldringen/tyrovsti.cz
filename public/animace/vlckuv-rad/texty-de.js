@@ -138,6 +138,7 @@ export default {
     "Načítám modely… {0} / {1}": "Modelle werden geladen… {0} / {1}",
     "Připravuji {0}… {1} / {2}": "Modelle werden vorbereitet… {1} / {2}",
     "Počítám bitvu… {0} %": "Schlacht wird berechnet… {0} %",
+    "Stahuji bitvu… {0} %": "Schlacht wird geladen… {0} %",
     "Stavím vojsko…": "Heer wird aufgestellt…",
     "Situaci se nepodařilo načíst: {0}": "Die Situation konnte nicht geladen werden: {0}",
     "Jízdu se nepodařilo načíst: {0}": "Die Reiterei konnte nicht geladen werden: {0}",

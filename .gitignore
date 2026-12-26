@@ -47,4 +47,6 @@ yarn-error.log*
 
 # stránky scén (Vlčkův řád, Žižkovo tažení) pro sociální sítě – vyrábí je scripts/og-sceny.mjs při buildu
 /public/animace/vlckuv-rad/sceny/
+# záznam spočítané bitvy – vyrábí ho scripts/nahravka.mjs při buildu
+/public/animace/vlckuv-rad/nahravky/
 /public/animace/zizkovo-tazeni-do-uher/sceny/

@@ -157,7 +157,7 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { Krajina, PROSTREDI_0AD as P0, vyska, ZVLNENI } from "./krajina.js?v=7";
 import { Dav, MODELY } from "../vlckuv-heerzug/dav.js?v=7";
 import { VYCHOZI, PRED_SPICI, sikPro, postavVojsko, popiskySiku, obarviKorouhve, Pochod, NEPREBARVOVAT, RYCHLOST } from "./rad.js?v=26";
-import { situacePro, titulekSceny } from "./situace.js?v=175";
+import { situacePro, titulekSceny } from "./situace.js?v=176";
 import { VYCHOZI_JAZYK, JAZYKY, jazykZ, preklad, textySceny } from "./texty.js?v=8";
 import { sbirkaId, sbirkaSceny, sbirkaZAdresy } from "./sbirky.js?v=1";
 import { Kour } from "./kour.js?v=2";
@@ -430,7 +430,24 @@ const kanal = new MessageChannel(), cekaji = [];
 kanal.port1.onmessage = () => cekaji.shift()?.();
 const pust = () => new Promise((ok) => { cekaji.push(ok); kanal.port2.postMessage(0); });
 // velká situace se staví desítky sekund: po kouskách, ať je vidět, jak je daleko (null = mezitím zvolená jiná scéna)
+// Scéna se záznamem (nahravka.js): hotová bitva se jen stáhne a rozbalí; bez záznamu nebo z jiné verze se spočítá tady
 async function postavPostupne(s, data, plati) {
+  const zaznam = s.stahni ? await s.stahni((p) => postup(tr("Stahuji bitvu… {0} %", Math.floor(100 * p)), 0.8 * p)) : null;
+  if (!plati()) return null;
+  if (zaznam) {
+    try {
+      const g = s.rozbal(zaznam);
+      for (let od = performance.now(); ; ) {
+        const k = g.next();
+        if (k.done) return k.value;
+        if (performance.now() - od < 80) continue;
+        postup(tr("Stahuji bitvu… {0} %", 100), 0.8 + 0.2 * k.value);
+        await pust();
+        if (!plati()) return null;
+        od = performance.now();
+      }
+    } catch (e) { console.warn("nahravka:", e); }
+  }
   const g = s.postavPostupne(data);
   let od = performance.now(), podil = 0;
   for (;;) {
@@ -724,7 +741,7 @@ async function zvolSik(pocet) {
       nacitani.classList.remove("chyba");
       usek = [zacatek, novy.postavPostupne ? 0.85 : zacatek];
       if (novy.postavPostupne) {
-        postup(tr("Počítám bitvu… {0} %", 0), 0);
+        postup(tr(novy.stahni ? "Stahuji bitvu… {0} %" : "Počítám bitvu… {0} %", 0), 0);
         nova = await postavPostupne(novy, { ...z, jezdci, vyska }, () => moje === volba);
         if (!nova) return;
       } else nova = novy.postav({ ...z, jezdci, vyska });   // vyska: terén (situace na kopci)
