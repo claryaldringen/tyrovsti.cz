@@ -10789,7 +10789,8 @@ class PohybTazeni {
     if (k.ox) { k.px -= k.ox; k.pz -= k.oz; k.ox = k.oz = 0; }
     const d = Math.hypot(x - k.px, z - k.pz);
     if (d > 1e-6 && this.vyska) k.py = this.vyska(x, z);
-    k.ujeto += k.vzad ? -d : d;
+    const couva = k.vzad || ((k.ctv !== undefined || k.typ.startsWith('pechota_')) && d > 1e-6 && Math.cos(rot) * (x - k.px) - Math.sin(rot) * (z - k.pz) < -0.5 * d);   // (kdo couvá, kráčí pozpátku)
+    k.ujeto += couva ? -d : d;
     k.px = x; k.pz = z; k.prot = rot;
     k.stoji = d < 1e-6;
   }
@@ -11296,6 +11297,15 @@ function natocPoJizde(st) {
     const T0 = S.t[0], T1 = S.t[S.t.length - 1], n = Math.ceil((T1 - T0) / 0.2), P = [], H = [];
     for (let i = 0; i <= n; i++) P.push(S.stav(Math.min(T1, T0 + i * 0.2)));
     let h = P[0][2], zmena = false;
+    // (potyčka jízdy: v tlačenici koně necukají sem a tam – poloha průměrem přes HLADKE s, u konců stopy beze změny)
+    const hladke = T0 < ROZ_OD, Q = P.map((p) => [p[0], p[1]]), HL = 4;
+    if (hladke) for (let i = 1; i < n; i++) {
+      if (T0 + i * 0.2 > ROZ_OD) break;
+      const m = Math.min(HL, i, n - i); let x = 0, z = 0, w = 0;
+      for (let q = -m; q <= m; q++) { const c = m + 1 - Math.abs(q); x += P[i + q][0] * c; z += P[i + q][1] * c; w += c; }
+      Q[i] = [x / w, z / w]; if (vzd(Q[i][0] - P[i][0], Q[i][1] - P[i][1]) > 0.1) zmena = true;
+    }
+    Q.forEach((q, i) => { P[i] = [q[0], q[1], P[i][2]]; });
     for (let i = 0; i <= n; i++) {
       const p = P[Math.max(0, i - 3)], q = P[Math.min(n, i + 3)], dt = (Math.min(n, i + 3) - Math.max(0, i - 3)) * 0.2, dx = q[0] - p[0], dz = q[1] - p[1], v = vzd(dx, dz) / dt;
       const c = P[i][2] + zabal(smerPohybu(dx, dz) - P[i][2]) * (v > 1 ? plynule((v - 1) / 1) * plynule((n - i) / 4) * plynule(i / 4) : 0), d = zabal(c - h), m = i > n - 5 ? 9 : 0.56;
@@ -11304,7 +11314,9 @@ function natocPoJizde(st) {
     if (!zmena) continue;
     const N = { t: [], x: [], z: [], h: [] }, hv = (t) => { const u = (t - T0) / 0.2, i = Math.min(n - 1, Math.max(0, Math.floor(u))), e = Math.min(1, u - i); return H[i] + (H[i + 1] - H[i]) * e; };
     const cas = new Set([...S.t]); for (let i = 1; i < n; i += 2) if (Math.abs(H[i] - H[Math.max(0, i - 2)]) > 0.02 || Math.abs(H[Math.min(n, i + 2)] - H[i]) > 0.02) cas.add(+(T0 + i * 0.2).toFixed(3));
-    for (const t of [...cas].sort((x, y) => x - y)) { const [x, z] = S.stav(t); N.t.push(t); N.x.push(x); N.z.push(z); N.h.push(hv(t)); }
+    const pv = (t) => { if (!hladke || t > ROZ_OD) return S.stav(t); const u = (t - T0) / 0.2, i = Math.min(n - 1, Math.max(0, Math.floor(u))), e = Math.min(1, u - i); return i === n - 1 ? S.stav(t) : [Q[i][0] + (Q[i + 1][0] - Q[i][0]) * e, Q[i][1] + (Q[i + 1][1] - Q[i][1]) * e]; };
+    if (hladke) for (let i = 1; i < n && T0 + i * 0.2 < ROZ_OD; i++) if (vzd(2 * Q[i][0] - Q[i - 1][0] - Q[i + 1][0], 2 * Q[i][1] - Q[i - 1][1] - Q[i + 1][1]) > 0.02) cas.add(+(T0 + i * 0.2).toFixed(3));
+    for (const t of [...cas].sort((x, y) => x - y)) { const [x, z] = pv(t); N.t.push(t); N.x.push(x); N.z.push(z); N.h.push(hv(t)); }
     S.t = N.t; S.x = N.x; S.z = N.z; S.h = N.h; S.i = 0;
   }
 }
