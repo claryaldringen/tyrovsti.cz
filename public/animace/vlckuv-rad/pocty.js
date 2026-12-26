@@ -13,7 +13,7 @@
 // Počet živých = členů − pádů do t (binárně v seřazených časech pádů), takže sedí s časem scény i při přetáčení zpět
 // a skocích. Štítek visí nad těžištěm živých: když se jednotka rozptýlí, nad největším hloučkem (mřížka po HLOUCEK m,
 // sousední buňky = jeden hlouček) – dokud ho jiný hlouček jasně nepřeroste (PREROSTE), zůstane nad tím svým, aby
-// mezi dvěma podobnými nepřeskakoval. Kdo ujel za okraj mapy (skryt), žije, ale štítek nad ním není – když jsou za
+// mezi dvěma podobnými nepřeskakoval. Kdo ujel za okraj mapy (skryt), do štítku se nepočítá – když jsou za
 // okrajem všichni, štítek zmizí. Hloučky se počítají pár× za sekundu (PREPOCET_MS; po skoku v čase hned a znovu od
 // největšího), mezi tím štítek jede se vzorkem členů hloučku (VZOREK), takže se pohybuje plynule a snímek stojí jen
 // pár desítek čtení na jednotku. Když štítek přejde k jinému hloučku (nebo se jeho hlouček rozdělí či spojí s jiným),
@@ -148,7 +148,8 @@ export class Pocty {
       });
     }
     for (const j of this.jednotky) {
-      j.n = zivychVCase(j, t);
+      // (jen kdo je na mapě; kdo z ní ujel, se do štítku nepočítá)
+      j.n = zivychVCase(j, t); for (const k of j.clenove) if (k.skryt && !(k.padTs <= t)) j.n--;
       j.vidim = j.n > 0 && j.vzorek.length > 0;
       if (!j.vidim) { j.cx = j.cy = j.cz = 0; continue; }
       const [x, y, z] = this.cil(j);
