@@ -1003,6 +1003,10 @@ const PREHRAD_PO = 40, V_PREHRAD = 4, PREHRAD_D = [45, 60], PREHRAD_REAKCE = 1.5
 // zastaví a sklopí píky; FINTA_VYRAZI (s po výjezdu první vlny, každá vlna znovu) vyrazí V_PREHRAD proti těm, kdo ho objíždějí
 // (FINTA_VYPAD), a před další vlnou se zase zastaví. Po zlomu voje se jízda seřadí v poli. Dva zadní šiky z trojice za stracencem vyrazí FINTA_PESI po posledním jezdci
 const FINTA_D = 200, FINTA_VLNA = 16, FIN_RAD = 6, FIN_ROZ = 2.4, FIN_KROK = 3.4, FIN_V = 9, FIN_OD_KRAJE = 18, FIN_BLIZ = 8, FIN_BOK = 10, FIN_R = 9, FIN_ZPET = 60, FINTA_VIDI = 5, FINTA_VYRAZI = [29, 55, 84, 110, 139, 165], FINTA_VYPAD = [-6, 20], FINTA_PESI = 12, PREHRAD_ROVNE = 8, PREHRAD_POZDE = 45;   // m, s, –, m, m, m/s, m, m, m, m, m, s, s, m, s, s
+// 2026-12-26 (5): jak vyrazí clona (T_VYPAD), zbylí jezdci z potyčky (koněberci a honci, kteří obtěžovali čtverce) se odpoutají,
+// v odstupu STAH_OD objedou čtverce, STAH_KRAJ od osy podél kraje pole se vrátí a postaví se do řad (STAH_RADA vedle sebe) –
+// jižní vedle posilců, severní (dál než STAH_SEVER na sever) vedle stracence
+const STAH_ZAP = true, STAH_OD = 32, STAH_KRAJ = [-228, 272], STAH_SEVER = 30, STAH_V = [7.5, 9], STAH_RADA = 28, STAH_X = 515, STAH_Z = [-201, 250];   // –, m, m, m, m/s, –, m, m
 const STR_ZAP = true, STR_PO = 1, STR_PROUD = 2, STR_KROK = 3.6, STR_V = 9, STR_OD = 20, STR_ROZ = 2.5, STR_R = 10, STR_KOL = 2, STR_VEDLE = 34, STR_DOSTREL = 36, STR_NAJEDE = 9;   // –, s, –, m, m/s, m, m, m, –, m, m, s
 const NASI_ROLE = new Set(["J", "P", "H", "R", "O", "C", "Z"]);   // volní jezdci naši (koněberci, honci, posilci, stracence, clona)
 const POPIS_DELA = 15;                  // s – popis kroku a dron ukazují začátek palby děl aspoň tolik, pak zálohu za děly
@@ -8954,7 +8958,7 @@ let rovne, oblouk;
     const P = simPro(0).zivi();
     if (!P.length) return;
     const zc = P.reduce((s_, p) => s_ + p[1], 0) / P.length;
-    const A = nasiAg.filter((a) => a.role === "H" && a.obtez && a.ctv === 0 && a.mrtvy === undefined && !(kun(a.u).padTs <= t) && !(a.pryc !== undefined && a.pryc <= t) && !(a.t1 !== undefined && a.t1 <= t) && a.stopa?.t?.length);
+    const A = nasiAg.filter((a) => a.role === "H" && a.obtez && !a.stazen && a.ctv === 0 && a.mrtvy === undefined && !(kun(a.u).padTs <= t) && !(a.pryc !== undefined && a.pryc <= t) && !(a.t1 !== undefined && a.t1 <= t) && a.stopa?.t?.length);
     for (const sg of [-1, 1]) {
       const cl = A.filter((a) => (a.stopa.stav(t)[1] >= zc ? 1 : -1) === sg);
       if (!cl.length) continue;
@@ -9169,6 +9173,73 @@ let rovne, oblouk;
       a.najTA = tA;
     }
   };
+  // (STAH_…) zbylí jezdci z potyčky se stáhnou do řad: dráhy krok za krokem, jejich pozdější rány, padlí a výpady proti nim se ruší
+  if (STAH_ZAP && PL.postup && PL.T_VYPAD !== undefined) {
+    const T0 = PL.T_VYPAD, DTS = 0.25, rS = rng(seed + 5231), B = [];
+    for (const a of nasiAg) {
+      if (!a.obtez || !["P", "J", "H"].includes(a.role) || T0 < a.t0 || (a.t1 !== undefined && T0 >= a.t1) || (a.pryc !== undefined && T0 >= a.pryc) || !a.stopa?.t?.length || kun(a.u).padTs <= T0) continue;
+      if (kun(a.u).padTs !== undefined) {
+        const i = padli.findIndex((q) => q.kun === kun(a.u)); if (i >= 0) padli.splice(i, 1);
+        kun(a.u).padTs = a.u.kusy.jezdec.padTs = undefined; a.mrtvy = undefined;
+      }
+      const [x, z, h] = a.stopa.stav(T0);
+      B.push({ a, x, z, hs: h, fi: h === undefined ? 0 : Math.atan2(dir(h)[1], dir(h)[0]), v: 3, V: STAH_V[0] + (STAH_V[1] - STAH_V[0]) * rS(), sg: z > STAH_SEVER ? 1 : 0, f: "ven", body: [] });
+      a.stazen = true;
+    }
+    const jejich = new Set(B.map((b) => kun(b.a.u))), pryc = new Set();
+    for (let j = vystrely.length - 1; j >= 0; j--) if (vystrely[j].t > T0 && jejich.has(vystrely[j].kun)) { pryc.add(vystrely[j]); vystrely.splice(j, 1); }
+    for (let j = pesiPadli.length - 1; j >= 0; j--) if (pryc.has(pesiPadli[j].sipka)) { const k = pesiPadli[j].k; pesiPadli.splice(j, 1); k.padTs = undefined; zasazeni.delete(k); }
+    for (let j = PL.vypady2.length - 1; j >= 0; j--) {
+      const V = PL.vypady2[j]; if (V.t0 <= T0) continue;
+      PL.vypady2.splice(j, 1);
+      for (const k of V.muzi) { k.vypad2 = k.vypad2.filter((W) => W !== V); if (k.otoc) k.otoc = k.otoc.filter((o) => o[0] !== V.t0 - 0.3); }
+    }
+    for (const G of SKUP) G.historie = G.historie.filter((A) => (A.t0 ?? A.t) <= T0);
+    // místa: kdo to má nejblíž, na nejzadnější (západní) místo řady
+    for (const sg of [0, 1]) {
+      const L = B.filter((b) => b.sg === sg).sort((p, q) => p.x - q.x), zn = sg ? 1 : -1, n = Math.ceil(L.length / STAH_RADA) || 1;
+      L.forEach((b, i) => { const s_ = Math.floor(i / n), r_ = i % n; b.m = [STAH_X - (Math.ceil(L.length / n) - 1 - s_) * 3.3, STAH_Z[sg] + zn * r_ * 2.5]; });
+    }
+    const protne = (p, c, q, m) => { const n = Math.max(2, Math.ceil(vzd(c[0] - p[0], c[1] - p[1]) / 4)); for (let i = 1; i <= n; i++) if (odObd(q, p[0] + ((c[0] - p[0]) * i) / n, p[1] + ((c[1] - p[1]) * i) / n) < m) return true; return false; };
+    for (let t = T0; t < T0 + 220 && B.some((b) => b.f !== "doma"); t += DTS) {
+      const R = [0, 1, 2].map((c) => ramCtvercu(t + 2, 0, 0)[c]), M = new Map(), kl = (i, j) => i * 100003 + j;
+      for (const b of B) { const c = kl(Math.floor(b.x / 4), Math.floor(b.z / 4)); if (!M.has(c)) M.set(c, []); M.get(c).push(b); }
+      for (const b of B) {
+        if (b.f === "doma") continue;
+        const kraj = STAH_KRAJ[b.sg];
+        if (b.f === "ven" && Math.abs(b.z - kraj) < 12) b.f = "podel";
+        if (b.f === "podel" && b.x < b.m[0] + 10) b.f = "misto";
+        if (b.f !== "stoupa") {
+          let c = b.f === "ven" ? [b.x - 60, kraj] : b.f === "podel" ? [b.x - 40, kraj] : b.m;
+          if (b.f === "ven") for (const q of R) {
+            if (!protne([b.x, b.z], c, q, STAH_OD - 4) || odObd(q, b.x, b.z) < STAH_OD - 3) continue;
+            const o = STAH_OD + 3, rohy = [[q.x0 + o, q.z0 - o], [q.x0 + o, q.z1 + o], [q.x1 - o, q.z0 - o], [q.x1 - o, q.z1 + o]].filter((e) => vzd(e[0] - b.x, e[1] - b.z) > 6 && !protne([b.x, b.z], e, q, STAH_OD - 6));
+            if (rohy.length) c = rohy.sort((e, f) => vzd(e[0] - b.x, e[1] - b.z) + vzd(e[0] - c[0], e[1] - c[1]) - vzd(f[0] - b.x, f[1] - b.z) - vzd(f[0] - c[0], f[1] - c[1]))[0];
+          }
+          const d = vzd(b.m[0] - b.x, b.m[1] - b.z), V = b.f === "misto" ? Math.min(b.V, 0.5 * d + 0.6) : b.V, w = b.f === "misto" ? 2.2 : 1.4;
+          b.fi += Math.max(-w * DTS, Math.min(w * DTS, zabal(Math.atan2(c[1] - b.z, c[0] - b.x) - b.fi)));
+          b.v += Math.max(-4 * DTS, Math.min(3 * DTS, V - b.v));
+          let sx = 0, sz = 0;
+          const ci = Math.floor(b.x / 4), ck = Math.floor(b.z / 4);
+          for (let i = ci - 1; i <= ci + 1; i++) for (let k = ck - 1; k <= ck + 1; k++) for (const o of M.get(kl(i, k)) || []) { if (o === b) continue; const dx = b.x - o.x, dz = b.z - o.z, e = vzd(dx, dz); if (e < 2.4 && e > 1e-6) { sx += (dx / e) * (2.4 - e) * 2; sz += (dz / e) * (2.4 - e) * 2; } }
+          for (const q of R) { const e = odObd(q, b.x, b.z); if (e < STAH_OD && e > 1e-6) { const kx = Math.max(q.x1, Math.min(q.x0, b.x)), kz = Math.max(q.z0, Math.min(q.z1, b.z)), u = 6 * (1 - e / STAH_OD); sx += ((b.x - kx) / e) * u; sz += ((b.z - kz) / e) * u; } }
+          const vx = Math.cos(b.fi) * b.v + sx, vz = Math.sin(b.fi) * b.v + sz;
+          b.x += vx * DTS; b.z += vz * DTS;
+          const cil = vzd(vx, vz) > 0.8 ? smerPohybu(vx, vz) : b.hs;
+          b.hs += Math.max(-3 * DTS, Math.min(3 * DTS, zabal(cil - b.hs)));
+          if (b.f === "misto" && (d < 1.5 || (b.tM ??= t) < t - 25)) Object.assign(b, { f: "stoupa", p0: [b.x, b.z, b.hs], tS: t, Ts: Math.max(2.5, d / 1.5) });
+        } else {
+          const e = plynule(Math.min(1, (t - b.tS) / b.Ts));
+          b.x = b.p0[0] + (b.m[0] - b.p0[0]) * e; b.z = b.p0[1] + (b.m[1] - b.p0[1]) * e; b.hs = b.p0[2] + zabal(0 - b.p0[2]) * e;
+          if (t >= b.tS + b.Ts) { b.f = "doma"; b.tD = t; }
+        }
+        b.body.push([t + DTS, b.x, b.z, b.hs]);
+      }
+    }
+    for (const b of B) { prepisStopu(b.a.stopa, T0, b.body); Object.assign(b.a, { x: b.x, z: b.z, h: b.hs, tKlid: b.tD }); b.a.t1 = undefined; }
+    for (const c of [0, 1, 2]) if (c !== 0 || !sims.has(0)) dostupuj(c);
+    PL.stazeni = { jezdcu: B.length, sever: B.filter((b) => b.sg).length, doma: B.filter((b) => b.f === "doma").length, tDoma: Math.max(...B.map((b) => b.tD ?? Infinity)), ran: pryc.size };
+  }
   // (Martin 2026-12-26 – STR_…) severní stracenec tisíce: celá jízda předem (hlavní voj jde do zlomu podle své trasy a ostatní
   // jezdci mají stopy) – stopy jezdců; rány až v palbě podle času (strileji), na koho má kdo volno
   const STR = STR_ZAP && PL.postup && PL.T_VYBEH_HLAVNI !== undefined ? (() => {
@@ -9720,7 +9791,7 @@ let rovne, oblouk;
     // Martin 2026-12-22: sevření (rozběh, mřížka, jmenovité čelo v čase) a střelci za pavézami (nabíjení)
     T_BEH: UT?.tB, T_SALVA: UT?.tSalva, T_STAZENI: UT?.tStah, T_STAZENO: UT?.tStah1, T_SRAZKA_SIKY: Number.isFinite(UT?.tS2) ? UT.tS2 : undefined,   // (Martin 2026-12-25: hrot tří šiků se po nárazu stáhne do mezer, pak srážka se samotnými šiky)
     boj: PL.boj,   // (Martin 2026-12-25: boj zblízka pěchoty – dvojice, padlí obou stran, ztráty šiků)
-    honba: PL.honba, naPikach: PL.naPikach, kouleNasi: PL.kouleNasi, T_VYBEH_HLAVNI: PL.T_VYBEH_HLAVNI, T_ZATNE_HLAVNI: PL.T_ZATNE_HLAVNI, T_UTOK_HLAVNI: PL.T_UTOK_HLAVNI, T_KARAKOL: PL.karakol?.t0, T_PREHRAD: PL.T_PREHRAD, T_FINTA: PL.T_FINTA, T_FINTA_STOP: PL.T_FINTA_STOP, fintaVypady: PL.fintaVypady, T_FINTA_PESI: PL.T_FINTA_PESI, fintaPadlo: FIN && FIN.ag.filter((a) => a.mrtvy !== undefined).length, stracenci: STR && { ...PL.stracenci, ran: STR.ran, padlo: STR.padlo }, karakol: PL.karakol, T_OBTEKANI: sims.has(0) ? simPro(0).obtT0() : undefined, obtekajicich: sims.has(0) ? simPro(0).obtPocet() : 0, T_OPUSTENO: PL.T_OPUSTENO, opustena: PL.opustena ?? 0,   // (Martin 2026-12-25: zadní řady obtékají na děla)
+    honba: PL.honba, naPikach: PL.naPikach, kouleNasi: PL.kouleNasi, T_VYBEH_HLAVNI: PL.T_VYBEH_HLAVNI, T_ZATNE_HLAVNI: PL.T_ZATNE_HLAVNI, T_UTOK_HLAVNI: PL.T_UTOK_HLAVNI, T_KARAKOL: PL.karakol?.t0, T_PREHRAD: PL.T_PREHRAD, T_FINTA: PL.T_FINTA, stazeni: PL.stazeni, T_FINTA_STOP: PL.T_FINTA_STOP, fintaVypady: PL.fintaVypady, T_FINTA_PESI: PL.T_FINTA_PESI, fintaPadlo: FIN && FIN.ag.filter((a) => a.mrtvy !== undefined).length, stracenci: STR && { ...PL.stracenci, ran: STR.ran, padlo: STR.padlo }, karakol: PL.karakol, T_OBTEKANI: sims.has(0) ? simPro(0).obtT0() : undefined, obtekajicich: sims.has(0) ? simPro(0).obtPocet() : 0, T_OPUSTENO: PL.T_OPUSTENO, opustena: PL.opustena ?? 0,   // (Martin 2026-12-25: zadní řady obtékají na děla)
     salva: { strelcu: PL.salvaStrelcu ?? 0, bezRany: PL.salvaBezRany ?? 0 }, STRELCU: UT?.strelcu,
     // (Martin 2026-12-22f: tři šiky postupují před řadu děl – od, do; o kolik; zastřílení a blízkost děl)
     T_F3_VPRED: UT?.vpred[0], T_F3_NA_MISTE: UT?.vpred[1], F3_VPRED, PADNE_ZBLIZKA, PADNE_KOULE, PADNE_ROZPTYL, ZASAH_KOULE, ZASAH_DALEKO, ZASAH_BLIZKO, ROZPTYL_MIRENI, ZASTRILENO_ROZPTYL, sevreni: UT ? { ...simPro(0).mrizka(), celo: (t) => C_[0].q.x1 - sBeh(t) } : undefined, PREBITI_RUCNICE,

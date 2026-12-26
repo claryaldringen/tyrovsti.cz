@@ -157,7 +157,7 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { Krajina, PROSTREDI_0AD as P0, vyska, ZVLNENI } from "./krajina.js?v=7";
 import { Dav, MODELY } from "../vlckuv-heerzug/dav.js?v=7";
 import { VYCHOZI, PRED_SPICI, sikPro, postavVojsko, popiskySiku, obarviKorouhve, Pochod, NEPREBARVOVAT, RYCHLOST } from "./rad.js?v=26";
-import { situacePro, titulekSceny } from "./situace.js?v=172";
+import { situacePro, titulekSceny } from "./situace.js?v=173";
 import { VYCHOZI_JAZYK, JAZYKY, jazykZ, preklad, textySceny } from "./texty.js?v=8";
 import { sbirkaId, sbirkaSceny, sbirkaZAdresy } from "./sbirky.js?v=1";
 import { Kour } from "./kour.js?v=2";
@@ -607,7 +607,7 @@ const POPISKY = false;
 // Martin 2026-12-25: „udělej mi na to tlačítko“ – ve vývojovém režimu tlačítko Počty (štítky zapne i vypne, ?pocty v
 // adrese jde s ním); modul se načte až při prvním zapnutí
 let POCTY = null, poctyZap = params.has("pocty");
-const nactiPocty = async () => (POCTY ??= await import("./pocty.js?v=1"));
+const nactiPocty = async () => (POCTY ??= await import("./pocty.js?v=2"));
 if (poctyZap) await nactiPocty();
 const umiPocty = () => sik?.pocet === "tazeni";
 const elPocty = document.getElementById("b_pocty");
@@ -662,7 +662,7 @@ function obnovPocty() {
   for (const p of popisky) {
     const j = p.j;
     Object.assign(p.kus, { px: j.x, py: j.y, pz: j.z, skryt: !j.vidim });
-    if (p.n !== j.n) { p.n = j.n; p.el.textContent = fmt(j.n); }
+    if (p.n !== j.n) { p.n = j.n; p.el.textContent = `${j.pismeno} · ${fmt(j.n)}`; }
   }
 }
 const _p = new THREE.Vector3();

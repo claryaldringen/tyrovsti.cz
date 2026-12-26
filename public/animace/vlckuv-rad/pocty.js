@@ -41,9 +41,13 @@ export function jednotkyTazeni(st) {
     // jízda: jezdec jednotky (kůň jede s ním, padá s ním), pěší: kus
     m.get(jm).clenove.push(...(T.jednotky.length ? T.jednotky.map((u) => u.kusy.jezdec) : T.kusy));
   }
-  return [...m.values()].map((j) => {
+  // písmeno jednotky (2026-12-26: „ať víme, o kterém houfu se bavíme“): čtverce A–C, naše jízda, stracence, pěší šiky, za Z
+  // AA, AB …; švýcarská jízda a kdo zbyl z potyčky až na konec
+  const L = [...m.values()], pozdeji = (j) => (/korouhev|Adrián|praporec/i.test(j.jm) ? 2 : /^(koněberci|honci)$/.test(j.jm) ? 1 : 0);
+  const pismena = new Map(L.map((j, i) => [j, i]).sort((p, r) => pozdeji(p[0]) - pozdeji(r[0]) || p[1] - r[1]).map(([j], i) => [j, i < 26 ? String.fromCharCode(65 + i) : "A" + String.fromCharCode(39 + i)]));
+  return L.map((j) => {
     const pady = Float64Array.from(j.clenove.map((k) => k.padTs).filter(Number.isFinite)).sort();
-    return { ...j, pady };
+    return { ...j, pady, pismeno: pismena.get(j) };
   });
 }
 
