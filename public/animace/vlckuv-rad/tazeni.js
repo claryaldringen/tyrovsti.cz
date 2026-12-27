@@ -1025,7 +1025,7 @@ const ZAD_DIL = 0.45, ZAD_ZLOM = 14, BV_V = 3.6, BV_ROZ = 0.78, BV_BOJ = 3, BV_U
 // naší řady, střed na KRYTI_Z); ti ho oběhnou severem a seběhnou se za ním. Všichni tři voje dohromady utvoří ježka – kruh
 // (kroužky po IGEL_DR, muži po IGEL_DM), ze všech stran čelem ven, v IGEL_PIK krajních kroužcích pikenýři s píkami napřaženými, i na ústupu (IGEL_V, zády do kruhu); zadní voj je
 // ta polovina k nám. IGEL_PO po příchodu zadního voje se dá celý krokem na ústup. IGEL_N – kolik mužů se čeká
-const KRYTI_REAKCE = 4, KRYTI_X = 185, KRYTI_Z = -8, IGEL_DR = 1.1, IGEL_DM = 1, IGEL_PIK = 5, IGEL_V = 0.7, IGEL_PO = 52, IGEL_N = 5600, IGEL_KONEC = 60, IGEL_SRAZI = 2500;   // s, m, m, m, m, –, m/s, s, mužů, s, – (kolik jich z hlavního voje ještě padne, než doběhnou)
+const KRYTI_REAKCE = 4, KRYTI_X = 185, KRYTI_Z = -8, IGEL_DR = 1.1, IGEL_DM = 1, IGEL_PIK = 5, IGEL_V = 1.2, IGEL_PO = 52, IGEL_N = 5600, IGEL_KONEC = 190, IGEL_SRAZI = 2500;   // s, m, m, m, m, –, m/s, s, mužů, s, – (kolik jich z hlavního voje ještě padne, než doběhnou)
 // 2026-12-26 (10): jižní část clony po zlomu předvoje (GH_OD) jede bez přestávky za prchajícími a sráží je (GH_ZA za s
 // nejvýš, sama padne v GH_PADNE případů); jakmile doběhnou k zadnímu voji, krouží před jeho čelem – pak u ježka – a střílí
 const GH_OD = 3, GH_ZA = 5, GH_PADNE = 0.08;   // s, –/s, –
@@ -1038,6 +1038,10 @@ const HR_PO = 1, HR_V = 10, HR_X = [600, 694], HR_Z = 116, HR_SKLON = -0.3, HR_P
 // 2026-12-27: střelci krouží všichni kolem celého útvaru v jednom velkém kruhu (stejným směrem, každá skupina ve svých
 // drahách, m od mužů): u zadního voje koněberci a honci, po zlomu předvoje i jižní část clony, u ježka všichni
 const OKRUH = { honci: [11, 17], koneberci: [17, 20], clona: [23, 26], ostatni: [29, 32, 35], tisic: [43, 46, 49, 52], posilci: [55, 58] }, OKRUH_V = 7.5, OBKLICENI_V = 5.5;   // m, m/s (kopiníci za střelci)
+// 2026-12-27: OTEVRE_PO po začátku ústupu (asi 130 m) jezdci kruh na východě otevřou – sjedou se po svých drahách do půlkruhu
+// na západ od ježka (OTEVRE_UHEL na každou stranu), tam se zastaví čelem k němu a nechají ho odejít
+const OTEVRE_PO = 110, OTEVRE_UHEL = 1.85, OTEVRE_STOJI = [10, 12];   // s, rad, s (kdy se střed přestane posouvat s ježkem, jak dlouho)
+
 const KOLO_R = 15, KOLO_OD = 20, KOLO_V = 9;   // m, m, m/s
 const FINTA_D = 200, FINTA_BLIZ = 42, FIN_ROZ = 1.75, FIN_KROK = 3.6, FIN_V = 9, FIN_OD_KRAJE = 12, FIN_BLIZ = 8, FIN_BOK = 10, FIN_R = 9, FINTA_VYRAZI = [[18.5, -30, 20]], FIN_STRACH = 20, FIN_SETRV = 5, A_VYPAD = 2, FINTA_PESI = 12, PREHRAD_ROVNE = 7, PREHRAD_POZDE = 45;   // m, m, m, m, m/s, m, m, m, m, m, s, m, s, m/s², s, s, m
 // 2026-12-26 (5, 8): jak vyrazí clona (T_VYPAD), předvoj a hlavní voj převezme ona a tisíc; koněberci a honci, kteří dosud
@@ -9656,10 +9660,14 @@ let rovne, oblouk;
     };
     const sraziJezka = (t) => {                                  // volná místa na kraji zaplní muži z kroužku blíž ke středu
       if (t < I.tU - 20 || t < (I.tSr ?? 0)) return; I.tSr = t + 1;
+      if (t > I.tU + 6 && !I.cely) {                             // kdo se nevešel, stojí vně – kraj se doplní na celé kroužky dokola
+        I.cely = true; const J_ = Math.max(...[...drzi].filter(([, m]) => !(m.k.padTs <= t)).map(([i]) => I.mista[i].j));
+        if (J_ > I.J) { I.J = J_; while (I.n < I.mista.length && I.mista[I.n].j <= J_) I.n++; }
+      }
       for (let i = I.n - 1; i > 20; i--) {
         if (drzi.has(i)) continue; const g = I.mista[i]; let nej = null, dn = 2.1;
         for (let q = i - 1; q >= 0 && I.mista[q].j >= g.j - 1; q--) { const h = I.mista[q], w = drzi.get(q); if (h.j === g.j || !w || w.k.padTs <= t || !(w.stoji || w.C) || t < (w.tPr ?? 0)) continue; const d = vzd(h.x - g.x, h.z - g.z); if (d < dn) { dn = d; nej = [h, w]; } }
-        if (nej && !(naKraji(g) && nej[1].k.typ !== PIKA)) { nej[1].tPr = t + 0.9; drzi.delete(nej[0].i); naMisto(nej[1], g, t); }
+        if (nej && (I.cely || !(naKraji(g) && nej[1].k.typ !== PIKA))) { nej[1].tPr = t + 0.9; drzi.delete(nej[0].i); naMisto(nej[1], g, t); }
       }
     };
     const naSveMisto = (m, t, V) => {                            // k místu v ježku kolem těch, kdo už stojí
@@ -9911,7 +9919,7 @@ let rovne, oblouk;
     };
     const najezd = (t) => {                                      // jeden krok nájezdu do zad voje
       if (t >= N.tI) { if (!muzi) rozdel(t); krokVoje(t); }
-      if (t >= tZ) { honbaB(t); return; }
+      if (t >= tZ) { if (t < I.tU + OTEVRE_PO) honbaB(t); return; }
       const V_ = B.filter((b) => b.a.mrtvy === undefined && b.e), G = new Map(), q = sevP(1, ctverce[1].trasa.stav(t));
       for (const k of ctverce[1].kusy) { if (k.padTs <= t || zasazeni.has(k)) continue; const [x, z] = pesiPoloha(k, t); if (x < q.x0 - 45) continue; const c = Math.floor(z / 2); if (!G.has(c)) G.set(c, []); G.get(c).push([x, z, k]); }
       let padlo = 0;
@@ -10122,8 +10130,36 @@ let rovne, oblouk;
       l.a.stopa.snimek(t + DT, l.x, l.z, l.hs); Object.assign(l.a, { x: l.x, z: l.z, h: l.hs });
     });
   };
+  const otevriKruh = (t0) => {
+    const I = PL.igel, DT = 0.2, X = (t) => I.c[0] + posunIgelu(t), drahy = [...new Set(Object.values(OKRUH).flat())], D = new Map(), rO = rng(seed + 4841); I.otevreno = t0;
+    for (const a of nasiAg) {
+      if (!(a.naC || a.vBoji) || !zivyNas(a, t0)) continue;
+      const [x, z, h] = a.stopa.stav(t0), dx = x - X(t0), dz = z - I.c[1], ro = vzd(dx, dz); if (ro > I.R + 90) continue;
+      const d = drahy.reduce((p, q) => (Math.abs(q + I.R - ro) < Math.abs(p + I.R - ro) ? q : p)); if (!D.has(d)) D.set(d, []);
+      const [x1, z1] = a.stopa.stav(t0 - 0.4), f = Math.atan2(dz, dx), v = ((x - x1) * -Math.sin(f) + (z - z1) * Math.cos(f)) / 0.4;
+      D.get(d).push({ a, h, ro, f: f < 0 ? f + 2 * Math.PI : f, v: Math.max(-8, Math.min(8, v)), t1: t0 + 1.5 * rO(), body: [] });
+    }
+    // střed kruhu: chvíli s ježkem, pak zpomalí a zůstane
+    const S = []; { let x = X(t0); for (let t = t0; t < I.tU + IGEL_KONEC + 5; t += DT) { S.push([t, x]); x += (X(t + DT) - X(t)) * (1 - plynule((t - t0 - OTEVRE_STOJI[0]) / OTEVRE_STOJI[1])); } }
+    for (const [d, L] of D) {
+      L.sort((p, q) => p.f - q.f);
+      L.forEach((b, i) => {
+        const cil = Math.PI + (L.length > 1 ? (2 * i) / (L.length - 1) - 1 : 0) * OTEVRE_UHEL, O = b.a.strOkna ??= [];
+        for (const [t, x] of S) {
+          const e = (cil - b.f) * b.ro, V = t < b.t1 ? b.v : Math.sign(e) * Math.min(7, Math.sqrt(2 * 1.6 * Math.abs(e)));
+          b.v += Math.max(-3.5 * DT, Math.min(3.5 * DT, V - b.v)); b.f += (b.v * DT) / b.ro; b.ro += Math.max(-DT, Math.min(DT, d + I.R - b.ro));
+          const px = x + b.ro * Math.cos(b.f), pz = I.c[1] + b.ro * Math.sin(b.f), hc = Math.abs(b.v) > 0.8 ? smerPohybu(-Math.sin(b.f) * b.v, Math.cos(b.f) * b.v) : smerPohybu(X(t) - px, I.c[1] - pz);
+          b.h += Math.max(-2.2 * DT, Math.min(2.2 * DT, zabal(hc - b.h))); b.body.push([t + DT, px, pz, b.h]);
+          if (b.a.naC && vzd(px - X(t), pz - I.c[1]) - I.R < STR_DOSTREL) { const o = O[O.length - 1]; if (o && t - o[1] < 0.6) o[1] = Math.max(o[1], t); else if (!o || t > o[1]) O.push([t, t]); }
+        }
+        if (b.a.naC) b.a.strOkna = O.map(([o, p]) => (o < t0 && p > t0 + 1 ? [o, t0] : [o, p])).filter(([o]) => o <= t0 || b.body.some(([t, x_, z_]) => Math.abs(t - o) < 0.3 && vzd(x_ - X(t), z_ - I.c[1]) - I.R < STR_DOSTREL + 1));
+        prepisStopu(b.a.stopa, t0, b.body);
+      });
+    }
+  };
   for (let t = T_PAL0; t < (UT ? UT.konec : T_KONEC()); t += SEM_DT) {
-    if (PL.igel && UT && UT.t30 !== undefined && sims.has(0) && t >= UT.t30 + GH_OD) { GH.t ??= t; for (; GH.t < t + SEM_DT - 1e-6; GH.t += GH.DT) honbaG(GH.t); }
+    if (PL.igel && UT && t >= PL.igel.tU + OTEVRE_PO && !PL.igel.otevreno) otevriKruh(t);
+    if (PL.igel && UT && !PL.igel.otevreno && UT.t30 !== undefined && sims.has(0) && t >= UT.t30 + GH_OD) { GH.t ??= t; for (; GH.t < t + SEM_DT - 1e-6; GH.t += GH.DT) honbaG(GH.t); }
     yield PODIL_JIZDA + (PODIL_PALBA - PODIL_JIZDA) * Math.max(0, Math.min(1, (t - T_PAL0) / (ODHAD_KONCE - T_PAL0)));
     if (PL.postup && !sims.has(0) && t + 1e-9 >= T_SIM0) simPro(0);   // (předvoj stojí na svém místě – odtud ho vede simulace čtverce)
     for (const H of najHoufce) if (H.t <= t) { const zlom = UT && UT.t30 !== undefined && t >= UT.t30; if (zlom || !H.sever) (zlom ? planHonba : planNajezd)(H, t); }   // (Martin 2026-12-25: nabitý houfec clony vyjede – po zlomu honit prchající)
