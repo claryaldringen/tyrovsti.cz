@@ -739,7 +739,7 @@ export class Dav {
           const fa = sd.faze.array;
           fa[i * 3] = k._chA; fa[i * 3 + 1] = k._chB; fa[i * 3 + 2] = k._chW;
         }
-        else sd.faze.array[i] = k.stoji && t.klid ? -1 : k.ujeto / t.krok + k.faze0;   // stojí: klidový snímek
+        else { const f = k.ujeto / t.krok + k.faze0; sd.faze.array[i] = k.stoji && t.klid ? -1 : f < 0 ? f - Math.floor(f) : f; }   // stojí: klidový snímek (kdo couvá, má dráhu zápornou)
         for (const kl in sd.barvy) {
           const src = t.barvyKusu[kl], o = j * 8, b1 = sd.barvy[kl].b1.array, b2 = sd.barvy[kl].b2.array;
           for (let q = 0; q < 4; q++) { b1[i * 4 + q] = src[o + q]; b2[i * 4 + q] = src[o + 4 + q]; }
