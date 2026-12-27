@@ -834,7 +834,17 @@ export class Zavirani {
     // Martin 2026-12-14: šik 8000 pod tureckou korouhví vyjede zpoza okraje terénu ještě během zavírání, aby stracence
     // dorazily k zadku těsně po jeho zavření (vozy zadku krajních řad a houfnice zadku na místě) – utok.js
     this.tZadek = Math.max(...V.filter((w) => w.krajni && !w.predni).map((w) => w.tFin), ...H.filter((g) => g.kde === "zadek").map((g) => g.tU));
-    this.utok = new Utok(st.nepritel, obrysH, zdroje, { okraj: OKRAJ, tZadek: this.tZadek, vyska: this.vyska });
+    // lidé, kteří stojí za krajními vozy (bez střelců na vozech a haufců) – může je srazit turecká šipka
+    const obranci = new Map();
+    for (const k of st.kusy) if (k.vazba && k.typ.startsWith("pechota_") && !k.naVoze && !k.haufTr && this.vozy[k.vazba.w]?.krajni) {
+      if (!obranci.has(k.vazba.w)) obranci.set(k.vazba.w, []);
+      obranci.get(k.vazba.w).push(k);
+    }
+    for (const [w, l] of obranci) {                       // jen zadní řada – padne dozadu na volné místo, ne pod nohy ostatním
+      const z = Math.max(...l.map((k) => Math.abs(k.klid.lz)));
+      obranci.set(w, l.filter((k) => Math.abs(k.klid.lz) > z - 0.1));
+    }
+    this.utok = new Utok(st.nepritel, obrysH, zdroje, { okraj: OKRAJ, tZadek: this.tZadek, vyska: this.vyska, obranci });
     // Martin 2026-12-16: jakmile začne nepřítel vyjíždět zpoza okraje terénu, kazeťák vrátí rychlost na 1× (index.html)
     this.tZpomalit = this.utok.tA;
     // kroky zavírání a útoku podle času začátku (útok začíná během zavírání zadku)
@@ -1838,6 +1848,8 @@ function dronHradby(st, t, p) {
         const str = jezdci((g) => g.oddil !== "voj");
         return { faze: "zadek zavreny", hlavni: [...(str.length ? str : tur), ...zadek], okoli: tur, sklon: 45 };
       }
+      const kr = U.kruh && !U.kruh.utek ? U.kusinici.filter(([, q]) => q.ag?.kr && !q.cil).map(([, q]) => q.kun) : [];
+      if (kr.length) return { faze: "kruh kusiniku", hlavni: kr, okoli: hradba, sklon: 45 };
       if (tur.length) return { faze: "odtah", hlavni: tur, okoli: hradba, smer: odHradby };
     }
   }

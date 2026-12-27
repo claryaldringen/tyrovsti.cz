@@ -54,9 +54,9 @@ const V_MAX = 15;                              // m/s – víc jezdec neujede (a
 const PREPOCET = 4, POKRYTI = 25;              // s, m – úspora při hledání cílů palby (pokryti)
 export const REZERVA_ZADKU = 20;               // s – stracence dorazí k zadku tolik po jeho zavření
 export const SPATRI = 150;                     // m – stracence hradbu spatří zblízka, když je jejich čelo tak blízko vozů
-const T_ODHAD = 618;                             // s – odhad, kdy jsou stracence za zadkem (první výpočet začátku útoku)
+const T_ODHAD = 619;                            // s – odhad, kdy jsou stracence za zadkem (první výpočet začátku útoku)
 const ZJISTI = 25;                             // s – stracence za zadkem zjistí, že je zavřený; pak odtáhnou všichni
-const T_ZPET = 600;                            // s – na odtah za okraj terénu stačí
+const T_ZPET = 435;                            // s – na odtah za okraj terénu stačí
 // rozjíždění stracenců: jezdec na vnitřní straně (u voje) se vzdálí o .dovnitr m, na vnější o .ven m, za .tau s ze dvou třetin
 const ROZJ = { dovnitr: 50, ven: 20, tau: 10 };
 // strach: výstřel / zásah na jezdce odstrčí ven jeho a sousedy (o .vystrel / .zasah m, v hloubce ± .sd, do šířky ± .sl m,
@@ -94,10 +94,23 @@ const OBJEZD_PADLYCH = { okraj: 1.6, pokles: 9, pred: 10, za: 6, nabeh: 1, v: 3,
 const DELKA_LEZICIHO = 3;
 // palba: dosah (m), přebití (s, od–do) a pravděpodobnost zásahu jezdce (odhad); Martin 2026-12-14: houfnice už na 100 m
 export const ZBRANE = {
-  "ručnice": { dosah: DOSAH, prebiti: [35, 60], zasah: 0.1 },
-  "hákovnice": { dosah: DOSAH, prebiti: [55, 90], zasah: 0.12 },
+  "ručnice": { dosah: DOSAH, prebiti: [35, 60] },
+  "hákovnice": { dosah: DOSAH, prebiti: [55, 90] },
   "houfnice": { dosah: 100, prebiti: [100, 150], zasah: 0.4, broky: 4 },   // broky: každý jezdec do 4 m od cíle s pravděpodobností
 };
+// Martin 2026-12-27: ruční zbraně trefují jako ve Velkém vojsku proti Švýcarům (tazeni.js – ZASAH_RUCNICE): [m, šance]
+const ZASAH_RUCNI = [[10, 0.9], [50, 0.5]];
+const zasahRucni = (d) => { const [[a, p], [b, q]] = ZASAH_RUCNI; return p + (q - p) * Math.max(0, Math.min(1, (d - a) / (b - a))); };
+// Martin 2026-12-27: turečtí jezdci s kuší střílejí na hradbu – cestou kolem ní, kdo je na dostřel, a když ostatní
+// od zavřeného zadku odtáhnou, zůstanou a krouží v jednom kruhu kolem celé hradby: .kruh m od vozů (mimo dostřel
+// ručnic, .pruh m široký) natahují kuši, po jednom najedou na .strel m, vystřelí a odjedou. Každý má .sipu šipek; kdo
+// je vystřílí, odjíždí, a když jich v kruhu padne .prah nebo krouží .nejdel s, prchají všichni. „Ta turecká střelba
+// nebude příliš účinná, protože naši se kryjí za vozy“ – většina šipek skončí ve vozech, .zasah z nich někoho za vozem
+// srazí. .miri s – tak dlouho musí být jezdec z kruhu na dostřel, než na něj střelec ve voze zamíří
+const KUSE = { typ: "jezdec_ZA_kuse_na_zadech", sipu: 16, strel: 36, kruh: 56, pruh: 14, v: 6.5, vNajezd: 8.3, vStrel: 5.5, nabiti: [18, 32], prvni: [18, 50], zasah: 0.02, pres: 0.2,
+  prah: 0.3, nejdel: 240, miri: 6.8, vUtek: 7 };
+// na proud, který kolem hradby cválá, trefí jen tolikrát tolik (víc padlých by si jezdci nestihli objet)
+const ZASAH_CVAL = 0.5;
 const DOSAH_MAX = Math.max(...Object.values(ZBRANE).map((w) => w.dosah));
 // rozvolnění: f = 1 + ROZ·(1 − e^(−E/TAU)), E = s pod palbou; hloubka se rozestupuje víc než šířka, jezdci kličkují
 const ROZ = 1.0, TAU = 45, POD_PALBOU = 8;
@@ -218,13 +231,17 @@ export function postavNepritele(jezdci, xOkraj, seed = 1490) {
 // Začátek útoku (tA, čas scénáře) se spočítá tak, aby stracence dorazily k zadku REZERVA_ZADKU s po jeho zavření:
 // útok se předem projede (predbezne) – kdy jsou stracence za zadkem, záleží na palbě.
 export class Utok {
-  constructor(nep, hradba, zdroje, { okraj, tZadek, vyska = null }) {
+  constructor(nep, hradba, zdroje, { okraj, tZadek, vyska = null, obranci = new Map() }) {
     this.nep = nep;
     this.H = hradba;
     this.zdroje = zdroje;
     this.okraj = okraj;
     this.vyska = vyska;
+    this.obranci = obranci;                    // vůz (index jednotky) → lidé, kteří stojí za ním
     this.skupiny = this.postavSkupiny();
+    this.kusinici = this.skupiny.flatMap((g) => g.jezdci.filter((q) => q.jezdec.typ === KUSE.typ).map((q) => [g, q]));
+    for (const [, q] of this.kusinici) q.kuse = true;
+    this.strilny = zdroje.filter((z) => z.zdroj === "ručnice");
     // zdroje zadku stojí nejpozději v tZadek, stracence jsou u nich až po něm – výsledek na tA nezávisí, stačí jeden
     // průchod (druhý, jen když se odhad netrefil)
     this.tA = tZadek + REZERVA_ZADKU - T_ODHAD;
@@ -233,7 +250,7 @@ export class Utok {
       if (Math.abs(tA - this.tA) < 1e-6) break;
       this.tA = tA;
     }
-    this.delka = this.tOdtah + T_ZPET;
+    this.delka = this.tOdtah + KUSE.nejdel + T_ZPET;
     this.kroky = this.popisKroku();
     this.restart();
   }
@@ -293,7 +310,7 @@ export class Utok {
       { trvani: t2 - t1, popis: "Na kraji dostřelu stracence hradbu spatří a začnou se rozjíždět do stran: od voje se postupně vzdalují, jezdci u voje víc než ti vně, a kdo je pod palbou, uhýbá i se sousedy ještě víc – stracence se mačkají a rozpadají. Voj jede dál rovně na čelo." },
       { trvani: t3 - t2, popis: "Salva houfnic z čela (100 m) pobije a zastaví přední řady voje. Zadní řady se ženou dál a musí je objet zleva i zprava – tím se voj rozdělí na dva proudy, zastavení se k nim po chvíli přidají. Všichni objíždějí hradbu co nejblíž, aby byli co nejdřív u zadku; kde se po nich střílí, stáčejí se ven z dostřelu, kde je klid, zase se přiblíží." },
       { trvani: t4 - t3, popis: "Stracence chtějí vskočit v zadek – je už zavřený a střílí se po nich i odtud." },
-      { trvani: this.delka - t4, popis: "Hradba je zavřená i vzadu – nepřátelé odtáhnou tryskem zpátky za okraj krajiny." },
+      { trvani: this.delka - t4, popis: "Hradba je zavřená i vzadu – nepřátelé odtáhnou tryskem zpátky za okraj krajiny. Jezdci s kušemi ještě krouží kolem hradby a střílejí, lidé se kryjí za vozy; pak odjedou také." },
     ];
   }
 
@@ -309,6 +326,10 @@ export class Utok {
     this.mrizLez = null;                       // mřížka ležících (odLezicich)
     this.tSpatri = this.tSalva = this.tZadekStr = null;
     this.tOdtah = Infinity;
+    this.kruh = null;                          // { n, padlo, utek } – kruh kušiníků (od tOdtah)
+    for (const p of this.padliObranci || []) this.vstanObrance(p);
+    this.srazeni = new Set();                  // obránci, které už šipka srazí (i ta, co ještě letí)
+    this.padliObranci = [];                    // [{ k, t, y }]
     this.krytT = undefined;                    // pokrytí dosahem nabitých zbraní se spočítá znovu
     for (const g of this.skupiny) {
       Object.assign(g, { E: 0, f: 1, palba: -Infinity, P: 0, prekazky: [], rozpeti: 0, registr: new Set(), sDel: Infinity,
@@ -317,7 +338,7 @@ export class Utok {
       g.stopa = new Stopa(this.okraj, -g.zc, -1, 0);
       g.hs = [0];                              // dráha čela po stopě v časech k·KROK
       g.plan = { s_: (t) => this.sCela(g, t) };
-      for (const q of g.jezdci) { delete q.cil; delete q.pad; delete q.kT; q.ag = null; q.zast = null; q.F0 = q.F1 = q.Fc = 0; }
+      for (const q of g.jezdci) { delete q.cil; delete q.pad; delete q.kT; q.ag = null; q.zast = null; q.F0 = q.F1 = q.Fc = 0; if (q.kuse) { q.sipu = KUSE.sipu; q.nab = 0; } }
     }
     for (const z of this.zdroje) z.pripraven = z.od - this.tA;   // střílí, až vůz stojí (houfnice je na místě)
     for (const g of this.skupiny) this.posunCela(g, 0);
@@ -479,7 +500,8 @@ export class Utok {
       if (q.cil) { a.x1 = a.x0 + a.vx * K; a.z1 = a.z0 + a.vz * K; continue; }
       let dvx, dvz;
       const z = q.zast;
-      if (z && T < z.t1) {
+      if (a.kr) [dvx, dvz] = this.vKruhu(q, a, T);
+      else if (z && T < z.t1) {
         const u = T - z.t0, vm = ZASTAV.v + Math.max(0, z.v0 - ZASTAV.v) * Math.exp(-u / 0.8), hd = z.hd + 0.5 * Math.sin(z.w * 0.5 * u + z.f);
         dvx = Math.cos(hd) * vm; dvz = Math.sin(hd) * vm;
       } else {
@@ -503,10 +525,93 @@ export class Utok {
       a.vx = (a.x1 - a.x0) / K; a.vz = (a.z1 - a.z0) / K;
       a.r1 = Math.hypot(a.vx, a.vz) > 0.4 ? Math.atan2(-a.vz, a.vx) : a.r0;
       if (q.zast && T + K >= q.zast.t1) q.zast = null;
-      if (!q.zast && !q.cil && T > this.tSalva + 6 && a.e < 0.05 && Math.hypot(a.x1 - a.cx1, a.z1 - a.cz1) < 0.05) q.ag = null;
+      if (!a.kr && !q.zast && !q.cil && T > this.tSalva + 6 && a.e < 0.05 && Math.hypot(a.x1 - a.cx1, a.z1 - a.cz1) < 0.05) q.ag = null;
     }
     this.agenti = A.filter(([, q]) => q.ag && !(q.pad && q.pad.ts + 0.15 <= T + K));
   }
+  // --- kruh kušiníků (KUSE) ---------------------------------------------------------------------------------------
+  // od T krouží každý živý kušiník sám (agent s .kr); kdo ještě jede v koloně daleko, dojede do kruhu
+  zacniKruh(T) {
+    const r = this.r;
+    let n = 0;
+    for (const [g, q] of this.kusinici) {
+      if (q.cil || q.sipu <= 0) continue;
+      // (krokAgentu v tomtéž kroku začne z x1 – poloha v čase T)
+      const [x1, z1, r1] = this.poloha(g, q, T), [xd, zd] = q.ag ? [x1 + q.ag.vx * KROK, z1 + q.ag.vz * KROK] : this.misto(g, q, T + KROK), x0 = x1, z0 = z1, r0 = r1;
+      if (!q.ag) this.agenti.push([g, q]);
+      q.zast = null;
+      q.ag = { t: T, x0, z0, r0, x1, z1, r1, vx: (xd - x1) / KROK, vz: (zd - z1) / KROK, e: Infinity, cx1: x1, cz1: z1, kr: true, R: KUSE.kruh + r() * KUSE.pruh, najezd: false, ut: false, tBliz: Infinity };
+      q.nab = Math.fround(Math.max(q.nab, T + KUSE.prvni[0] + r() * (KUSE.prvni[1] - KUSE.prvni[0])));
+      n++;
+    }
+    // rozprostřou se po celém obvodu: každý má v kruhu své místo (.misto m po obvodu), za kterým přidá nebo zpomalí
+    const A = this.agenti.filter(([, q]) => q.ag.kr).map(([, q]) => [q.ag, this.poObvodu(q.ag.x0, q.ag.z0)]).sort((a, b) => a[1] - b[1]), O = this.obvod();
+    const posun = A.map(([, s], i) => s - (i * O) / A.length).sort((a, b) => a - b)[A.length >> 1] ?? 0;
+    A.forEach(([a], i) => { a.misto = (i * O) / A.length + posun; });
+    this.kruh = { n, padlo: 0, utek: false, od: T };
+  }
+  obvod() { const H = this.H; return 2 * (H.x0 - H.x1) + 4 * H.z; }
+  // místo po obvodu hradby (m) ve směru kruhu – od předního rohu na straně −z
+  poObvodu(x, z) {
+    const H = this.H, L = H.x0 - H.x1, cx = Math.max(H.x1, Math.min(H.x0, x)), cz = Math.max(-H.z, Math.min(H.z, z)), dx = Math.abs(x - cx), dz = Math.abs(z - cz);
+    if (dx >= dz) return cx === H.x0 ? cz + H.z : 2 * H.z + L + H.z - cz;
+    return z > 0 ? 2 * H.z + H.x0 - cx : 4 * H.z + L + cx - H.x1;
+  }
+  // kam jede kušiník z kruhu (rychlost): podél hradby ve vzdálenosti R, při nájezdu na dostřel, na útěku k okraji
+  vKruhu(q, a, T) {
+    const H = this.H, x = a.x0, z = a.z0, d = this.kHradbe(x, z), [nx, nz] = this.normala(x, z), K = KUSE;
+    a.tBliz = d < DOSAH ? Math.min(a.tBliz, T) : Infinity;
+    if (!a.ut && (this.kruh.utek || q.sipu <= 0)) { a.ut = true; a.najezd = false; }
+    if (a.ut) {
+      const sg = z < 0 ? -1 : 1, bok = Math.abs(z) - H.z, B = 90 + 7 * (a.R - K.kruh);   // (každý prchá v jiné vzdálenosti od boku)
+      let ux = 1, uz = 0;
+      if (x < H.x1 && bok < 60) { ux = -0.25; uz = sg; }                         // za zadkem: napřed do strany
+      else if (x < H.x0 + 60 && bok < B) { ux = 1; uz = sg * 0.7 * (1 - Math.max(0, bok) / B); }
+      if (d < 40) { ux += nx; uz += nz; }
+      const l = Math.hypot(ux, uz) || 1;
+      return [(ux / l) * K.vUtek, (uz / l) * K.vUtek];
+    }
+    if (!a.najezd && T >= q.nab && Math.abs(d - a.R) < 12) a.najezd = true;
+    const R = a.najezd ? K.strel - 3 : a.R, s = Math.max(-0.85, Math.min(0.85, (R - d) / 14)), c = Math.sqrt(1 - s * s);
+    const v = d > 100 ? 8 : a.najezd ? (d < K.strel + 3 ? K.vStrel : K.vNajezd) : d < DOSAH ? K.vNajezd : this.vRozestupu(a, x, z, T);
+    return [(-nz * c + nx * s) * v, (nx * c + nz * s) * v];
+  }
+  // rychlost v kruhu podle toho, o kolik je za svým místem
+  vRozestupu(a, x, z, T) {
+    const O = this.obvod(), e = a.misto + KUSE.v * (T - this.kruh.od) - this.poObvodu(x, z);
+    return Math.max(4, Math.min(8.5, KUSE.v + 0.05 * (e - O * Math.round(e / O))));
+  }
+  // ostatní jezdci u hradby, dokud odtahují kolem kruhu: kušiníci do nich nevjedou
+  kolony() {
+    const T = this.tKrok, out = [];
+    if (T > this.kruh.od + 150) return out;
+    for (const g of this.skupiny) for (const q of g.jezdci) {
+      if (q.cil || q.ag) continue;
+      const [x, z] = this.misto(g, q, T + KROK);
+      if (this.kHradbe(x, z) < 140) out.push([x, z]);
+    }
+    return out;
+  }
+  // kušiník q na (x, z) vystřelí na střílnu vozu poblíž; šipka skončí ve voze, nebo přeletí a málokdy někoho srazí
+  vystrelKuse(q, x, z, T) {
+    const r = this.r, S = this.strilny;
+    let nej = Infinity, i = -1;
+    for (let j = 0; j < S.length; j++) { const b = S[j].bod, d = (b[0] - x) ** 2 + (b[2] - z) ** 2; if (d < nej && S[j].od - this.tA <= T) { nej = d; i = j; } }
+    if (i < 0) return;
+    const c = S[i], bx = c.bod[0] + (r() - 0.5) * 3, bz = c.bod[2] + (r() - 0.5) * 3, D = Math.hypot(bx - x, bz - z), ts = T + r() * KROK * 0.9;
+    const u = r(), zasah = u < KUSE.zasah, pres = u < KUSE.pres, kdo = r(), nab = r(), dal = r();
+    q.sipu--;
+    q.nab = Math.fround(T + KUSE.nabiti[0] + nab * (KUSE.nabiti[1] - KUSE.nabiti[0]));
+    this.udalosti.push({ t: ts, sipka: { typ: q.jezdec.typ, s: q.jezdec.s, px: x, pz: z, py: this.vyska ? this.vyska(x, z) : 0, prot: Math.atan2(-(bz - z), bx - x), dolet: Math.max(5, D + (pres ? 3 + 7 * dal : -0.8)) } });
+    if (!zasah) return;
+    const lide = (this.obranci.get(c.vuz) || []).filter((k) => !this.srazeni.has(k));
+    if (!lide.length) return;
+    const k = lide[Math.floor(kdo * lide.length)];
+    this.srazeni.add(k);
+    this.udalosti.push({ t: ts + D / 45, obrance: k });
+  }
+  vstanObrance({ k, y }) { delete k.padl; delete k.rana; k.sklon = 0; k.stoji = true; k.py = y; }
+
   // agenti se od sebe odstrčí na AGENT.r, od ležících koní a jezdců (stojí) na AGENT.kun / .jezdec
   rozestup() {
     const A = this.agenti, n = A.length, C = 2;
@@ -519,6 +624,7 @@ export class Utok {
     const hlava = new Int32Array(nx * nz), dalsi = new Int32Array(n), lez = [];
     for (const L of this.lezici) for (const [p, r] of [[L.kun, AGENT.kun], [L.jezdec, AGENT.jezdec]])
       if (p[0] > x0 - 2 && p[0] < x1 + 2 && p[1] > z0 - 2 && p[1] < z1 + 2) lez.push([p[0], p[1], r]);
+    if (this.kruh) for (const [x, z] of this.kolony()) if (x > x0 - 2 && x < x1 + 2 && z > z0 - 2 && z < z1 + 2) lez.push([x, z, AGENT.r]);
     for (let it = 0; it < 2; it++) {
       hlava.fill(-1);
       A.forEach(([, q], i) => { const a = q.ag, c = Math.floor((a.x1 - x0) / C) * nz + Math.floor((a.z1 - z0) / C); if (c >= 0 && c < hlava.length) { dalsi[i] = hlava[c]; hlava[c] = i; } else dalsi[i] = -1; });
@@ -732,6 +838,7 @@ export class Utok {
       q.F1 += Math.max(-m, Math.min(m, q.Fc - q.F1));
       if (q.F0 === q.F1) g.strach.delete(q);
     }
+    if (T >= this.tOdtah && !this.kruh) this.zacniKruh(T);
     if (this.agenti.length) this.krokAgentu(T);
     const r = this.r, kandidati = [];
     // úspora (na výsledku nic nemění, stejné při každé rychlosti přehrávání): poloha jezdce se počítá, jen když může být
@@ -770,6 +877,13 @@ export class Utok {
         if (this.kHradbe(x, z) < DOSAH_MAX) kandidati.push({ q, g, x, z });
       }
     }
+    // kušiníci: z kruhu při nájezdu, ostatní cestou kolem hradby, jakmile jsou na dostřel a mají nataženo
+    for (const { q, x, z } of kandidati) if (q.kuse && !q.ag?.kr && q.sipu > 0 && T >= q.nab && this.kHradbe(x, z) <= KUSE.strel) this.vystrelKuse(q, x, z, T);
+    if (this.kruh) {
+      const K = this.kruh;
+      for (const [, q] of this.agenti) if (q.ag.kr && q.ag.najezd && !q.cil && this.kHradbe(q.ag.x0, q.ag.z0) <= KUSE.strel) { this.vystrelKuse(q, q.ag.x0, q.ag.z0, T); q.ag.najezd = false; }
+      if (!K.utek && (K.padlo >= KUSE.prah * K.n || T > K.od + KUSE.nejdel)) { K.utek = true; K.tUtek = T; }
+    }
     // proudy voje: vzdálenost čela od stracenců své strany
     for (const g of this.skupiny) if (g.oddil === "voj" && g.rezim === "objezd") {
       const a = obrys.get(g), b = obrys.get(this.skupiny.find((x) => x.oddil !== "voj" && x.sg === g.sg)), R = ODSTUP.plno + 5;
@@ -793,7 +907,7 @@ export class Utok {
         g.P = g.P * Math.exp(-KROK / TLAK.tau) + g.rany;
       }
     };
-    if (!kandidati.length) { rozvolni(); return; }
+    if (!kandidati.length) { this.udalosti.sort((a, b) => a.t - b.t); rozvolni(); return; }
     // mřížka kandidátů (buňky pokrytí, POKRYTI m); obdélník kolem nich (zdroje dál než DOSAH nestřílí)
     const K = this.kryt, C = POKRYTI, hl = (this.hlKand ??= new Int32Array(K.nx * K.nz).fill(-1)), dal = new Int32Array(kandidati.length), dotcene = [];
     let bx0 = Infinity, bx1 = -Infinity, bz0 = Infinity, bz1 = -Infinity;
@@ -814,7 +928,7 @@ export class Utok {
     const vDosahu = (x, z, D) => {
       const out = [], cx = Math.floor((x - K.x0) / C), cz = Math.floor((z - K.z0) / C), n = Math.ceil(D / C);
       for (let a = Math.max(0, cx - n); a <= Math.min(K.nx - 1, cx + n); a++) for (let b = Math.max(0, cz - n); b <= Math.min(K.nz - 1, cz + n); b++)
-        for (let i = hl[a * K.nz + b]; i >= 0; i = dal[i]) { const c = kandidati[i]; if (!c.q.cil && Math.hypot(c.x - x, c.z - z) < D) out.push(c); }
+        for (let i = hl[a * K.nz + b]; i >= 0; i = dal[i]) { const c = kandidati[i]; if (!c.q.cil && !(D === DOSAH && c.q.ag?.kr && T - c.q.ag.tBliz < KUSE.miri) && Math.hypot(c.x - x, c.z - z) < D) out.push(c); }
       return out;
     };
     let salva = false;
@@ -832,10 +946,10 @@ export class Utok {
       this.vystrasit(cil.g, cil.q, STRACH.vystrel);
       const zasazeni = [];
       if (w.broky) { for (const c of vDosahu(cil.x, cil.z, 4)) if (zasazeni.length < 3 && r() < w.zasah) zasazeni.push(c); }
-      else if (r() < w.zasah) zasazeni.push(cil);
+      else if (r() < zasahRucni(Math.hypot(cil.x - x, cil.z - z)) * (cil.q.ag?.kr ? 1 : ZASAH_CVAL)) zasazeni.push(cil);
       // zásah: jezdec padne o chvilku později; všechno náhodné se určí hned (stejně při každé rychlosti přehrávání)
       for (const c of zasazeni) {
-        c.q.cil = true; c.g.rany += this.vahaCela(c.g, c.q);
+        c.q.cil = true; if (c.q.ag?.kr && !c.q.ag.ut) this.kruh.padlo++; c.g.rany += this.vahaCela(c.g, c.q);
         this.vystrasit(c.g, c.q, STRACH.zasah);
         this.pripravPad(c, ts + 0.15, rana);
         this.udalosti.push({ t: ts + 0.15, zasah: c.q });
@@ -862,9 +976,12 @@ export class Utok {
     while (this.udalosti.length && this.udalosti[0].t <= T) {
       const u = this.udalosti.shift();
       if (u.vystrel) vystrely.push({ ...u.vystrel, t: this.tA + u.t });
+      else if (u.sipka) vystrely.push({ ...u.sipka, t: this.tA + u.t });
+      else if (u.obrance) { const k = u.obrance; this.padliObranci.push({ k, t: u.t, y: k.py }); k.padl = this.tA + u.t; k.stoji = true; }
       else { u.zasah.kun.padl = u.zasah.jezdec.padl = this.tA + u.t; u.zasah.kun.rana = u.zasah.jezdec.rana = u.zasah.pad.rana; }
     }
     const vy = this.vyska;
+    for (const p of this.padliObranci) { const e = plynule((T - p.t) / T_PAD); p.k.sklon = (Math.PI / 2) * e; p.k.py = p.y + ZADA * e; }
     for (const g of this.skupiny) for (const q of g.jezdci) {
       const kun = q.kun, jz = q.jezdec;
       if (kun.padl !== undefined) { this.pad(q, T); continue; }
@@ -915,6 +1032,8 @@ export class Utok {
     return {
       tKrok: this.tKrok, tVyk: this.tVyk, r: this.r.stav(), pocetRan: this.pocetRan, udalosti: this.udalosti.slice(), agenti: this.agenti.slice(),
       lezici: this.lezici.length, mriz: this.mrizLez ? this.mrizLez.b.length : -1, uh, zas, ag, zast,
+      sipu: Uint8Array.from(this.kusinici, ([, q]) => q.sipu), nab: Float32Array.from(this.kusinici, ([, q]) => q.nab),
+      kruh: this.kruh && { ...this.kruh }, srazeni: [...this.srazeni], padliObranci: this.padliObranci.length,
       casy: [this.tSpatri, this.tSalva, this.tZadekStr, this.tOdtah], zdroje: this.zdroje.map((z) => z.pripraven),
       skupiny: this.skupiny.map((g) => ({
         E: g.E, f: g.f, palba: g.palba, P: g.P, rozpeti: g.rozpeti, sDel: g.sDel, rezim: g.rezim, tSp: g.tSp, dCelo: g.dCelo, dStr: g.dStr,
@@ -956,6 +1075,10 @@ export class Utok {
     Object.assign(this, { tKrok: s.tKrok, tVyk: s.tVyk, pocetRan: s.pocetRan, udalosti: s.udalosti.slice(), agenti: s.agenti.slice() });
     [this.tSpatri, this.tSalva, this.tZadekStr, this.tOdtah] = s.casy;
     this.r.nastav(s.r);
+    this.kusinici.forEach(([, q], i) => { q.sipu = s.sipu[i]; q.nab = s.nab[i]; });
+    this.kruh = s.kruh && { ...s.kruh };
+    this.srazeni = new Set(s.srazeni);
+    for (const p of this.padliObranci.splice(s.padliObranci)) this.vstanObrance(p);
     this.lezici.length = s.lezici;
     const M = this.mrizLez;
     if (s.mriz < 0) this.mrizLez = null;
