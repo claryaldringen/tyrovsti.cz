@@ -1025,23 +1025,25 @@ const ZAD_DIL = 0.45, ZAD_ZLOM = 14, BV_V = 3.6, BV_ROZ = 0.78, BV_BOJ = 3, BV_U
 // naší řady, střed na KRYTI_Z); ti ho oběhnou severem a seběhnou se za ním. Všichni tři voje dohromady utvoří ježka – kruh
 // (kroužky po IGEL_DR, muži po IGEL_DM), ze všech stran čelem ven, v IGEL_PIK krajních kroužcích pikenýři s píkami napřaženými, i na ústupu (IGEL_V, zády do kruhu); zadní voj je
 // ta polovina k nám. IGEL_PO po příchodu zadního voje se dá celý krokem na ústup. IGEL_N – kolik mužů se čeká
-const KRYTI_REAKCE = 4, KRYTI_X = 185, KRYTI_Z = -8, IGEL_DR = 1.1, IGEL_DM = 1, IGEL_PIK = 5, IGEL_V = 0.7, IGEL_PO = 52, IGEL_N = 5600, IGEL_KONEC = 45, IGEL_SRAZI = 600;   // s, m, m, m, m, –, m/s, s, mužů, s, – (kolik jich z hlavního voje ještě padne, než doběhnou)
+const KRYTI_REAKCE = 4, KRYTI_X = 185, KRYTI_Z = -8, IGEL_DR = 1.1, IGEL_DM = 1, IGEL_PIK = 5, IGEL_V = 0.7, IGEL_PO = 52, IGEL_N = 5600, IGEL_KONEC = 60, IGEL_SRAZI = 2500;   // s, m, m, m, m, –, m/s, s, mužů, s, – (kolik jich z hlavního voje ještě padne, než doběhnou)
 // 2026-12-26 (10): jižní část clony po zlomu předvoje (GH_OD) jede bez přestávky za prchajícími a sráží je (GH_ZA za s
 // nejvýš, sama padne v GH_PADNE případů); jakmile doběhnou k zadnímu voji, krouží před jeho čelem – pak u ježka – a střílí
 const GH_OD = 3, GH_ZA = 5, GH_PADNE = 0.08;   // s, –/s, –
-// 2026-12-26 (11): jakmile zadní voj vyrazí krýt útěk, vyjedou i posilci se svým levým stracencem: posilci se postaví
-// napříč přes cestu prchajících k zadnímu voji (střed HR_S, HR_N vedle sebe po HR_ROZ, řady po HR_RAD), střelci k boku
-// proudu (HR_F). Kdo na hradbu z koní dorazí, obíhá ji za bližším koncem; koho jezdci dosáhnou (HR_DOSAH), srazí
-// (nejvýš HR_ZA za s, sami padnou v HR_PADNE případů). Až se zbytek schová v ježku, srovnají se na místě čelem k němu
-const HR_PO = 1, HR_V = 10, HR_S = [706, 92], HR_SMER = -0.17, HR_N = 40, HR_ROZ = 1.9, HR_RAD = 3.3, HR_F = [648, 62], HR_DOSAH = 3, HR_ZA = 7, HR_PADNE = 0.1;   // s, m/s, m, rad, –, m, m, m, m, –/s, –
+// 2026-12-26 (11), 2026-12-27: jakmile zadní voj vyrazí krýt útěk, vyjedou i posilci se svým levým stracencem a vjedou
+// prchajícím z boku do proudu, dřív než doběhnou k zadnímu voji: každý míří na své místo podél proudu (HR_X od–do, HR_Z
+// v x = HR_X[0], HR_SKLON), projede skrz (HR_PRUJEZD s po první ráně), otočí se a rube dál – nejvýš HR_ZA sražených za s,
+// sami padnou v HR_PADNE případů. Na dosah pík zadního voje nejezdí. Kdo už nemá
+// koho honit, neřadí se: kopiníci obkličují ježka v pohybu ve větším kruhu za střelci a srazí, kdo se k němu ještě prodírá
+const HR_PO = 1, HR_V = 10, HR_X = [600, 694], HR_Z = 116, HR_SKLON = -0.3, HR_PRUJEZD = [3, 6], HR_DOSAH = 2.4, HR_ZA = 32, HR_PADNE = 0.05, HR_UHNE = 5;   // s, m/s, m, m, –, s, m, –/s, –, m
+// 2026-12-27: střelci krouží všichni kolem celého útvaru v jednom velkém kruhu (stejným směrem, každá skupina ve svých
+// drahách, m od mužů): u zadního voje koněberci a honci, po zlomu předvoje i jižní část clony, u ježka všichni
+const OKRUH = { honci: [11, 17], koneberci: [17, 20], clona: [23, 26], ostatni: [29, 32, 35], tisic: [43, 46, 49, 52], posilci: [55, 58] }, OKRUH_V = 7.5, OBKLICENI_V = 5.5;   // m, m/s (kopiníci za střelci)
 const KOLO_R = 15, KOLO_OD = 20, KOLO_V = 9;   // m, m, m/s
 const FINTA_D = 200, FINTA_BLIZ = 42, FIN_ROZ = 1.75, FIN_KROK = 3.6, FIN_V = 9, FIN_OD_KRAJE = 12, FIN_BLIZ = 8, FIN_BOK = 10, FIN_R = 9, FINTA_VYRAZI = [[18.5, -30, 20]], FIN_STRACH = 20, FIN_SETRV = 5, A_VYPAD = 2, FINTA_PESI = 12, PREHRAD_ROVNE = 7, PREHRAD_POZDE = 45;   // m, m, m, m, m/s, m, m, m, m, m, s, m, s, m/s², s, s, m
 // 2026-12-26 (5, 8): jak vyrazí clona (T_VYPAD), předvoj a hlavní voj převezme ona a tisíc; koněberci a honci, kteří dosud
 // obtěžovali čtverce, zůstanou venku a vrhnou se všichni na zadní voj, který jinak nikdo nezdržuje: v odstupu STAH_OD objedou
-// ostatní čtverce a krouží s ním v kroužcích (SBOR_R, SBOR_V) – severní (dál než STAH_SEVER na sever) u jeho týlu, jižní
-// u vnějšího boku; koněberci střílejí (SBOR_STREL od mužů), honci najíždějí až k píkám a uhýbají (SBOR_HONCI)
+// ostatní čtverce a krouží kolem něj (OKRUH) – koněberci střílejí, honci jezdí blíž
 const STAH_ZAP = true, STAH_OD = 32, STAH_SEVER = 30, STAH_V = [7.5, 9];   // –, m, m, m/s
-const SBOR_R = 15, SBOR_V = 7.5, SBOR_STREL = 16, SBOR_HONCI = 9;   // m, m/s, m, m
 // 2026-12-26 (6): severní polovina clony po svém výstřelu (nejpozději CLS_DO po střetu s hlavním vojem) odjede mezi předvojem
 // a hlavním vojem rovnou na sever (CLS_X, CLS_Z) a postaví se vedle stracence do řad (CLS_RADA vedle sebe) – z dostřelu
 // vlastních děl i z cesty stracenci a tisíci; tam zůstane
@@ -9233,6 +9235,25 @@ let rovne, oblouk;
       a.najTA = tA;
     }
   };
+  // kruh kolem zadního voje, pak ježka: [vzdálenost od mužů, směr ven]; krokOkruhu – úhel jízdy po dráze d m od nich
+  const uOkruhu = (q, x, z, t) => {
+    const kx = Math.max(q.x1, Math.min(q.x0, x)), kz = Math.max(q.z0, Math.min(q.z1, z)); let e = vzd(x - kx, z - kz), nx = x - kx, nz = z - kz;
+    if (e < 1e-6) { nx = x - (q.x0 + q.x1) / 2; nz = z - (q.z0 + q.z1) / 2; }
+    let n = vzd(nx, nz) || 1; nx /= n; nz /= n;
+    if (PL.igel && t > PL.igel.tK) { const I = PL.igel, w = plynule((t - I.tK) / 10), ax = x - I.c[0] - posunIgelu(t), az = z - I.c[1], d = vzd(ax, az) || 1; e += (d - I.R - e) * w; nx += (ax / d - nx) * w; nz += (az / d - nz) * w; n = vzd(nx, nz) || 1; nx /= n; nz /= n; }
+    return [e, nx, nz];
+  };
+  const smerOkruhu = ([e, nx, nz], d) => Math.atan2(nx, -nz) + (e - d > 12 ? Math.min(1.45, 1.1 + (e - d - 12) * 0.02) : Math.max(-1.1, Math.min(1.1, (e - d) * 0.12)));
+  // jezdci jedné dráhy se po okruhu rozloží rovnoměrně: kdo je v chumlu vpředu, přidá, kdo vzadu, zvolní. V → b.Vo
+  const rozlozOkruh = (L, cx, cz) => {
+    const dr = new Map(); for (const b of L) { const d = b.draha; if (!dr.has(d)) dr.set(d, []); dr.get(d).push(b); }
+    for (const D of dr.values()) {
+      const n = D.length, P = D.map((b) => ({ b, f: Math.atan2(b.z - cz, b.x - cx), r: vzd(b.x - cx, b.z - cz) })).sort((p, q) => p.f - q.f); let g = -1, k = 0;
+      for (let i = 0; i < n; i++) { const e = P[i].f - P[(i + n - 1) % n].f + (i ? 0 : 2 * Math.PI); if (e > g) { g = e; k = i; } }
+      const U = P.map((_, i) => { const p = P[(k + i) % n]; return { ...p, f: p.f + (k + i >= n ? 2 * Math.PI : 0) }; }), kr = (2 * Math.PI) / n, m = U.reduce((a, p, i) => a + p.f - i * kr, 0) / n;
+      U.forEach((p, i) => { p.b.Vo = (p.b.rub ? OBKLICENI_V : OKRUH_V) + Math.max(-2.5, Math.min(2.5, (m + i * kr - p.f) * p.r * 0.15)); });
+    }
+  };
   // (STAH_…) zbylí jezdci z potyčky se stáhnou do řad: dráhy krok za krokem, jejich pozdější rány, padlí a výpady proti nim se ruší
   if (STAH_ZAP && PL.postup && PL.T_VYPAD !== undefined) {
     const T0 = PL.T_VYPAD, DTS = 0.25, rS = rng(seed + 5231), B = [];
@@ -9255,39 +9276,35 @@ let rovne, oblouk;
       for (const k of V.muzi) { k.vypad2 = k.vypad2.filter((W) => W !== V); if (k.otoc) k.otoc = k.otoc.filter((o) => o[0] !== V.t0 - 0.3); }
     }
     for (const G of SKUP) G.historie = G.historie.filter((A) => (A.t0 ?? A.t) <= T0);
-    // kroužky kolem zadního voje (soustava voje: u týlu, w od jeho středu): severní k týlu, jižní k vnějšímu boku; střelci
-    // SBOR_STREL od mužů, honci SBOR_HONCI – vždy najedou k píkám a uhnou
-    const kolem = (d, x, w) => ({ x, w, d }), R_ = SBOR_R, KR = {
-      1: { Z: [kolem(0, SBOR_STREL + R_, -19), kolem(0, SBOR_STREL + R_, 19)], H: [kolem(0, 10, 25 + SBOR_HONCI + R_ + 4)] },
-      0: { Z: [kolem(0, 14, -(25 + SBOR_HONCI + R_ + 6))], H: [kolem(0, -14, -(25 + SBOR_HONCI + R_)), kolem(0, -52, -(25 + SBOR_HONCI + R_))] } };
-    for (const sg of [0, 1]) for (const typ of ["Z", "H"]) { const L = B.filter((b) => b.sg === sg && (b.a.role === "H" ? "H" : "Z") === typ).sort((p, q) => p.x - q.x), K = KR[sg][typ]; L.forEach((b, i_) => { b.kr = K[Math.floor((i_ * K.length) / L.length)]; b.r = SBOR_R + (i_ % 2) * 2.5; }); }
     for (const b of B) { Object.assign(b.a, { naC: true, ctv: 2, nabito: T0 + 10 * rS(), strOkna: [] }); }
     const protne = (p, c, q, m) => { const n = Math.max(2, Math.ceil(vzd(c[0] - p[0], c[1] - p[1]) / 4)); for (let i = 1; i <= n; i++) if (odObd(q, p[0] + ((c[0] - p[0]) * i) / n, p[1] + ((c[1] - p[1]) * i) / n) < m) return true; return false; };
-    for (let t = T0; t < T0 + 280; t += DTS) {
-      const R = [0, 1, 2].map((c) => ramCtvercu(t + 2, 0, 0)[c]), q = ramCtvercu(t, 0, 0)[2], q1 = ramCtvercu(t + 1, 0, 0)[2], cvx = q1.x0 - q.x0, cvz = q1.z0 - q.z0, zc = (q.z0 + q.z1) / 2, M = new Map(), kl = (i, j) => i * 100003 + j;
-      for (const b of B) { const c = kl(Math.floor(b.x / 4), Math.floor(b.z / 4)); if (!M.has(c)) M.set(c, []); M.get(c).push(b); }
+    for (let t = T0, tD = Math.max(T0 + 280, PL.igel ? PL.igel.tU + IGEL_KONEC + 10 : 0); t < tD; t += DTS) {
+      const R = [0, 1, 2].map((c) => ramCtvercu(t + 2, 0, 0)[c]), q = ramCtvercu(t, 0, 0)[2], q1 = ramCtvercu(t + 1, 0, 0)[2], cvx = Math.max(-4, Math.min(4, q1.x0 - q.x0)), cvz = Math.max(-4, Math.min(4, q1.z0 - q.z0)), eI = PL.igel ? plynule((t - PL.igel.tK) / 10) : 0, M = new Map(), kl = (i, j) => i * 100003 + j;
+      for (const b of B) { const c = kl(Math.floor(b.x / 4), Math.floor(b.z / 4)); if (!M.has(c)) M.set(c, []); M.get(c).push(b); b.draha = b.a.role; }
+      rozlozOkruh(B.filter((b) => b.f === "krouzi" && !(kun(b.a.u).padTs <= t)), (q.x0 + q.x1) / 2, (q.z0 + q.z1) / 2);
       for (const b of B) {
-        const S = [q.x0 + b.kr.x, zc + b.kr.w + Math.sign(b.kr.w) * (Math.abs(b.kr.w) > 25 ? Math.max(0, (q.z1 - q.z0) / 2 - 25) : 0)], dx0 = b.x - S[0], dz0 = b.z - S[1], ds = vzd(dx0, dz0) || 1;
-        if (b.f === "ven" && ds < b.r + 14) b.f = "krouzi"; else if (b.f === "krouzi" && ds > b.r + 40) b.f = "ven";
+        const S = [(q.x0 + q.x1) / 2, (q.z0 + q.z1) / 2], O_ = uOkruhu(q, b.x, b.z, t), dr = OKRUH[b.a.role === "H" ? "honci" : "koneberci"], r_ = dr[0] + (dr[1] - dr[0]) * eI;
+        if (b.f === "ven" && O_[0] < r_ + 25) b.f = "krouzi"; else if (b.f === "krouzi" && O_[0] > r_ + 60) b.f = "ven";
         let sm, V = b.V, w = 1.6, px = 0, pz = 0;
         if (b.f === "ven") {
-          // rovnou ke kroužku; stojí-li v cestě čtverec, po tečně kolem něj (pořád stejnou stranou)
+          // rovnou k voji; stojí-li v cestě čtverec, po tečně kolem něj (pořád stejnou stranou)
           sm = Math.atan2(S[1] - b.z, S[0] - b.x);
-          const bl = R.map((o, c) => [c, odObd(o, b.x, b.z)]).filter(([c]) => protne([b.x, b.z], S, R[c], STAH_OD - 14)).sort((e, f) => e[1] - f[1])[0];
+          const bl = R.map((o, c) => [c, odObd(o, b.x, b.z)]).filter(([c]) => c !== 2 && protne([b.x, b.z], S, R[c], STAH_OD - 14)).sort((e, f) => e[1] - f[1])[0];
           if (bl) {
             const o = R[bl[0]], cx = (o.x0 + o.x1) / 2, cz = (o.z0 + o.z1) / 2, rx = b.x - cx, rz = b.z - cz, d = vzd(rx, rz) || 1, ro = vzd(o.x0 - o.x1, o.z1 - o.z0) / 2 + 12;
             if (b.ob !== bl[0]) { b.ob = bl[0]; b.ks = rx * (S[1] - cz) - rz * (S[0] - cx) >= 0 ? 1 : -1; }
             sm = Math.atan2(-rz, -rx) - b.ks * (Math.asin(Math.min(1, ro / d)) + Math.max(0, ro - d) * 0.03);
           } else b.ob = undefined;
-        } else {                                                 // po kružnici; střed jede s vojem
-          sm = Math.atan2(dz0, dx0) + Math.PI / 2 + Math.max(-1.1, Math.min(1.1, (ds - b.r) * 0.12)); V = SBOR_V; w = 2.2; px = cvx; pz = cvz;
+        } else {                                                 // po okruhu; jede s vojem
+          sm = smerOkruhu(O_, r_); V = b.Vo ?? OKRUH_V; w = 2.2; px = cvx; pz = cvz;
         }
         b.fi += Math.max(-w * DTS, Math.min(w * DTS, zabal(sm - b.fi)));
         b.v += Math.max(-4 * DTS, Math.min(3 * DTS, V - b.v));
         let sx = 0, sz = 0;
         const ci = Math.floor(b.x / 4), ck = Math.floor(b.z / 4);
         for (let i = ci - 1; i <= ci + 1; i++) for (let k = ck - 1; k <= ck + 1; k++) for (const o of M.get(kl(i, k)) || []) { if (o === b) continue; const dx = b.x - o.x, dz = b.z - o.z, e = vzd(dx, dz); if (e < 2.4 && e > 1e-6) { sx += (dx / e) * (2.4 - e) * 2; sz += (dz / e) * (2.4 - e) * 2; } }
-        R.forEach((o_, c) => { const od = c === 2 ? 8 : 18, e = odObd(o_, b.x, b.z); if (e < od && e > 1e-6) { const kx = Math.max(o_.x1, Math.min(o_.x0, b.x)), kz = Math.max(o_.z0, Math.min(o_.z1, b.z)), u = 6 * (1 - e / od); sx += ((b.x - kx) / e) * u; sz += ((b.z - kz) / e) * u; } });
+        if (O_[0] < 8) { const u = 6 * (1 - O_[0] / 8); sx += O_[1] * u; sz += O_[2] * u; }
+        R.forEach((o_, c) => { if (c === 2) return; const od = 18, e = odObd(o_, b.x, b.z); if (e < od && e > 1e-6) { const kx = Math.max(o_.x1, Math.min(o_.x0, b.x)), kz = Math.max(o_.z0, Math.min(o_.z1, b.z)), u = 6 * (1 - e / od); sx += ((b.x - kx) / e) * u; sz += ((b.z - kz) / e) * u; } });
         const vx = Math.cos(b.fi) * b.v + sx + px, vz = Math.sin(b.fi) * b.v + sz + pz;
         b.x += vx * DTS; b.z += vz * DTS;
         const cil = vzd(vx, vz) > 0.8 ? smerPohybu(vx, vz) : b.hs;
@@ -9550,21 +9567,19 @@ let rovne, oblouk;
         a.stopa.snimek(t0, x, z, h); k.ag2 = u.kusy.jezdec.ag2 = a; nasiAg.push(a);
         D5.push({ a, u, D: true, str: !!k.vnejsi, x0: x, z0: z, t0 });
       }
-      const [ux, uz] = [Math.cos(HR_SMER), Math.sin(HR_SMER)], hr = D5.filter((l) => !l.str).sort((a, b) => b.x0 - a.x0), st_ = D5.filter((l) => l.str).sort((a, b) => b.x0 - a.x0), rad = Math.ceil(hr.length / HR_N), BL = 5;
-      // (kdo přijede první, staví se na vzdálenějším konci; po blocích BL zástupů, v bloku od čela)
-      hr.forEach((l, i) => { const b = Math.floor(i / (BL * rad)), j = i % (BL * rad), f = HR_N - 1 - b * BL - (j % BL), q = Math.floor(j / BL), v = (f - (HR_N - 1) / 2) * HR_ROZ; Object.assign(l, { vs: v, q, cil: [HR_S[0] - uz * v + ux * q * HR_RAD, HR_S[1] + ux * v + uz * q * HR_RAD], hC: smerPohybu(-ux, -uz) }); });
-      st_.forEach((l, i) => { const n = Math.ceil(st_.length / 3), j = i % n; Object.assign(l, { cil: [HR_F[0] + (n / 2 - j) * 1.9, HR_F[1] - Math.floor(i / n) * HR_RAD], hC: smerPohybu(0, 1) }); });
+      const hr = D5.filter((l) => !l.str), st_ = D5.filter((l) => l.str), rH = rng(seed + 4837);
+      for (const l of D5) { const x = HR_X[0] + (HR_X[1] - HR_X[0]) * (l.str ? 0.35 * rH() : rH()); l.cil = [x, HR_Z + HR_SKLON * (x - HR_X[0])]; }
       STR.ag.push(...st_.map((l) => l.a));
-      PL.hradba = { jezdcu: hr.length, strelcu: st_.length, od: t0, srazeno: 0, padlo: 0 };
+      PL.rubani = { jezdcu: hr.length, strelcu: st_.length, od: t0, srazeno: 0, padlo: 0 };
     }
-    let t = T0, mista = null, hrada = null, honD = 0;
+    let t = T0, mista = null, honD = 0;
     // místa za vojem: zástup po zástupu od jihu, v zástupu od čela (kdo přijede dřív, nikomu nepřekáží)
     const N = PL.najezdE, mE = [], rNaj_ = rng(seed + 4819), sloupce = Array.from({ length: ZAD_SL }, () => ({ stop: null, x: null })), radE = Math.ceil(B.length / ZAD_SL);
     for (let c = 0; c < ZAD_SL; c++) for (let r = 0; r < radE; r++) mE.push({ c, r, x: N.xE + r * 3.3, z: N.z0 + 0.9 + ((N.z1 - N.z0 - 1.8) * c) / (ZAD_SL - 1) });
     let bojT = null, bojZ = 0;
     const srazE = (k, ts, u) => { const [x, z] = pesiPoloha(k, ts); zasazeni.add(k); k.padTs = ts; pesiPadli.push({ k, ts, x, z, rot: 0, jezdec: u }); };
     // po nárazu: každý muž voje sám (k.sem) – zadní proti jezdcům, přední na naše pěší, po zlomu útěk
-    let muzi = null, nasiP = null, bojP = 0, honB = 0, lovci = null;
+    let muzi = null, nasiP = null, bojP = 0, honB = 0, lovci = null, vLovu = null;
     const rB = rng(seed + 4823), tZ = N.tI + ZAD_ZLOM, zJ = N.z0 - 8, BV_X = PL.postup.X_K + 42;
     const I = PL.igel, volnaM = [], drzi = new Map(), blizko = (a, b) => b + zabal(a - b);
     let muziC = null;
@@ -9639,6 +9654,14 @@ let rovne, oblouk;
         }
       }
     };
+    const sraziJezka = (t) => {                                  // volná místa na kraji zaplní muži z kroužku blíž ke středu
+      if (t < I.tU - 20 || t < (I.tSr ?? 0)) return; I.tSr = t + 1;
+      for (let i = I.n - 1; i > 20; i--) {
+        if (drzi.has(i)) continue; const g = I.mista[i]; let nej = null, dn = 2.1;
+        for (let q = i - 1; q >= 0 && I.mista[q].j >= g.j - 1; q--) { const h = I.mista[q], w = drzi.get(q); if (h.j === g.j || !w || w.k.padTs <= t || !(w.stoji || w.C) || t < (w.tPr ?? 0)) continue; const d = vzd(h.x - g.x, h.z - g.z); if (d < dn) { dn = d; nej = [h, w]; } }
+        if (nej && !(naKraji(g) && nej[1].k.typ !== PIKA)) { nej[1].tPr = t + 0.9; drzi.delete(nej[0].i); naMisto(nej[1], g, t); }
+      }
+    };
     const naSveMisto = (m, t, V) => {                            // k místu v ježku kolem těch, kdo už stojí
       const sx = posunIgelu(t + DTF), X_ = I.c[0] + sx, tx = X_ + m.g.x, tz = I.c[1] + m.g.z, d = vzd(tx - m.x, tz - m.z);
       let cx = tx, cz = tz;
@@ -9650,56 +9673,19 @@ let rovne, oblouk;
       if (e > 1e-6) { m.x += ((cx - m.x) / e) * l; m.z += ((cz - m.z) / e) * l; }
       if (!m.stoji && d - l < 0.3) { m.stoji = true; m.tS = t; sklopVen(m, t + 1.5); if (!m.C && m.o2) { const i = m.k.otoc.indexOf(m.o2), O = otocVen(m, t + 0.99, m.o2[2]); m.o2[1] = t + 1; m.k.otoc.splice(i, 0, ...O); } }
     };
-    // hradba z koní (HR_…): p – hloubka za její čelo, v – podél ní; kdo na ni míří, jede za bližší konec, dovnitř nesmí
-    const [hu, hw] = [Math.cos(HR_SMER), Math.sin(HR_SMER)], kHrade = (o) => { const dx = o.x - HR_S[0], dz = o.z - HR_S[1]; return [dx * hu + dz * hw, -dx * hw + dz * hu]; };
-    const kolemHrady = (o, f, kraj, celo, od) => {
-      const [p, v] = kHrade(o), hl = hrada.hl + 4;
-      if (p > hl || p < -od) return f;
-      const k0 = hrada.v0 - kraj, k1 = hrada.v1 + kraj, cp = Math.cos(f) * hu + Math.sin(f) * hw, cv = -Math.cos(f) * hw + Math.sin(f) * hu;
-      if (cp <= 0.05) return f;                                  // (jede od ní nebo podél)
-      const vC = v + (cv / cp) * (Math.max(0, -p) + (p > 0 ? 0 : 0)), vK = v + (cv / cp) * (hl - p);   // kde by protnul čelo a týl
-      if ((vC < k0 && vK < k0 && v < k0) || (vC > k1 && vK > k1 && v > k1)) return f;
-      o.strana ??= v - hrada.v0 < hrada.v1 - v ? -1 : 1;
-      const k = o.strana < 0 ? k0 : k1, venku = o.strana < 0 ? v <= k + 1.5 : v >= k - 1.5;
-      const [kp, kv] = venku ? [8, k - v + o.strana * 0.5] : [Math.max(0, -celo - p) + 0.01, k - v];
-      return Math.atan2(kp * hw + kv * hu, kp * hu - kv * hw);
-    };
-    // stojící houf (D na novém místě, řada F) se objíždí: k rohu jeho obrysu, který je na cestě nejblíž
-    const objed = (o, gx, gz, f) => {
-      let R = null, dR = 1e9;
-      for (const q of I.houfy_ || []) { const u = protne(o.x, o.z, gx, gz, q); if (u < dR) { dR = u; R = q; } }
-      if (!R) return f;
-      if (o.x > R[0] && o.x < R[1] && o.z > R[2] && o.z < R[3]) return Math.atan2(o.z - (R[2] + R[3]) / 2, o.x - (R[0] + R[1]) / 2);
-      let c = null, dc = 1e9; const e_ = 2 + 8 * (o.okraj ??= rB());   // (každý má svůj oblouk, ať se u rohu nesrazí)
-      const rohy = [[R[0] - e_, R[2] - e_], [R[1] + e_, R[2] - e_], [R[1] + e_, R[3] + e_], [R[0] - e_, R[3] + e_]], dal = (p) => (protne(p[0], p[1], gx, gz, R) > 1 ? vzd(gx - p[0], gz - p[1]) : Math.min(...rohy.map((q) => (q !== p && protne(p[0], p[1], q[0], q[1], R) > 1 ? vzd(p[0] - q[0], p[1] - q[1]) + vzd(gx - q[0], gz - q[1]) : 1e8))));
-      for (const p of rohy) { const d = vzd(p[0] - o.x, p[1] - o.z); if (d < 2 || protne(o.x, o.z, p[0], p[1], R) < 1e9) continue; const e = d + dal(p); if (e < dc) { dc = e; c = p; } }
-      return c ? Math.atan2(c[1] - o.z, c[0] - o.x) : f;
-    };
-    const protne = (ax, az, bx, bz, [x0, x1, z0, z1]) => {      // kde úsečka vstoupí do obdélníku (0–1), nebo 1e9
-      let a = 0, b = 1; const dx = bx - ax, dz = bz - az;
-      for (const [p, d, lo, hi] of [[ax, dx, x0, x1], [az, dz, z0, z1]]) { if (Math.abs(d) < 1e-9) { if (p < lo || p > hi) return 1e9; continue; } const u = (lo - p) / d, v = (hi - p) / d; a = Math.max(a, Math.min(u, v)); b = Math.min(b, Math.max(u, v)); }
-      return a < b ? a : 1e9;
-    };
-    const obrysHoufu = (L) => { let a = 1e9, b = -1e9, c = 1e9, d = -1e9; for (const l of L) { const [x, z] = l.novy || l.cil; for (const [X, Z] of l.vRade ? [[x, z]] : [[x, z], [l.x ?? x, l.z ?? z]]) { a = Math.min(a, X); b = Math.max(b, X); c = Math.min(c, Z); d = Math.max(d, Z); } } return [a - 4, b + 4, c - 4, d + 4]; };
-    const predHradu = (o, od) => {
-      const [p, v] = kHrade(o); if (p < -od || p > hrada.hl + od || v < hrada.v0 - od || v > hrada.v1 + od) return;
-      const dp = p + od, dz = hrada.hl + od - p, d0 = v - hrada.v0 + od, d1 = hrada.v1 + od - v, m = Math.min(dp, dz, d0, d1);
-      const np = m === dp ? -dp : m === dz ? dz : 0, nv = m === d0 ? -d0 : m === d1 ? d1 : 0, q = Math.min(1, (9 * DTF) / m);
-      o.x += (np * hu - nv * hw) * q; o.z += (np * hw + nv * hu) * q;
-    };
     // koně nejsou v sobě: elipsa 2,6 × 1,15 m podél koně (stojí – pevný)
     const rozestup = (L, kol = 2) => {
       for (let q = 0; q < kol; q++) {
         const G = new Map(), kl = (i, j) => i * 100003 + j;
         for (const l of L) { const c = kl(Math.floor(l.x / 3), Math.floor(l.z / 3)); if (!G.has(c)) G.set(c, []); G.get(c).push(l); }
         for (const l of L) {
-          const [ux, uz] = dir(l.hs), a = Math.floor(l.x / 3), b = Math.floor(l.z / 3), pl = l.vRade || l.stoji || (l.D && l.cil && vzd(l.cil[0] - l.x, l.cil[1] - l.z) < 3), rp = l.E || l.D ? 2.8 : 3.4, rw = l.E || l.D ? 1.35 : 2.4;
+          const [ux, uz] = dir(l.hs), a = Math.floor(l.x / 3), b = Math.floor(l.z / 3), rp = l.E || l.D ? 2.8 : 3.4, rw = l.E || l.D ? 1.35 : 2.4;
           for (let i = a - 1; i <= a + 1; i++) for (let j = b - 1; j <= b + 1; j++) for (const o of G.get(kl(i, j)) || []) {
-            if (o === l || (pl && (o.vRade || o.stoji))) continue;
+            if (o === l) continue;
             let dx = l.x - o.x, dz = l.z - o.z; if (Math.abs(dx) + Math.abs(dz) < 1e-3) { dx = 0.01 * (rB() - 0.5); dz = 0.01 * (rB() - 0.5); }
             const p = (dx * ux + dz * uz) / rp, w = (-dx * uz + dz * ux) / rw, e = Math.sqrt(p * p + w * w);
             if (e >= 1) continue;
-            const gp = p / rp, gw = w / rw, g = vzd(gp, gw) || 1, m = Math.min(0.5, (1 - e) * 0.9), k = pl ? 0 : o.vRade || o.stoji ? 1 : 0.5, ex = (gp * ux - gw * uz) / g, ez = (gp * uz + gw * ux) / g;
+            const gp = p / rp, gw = w / rw, g = vzd(gp, gw) || 1, m = Math.min(0.5, (1 - e) * 0.9), k = 0.5, ex = (gp * ux - gw * uz) / g, ez = (gp * uz + gw * ux) / g;
             l.x += ex * m * k; l.z += ez * m * k; o.x -= ex * m * (1 - k); o.z -= ez * m * (1 - k);
           }
         }
@@ -9780,20 +9766,22 @@ let rovne, oblouk;
         }
         const G = new Map(), kl = (i, j) => i * 100003 + j, zivi = muzi.filter((m) => !(m.k.padTs <= t));
         for (const m of zivi) { const c = kl(Math.floor(m.x), Math.floor(m.z)); if (!G.has(c)) G.set(c, []); G.get(c).push(m); }
+        const GJ = new Map(); for (const l of D5) if (l.x !== undefined && l.a.mrtvy === undefined) { const c = kl(Math.floor(l.x / 8), Math.floor(l.z / 8)); if (!GJ.has(c)) GJ.set(c, []); GJ.get(c).push(l); }
         for (const m of zivi) {
           if (t < m.tU) continue;
           if (!m.ven && m.z < zJ + 4 * m.a) { m.ven = true; m.o1[1] = t + 1; m.V = Math.max(3.3, m.V); m.sx = 34 * rB(); m.o1[4] = Math.atan2(Math.sin(-0.4), -Math.cos(-0.4)); m.k.otoc.splice(m.k.otoc.indexOf(m.o1) + 1, 0, (m.o2 = [t + 0.99, Infinity, m.o1[4], m.o1[4]])); }
           if (m.g) { naSveMisto(m, t, m.V); continue; }
           if (m.ven && m.x > I.c[0] - 4 + m.sx) { volneMisto(m, t); if (m.g) { naSveMisto(m, t, m.V); continue; } }
           let f = m.ven ? Math.atan2(I.c[1] + I.R + 9 + 65 * (m.a + 0.3) - m.z, I.c[0] + 10 + m.sx - m.x) : Math.atan2(-1, Math.max(-0.5, Math.min(0.5, (BV_X - m.x) / 40)) + 0.3 * m.a);
-          if (m.ven && hrada) f = kolemHrady(m, f, 4 + 26 * (m.a + 0.3), 3.5 + m.sx * 0.35, 30);   // hradba z koní: za bližší konec
+          { let ux = 0, uz = 0; const di = Math.floor(m.x / 8), dk = Math.floor(m.z / 8);   // před jezdci uskakují do stran
+            for (let i = di - 1; i <= di + 1; i++) for (let k = dk - 1; k <= dk + 1; k++) for (const l of GJ.get(kl(i, k)) || []) { const dx = m.x - l.x, dz = m.z - l.z, d = vzd(dx, dz); if (d < HR_UHNE && d > 1e-3) { const w = (1 - d / HR_UHNE) / d; ux += dx * w; uz += dz * w; } }
+            const u = vzd(ux, uz); if (u > 0.05) { const w = Math.min(0.8, u * 1.2) / u; f = Math.atan2(Math.sin(f) + uz * w, Math.cos(f) + ux * w); } }
           m.f = m.f === undefined ? f : m.f + Math.max(-2.5 * DTF, Math.min(2.5 * DTF, zabal(f - m.f)));
           m.v = Math.min(m.V, m.v + 1.5 * DTF);
           let sx = 0, sz = 0; const ci = Math.floor(m.x), ck = Math.floor(m.z);
           for (let i = ci - 1; i <= ci + 1; i++) for (let k = ck - 1; k <= ck + 1; k++) for (const o of G.get(kl(i, k)) || []) { if (o === m) continue; const dx = m.x - o.x, dz = m.z - o.z, d = vzd(dx, dz); if (d < 0.8 && d > 1e-6) { sx += (dx / d) * (0.8 - d) * 3; sz += (dz / d) * (0.8 - d) * 3; } }
           const sm = vzd(sx, sz); if (sm > 2) { sx *= 2 / sm; sz *= 2 / sm; }
           m.x += (Math.cos(m.f) * m.v + sx) * DTF; m.z += (Math.sin(m.f) * m.v + sz) * DTF;
-          if (hrada) predHradu(m, 1.7);
         }
         for (let q_ = 0; q_ < 3; q_++) { const L = zivi.filter((m) => t >= m.tU && !m.stoji && !m.k.padTs), G2 = new Map();
           for (const m of L) { const c = kl(Math.floor(m.x), Math.floor(m.z)); if (!G2.has(c)) G2.set(c, []); G2.get(c).push(m); }
@@ -9801,7 +9789,7 @@ let rovne, oblouk;
       }
       if (t >= I.tK) {
         if (!muziC) seradJezka(t);
-        doplnJezka(t);
+        doplnJezka(t); sraziJezka(t);
         for (const m of muziC) if (!(m.k.padTs <= t) && t >= m.t0) { naSveMisto(m, t, 1.6); zapis(m, t + DTF); }
       }
       for (const m of muzi) if (!(m.k.padTs <= t)) zapis(m, t + DTF);
@@ -9810,114 +9798,111 @@ let rovne, oblouk;
     const honbaB = (t) => {
       if (!lovci) {
         lovci = [...B.filter((b) => b.a.mrtvy === undefined && b.e).map((b) => ({ a: b.a, u: b.u, E: true, t0: t + 1 + (b.e.r * 0.35) + rB() })), ...PL.koloK.map((b) => ({ a: b.a, u: b.a.u, E: false, t0: Math.max(b.tV, t + 1.2 + 3 * rB()) }))];
-        I.nK = 0; I.kruhy = [];
-        for (let i = 0; i < 5; i++) { const a = (0.34 + 0.15 * i) * Math.PI, q = I.R + 34; for (const r_ of [12, 16.5]) I.kruhy.push({ x: q * Math.cos(a), z: q * Math.sin(a), r: r_ }); }
-        lovci.push(...D5);
-        for (const l of lovci) { l.a.vBoji = true; l.dal = 0; l.od = l.E ? 0 : 11 + 8 * rB(); }
+        I.nK = 0;
+        lovci.push(...D5); vLovu = new Set(lovci.map((l) => l.a));
+        for (const l of lovci) { l.okraj_ = rB(); l.a.vBoji = true; l.dal = 0; l.od = l.E ? 0 : 11 + 8 * rB(); }
       }
       honB = Math.min(3, honB + BV_HONBA * DTF);
       const cI = [I.c[0] + posunIgelu(t), I.c[1]], uJ = t > I.tK - 12, ram2 = ramCtvercu(t, 0, 0)[2], cile = muzi.filter((m) => !(m.k.padTs <= t) && !zasazeni.has(m.k) && !m.g && !(uJ && vzd(m.x - cI[0], m.z - cI[1]) < I.R + 22) && odObd(ram2, m.x, m.z) > 22), GM = new Map(), GL = new Map(), kl = (i, j) => i * 100003 + j;
       let tx = 0, tz = 0; for (const m of cile) { tx += m.x; tz += m.z; const c = kl(Math.floor(m.x / 8), Math.floor(m.z / 8)); if (!GM.has(c)) GM.set(c, []); GM.get(c).push(m); }
       if (cile.length) { tx /= cile.length; tz /= cile.length; }
-      honD = Math.min(4, honD + HR_ZA * DTF);
-      { const S = D5.filter((l) => l.vRade && !l.str && l.a.mrtvy === undefined && !l.sbor); hrada = S.length < 20 ? null : { v0: Math.min(...S.map((l) => l.vs)), v1: Math.max(...S.map((l) => l.vs)), hl: Math.max(...S.map((l) => l.q)) * HR_RAD }; }
+      honD = Math.min(12, honD + HR_ZA * DTF);
       const jede = lovci.filter((l) => l.a.mrtvy === undefined && !(kun(l.u).padTs <= t));
-      { const F_ = D5.filter((l) => l.str && l.vRade && l.a.mrtvy === undefined), D_ = D5.filter((l) => !l.str && l.sbor && l.a.mrtvy === undefined); I.houfy_ = [F_, D_].filter((L) => L.length > 5).map(obrysHoufu); }
       for (const l of jede) {
         if (l.x === undefined) { if (t < l.a.stopa.t[l.a.stopa.t.length - 1] - 1e-6) continue; [l.x, l.z, l.hs] = l.a.stopa.stav(t); const [ux, uz] = dir(l.hs); l.fi = Math.atan2(uz, ux); l.v = 0; }
         const c = kl(Math.floor(l.x / 4), Math.floor(l.z / 4)); if (!GL.has(c)) GL.set(c, []); GL.get(c).push(l);
       }
+      rozlozOkruh(jede.filter((l) => l.draha !== undefined), cI[0], cI[1]);
       for (const l of jede) {
         if (l.x === undefined) continue;
         let vx = 0, vz = 0;
-        if (l.D && t >= l.t0) {
-          if (!l.sbor && t > I.tK && cile.length < 60 && !muzi.some((m) => !(m.k.padTs <= t) && !m.g)) {   // na místě se srovnají čelem k ježku
-            if (!I.radD_) {
-              I.radD_ = t; const Z_ = D5.filter((q) => q.a.mrtvy === undefined && !q.str), n = 36, u = [HR_S[0] - 6 - I.c[0], HR_S[1] + 4 - I.c[1]], uL = vzd(...u), a_ = u[0] / uL, b_ = u[1] / uL;
-              Z_.sort((p, q) => (p.x - q.x) * a_ + (p.z - q.z) * b_);
-              for (let i = 0; i < Z_.length; i += n) { const ra = Z_.slice(i, i + n).sort((p, q) => (p.x - q.x) * -b_ + (p.z - q.z) * a_); ra.forEach((q, j) => { const D = I.R + 60 + (i / n) * 3.3, w = (j - (ra.length - 1) / 2) * 2; q.novy = [I.c[0] + a_ * D - b_ * w, I.c[1] + b_ * D + a_ * w]; q.hN = smerPohybu(-a_, -b_); }); }
-            }
-            l.sbor = true;
-            if (l.novy) { l.vRade = false; l.cil = l.novy; l.hC = l.hN; } else l.hC = smerPohybu(I.c[0] - l.x, I.c[1] - l.z);
-          }
-          const [cx, cz] = l.cil, d = vzd(cx - l.x, cz - l.z);
-          if (!l.vRade) {
-            const naW = !l.sbor && l.x < 524, wx = naW ? l.x + 30 : cx, wz = naW ? l.z0 : cz, V = l.sbor ? Math.min(2.2, 0.3 + d * 0.4) : Math.min(HR_V, 0.5 + d * 0.8);
-            l.fi += Math.max(-2.2 * DTF, Math.min(2.2 * DTF, zabal(Math.atan2(wz - l.z, wx - l.x) - l.fi))); l.v += Math.max(-6 * DTF, Math.min(3 * DTF, V - l.v));
-            if (d < 4) { vx = ((cx - l.x) / (d || 1)) * l.v; vz = ((cz - l.z) / (d || 1)) * l.v; } else { vx = Math.cos(l.fi) * l.v; vz = Math.sin(l.fi) * l.v; }
-            if (d < 0.5) { l.vRade = true; l.v = 0; }
-          }
-          let m = null, dm = 1e9; const ci = Math.floor(l.x / 8), ck = Math.floor(l.z / 8), Q_ = l.str ? 4 : 1;
-          for (let i = ci - Q_; i <= ci + Q_; i++) for (let k = ck - Q_; k <= ck + Q_; k++) for (const o of GM.get(kl(i, k)) || []) { if (o.k.padTs <= t || zasazeni.has(o.k)) continue; const e = vzd(o.x - l.x, o.z - l.z); if (e < dm) { dm = e; m = o; } }
-          if (m && !l.str && dm < HR_DOSAH && t >= l.dal && honD >= 1) {
-            honD--; l.dal = t + 3 + 4 * rB(); srazE(m.k, t + DTF, l.u); PL.hradba.srazeno++;
-            if (rB() < HR_PADNE) { padni(l.u, t + DTF, [l.x, l.z, l.hs], 1); l.a.mrtvy = t + DTF; PL.hradba.padlo++; }
-          }
-          if (m && l.str && dm < STR_DOSTREL) { const O = l.a.strOkna, o = O[O.length - 1]; if (o && t - o[1] < 0.5) o[1] = t; else O.push([t, t]); }
-          if (!l.vRade) {
-            let sx = 0, sz = 0; const di = Math.floor(l.x / 4), dk = Math.floor(l.z / 4);
-            if (d > 3) for (let i = di - 1; i <= di + 1; i++) for (let k = dk - 1; k <= dk + 1; k++) for (const o of GL.get(kl(i, k)) || []) { if (o === l || o.vRade) continue; const dx = l.x - o.x, dz = l.z - o.z, e = vzd(dx, dz); if (e < 1.9 && e > 1e-6) { sx += (dx / e) * (1.9 - e) * 2; sz += (dz / e) * (1.9 - e) * 2; } }
-            const sm = vzd(sx, sz); if (sm > 2) { sx *= 2 / sm; sz *= 2 / sm; }
-            vx += sx; vz += sz;
-            const kx = Math.max(ram2.x1, Math.min(ram2.x0, l.x)), kz = Math.max(ram2.z0, Math.min(ram2.z1, l.z)), e = vzd(l.x - kx, l.z - kz) || 1; if (e < 22) { const u = Math.min(6, 22 - e); vx += ((l.x - kx) / e) * u; vz += ((l.z - kz) / e) * u; }
-          } else l.hs += Math.max(-1.5 * DTF, Math.min(1.5 * DTF, zabal(l.hC - l.hs)));
-        } else if (!l.D && t >= l.t0) {
+        if (l.D && !l.boj && t >= l.t0) {                // nájezd: každý na své místo v proudu; střelci cestou vystřelí
+          const naW = l.x < 524, [cx, cz] = l.cil, wx = naW ? l.x + 30 : cx, wz = naW ? l.z0 : cz;
+          l.fi += Math.max(-2.2 * DTF, Math.min(2.2 * DTF, zabal(Math.atan2(wz - l.z, wx - l.x) - l.fi))); l.v += Math.max(-6 * DTF, Math.min(3 * DTF, HR_V - l.v));
+          let dm = 1e9; const ci = Math.floor(l.x / 8), ck = Math.floor(l.z / 8);
+          for (let i = ci - 5; i <= ci + 5; i++) for (let k = ck - 5; k <= ck + 5; k++) for (const o of GM.get(kl(i, k)) || []) dm = Math.min(dm, vzd(o.x - l.x, o.z - l.z));
+          if (l.str && dm < STR_DOSTREL) { const O = l.a.strOkna, o = O[O.length - 1]; if (o && t - o[1] < 0.5) o[1] = t; else O.push([t, t]); }
+          if (dm < 14 || (!naW && vzd(cx - l.x, cz - l.z) < 6)) l.boj = true;
+          let sx = 0, sz = 0; const di = Math.floor(l.x / 4), dk = Math.floor(l.z / 4);
+          for (let i = di - 1; i <= di + 1; i++) for (let k = dk - 1; k <= dk + 1; k++) for (const o of GL.get(kl(i, k)) || []) { if (o === l) continue; const dx = l.x - o.x, dz = l.z - o.z, e = vzd(dx, dz); if (e < 1.9 && e > 1e-6) { sx += (dx / e) * (1.9 - e) * 2; sz += (dz / e) * (1.9 - e) * 2; } }
+          const sm = vzd(sx, sz); if (sm > 2) { sx *= 2 / sm; sz *= 2 / sm; }
+          vx = Math.cos(l.fi) * l.v + sx; vz = Math.sin(l.fi) * l.v + sz;
+          const kx = Math.max(ram2.x1, Math.min(ram2.x0, l.x)), kz = Math.max(ram2.z0, Math.min(ram2.z1, l.z)), e = vzd(l.x - kx, l.z - kz) || 1; if (e < 22) { const u = Math.min(6, 22 - e); vx += ((l.x - kx) / e) * u; vz += ((l.z - kz) / e) * u; }
+        } else if (t >= l.t0) {
+          const rub = l.E || l.D;
           let m = null, dm = 1e9; const ci = Math.floor(l.x / 8), ck = Math.floor(l.z / 8);
           for (let q = 0; q <= 4 && !m; q++) for (let i = ci - q; i <= ci + q; i++) for (let k = ck - q; k <= ck + q; k++) if (Math.max(Math.abs(i - ci), Math.abs(k - ck)) === q) for (const o of GM.get(kl(i, k)) || []) { const d = vzd(o.x - l.x, o.z - l.z); if (d < dm) { dm = d; m = o; } }
-          if (m && l.klid) l.klid = undefined;
-          if (!m && uJ && cile.length < 60) {
-            const w = l.E ? null : (l.kr ??= I.kruhy[I.nK++ % I.kruhy.length]);
-            if (l.E) {                                             // tisíc se seřadí opodál, čelem k ježku
-              if (!I.radE_) {
-                const A = 1.02 * Math.PI, u = [Math.cos(A), Math.sin(A)], n = 36; I.radE_ = true;
-                jede.filter((q) => q.E && q.x !== undefined).map((q) => ({ q, d: (q.x - I.c[0]) * u[0] + (q.z - I.c[1]) * u[1] })).sort((a, b) => a.d - b.d).map((q) => q.q).forEach((q, i, a) => { if (i % n === 0) { const ra = a.slice(i, i + n).sort((g, h) => (g.x - h.x) * -u[1] + (g.z - h.z) * u[0]); ra.forEach((g, j) => { const D = I.R + 64 + (i / n) * 3.4, b = (j - (ra.length - 1) / 2) * 2.5; g.m = [I.c[0] + u[0] * D - u[1] * b, I.c[1] + u[1] * D + u[0] * b]; }); } });
-              }
-              const d = l.m ? vzd(l.m[0] - l.x, l.m[1] - l.z) : 0;
-              if (d > 0.4) { { const f_ = Math.atan2(l.m[1] - l.z, l.m[0] - l.x); l.fi += Math.max(-2.4 * DTF, Math.min(2.4 * DTF, zabal(objed(l, l.m[0], l.m[1], hrada ? kolemHrady(l, f_, 9, 9, 30) : f_) - l.fi))); } l.v += Math.max(-4 * DTF, Math.min(2.5 * DTF, Math.min(5, d * 0.5 + 0.3) - l.v)); if (d < 4) { vx = ((l.m[0] - l.x) / d) * l.v; vz = ((l.m[1] - l.z) / d) * l.v; } else { vx = Math.cos(l.fi) * l.v; vz = Math.sin(l.fi) * l.v; } }
-              if (d < 2) { l.stoji = true; l.hs += Math.max(-DTF, Math.min(DTF, zabal(smerPohybu(-Math.cos(1.02 * Math.PI), -Math.sin(1.02 * Math.PI)) - l.hs))); }
-            }
-            else {
-              if (!l.a.naC) Object.assign(l.a, { naC: true, ctv: 2 });
-              const S0 = cI[0] + w.x, S1 = cI[1] + w.z, ax = l.x - S0, az = l.z - S1, e = vzd(ax, az) || 1;
-              let sm = e > w.r + 12 ? Math.atan2(-az, -ax) : Math.atan2(az, ax) + Math.PI / 2 + Math.max(-1.1, Math.min(1.1, (e - w.r) * 0.12));
-              if (e > w.r + 12) { if (hrada) sm = kolemHrady(l, sm, 9, 9, 30); sm = objed(l, S0, S1, sm); }
-              l.fi += Math.max(-2.2 * DTF, Math.min(2.2 * DTF, zabal(sm - l.fi))); l.v += Math.max(-4 * DTF, Math.min(2.5 * DTF, 7.5 - l.v));
-              vx = Math.cos(l.fi) * l.v + (posunIgelu(t + 0.5) - posunIgelu(t)) * 2; vz = Math.sin(l.fi) * l.v;
-              if (vzd(l.x - cI[0], l.z - cI[1]) - I.R < STR_DOSTREL) { const O = l.a.strOkna, o = O[O.length - 1]; if (o && t - o[1] < 0.5) o[1] = t; else O.push([t, t]); }
-            }
+          const kruh = !l.E && !(l.D && !l.str) && (l.dr !== undefined || (uJ && (!m || t > I.tK + 5)));   // střelci k okruhu
+          // na koho nezbyl nikdo na dosah, jede obklíčit ježka (jinak by se všichni srotili kolem posledních)
+          if (rub && !l.pr_ && dm > 9 && t > I.tK + (l.E ? 8 : 22) && cile.length < (l.E ? 1700 : 120)) l.pr_ = true;
+          if (kruh || l.pr_ || (!m && uJ && cile.length < 60)) {
+            if (!kruh) { l.pr_ = l.rub = true; const o = t >= l.dal && honD >= 1 && m && dm < HR_DOSAH ? m : null; if (o) { honD--; l.dal = t + 2 + 2 * rB(); srazE(o.k, t + DTF, l.u); PL.rubani.srazeno++; } }
+            else if (!l.a.naC) Object.assign(l.a, { naC: true, ctv: 2 });
+            if (l.dr === undefined) { const D_ = OKRUH[kruh ? "ostatni" : l.E ? "tisic" : "posilci"], q = kruh ? "nK" : l.E ? "nE" : "nD"; I[q] = (I[q] ?? -1) + 1; l.dr = D_[I[q] % D_.length]; }
+            const O_ = uOkruhu(ram2, l.x, l.z, t), sm = smerOkruhu(O_, l.dr);
+            l.draha = O_[0] < l.dr + 15 ? l.dr : undefined; if (l.draha === undefined) l.Vo = undefined;
+            l.fi += Math.max(-2.2 * DTF, Math.min(2.2 * DTF, zabal(sm - l.fi))); l.v += Math.max(-4 * DTF, Math.min(2.5 * DTF, (l.Vo ?? OKRUH_V) - l.v));
+            vx = Math.cos(l.fi) * l.v + (posunIgelu(t + 0.5) - posunIgelu(t)) * 2; vz = Math.sin(l.fi) * l.v;
+            if (kruh && vzd(l.x - cI[0], l.z - cI[1]) - I.R < STR_DOSTREL) { const O = l.a.strOkna, o = O[O.length - 1]; if (o && t - o[1] < 0.5) o[1] = t; else O.push([t, t]); }
           } else {
-          const [px, pz] = m ? [m.x, m.z] : [tx, tz], d = vzd(px - l.x, pz - l.z); let V = l.E ? (m ? Math.min(6.5, Math.max(0, (d - 1.7) * 2.5) + (d > 1.2 ? 0.95 * (m.v || 0) : 0)) : 7) : m ? Math.max(0, Math.min(7.5, (d - l.od) * 0.8 + 2.5)) : 8;
-          if (l.E) { const di = Math.floor(l.x / 4), dk = Math.floor(l.z / 4), ux = Math.cos(l.fi), uz = Math.sin(l.fi);   // (před ním kůň – drží se za ním)
-            for (let i = di - 1; i <= di + 1; i++) for (let k = dk - 1; k <= dk + 1; k++) for (const o of GL.get(kl(i, k)) || []) { if (o === l) continue; const dx = o.x - l.x, dz = o.z - l.z, p = dx * ux + dz * uz; if (p > 0 && p < 3.8 && Math.abs(-dx * uz + dz * ux) < 0.9) V = Math.min(V, Math.max(0, (o.v || 0) + (p - 3) * 1.5)); } }
-          const f_ = Math.atan2(pz - l.z, px - l.x);
-          l.fi += Math.max(-2.6 * DTF, Math.min(2.6 * DTF, zabal(objed(l, px, pz, hrada ? kolemHrady(l, f_, 9, 9, 30) : f_) - l.fi)));
+          let [px, pz] = m ? [m.x, m.z] : [tx, tz], ob = false;
+          // (zezadu by se tlačili – kdo nemá nikoho před sebou, objede proud: tisíc po severní straně, posilci po jižní)
+          if (rub && !(l.pr > t) && dm > (l.D ? 4 : 6) && cile.length) {
+            if (!l.vol || l.vol.k.padTs <= t || l.vol.g || zasazeni.has(l.vol.k) || l.vol.x < l.x - 15) for (let i = 0; i < 6; i++) { l.vol = cile[Math.floor(rB() * cile.length)]; if (l.vol.x > l.x - 5) break; }
+            const c = l.vol; if (vzd(c.x - l.x, c.z - l.z) > 32) { ob = true; px = c.x - 4; pz = c.z + (l.E ? 1 : -1) * (16 + 10 * l.okraj_); } else { px = c.x; pz = c.z; }
+          }
+          const d = vzd(px - l.x, pz - l.z); let V = ob ? 8.5 : l.pr > t ? 9 : rub ? (m ? Math.min(l.D ? 7.5 : 6.5, Math.max(0, (d - 1.7) * 2.5) + (d > 1.2 ? 0.95 * (m.v || 0) : 0)) : 7) : m ? Math.max(0, Math.min(7.5, (d - l.od) * 0.8 + 2.5)) : 8;
+          if (rub) { const di = Math.floor(l.x / 4), dk = Math.floor(l.z / 4), ux = Math.cos(l.fi), uz = Math.sin(l.fi);   // (před ním kůň – drží se za ním)
+            for (let i = di - 1; i <= di + 1; i++) for (let k = dk - 1; k <= dk + 1; k++) for (const o of GL.get(kl(i, k)) || []) { if (o === l) continue; const dx = o.x - l.x, dz = o.z - l.z, p = dx * ux + dz * uz; if (p > 0 && p < 3.8 && Math.abs(-dx * uz + dz * ux) < 0.9) V = Math.min(V, Math.max(0.8, (o.vx_ || 0) * ux + (o.vz_ || 0) * uz + (p - 2.7) * 1.5)); }
+            let n = 0; const mi = Math.floor(l.x / 8), mk = Math.floor(l.z / 8);   // (v davu pěších zpomalí)
+            for (let i = mi - 1; i <= mi + 1; i++) for (let k = mk - 1; k <= mk + 1; k++) for (const o of GM.get(kl(i, k)) || []) { const dx = o.x - l.x, dz = o.z - l.z, p = dx * ux + dz * uz; if (p > 0.6 && p < 2.6 && Math.abs(-dx * uz + dz * ux) < 0.8 && !zasazeni.has(o.k)) n++; }
+            if (n) V = Math.min(V, l.pr > t ? Math.max(5, 9 - n) : Math.max(0.4, 3.5 - n)); }
+          // (při průjezdu proudem drží směr, jen kousek k tomu, kdo je před ním)
+          const f_ = Math.atan2(pz - l.z, px - l.x), dr_ = l.pr > t && Math.abs(zabal(f_ - l.fi)) > 0.6;
+          if (!dr_) { const w = l.pr > t ? 0.8 : 2.6; l.fi += Math.max(-w * DTF, Math.min(w * DTF, zabal(f_ - l.fi))); }
           l.v += Math.max(-4 * DTF, Math.min(2.5 * DTF, V - l.v));
           vx = Math.cos(l.fi) * l.v; vz = Math.sin(l.fi) * l.v;
-          if (!l.E && m && d < l.od - 3) { vx -= ((px - l.x) / d) * 3; vz -= ((pz - l.z) / d) * 3; }
-          if (l.E && m && d < 2.4 && t >= l.dal && honB >= 1) {
+          if (!rub && m && d < l.od - 3) { vx -= ((px - l.x) / d) * 3; vz -= ((pz - l.z) / d) * 3; }
+          if (l.E && m && dm < 2.4 && t >= l.dal && honB >= 1) {
             honB--; l.dal = t + 5 + 6 * rB(); srazE(m.k, t + DTF, l.u); PL.najezdE.dohnano = (PL.najezdE.dohnano || 0) + 1;
             if (rB() < BV_PADNE) { padni(l.u, t + DTF, [l.x, l.z, l.hs], 1); l.a.mrtvy = t + DTF; PL.najezdE.padloHonba = (PL.najezdE.padloHonba || 0) + 1; }
           }
-          if (!l.E && d < STR_DOSTREL) { const O = l.a.strOkna, o = O[O.length - 1]; if (o && t - o[1] < 0.5) o[1] = t; else O.push([t, t]); }
+          if (l.D && m && dm < HR_DOSAH && t >= l.dal && honD >= 1) {
+            honD--; if (l.pr === undefined) l.pr = t + HR_PRUJEZD[0] + (HR_PRUJEZD[1] - HR_PRUJEZD[0]) * rB();
+            l.dal = t + (l.pr > t ? 0.8 + 0.8 * rB() : 2.5 + 3.5 * rB()); srazE(m.k, t + DTF, l.u); PL.rubani.srazeno++;
+            if (rB() < HR_PADNE) { padni(l.u, t + DTF, [l.x, l.z, l.hs], 1); l.a.mrtvy = t + DTF; PL.rubani.padlo++; }
+          }
+          if (!rub && d < STR_DOSTREL) { const O = l.a.strOkna, o = O[O.length - 1]; if (o && t - o[1] < 0.5) o[1] = t; else O.push([t, t]); }
           }
           let sx = 0, sz = 0;
-          { const od = l.E ? 24 : 17; let e, ux, uz;               // (ne na píky)
+          { const od = rub ? 24 : 17; let e, ux, uz;               // (ne na píky)
             if (uJ) { ux = l.x - cI[0]; uz = l.z - cI[1]; const q = vzd(ux, uz) || 1; ux /= q; uz /= q; e = q - I.R; } else { const kx = Math.max(ram2.x1, Math.min(ram2.x0, l.x)), kz = Math.max(ram2.z0, Math.min(ram2.z1, l.z)); ux = l.x - kx; uz = l.z - kz; e = vzd(ux, uz) || 1; ux /= e; uz /= e; }
             if (e < od) { const v_ = vx * ux + vz * uz; if (v_ < 0) { vx -= v_ * ux; vz -= v_ * uz; } const u = Math.min(5, (od - e) * 0.6); vx += ux * u; vz += uz * u; } }
           const di = Math.floor(l.x / 4), dk = Math.floor(l.z / 4);
-          for (let i = di - 1; i <= di + 1; i++) for (let k = dk - 1; k <= dk + 1; k++) for (const o of GL.get(kl(i, k)) || []) { if (o === l || l.stoji) continue; const dx = l.x - o.x, dz = l.z - o.z, e = vzd(dx, dz); if (e < 2.5 && e > 1e-6) { sx += (dx / e) * (2.5 - e) * 2; sz += (dz / e) * (2.5 - e) * 2; } }
+          for (let i = di - 1; i <= di + 1; i++) for (let k = dk - 1; k <= dk + 1; k++) for (const o of GL.get(kl(i, k)) || []) { if (o === l) continue; const dx = l.x - o.x, dz = l.z - o.z, e = vzd(dx, dz); if (e < 2.5 && e > 1e-6) { sx += (dx / e) * (2.5 - e) * 2; sz += (dz / e) * (2.5 - e) * 2; } }
           const sm = vzd(sx, sz); if (sm > 3) { sx *= 3 / sm; sz *= 3 / sm; }
           vx += sx; vz += sz;
         }
-        l.px_ = l.x; l.pz_ = l.z; l.x += vx * DTF; l.z += vz * DTF;
+        l.vx_ = vx; l.vz_ = vz; l.px_ = l.x; l.pz_ = l.z; l.x += vx * DTF; l.z += vz * DTF;
         if (l.D && l.z0 < -150 && l.x > 440 && l.x < 520) l.z = Math.min(l.z, -164.2);      // (jižně kolem šiku pěších, ne skrz něj)
-        if (hrada && !l.D) predHradu(l, 3);
       }
       { const L = jede.filter((l) => l.x !== undefined && l.a.mrtvy === undefined);
-        rozestup(L, 4);
+        rozestup(L, 6);
+        // (muži uhýbají i těm z okruhu, které vede jiný výpočet; kde ještě stopu nemají, po okruhu dál)
+        const jini = nasiAg.filter((a) => (a.naC || a.lovG) && !vLovu.has(a) && zivyNas(a, t)).map((a) => { const T_ = a.stopa.t, tl = T_[T_.length - 1]; let [x, z, hs] = a.stopa.stav(t); if (tl < t) { const f = ((t - tl) * OKRUH_V) / (vzd(x - cI[0], z - cI[1]) || 1), c = Math.cos(f), q = Math.sin(f), dx = x - cI[0], dz = z - cI[1]; x = cI[0] + dx * c - dz * q; z = cI[1] + dx * q + dz * c; hs -= f; } return { x, z, hs }; });
         for (const l of L) { let dx = l.x - l.px_, dz = l.z - l.pz_; const d = vzd(dx, dz), mx = (l.D ? 11 : 8.5) * DTF; if (d > mx) { dx *= mx / d; dz *= mx / d; l.x = l.px_ + dx; l.z = l.pz_ + dz; } l.jel = d > 1.2 * DTF ? smerPohybu(dx, dz) : null; }
         const GP = new Map(); for (const m of muzi) if (!(m.k.padTs <= t) && !m.stoji) { const c = kl(Math.floor(m.x / 2), Math.floor(m.z / 2)); if (!GP.has(c)) GP.set(c, []); GP.get(c).push(m); }
-        for (const l of L) { const [ux, uz] = dir(l.hs), a = Math.floor(l.x / 2), b = Math.floor(l.z / 2); for (let i = a - 1; i <= a + 1; i++) for (let j = b - 1; j <= b + 1; j++) for (const m of GP.get(kl(i, j)) || []) { const dx = m.x - l.x, dz = m.z - l.z, p = dx * ux + dz * uz, w = -dx * uz + dz * ux; if (Math.abs(p) > 1.5 || Math.abs(w) > 0.75) continue; const q = (w < 0 ? -1 : 1) * Math.min(0.5, 0.78 - Math.abs(w)); m.x += -uz * q; m.z += ux * q; } } }
+        const VL = new Set(L);
+        for (const l of [...L, ...jini]) {
+          const [ux, uz] = dir(l.hs), a = Math.floor(l.x / 2), b = Math.floor(l.z / 2); let n = 0;
+          for (let i = a - 1; i <= a + 1; i++) for (let j = b - 1; j <= b + 1; j++) for (const m of GP.get(kl(i, j)) || []) { const dx = m.x - l.x, dz = m.z - l.z, p = dx * ux + dz * uz, w = -dx * uz + dz * ux; if (Math.abs(p) > 1.5 || Math.abs(w) > 0.75) continue; const q = (w < 0 ? -1 : 1) * Math.min(0.5, 0.78 - Math.abs(w)); m.x += -uz * q; m.z += ux * q; n++; }
+          if (n > 2 && VL.has(l) && !(l.pr > t)) { const u = Math.min(0.5, 0.1 * n); l.x -= ux * u; l.z -= uz * u; }   // (do hustého davu se kůň nedostane)
+        }
+        // vytlačení se od sebe zase rozestoupí
+        for (let q_ = 0; q_ < 3; q_++) {
+          const G2 = new Map(), Z_ = [...GP.values()].flat(); for (const m of Z_) { const c = kl(Math.floor(m.x), Math.floor(m.z)); if (!G2.has(c)) G2.set(c, []); G2.get(c).push(m); }
+          for (const m of Z_) { const a = Math.floor(m.x), b = Math.floor(m.z); for (let i = a - 1; i <= a + 1; i++) for (let j = b - 1; j <= b + 1; j++) for (const o of G2.get(kl(i, j)) || []) { if (o === m) continue; let dx = m.x - o.x, dz = m.z - o.z, d = vzd(dx, dz); if (d >= 0.7) continue; if (d < 1e-4) { dx = rB() - 0.5; dz = rB() - 0.5; d = vzd(dx, dz) || 1; } const u = ((0.7 - Math.min(d, 0.7)) / 2 / d) * 0.8; m.x += dx * u; m.z += dz * u; o.x -= dx * u; o.z -= dz * u; } }
+        } }
       for (const l of jede) {
         if (l.x === undefined || l.a.mrtvy !== undefined) continue;
         if (l.jel !== null) l.hs += Math.max(-3 * DTF, Math.min(3 * DTF, zabal(l.jel - l.hs)));
@@ -10092,8 +10077,8 @@ let rovne, oblouk;
       });
       najHoufce.length = 0; honRany.length = 0; najRany.length = 0;
     }
-    const q = ramCtvercu(t, 0, 0)[2], zc = (q.z0 + q.z1) / 2, e_ = plynule((t - I.tK) / 15), m_ = (a, b) => a + (b - a) * e_, q1 = ramCtvercu(t + 0.5, 0, 0)[2], cvx = (q1.x1 - q.x1) * 2, cvz = (q1.z0 + q1.z1 - q.z0 - q.z1);
-    const K = [[m_(-36, -31), m_(16, -22)], [m_(-36, -13), m_(-22, -53)]], kl = (i, j) => i * 100003 + j, J = new Map(), G = new Map();
+    const q = ramCtvercu(t, 0, 0)[2], q1 = ramCtvercu(t + 0.5, 0, 0)[2], cvx = Math.max(-4, Math.min(4, (q1.x1 - q.x1) * 2)), cvz = Math.max(-4, Math.min(4, q1.z0 + q1.z1 - q.z0 - q.z1));
+    const kl = (i, j) => i * 100003 + j, J = new Map(), G = new Map();
     for (const [x, z] of S.jadro(t)) { const c = kl(Math.floor(x / 8), Math.floor(z / 8)); if (!J.has(c)) J.set(c, []); J.get(c).push([x, z]); }
     const uJadra = (x, z, d) => { const a = Math.floor(x / 8), b = Math.floor(z / 8); for (let i = a - 1; i <= a + 1; i++) for (let j = b - 1; j <= b + 1; j++) for (const p of J.get(kl(i, j)) || []) if (vzd(p[0] - x, p[1] - z) < d) return p; return null; };
     const odVoje = (x, z) => (t > I.tK + 8 ? vzd(x - I.c[0] - posunIgelu(t), z - I.c[1]) - I.R : odObd(q, x, z));
@@ -10102,18 +10087,18 @@ let rovne, oblouk;
     for (const l of jede) { const c = kl(Math.floor(l.x / 4), Math.floor(l.z / 4)); if (!G.has(c)) G.set(c, []); G.get(c).push(l); }
     GH.B = Math.min(3, GH.B + GH_ZA * DT);
     const srazeni = new Set();
+    { const K_ = jede.filter((l) => l.kr && uOkruhu(q, l.x, l.z, t)[0] < l.kr + 15); for (const l of K_) l.draha = l.kr; rozlozOkruh(K_, (q.x0 + q.x1) / 2, (q.z0 + q.z1) / 2); }
     jede.forEach((l, n_) => {
       let vx = 0, vz = 0;
       if (t >= l.t0) {
         let m = null, dm = 80;
         if (!l.kr) for (const p of cile) { if (srazeni.has(p.i)) continue; const d = vzd(p.x - l.x, p.z - l.z); if (d < dm) { dm = d; m = p; } }
-        if (!m && !l.kr && (cile.length < 40 || t > I.tK - 15)) { l.kr = 1 + (n_ % 2); l.r = n_ % 4 < 2 ? 12 : 16.5; Object.assign(l.a, { naC: true, vBoji: true, strOkna: [], nabito: t + 8 * r_() }); }
+        if (!m && !l.kr && (cile.length < 40 || t > I.tK - 15)) { l.kr = OKRUH.clona[n_ % 2]; Object.assign(l.a, { naC: true, vBoji: true, strOkna: [], nabito: t + 8 * r_() }); }
         let sm = l.fi, V = 5;
         if (m) { sm = Math.atan2(m.z + m.vz * Math.min(2, dm / 8) - l.z, m.x + m.vx * Math.min(2, dm / 8) - l.x); V = Math.min(8, 1.5 + Math.max(0, dm - 1.4) * 1.6); }
         else if (l.kr) {
-          const [kx, kz] = K[l.kr - 1], ax = l.x - q.x1 - kx, az = l.z - zc - kz, e = vzd(ax, az) || 1;
-          sm = e > l.r + 12 ? Math.atan2(-az, -ax) : Math.atan2(az, ax) + Math.PI / 2 + Math.max(-1.1, Math.min(1.1, (e - l.r) * 0.12)); V = 7.5;
-          if (e <= l.r + 12) { vx += cvx; vz += cvz; }
+          const O_ = uOkruhu(q, l.x, l.z, t); sm = smerOkruhu(O_, l.kr); V = l.Vo ?? OKRUH_V;
+          if (O_[0] <= l.kr + 12) { vx += cvx; vz += cvz; }
           if (odVoje(l.x, l.z) < STR_DOSTREL) { const O = l.a.strOkna, o = O[O.length - 1]; if (o && t - o[1] < 0.6) o[1] = t; else O.push([t, t]); }
         } else if (cile.length) { let x = 0, z = 0; for (const p of cile) { x += p.x; z += p.z; } sm = Math.atan2(z / cile.length - l.z, x / cile.length - l.x); V = 7; }
         l.fi += Math.max(-2.2 * DT, Math.min(2.2 * DT, zabal(sm - l.fi))); l.v += Math.max(-4 * DT, Math.min(3 * DT, V - l.v));
@@ -10498,7 +10483,7 @@ let rovne, oblouk;
   if (sims.has(0)) {
     const H_ = simPro(0).chumel();
     if (H_.C) {
-      Object.assign(plan, { najezdE: PL.najezdE, hradba: PL.hradba, igel: PL.igel && { tR: PL.igel.tR, tK: PL.igel.tK, tU: PL.igel.tU, R: PL.igel.R, c: PL.igel.c, zadni: PL.igel.zbylo?.[0], mist: PL.igel.u.size }, T_CHUMEL: H_.prvni, T_CTVEREC_HOTOVO: H_.tHotovo, chumel: { pridano: H_.v.size, bezi: H_.misto.size - H_.v.size } });
+      Object.assign(plan, { najezdE: PL.najezdE, rubani: PL.rubani, igel: PL.igel && { tR: PL.igel.tR, tK: PL.igel.tK, tU: PL.igel.tU, R: PL.igel.R, c: PL.igel.c, zadni: PL.igel.zbylo?.[0], mist: PL.igel.u.size }, T_CHUMEL: H_.prvni, T_CTVEREC_HOTOVO: H_.tHotovo, chumel: { pridano: H_.v.size, bezi: H_.misto.size - H_.v.size } });
     }
   }
   // (Martin 2026-12-23: sklesnutí v tlačenici, píky, obsluha děl – pro test)
@@ -11232,7 +11217,7 @@ function doplnBoj(st) {
       if (!nekdo) p.tLeh = t;
     }
     for (const m of zivi) {
-      if (m.v > (m.jez ? 3 : 1.2)) continue;
+      if (m.v > (m.jez ? 9.5 : 1.2)) continue;
       const G = M[m.sv ? 0 : 1], a = Math.floor(m.x / 4), b = Math.floor(m.z / 4); let n = null, dn = m.dosah;
       for (let i = a - 1; i <= a + 1; i++) for (let q = b - 1; q <= b + 1; q++) for (const o of G.get(kl(i, q)) || []) { const d = vzd(o.x - m.x, o.z - m.z); if (d < dn) { dn = d; n = o; } }
       if (!n) continue;
