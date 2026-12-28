@@ -78,6 +78,11 @@ export default {
       titulek: "“Another way of wagon array” – a thousand wagons close into a wall and hold off an array of 8,000 horsemen",
       citat: "If it be necessary for you to fight your enemies, give orders to prepare and stand up for battle in this way: that there may be 20,000 armed men with a thousand wagons. So that there are one and a half times more wagons in the side rows than in the middle rows so that both the front and the rear can be closed. … To the front wagons, put at least ten howitzers, the more, the better. To the rear wagons, at least four howitzers, the more, the better. On each side row, four howitzers. That's just right.",
     },
+    hradbaotevrena: {
+      nazev: "Wagons for battle – open square",
+      titulek: "“Another way of wagon array” – a wall of a thousand wagons with the middle rows inside left open",
+      citat: "If it be necessary for you to fight your enemies, give orders to prepare and stand up for battle in this way: that there may be 20,000 armed men with a thousand wagons. So that there are one and a half times more wagons in the side rows than in the middle rows so that both the front and the rear can be closed. … To the front wagons, put at least ten howitzers, the more, the better. To the rear wagons, at least four howitzers, the more, the better. On each side row, four howitzers. That's just right.",
+    },
     lest: {
       nazev: "Ruse with a squad",
       titulek: "“Another advantageous piece, a third one already” – the squad lures, the troops come to help, the enemy flees",

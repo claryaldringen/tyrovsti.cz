@@ -83,6 +83,11 @@ export default {
       titulek: "„Eine andere Art der Wagenaufstellung“ – tausend Wagen schließen sich zur Wagenburg und halten einer Formation von 8000 Reitern stand",
       citat: "Wenn es für Euch nötig sein sollte, gegen Eure Feinde zu kämpfen, so lasst die Vorbereitungen treffen und die Schlachtordnung folgendermaßen aufstellen: auf tausend Wagen sollen 20.000 bewaffnete Männer kommen. Es sollen anderthalbmal so viele Wagen in den Seitenreihen wie in den mittleren Reihen sein, damit sowohl die Vorder- als auch die Rückseite geschlossen werden können. … An die vorderen Wagen mindestens zehn Haufnitzen; je mehr, desto besser. An die hinteren Wagen mindestens vier Haufnitzen; je mehr, desto besser. Auf jeder Seite in den Seitenreihen je vier Haufnitzen. Das ist genau richtig.",
     },
+    hradbaotevrena: {
+      nazev: "Wagen zum Kampf – offener Platz",
+      titulek: "„Eine andere Art der Wagenaufstellung“ – Wagenburg aus tausend Wagen, die mittleren Reihen im Inneren bleiben offen",
+      citat: "Wenn es für Euch nötig sein sollte, gegen Eure Feinde zu kämpfen, so lasst die Vorbereitungen treffen und die Schlachtordnung folgendermaßen aufstellen: auf tausend Wagen sollen 20.000 bewaffnete Männer kommen. Es sollen anderthalbmal so viele Wagen in den Seitenreihen wie in den mittleren Reihen sein, damit sowohl die Vorder- als auch die Rückseite geschlossen werden können. … An die vorderen Wagen mindestens zehn Haufnitzen; je mehr, desto besser. An die hinteren Wagen mindestens vier Haufnitzen; je mehr, desto besser. Auf jeder Seite in den Seitenreihen je vier Haufnitzen. Das ist genau richtig.",
+    },
     lest: {
       nazev: "List mit dem Häuflein",
       titulek: "„Noch ein vorteilhaftes Stück, schon das dritte“ – das Häuflein lockt, die Haufen eilen zu Hilfe, der Feind flieht",

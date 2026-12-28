@@ -149,6 +149,13 @@ export const SCENY = [
     it: 'carri-per-la-battaglia',
   },
   {
+    klic: 'hradbaotevrena',
+    cs: 'vozy-k-boji-otevreny-plac',
+    en: 'wagons-for-battle-open-square',
+    de: 'wagen-zum-kampf-offener-platz',
+    it: 'carri-per-la-battaglia-piazza-aperta',
+  },
+  {
     klic: 'lest',
     cs: 'lest-s-haufkem',
     en: 'ruse-with-a-squad',

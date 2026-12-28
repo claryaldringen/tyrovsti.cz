@@ -82,6 +82,11 @@ export default {
       titulek: "“Un altro modo di disporre i carri” – mille carri si chiudono in un forte e respingono una formazione di 8000 cavalieri",
       citat: "Se vi fosse necessario combattere i vostri nemici, date ordine di prepararvi e schierarvi per la battaglia in questo modo: che vi siano 20.000 uomini armati con mille carri. Cosicché vi siano una volta e mezza più carri sui lati che nelle file centrali, cosicché sia il fronte che il retro possano essere chiusi. … Ai carri di testa, ponete almeno dieci obici, più ve ne sono e meglio è. Ai carri posteriori, almeno quattro obici, più ve ne sono e meglio è. Su ciascun lato nelle file laterali dei carri, quattro obici. Questo è il numero giusto.",
     },
+    hradbaotevrena: {
+      nazev: "Carri per la battaglia – piazza aperta",
+      titulek: "“Un altro modo di disporre i carri” – un forte di mille carri, le file centrali all’interno restano aperte",
+      citat: "Se vi fosse necessario combattere i vostri nemici, date ordine di prepararvi e schierarvi per la battaglia in questo modo: che vi siano 20.000 uomini armati con mille carri. Cosicché vi siano una volta e mezza più carri sui lati che nelle file centrali, cosicché sia il fronte che il retro possano essere chiusi. … Ai carri di testa, ponete almeno dieci obici, più ve ne sono e meglio è. Ai carri posteriori, almeno quattro obici, più ve ne sono e meglio è. Su ciascun lato nelle file laterali dei carri, quattro obici. Questo è il numero giusto.",
+    },
     lest: {
       nazev: "Stratagemma con una squadra",
       titulek: "“Ancora un espediente vantaggioso, il terzo” – la squadra attira il nemico, i corpi accorrono in aiuto, il nemico fugge",

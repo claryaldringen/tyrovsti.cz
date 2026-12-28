@@ -15,7 +15,7 @@ import { PESI_100_VARIANTY as PESI_100, PESI_500_VARIANTY as PESI_500 } from "./
 import { PESI_U_JIZDY, PESI_MEZI_JIZDOU } from "./pesijizda.js";
 import { TAZENI, TAZENI_TLAK } from "./tazeni.js";
 import { KRAL_HAUF } from "./kral.js";
-import { HRADBA } from "./hradba.js";
+import { HRADBA, HRADBA_OTEVRENA } from "./hradba.js";
 import { LEST } from "./lest.js";
 import { PICOVNICI } from "./picovnici.js";
 import { HARC } from "./harc.js";
@@ -50,6 +50,7 @@ export const SITUACE = [
   TAZENI_TLAK,
   KRAL_HAUF,
   HRADBA,
+  HRADBA_OTEVRENA,
   LEST,
   PICOVNICI,
   HARC,
