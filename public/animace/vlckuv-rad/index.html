@@ -314,6 +314,38 @@ renderer.domElement.addEventListener("wheel", () => rucne(), { passive: true });
 renderer.domElement.addEventListener("gesturechange", (e) => { e.preventDefault(); priblizit(gesto0 / e.scale); gesto0 = e.scale; });
 renderer.domElement.addEventListener("gestureend", (e) => { e.preventDefault(); gesto = false; });
 
+// šipky jako v Medieval: Total War (Martin 2026-12-28): nahoru/dolů jede kamera nad zemí dopředu a dozadu, vlevo/vpravo
+// se na místě otáčí; Shift zrychlí. Čím výš kamera je, tím rychleji jede; jde i při pauze
+const SIPKA = { ArrowUp: [1, 0], ArrowDown: [-1, 0], ArrowLeft: [0, 1], ArrowRight: [0, -1] };
+const drzene = new Set();
+let sipkaShift = false, sipkaV = 0, sipkaW = 0;
+addEventListener("keydown", (e) => {
+  sipkaShift = e.shiftKey;
+  if (!SIPKA[e.key] || e.ctrlKey || e.metaKey || e.altKey || e.target.closest?.("select, input, textarea")) return;
+  e.preventDefault();
+  drzene.add(e.key);
+  rucne();
+});
+addEventListener("keyup", (e) => { sipkaShift = e.shiftKey; drzene.delete(e.key); if (e.key === "Meta") drzene.clear(); });
+addEventListener("blur", () => drzene.clear());
+addEventListener("change", (e) => { if (e.target.matches?.("select")) e.target.blur(); });   // (ať šipky po výběru nepřepínají scény)
+function krokSipek(dt) {
+  let v = 0, w = 0;
+  for (const k of drzene) { v += SIPKA[k][0]; w += SIPKA[k][1]; }
+  const e = 1 - Math.exp(-8 * dt);                   // rozjezd a dojezd
+  sipkaV += (v * (sipkaShift ? 3 : 1) - sipkaV) * e;
+  sipkaW += (w * (sipkaShift ? 1.6 : 1) - sipkaW) * e;
+  if (Math.abs(sipkaV) < 1e-3 && Math.abs(sipkaW) < 1e-3) { sipkaV = sipkaW = 0; return; }
+  if (!drzene.size && dronLeti()) { sipkaV = sipkaW = 0; return; }
+  const c = camera.position, zem = vyska(c.x, c.z);
+  _posun.copy(controls.target).sub(c).applyAxisAngle(camera.up, sipkaW * 0.8 * dt);
+  _vpravo.setFromMatrixColumn(camera.matrixWorld, 0).setY(0).normalize();
+  _vpred.crossVectors(camera.up, _vpravo).multiplyScalar(sipkaV * THREE.MathUtils.clamp((c.y - zem) * 1.1, 8, 500) * dt);
+  c.add(_vpred);
+  c.y += vyska(c.x, c.z) - zem;                       // drží výšku nad zemí
+  controls.target.copy(c).add(_posun);
+}
+
 const okoli = new THREE.AmbientLight(new THREE.Color(...P0.okoli), Math.PI);
 scene.add(okoli);
 const slunce = new THREE.DirectionalLight(new THREE.Color(...P0.slunce), Math.PI);
@@ -1203,6 +1235,7 @@ function snimek() {
     dav.update(camera, dtScena);
     casDavu = 0.95 * casDavu + 0.05 * (performance.now() - t0);
   }
+  krokSipek(dt);
   krajina.update(controls.target, sik?.krajinaX);   // situace s pevnou krajinou (okraj terénu stojí)
   nastavDen(pochod?.den ?? 1);                       // denní doba scény (Žižkovo tažení táhne až do noci)
   krajina.nastavCas(pochod?.t ?? 0);                 // pásy s časem (zákopy Žižkova tažení rostou přes noc)

@@ -132,7 +132,7 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import * as SkeletonUtils from "three/addons/utils/SkeletonUtils.js";
 import { OutlineEffect } from "three/addons/effects/OutlineEffect.js";
 import { obarvitKone, konskyMaterial, nahodnaSrst, otezeZPopisu, pripravitDrevo } from "./heerzug.js?v=2";
-import { Krajina, PROSTREDI_0AD as P0 } from "./krajina.js?v=15";
+import { Krajina, PROSTREDI_0AD as P0, vyska } from "./krajina.js?v=15";
 
 const RYCHLOST = 0.9;            // m/s – pochod v kroku (koně přirozeně 0,66, lidé 1,36 → oba klipy se přizpůsobí)
 const KROK_KONE = 1.09;          // m za cyklus chůze koně (horse.walk: kopyto v opoře 0,68 m za 25 ze 40 snímků)
@@ -161,6 +161,37 @@ controls.maxPolarAngle = Math.PI * 0.497;              // až k obzoru (krajina 
 controls.minDistance = 4;
 controls.maxDistance = 400;
 window.LADENI = { camera, controls, get pochod() { return pochod; }, get mixery() { return mixery; }, get gesta() { return gesta; } };                  // pro ladění z konzole
+
+// šipky jako v Medieval: Total War (Martin 2026-12-28): nahoru/dolů jede kamera nad zemí dopředu a dozadu, vlevo/vpravo
+// se na místě otáčí; Shift zrychlí. Čím výš kamera je, tím rychleji jede; jde i při pauze
+const SIPKA = { ArrowUp: [1, 0], ArrowDown: [-1, 0], ArrowLeft: [0, 1], ArrowRight: [0, -1] };
+const drzene = new Set();
+let sipkaShift = false, sipkaV = 0, sipkaW = 0;
+addEventListener("keydown", (e) => {
+  sipkaShift = e.shiftKey;
+  if (!SIPKA[e.key] || e.ctrlKey || e.metaKey || e.altKey || e.target.closest?.("select, input, textarea")) return;
+  e.preventDefault();
+  drzene.add(e.key);
+});
+addEventListener("keyup", (e) => { sipkaShift = e.shiftKey; drzene.delete(e.key); if (e.key === "Meta") drzene.clear(); });
+addEventListener("blur", () => drzene.clear());
+addEventListener("change", (e) => { if (e.target.matches?.("select")) e.target.blur(); });   // (ať šipky po výběru nepřepínají scény)
+function krokSipek(dt) {
+  let v = 0, w = 0;
+  for (const k of drzene) { v += SIPKA[k][0]; w += SIPKA[k][1]; }
+  const e = 1 - Math.exp(-8 * dt);                   // rozjezd a dojezd
+  sipkaV += (v * (sipkaShift ? 3 : 1) - sipkaV) * e;
+  sipkaW += (w * (sipkaShift ? 1.6 : 1) - sipkaW) * e;
+  if (Math.abs(sipkaV) < 1e-3 && Math.abs(sipkaW) < 1e-3) { sipkaV = sipkaW = 0; return; }
+  const c = camera.position, zem = vyska(c.x, c.z);
+  const _posun = new THREE.Vector3(), _vpravo = new THREE.Vector3(), _vpred = new THREE.Vector3();
+  _posun.copy(controls.target).sub(c).applyAxisAngle(camera.up, sipkaW * 0.8 * dt);
+  _vpravo.setFromMatrixColumn(camera.matrixWorld, 0).setY(0).normalize();
+  _vpred.crossVectors(camera.up, _vpravo).multiplyScalar(sipkaV * THREE.MathUtils.clamp((c.y - zem) * 1.1, 8, 500) * dt);
+  c.add(_vpred);
+  c.y += vyska(c.x, c.z) - zem;                       // drží výšku nad zemí
+  controls.target.copy(c).add(_posun);
+}
 
 // osvětlení z 0 A.D. (mírné pásmo): slunce a jedno okolní světlo; intenzita π = jednotková difúzní odezva jako ve hře
 scene.add(new THREE.AmbientLight(new THREE.Color(...P0.okoli), Math.PI));
@@ -611,6 +642,7 @@ function snimek() {
     for (const o of oteze) o.update();
   }
   // krajina se přeskládá kolem kamery (díly po L, tráva po záplatách), stín sleduje kameru
+  krokSipek(dt);
   krajina.update(controls.target);
   slunce.position.copy(controls.target).addScaledVector(SMER_SLUNCE, 80);
   slunce.target.position.set(controls.target.x, 0, controls.target.z);
