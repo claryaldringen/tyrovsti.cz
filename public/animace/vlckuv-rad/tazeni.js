@@ -7361,7 +7361,16 @@ let rovne, oblouk;
   // padnout později jinak (jízda), toho koule nesrazí – zastaví se před ním. Polohy mužů z trasy čtverce (jde, nebo stojí);
   // padlí se nesemykají – čtverec jde přes ně dál. null – mimo dostřel, nebo by zásah nikoho nesrazil, nebo volnou ránu
   // nemá nikam (zkusí znovu); E – konec hlídané dráhy (kde se koule zastaví), obeti – kdo padne a kdy
-  const ramVoje = (c, t) => sevP(c, ctverce[c].trasa.stav(t));
+  // (Martin 2026-12-28: „Ať střílejí děla do B i v původní verzi“ – po nájezdu do zad se hlavní voj rozpadne: rám podle toho, kde muži jsou)
+  const ramRozp = { t: NaN, q: null };
+  const ramVoje = (c, t) => {
+    if (TLAK || c !== 1 || !ctverce[1].volno) return sevP(c, ctverce[c].trasa.stav(t));
+    if (Math.abs(t - ramRozp.t) < 0.3) return ramRozp.q;
+    const X = [], Z = []; for (const k of ctverce[1].kusy) if (!(k.padTs <= t)) { const [x, z] = pesiPoloha(k, t); X.push(x); Z.push(z); }
+    if (X.length < 40) return sevP(c, ctverce[c].trasa.stav(t));
+    X.sort((a, b) => a - b); Z.sort((a, b) => a - b); const p = (a, u) => a[Math.floor((a.length - 1) * u)];
+    ramRozp.t = t; return (ramRozp.q = { x0: p(X, 0.95), x1: p(X, 0.05), z0: p(Z, 0.05), z1: p(Z, 0.95) });
+  };
   const ranaVoj = (o, tV, c, n = 0) => {
     const zivi = (tt) => { const a = []; for (const k of ctverce[c].kusy) if (!(k.padTs <= tt)) a.push([k, ...pesiPoloha(k, tt)]); return a; };
     const tez = (a) => [a.reduce((x, p) => x + p[1], 0) / a.length, a.reduce((x, p) => x + p[2], 0) / a.length];
@@ -8623,7 +8632,7 @@ let rovne, oblouk;
   // rána na hlavní nebo zadní voj (ranaVoj): jen s volnou dráhou v okamžiku výstřelu (jinak za PALBA_ZNOVU znovu); kdo padne,
   // padá ze svého místa na osu průseku hlavou k dělům (jako u předvoje). → false – nevystřelilo
   const vystrelNaVoj = (D, c) => {
-    const o = D.o, R = !TLAK && c === 1 && PL.najezdE && D.t > PL.najezdE.tI + KL_VJEZD - 2 ? null : ranaVoj(o, D.t, c, D.nc[c]);   // (za prchajícími jedou naši)
+    const o = D.o, R = ranaVoj(o, D.t, c, D.nc[c]);   // (jen když na dráze nejede nikdo z našich – vOse)
     if (!R) { D.t += PALBA_ZNOVU; return false; }
     const tD = D.t + vzd(R.G[0] - R.M[0], R.G[1] - R.M[1]) / V_LETU;
     if (tD > (UT ? UT.konec : T_KONEC()) - SEM_DT) { D.t = Infinity; return false; }
