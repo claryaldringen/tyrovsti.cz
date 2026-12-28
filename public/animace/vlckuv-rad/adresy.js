@@ -128,6 +128,13 @@ export const SCENY = [
     it: 'grande-esercito-contro-gli-svizzeri',
   },
   {
+    klic: 'tazenitlak',
+    cs: 'velke-vojsko-proti-svycarum-predvoj-tlaci',
+    en: 'large-army-against-the-swiss-vanguard-pushes',
+    de: 'grosses-heer-gegen-die-schweizer-vorhut-draengt',
+    it: 'grande-esercito-contro-gli-svizzeri-avanguardia-spinge',
+  },
+  {
     klic: 'kral',
     cs: 'valny-hauf-s-kralem',
     en: 'main-troop-with-the-king',

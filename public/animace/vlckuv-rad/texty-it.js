@@ -67,6 +67,11 @@ export default {
       titulek: "“Quando un grande esercito è in marcia” e gli Svizzeri “formano le loro file di fanteria” – separare i cavalieri dalla fanteria, puntare i cannoni sulle schiere",
       citat: "Quando un grande esercito è in marcia, lasciate 200 cavalieri in avanti, cosicché facciano ricognizione, sorveglino e cerchino il nemico. Dietro di essi lasciate 250 cavalieri come scaramucciatori, e poi 500 cavalieri come rinforzi, dietro di essi mille, … E se gli Svizzeri o i Tedeschi formano le loro file di fanteria, lasciateli stare - non faranno male a nessuno, restando fermi in un posto. Attaccate sempre prima i cavalieri, se siete più forti, e vedrete, li separerete dalla fanteria, e Dio conceda, li abbatterete. E poi puntate i vostri cannoni sulla fanteria e trattateli come vi aggrada.",
     },
+    tazenitlak: {
+      nazev: "Un grande esercito contro gli Svizzeri – l’avanguardia spinge",
+      titulek: "Un grande esercito contro gli Svizzeri, variante: l’avanguardia non cede e spinge indietro la fanteria",
+      citat: "Quando un grande esercito è in marcia, lasciate 200 cavalieri in avanti, cosicché facciano ricognizione, sorveglino e cerchino il nemico. Dietro di essi lasciate 250 cavalieri come scaramucciatori, e poi 500 cavalieri come rinforzi, dietro di essi mille, … E se gli Svizzeri o i Tedeschi formano le loro file di fanteria, lasciateli stare - non faranno male a nessuno, restando fermi in un posto. Attaccate sempre prima i cavalieri, se siete più forti, e vedrete, li separerete dalla fanteria, e Dio conceda, li abbatterete. E poi puntate i vostri cannoni sulla fanteria e trattateli come vi aggrada.",
+    },
     kral: {
       nazev: "Corpo principale con il re",
       titulek: "“Se il re desidera trovarsi nel corpo principale” – file con spade sguainate, il re presso lo stendardo, fanteria da entrambi i lati",

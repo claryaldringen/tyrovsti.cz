@@ -68,6 +68,11 @@ export default {
       titulek: "„Wenn ein großes Heer marschiert“ und die Schweizer „ihre Fußvolk-Reihen schließen“ – die Reiter vom Fußvolk trennen, die Geschütze auf die Formationen richten",
       citat: "Wenn ein großes Heer marschiert, lasst 200 Reiter vorausreiten, damit sie fouragieren, Wache halten und nach dem Feind Ausschau halten. Hinter ihnen lasst 250 Reiter als Plänkler, dann 500 als Verstärkung, dahinter tausend, … Und wenn die Schweizer oder Deutschen ihre Fußvolk-Reihen schließen, lasst sie stehen - sie werden niemanden besiegen, wenn sie an einem Ort stehen bleiben. Greift stets zuerst die Reiter an, wenn Ihr stärker seid, und Ihr werdet sehen, dass Ihr sie vom Fußvolk trennt und, so Gott will, sie schlagt und brecht. Dann richtet die Geschütze auf das Fußvolk und verfahrt mit ihm, wie Ihr wollt.",
     },
+    tazenitlak: {
+      nazev: "Großes Heer gegen die Schweizer – die Vorhut drängt",
+      titulek: "Großes Heer gegen die Schweizer, Variante: Die Vorhut bricht nicht und drängt das Fußvolk vor sich her",
+      citat: "Wenn ein großes Heer marschiert, lasst 200 Reiter vorausreiten, damit sie fouragieren, Wache halten und nach dem Feind Ausschau halten. Hinter ihnen lasst 250 Reiter als Plänkler, dann 500 als Verstärkung, dahinter tausend, … Und wenn die Schweizer oder Deutschen ihre Fußvolk-Reihen schließen, lasst sie stehen - sie werden niemanden besiegen, wenn sie an einem Ort stehen bleiben. Greift stets zuerst die Reiter an, wenn Ihr stärker seid, und Ihr werdet sehen, dass Ihr sie vom Fußvolk trennt und, so Gott will, sie schlagt und brecht. Dann richtet die Geschütze auf das Fußvolk und verfahrt mit ihm, wie Ihr wollt.",
+    },
     kral: {
       nazev: "Haupthaufen mit dem König",
       titulek: "„Wenn der König in dem Haupthaufen sein will“ – Reihen mit blanken Schwertern, der König bei der Fahne, Fußvolk auf beiden Seiten",

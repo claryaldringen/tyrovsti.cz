@@ -13,7 +13,7 @@ import { postavNapraveni } from "./napraveni.js";
 import { BEZ_VOZU } from "./bezvozu.js";
 import { PESI_100_VARIANTY as PESI_100, PESI_500_VARIANTY as PESI_500 } from "./hrot.js";
 import { PESI_U_JIZDY, PESI_MEZI_JIZDOU } from "./pesijizda.js";
-import { TAZENI } from "./tazeni.js";
+import { TAZENI, TAZENI_TLAK } from "./tazeni.js";
 import { KRAL_HAUF } from "./kral.js";
 import { HRADBA } from "./hradba.js";
 import { LEST } from "./lest.js";
@@ -47,6 +47,7 @@ export const SITUACE = [
   PESI_U_JIZDY,
   PESI_MEZI_JIZDOU,
   TAZENI,
+  TAZENI_TLAK,
   KRAL_HAUF,
   HRADBA,
   LEST,

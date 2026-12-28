@@ -63,6 +63,11 @@ export default {
       titulek: "“When a large army is on the march” and the Swiss “form their infantry ranks” – drive their riders away from the infantry, drive the cannons upon the ranks",
       citat: "When a large army is on the march, let 200 riders loose in the front, so they send outriders from among themselves, guard and look for the enemy. Behind them let 250 riders go in the vanguard, and then 500 riders as reinforcements, behind them a thousand, … And if the Swiss or Germans form their infantry ranks, let them stand - they won't hurt anyone, when standing in one place. Always attack the riders first, if you are stronger, and you'll see, you'll drive them away from the infantry, and God give, even slay them. And then drive your cannons upon the infantry, and deal with them, as you like.",
     },
+    tazenitlak: {
+      nazev: "A large army against the Swiss – the vanguard pushes",
+      titulek: "A large army against the Swiss, variant: the vanguard does not break and pushes the infantry squares back",
+      citat: "When a large army is on the march, let 200 riders loose in the front, so they send outriders from among themselves, guard and look for the enemy. Behind them let 250 riders go in the vanguard, and then 500 riders as reinforcements, behind them a thousand, … And if the Swiss or Germans form their infantry ranks, let them stand - they won't hurt anyone, when standing in one place. Always attack the riders first, if you are stronger, and you'll see, you'll drive them away from the infantry, and God give, even slay them. And then drive your cannons upon the infantry, and deal with them, as you like.",
+    },
     kral: {
       nazev: "Main troop with the king",
       titulek: "“If the king wishes to be in the main troop” – lines with swords drawn, the king at the banner, infantry on both sides",
