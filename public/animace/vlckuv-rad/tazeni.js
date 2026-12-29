@@ -1415,6 +1415,19 @@ const stahPoloha = (k, t) => {
 };
 // (Martin 2026-12-25 – boj zblízka) náš pěší, který vkročil na místo padlého (k.vkrok – kroky { t0, t1, dx, dz }): posun
 // v čase t a kdy dojde poslední krok
+// zástup za padlým dostoupí: muž za ním na jeho místo, další na místo toho … (kde – poloha padlého a kam hledí)
+const dostupNasi = (lide, poloha, kde, t, uvolni) => {
+  const [ux, uz] = dir(kde[2]), bl = [];
+  for (const q of lide) { if (q.k.padTs !== undefined) continue; const [x, z] = poloha(q), rx = x - kde[0], rz = z - kde[1], za = -(rx * ux + rz * uz); if (za > 0.2 && za < DOSTUP[0] * DOSTUP[1] && Math.abs(rx * uz - rz * ux) < 2) bl.push([za, q, x, z]); }
+  bl.sort((a, b) => a[0] - b[0]);
+  let [cx, cz] = kde, t0 = t + T_SKLESNE;
+  for (let rada = 0, od = 0; rada < DOSTUP[0]; rada++) {
+    const n = bl.find(([za, q, x, z]) => za > od + 0.2 && za < od + DOSTUP[1] && Math.abs((x - cx) * uz - (z - cz) * ux) < DOSTUP[2] && !(vkrokPosun(q.k, Infinity)[2] > t));
+    if (!n) return;
+    uvolni?.(n[1].k); (n[1].k.vkrok ??= []).push({ t0, t1: t0 + T_VKROK, dx: cx - n[2], dz: cz - n[3] });
+    [od, , cx, cz] = n; t0 += 0.15;
+  }
+};
 const vkrokPosun = (k, t) => {
   let x = 0, z = 0, t1 = -Infinity;
   for (const v of k.vkrok || []) { const e = plynule((t - v.t0) / (v.t1 - v.t0)); x += v.dx * e; z += v.dz * e; t1 = Math.max(t1, v.t1); }
@@ -1451,6 +1464,11 @@ const VRAVA_ZPOZD = [0, 2.5], V_VRAVA = [1.8, 3.2], VRAVA_CELO = 3, VRAVA_CIL = 
 // BOJ_ZA_BOK stranou) – za T_SKLESNE, krokem T_VKROK. Pravidlo zlomu platí i pro naše šiky (jen hlídá a hlásí)
 const BOJ_DT = 0.5, BOJ_DOTEK = 1.1, BOJ_PRED = (60 * Math.PI) / 180, BOJ_CELO = [30, 60], BOJ_BOK = [5, 10], BOJ_UTOCNIK = 0.2;   // s, m, rad, s, s, –
 const BOJ_ZA = 1.2, BOJ_ZA_BOK = 0.35;   // m
+// Martin 2026-12-29: „Švýcaři by měli nejvíc nepřátel zabíjet právě ve chvíli, kdy narazili a tlačí je dozadu“ – kromě soubojů po
+// dvojicích (ty jsou 1 : 1) píky voje v rozběhu srážejí naše v dosahu: nejvíc hned po srážce, pak to slábne s časem PIKY_UTLUM
+const PIKY_SV = 0.2;       // na každého našeho sraženého píkami předvoje padne tolik Švýcarů (souboje po dvojicích píky rozbijí dřív, než se rozhodnou)
+const PIKY_TAH = 1.4, DOSTUP = [8, 1.7, 0.55];   // mužů/s po celou dobu tlaku; řad, m, m (na místo padlého dostoupí celý zástup za ním)
+const PIKY_A = 170, PIKY_B = 170, PIKY_UTLUM = 8, PIKY_DO = 40, PIKY_DOSAH = [2.4, 4.2];   // mužů, mužů, s, s, m (napřed kdo je blíž)
 const BOJ_ZAP = true, BOJ_DOSAH_T = 1.8, BOJ_CELO_T = [12, 28], NARAZ_T = 8, NARAZ_K = 4;   // –, m, s, s, – (prvních NARAZ_T s po nárazu padají NARAZ_K× rychleji) – ve variantě TLAK rychleji (Martin 2026-12-28: „pěšáci při boji mezi sebou příliš neumírají“)
 // Martin 2026-12-25 („Když clona vystřelí první salvu, tak teď odjede pryč, ale pokud neblokuje děla, tak může přebít
 // a opakovat nájezd znovu.“): po salvě clona odjede do stran jako dosud, ale jen k předvoji – každý na své místo za rohem
@@ -8243,6 +8261,7 @@ let rovne, oblouk;
       for (const p of konecPadu) if (p[0] <= t && stoji[p[1]]) stoji[p[1]] = 0;
       if (beh && t1 > beh.U.t0) {
         for (let tt = t; tt < t1 - 1e-9; tt += BEH_DT) krokBehu(tt, Math.min(t1, tt + BEH_DT));
+        if (TLAK && t1 > beh.U.tS && t1 < beh.U.tS + PIKY_DO) piky(t, t1);
         if (BOJ_ZAP && t1 > beh.U.tS && Math.floor(t1 / BOJ_DT) !== Math.floor(t / BOJ_DT)) boj(t1);   // (Martin 2026-12-25: boj zblízka)
         return;
       }
@@ -8431,6 +8450,7 @@ let rovne, oblouk;
       if (S.t30 === undefined && zlomena(S.casy, S.z, t)) S.t30 = t;   // (Martin 2026-12-25: zlom podle šoku – hlídá se)
       // na jeho místo vkročí muž za ním (od směru, kam hledí), ve stejném šiku, kdo ještě stojí a nebojuje
       const [ux, uz] = dir(kde[2]);
+      if (TLAK) { dostupNasi(beh.nasi.kusy.filter((q) => q.pr === pr && !q.k.stah && q.k !== k), (q) => nasKde(q, t), kde, t, (q) => pary.delete(q)); return; }
       let nej = null, dn = Infinity;
       for (const q of beh.nasi.kusy) {
         if (q.pr !== pr || q.k === k || q.k.padTs !== undefined || q.k.stah || pary.has(q.k)) continue;   // (z hrotu nikdo – ten se stahuje)
@@ -8440,6 +8460,25 @@ let rovne, oblouk;
         if (d < dn) { dn = d; nej = [q, x, z]; }
       }
       if (nej) (nej[0].k.vkrok ??= []).push({ t0: t + T_SKLESNE, t1: t + T_SKLESNE + T_VKROK, dx: kde[0] - nej[1], dz: kde[1] - nej[2] });
+    };
+    const rPik = rng(seed + 4507); let dluhP = 0;
+    const piky = (t0, t) => {
+      const e = (x) => Math.exp(-Math.max(0, x - beh.U.tS) / PIKY_UTLUM);
+      dluhP += PIKY_A * (e(t0) - e(t)) + PIKY_TAH * (t - t0);
+      if (dluhP < 1) return;
+      const L = [];
+      for (const m of beh.nasi.kusy) {
+        if (m.k.padTs !== undefined) continue;
+        const p = nasKde(m, t), cx = Math.floor(p[0] / B), cz = Math.floor(p[1] / B), n_ = Math.ceil(PIKY_DOSAH[1] / B); let d = PIKY_DOSAH[1], sv = -1;
+        for (let a = -1; a <= n_; a++) for (let b = -1; b <= 1; b++) for (const i of mriz.get((cx + a + 50000) * 100000 + (cz + b + 50000)) || []) if (stoji[i] && !padl[i] && !klesl[i]) { const e_ = vzd(X[i] - p[0], Z[i] - p[1]); if (e_ < d) { d = e_; sv = i; } }
+        if (sv >= 0) L.push([d, m, p, sv]);
+      }
+      while (dluhP >= 1 && L.length) {
+        const bl = L.filter((q) => q[0] < PIKY_DOSAH[0]), q = bl.length ? bl[Math.floor(rPik() * bl.length)] : L.reduce((a, b) => (b[0] < a[0] ? b : a));
+        L.splice(L.indexOf(q), 1); dluhP--; pary.delete(q[1].k); padniNas(q[1], t, q[2]);
+        if (rPik() < PIKY_SV && !vkroky.has(q[3]) && zasahStrelcem(q[3], t, null, { x: q[2][0], z: q[2][1], boj: true })) PL.boj.svycaru++;
+        PL.boj.piky = (PL.boj.piky || 0) + 1;
+      }
     };
     const CELO_ = TLAK ? BOJ_CELO_T : BOJ_CELO, DOT = TLAK ? BOJ_DOSAH_T : BOJ_DOTEK;                  // (přetlačují se – na dosah zbraně, jinak se dvojice pořád rozpojují)
     const boj = (t) => {
@@ -9866,6 +9905,7 @@ let rovne, oblouk;
     let bojT = null, bojZ = 0;
     const srazE = (k, ts, u) => { const [x, z] = pesiPoloha(k, ts); zasazeni.add(k); k.padTs = ts; pesiPadli.push({ k, ts, x, z, rot: 0, jezdec: u }); };
     // po nárazu: každý muž voje sám (k.sem) – zadní proti jezdcům, přední na naše pěší, po zlomu útěk
+    const rPikB = rng(seed + 4829); let dluhB = 0;
     let muzi = null, nasiP = null, bojP = 0, honB = 0, lovci = null, vLovu = null;
     let KL = null, klB = 0, bodK = 0;
     const rB = rng(seed + 4823), tZ = N.tI + ZLOM_B, zJ = N.z0 - 8, BV_X = PL.postup.X_K + 42;
@@ -10126,7 +10166,7 @@ let rovne, oblouk;
         zast = [...Z.values()].map((a) => a.sort((p, q) => p.x - q.x));
       }
       const q = sevP(1, ctverce[1].trasa.stav(t + DTF)), CE = new Map(), celo = [];
-      for (const L of nasiP) for (const p of L) if (!(p.k.padTs <= t)) { const [ex, ez] = p.pr.tr.stav(t), [ox, oz] = p.k.stah && t > p.k.stah.t0 ? stahPoloha(p.k, t) : [0, 0]; p.x = p.k.x + ex + ox; p.z = p.k.z + ez + oz; }
+      for (const L of nasiP) for (const p of L) if (!(p.k.padTs <= t)) { const [ex, ez] = p.pr.tr.stav(t), [ox, oz] = p.k.stah && t > p.k.stah.t0 ? stahPoloha(p.k, t) : [0, 0]; const [vx, vz] = vkrokPosun(p.k, t); p.x = p.k.x + ex + ox + vx; p.z = p.k.z + ez + oz + vz; }
       for (const L of nasiP) for (const p of L) if (!(p.k.padTs <= t)) { const b = Math.floor(p.z / 0.8); if (!(CE.get(b) > p.x)) CE.set(b, p.x); }
       if (srovB <= t) { srovnejZad(t, q); srovB = EN[0].f === "pryc" || EN[0].f === "stoji" || (EN[0].f === "najezd" && t < EN[0].od + 2) ? t + 2 : Infinity; }   // (díry po kulích zaplňují průběžně, až do nájezdu)
       for (const a of zast) {
@@ -10149,6 +10189,17 @@ let rovne, oblouk;
       }
       if (!celo.length) return;
       PL.najezdE.tS ??= t; bojP += (celo.length / BL_SOUBOJ) * DTF * (t < PL.najezdE.tS + NARAZ_T ? NARAZ_K : 1);
+      if (t < PL.najezdE.tS + PIKY_DO) {                         // (PIKY_B – náraz)
+        dluhB += PIKY_B * (1 - Math.exp(-DTF / PIKY_UTLUM)) * Math.exp(-(t - PL.najezdE.tS) / PIKY_UTLUM) + PIKY_TAH * DTF;
+        for (let po = 0; dluhB >= 1 && po < 40; po++) {
+          const m = celo[Math.floor(rPikB() * celo.length)]; let n_ = null, d_ = PIKY_DOSAH[1];
+          for (const L of nasiP) for (const p of L) if (p.k.padTs === undefined) { const d = vzd(p.x - m.x, p.z - m.z); if (d < d_) { d_ = d; n_ = p; } }
+          if (!n_) continue;
+          dostupNasi(nasiP.find((L) => L.includes(n_)).filter((p) => p !== n_ && !p.k.stah), (p) => [p.x, p.z], [n_.x, n_.z, n_.r], t + DTF);
+          dluhB--; n_.k.padTs = t + DTF; PL.najezdE.piky = (PL.najezdE.piky || 0) + 1;
+          pesiPadli.push({ k: n_.k, ts: t + DTF, x: n_.x, z: n_.z, rot: n_.r, klesne: true, boj: true, nas: true, x0: n_.x, z0: n_.z, rot0: n_.r });
+        }
+      }
       for (; bojP >= 1; bojP--) {
         const m = celo[Math.floor(rB() * celo.length)]; if (m.k.padTs !== undefined) continue;
         let n_ = null, d_ = 2.4; for (const L of nasiP) for (const p of L) if (p.k.padTs === undefined) { const d = vzd(p.x - m.x, p.z - m.z); if (d < d_) { d_ = d; n_ = p; } }
