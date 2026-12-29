@@ -1044,7 +1044,7 @@ const BV_TELO = 0.66;                                     // m – nejmíň tak 
 const BN_ROVNE = 8;                                      // m – dál od nepřítele jdou rovně celou šířkou, blíž hledají volné místo
 const BN_JEZDCU = 6;                                     // jezdců za s, které muži u mezery nejvýš ubodají
 const KL_OD = 8.5, KL_VJEZD = 14, KL_V = 8, KL_ROZ = 3.4, KL_PRUH = 2.9, KL_KRAJ = 1.6, KL_ZA = 30, KL_PADNE = 0.04, KL_RUBE = 16;   // s, s, m/s, m, m, m, –/s, –, s
-const ZAD_DIL = 0.45, ZAD_ZLOM = 17, BV_V = 3.6, BV_ROZ = 0.78, BV_BOJ = 3, BV_VU = [2.8, 4.4], BV_HONBA = 7, BV_PADNE = 0.08;   // –, s, m/s, m, –/s, m/s, –/s, –
+const ZAD_DIL = 0.45, ZAD_ZLOM = 17, BV_V = 3.6, BV_ROZ = 0.78, BV_BOJ = 3, BV_VU = [5.7, 7], BV_HONBA = 7, BV_PADNE = 0.08;   // –, s, m/s, m, –/s, m/s, –/s, –
 // zlom voje: napřed odběhnou jednotlivci z krajů (UT_SAM – jaký díl kraje, do kdy), pak se odtrhnou hloučky (UT_HLOUCKU, poloměr,
 // od–do) a od nich se útěk šíří na sousedy (UT_SIRI m/s), nejpozději UT_VSICHNI po zlomu běží všichni
 const UT_SAM = [0.2, 6], UT_HLOUCKU = 20, UT_HL_R = [1.8, 3.4], UT_HL_T = [2, 8.5], UT_SIRI = 2.4, UT_VSICHNI = 18;   // –, s; –; m; s; m/s; s
@@ -1433,9 +1433,8 @@ const OBTEKANI = true;                 // (Martin 2026-12-25 zvolil „nechat po
 // naráz, za UTEK_SKUP s – zadní a krajní dřív), nakonec celý chumel (UTEK_CHUMEL s); každý pak rozběhem A_UTEK na svou
 // rychlost V_UTEK zpátky ke svým, každý jinam o až UTEK_UHEL a co chvíli kličkou až o UTEK_KLICKA. Odhady
 const UTEK_ZAP = true, UTEK_BUNKA = 6, UTEK_SKUP = [3, 14], UTEK_CHUMEL = [14, 19], UTEK_JEDN = [0.03, 0.3], UTEK_JEDN_DO = 8;   // –, m, s, s, –, s
-// (Martin 2026-12-29, varianta TLAK: „utíkající jednotky by měly být minimálně stejně rychlé“ jako zadní voj, který jim běží na pomoc – KRYTI_V)
-const V_UTEK_TL = [5.7, 7];   // m/s
-const V_UTEK_P = [2.6, 4.6], A_UTEK = 1.5, UTEK_UHEL = 0.35, UTEK_KLICKA = 0.25;   // m/s, m/s², rad, rad
+// (Martin 2026-12-29: „utíkající jednotky by měly být minimálně stejně rychlé“ jako zadní voj, který jim běží na pomoc – KRYTI_V)
+const V_UTEK_P = [5.7, 7], A_UTEK = 1.5, UTEK_UHEL = 0.35, UTEK_KLICKA = 0.25;   // m/s, m/s², rad, rad
 const VRAVA_ZPOZD = [0, 2.5], V_VRAVA = [1.8, 3.2], VRAVA_CELO = 3, VRAVA_CIL = 30, VRAVA_VEN = 2, VRAVA_ROZLIV = 0.9, VRAVA_SEM = 1.5, VRAVA_TRHNUTI = 2;   // s, m/s, m, m, m, –, m, s
 // Martin 2026-12-25 (boj zblízka pěchoty – „Pro pěchotu má platit stejné pravidlo srážky jako pro jízdu“): po srážce
 // každých BOJ_DT se hledají dvojice – Švýcar a náš pěší do BOJ_DOTEK od sebe (každý nejvýš v jedné, nejbližší napřed).
@@ -1804,7 +1803,7 @@ const ODHAD_KONCE = 1100;                            // s – kde asi scéna kon
 const PODIL_JIZDA = 0.38, PODIL_PALBA = 0.88;          // kolik z výpočtu je hotovo po jízdě a po palbě (změřeno)
 function postavTazeni(data, seed) { const g = stavbaTazeni(data, seed); for (;;) { const k = g.next(); if (k.done) return k.value; } }
 function* stavbaTazeni({ jezdci, rozvrh, sablonyVozu, tlak = false }, seed = 1490) {
-  const TLAK = !!tlak, ZLOM_B = TLAK ? BL_ZLOM : ZAD_ZLOM, VU_ = TLAK ? V_UTEK_TL : V_UTEK_P, VUB_ = TLAK ? V_UTEK_TL : BV_VU;                                           // (předvoj se nezlomí – V_PRETLAC …)
+  const TLAK = !!tlak, ZLOM_B = TLAK ? BL_ZLOM : ZAD_ZLOM;                                           // (předvoj se nezlomí – V_PRETLAC …)
   const kusy = [], jednotky = [], telesa = [];
   const r = rng(seed + 77);
   // co by stavbu shodilo – při ladění (globalThis.LADIT_TAZENI = []) se jen zapíše
@@ -7874,7 +7873,7 @@ let rovne, oblouk;
         const e = vystav(i);
         let t0 = Math.min(tB.get(bunka(i)), tU + UTEK_CHUMEL[0] + (UTEK_CHUMEL[1] - UTEK_CHUMEL[0]) * rVrava());
         if (rVrava() < UTEK_JEDN[0] + UTEK_JEDN[1] * e * e) t0 = Math.min(t0, tU + UTEK_JEDN_DO * rVrava());
-        beh.utek.set(i, { t0, v: VU_[0] + (VU_[1] - VU_[0]) * rVrava(), a: (2 * rVrava() - 1) * UTEK_UHEL, k: i + 1000 });
+        beh.utek.set(i, { t0, v: V_UTEK_P[0] + (V_UTEK_P[1] - V_UTEK_P[0]) * rVrava(), a: (2 * rVrava() - 1) * UTEK_UHEL, k: i + 1000 });
         const sm = smerUteku(i, t0); out.push([ks[i], t0, Math.atan2(Math.sin(sm), -Math.cos(sm))]);
       }
       return out;
@@ -10230,7 +10229,7 @@ let rovne, oblouk;
             let tu = t + UT_VSICHNI - 2 * rB();
             for (const h of hl_) { const d = vzd(m.x - h.x, m.z - h.z); tu = Math.min(tu, d < h.R ? h.t + 0.5 * rB() : h.t + 1.2 + (d - h.R) / UT_SIRI + 1.2 * rB()); }
             m.tU = sam.has(m) ? t + 0.2 + UT_SAM[1] * rB() : tu; m.k.tUtek = m.tU; if (TLAK && m.k.sklop) for (const w of m.k.sklop) if (w[1] > m.tU) w[1] = Math.max(w[0], m.tU);
-            m.V = VUB_[0] + (VUB_[1] - VUB_[0]) * rB(); m.a = (2 * rB() - 1) * 0.3; m.v = 0;
+            m.V = BV_VU[0] + (BV_VU[1] - BV_VU[0]) * rB(); m.a = (2 * rB() - 1) * 0.3; m.v = 0;
             m.k.otoc.unshift((m.o1 = [m.tU - 0.5, Infinity, -Math.PI / 2 - 0.1, blizko(m.ot, -Math.PI / 2 - 0.1)]));
           }
         }
