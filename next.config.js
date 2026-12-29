@@ -151,6 +151,13 @@ module.exports = {
         permanent: true,
       })),
       ...(await presmerovaniScen()),
+      // přejmenovaná varianta (Martin 2026-12-29)
+      {
+        source:
+          '/animace/vlckuv-rad/velke-vojsko-proti-svycarum-predvoj-tlaci',
+        destination: A.adresaSceny('tazenitlak', 'cs'),
+        permanent: true,
+      },
       {
         source: '/vaclav-vlcek-o-sikovani-vojska',
         destination:

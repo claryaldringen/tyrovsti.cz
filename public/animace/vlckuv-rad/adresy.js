@@ -129,7 +129,7 @@ export const SCENY = [
   },
   {
     klic: 'tazenitlak',
-    cs: 'velke-vojsko-proti-svycarum-predvoj-tlaci',
+    cs: 'velke-vojsko-proti-svycarum-2',
     en: 'large-army-against-the-swiss-vanguard-pushes',
     de: 'grosses-heer-gegen-die-schweizer-vorhut-draengt',
     it: 'grande-esercito-contro-gli-svizzeri-avanguardia-spinge',
