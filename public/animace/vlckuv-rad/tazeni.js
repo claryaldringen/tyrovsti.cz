@@ -1169,9 +1169,11 @@ const USTUP_F3 = 2, T_USTUP = 12;      // m, s – tři šiky se v tlačenici da
 // nárazech (V_PRETLAC na začátku, ubývá s PRETLAC_UTLUM, každých PRETLAC_VLNA s zabere) až do konce scény; zůstává sešikovaný ve čtverci (krajní zástupy
 // doplňují řady nejvýš po PRETLAC_UZSI s), projde mezi vnitřními děly; šiky zálohy vedle (do PRETLAC_BOK + 14 od osy)
 // neustupují, jen se celé pootáčejí k němu (NATOC_…), ať do něj střílí co nejvíc jejich střelců
-const V_PRETLAC = 0.5, PRETLAC_UTLUM = 42, PRETLAC_VLNA = 14, PRETLAC_BOK = 27, PRETLAC_UZSI = 6, PRETLAC_DO = 700;   // m/s, s, s, m, s, s
+// (Martin 2026-12-28: „Ať ty nárazy švýcarských čtverců jsou ještě mnohem razantnější a zarazí Čechy dál – aby se X, Y a O mohly otočit
+// o 90 stupňů“) náraz zatlačí šiky asi o V_PRETLAC·PRETLAC_UTLUM m za řadu děl; čelo voje projde kolem X, Y a O a ty stojí bokem k němu
+const V_PRETLAC = 2.6, PRETLAC_UTLUM = 17, PRETLAC_VLNA = 14, PRETLAC_BOK = 27, PRETLAC_UZSI = 6, PRETLAC_DO = 700;   // m/s, s, s, m, s, s
 // (kdo couvá v tlačenici, nabíjí mnohem déle; do týla davu, kde se zadní kryjí, trefí jezdci méně)
-const MEZ_HLOUBKA = 3, MEZ_OD_BOKU = 0.5, MEZ_SIRKA = 4, MEZ_U_DEL = 3.1, V_MEZERA = 1.4, MEZ_DO = 5.5, NATOC_KROK = 0.17, V_NATOC = 0.09, NATOC_STRED = 15;   // m, m, m, m, m/s, s, rad, rad/s, m – střelci s pavézníky v mezerách mezi šiky
+const MEZ_HLOUBKA = 3, MEZ_OD_BOKU = 0.5, MEZ_SIRKA = 4, MEZ_U_DEL = 3.1, V_MEZERA = 2.2, MEZ_DO = 3.6, NATOC_ZA = 1, NATOC_T = 16, NATOC_VEN = 3;   // m, m, m, m, m/s, s, s, s, m – střelci s pavézníky v mezerách mezi šiky
 const KR_OD_DELA = 3;                      // m – krajní šik od krajního děla
 const DEL_OD = 8, DEL_PAS = 14;            // m, m – jízda před řadou děl: blíž k ose kol nejede; v tomhle pásu před tím zahýbá podél děl
 // (Martin 2026-12-28: „Koně i lidé chodí skrz děla“) kdo je při nárazu předvoje v poli před řadou děl (osa kol X0), k ní blíž než
@@ -1187,7 +1189,7 @@ const xDel = (x, X0) => { const d = x - X0 - DEL_OD; return d >= DEL_PAS ? x : X
 const BL_ZLOM = 48;   // s
 // (Martin 2026-12-28: „Houf O ať se posune a natočí, aby mohl pohodlně střílet na B“) šik zálohy vedle krajního se posune za děly těsně k němu
 // (HO_STRED – střed od linie děl, od středu krajního šiku) a natočí se o HO_UHEL k boku hlavního voje; vyrazí HO_PRED před jeho náběhem
-const HO_STRED = [-13.3, -22], HO_UHEL = 0.73, HO_PRED = 24, HO_V = 1.2, HO_OTOC = 14;   // m, rad, s, m/s, s
+const HO_STRED = [-13.3, -27], HO_UHEL = 0.73, HO_PRED = 24, HO_V = 1.2, HO_OTOC = 14, HO_BOK = [3, 13];   // m, rad, s, m/s, s, s (od–do po srážce hlavního voje se otočí až o 90°)
 // (Martin 2026-12-28) tisíc se od zad hlavního voje odpoutává a znovu najíždí: EN_BOJ s se bije, odjede EN_ODJEZD m, srovná se (EN_POLE
 // zástupů po EN_ROZ), EN_STOJI s stojí a vyrazí; EN_V – cval pryč, trysk do zad; EN_NARAZ – jaký díl první řady padne při nárazu, za jednoho jeden
 const EN_POLE = [24, 20], KOLO_PRYC = 145, EN_BOJ = 7, EN_ODJEZD = 75, EN_ROZ = 2.2, EN_STOJI = 2.5, EN_NEJDEL = 21, EN_V = [8.5, 12], EN_NARAZ = 0.4;
@@ -1197,13 +1199,13 @@ const PRETLAC_NABIJI = 5, PRETLAC_SIPKY = 0.35;
 // (Martin 2026-12-28) naši couvají nejvíc při nárazu a pak čím dál pomaleji, jak se zatnou: rychlost V0·e^(−u/ÚTLUM), po vlnách
 const pretlac = (u) => {
   if (u <= 0) return 0;
-  const w = u < 0.5 ? u * u : u - 0.25, a = 1 / PRETLAC_UTLUM, k = 0.5, om = (2 * Math.PI) / PRETLAC_VLNA, e = Math.exp(-a * w);
+  const w = u < 0.5 ? u * u : u - 0.25, a = 1 / PRETLAC_UTLUM, k = 0.15, om = (2 * Math.PI) / PRETLAC_VLNA, e = Math.exp(-a * w);
   return V_PRETLAC * ((1 - e) / a + (k * (a - e * (a * Math.cos(om * w) - om * Math.sin(om * w)))) / (a * a + om * om));
 };
 // (Martin 2026-12-28: „Ať při nárazu ti střelci s pavézníky couvnou vedle svého hlavního voje a pokračují ve střelbě. Tím ten přední
 // lichoběžník zafunguje jako tlumič toho nárazu.“) TLUM_PRED před nárazem se lichoběžník začne skládat: křídla couvají podél boků svého
 // šiku, špička před jeho čelo; nepřítel se do něj boří o D m, rychlostí TLUM_V[0] + TLUM_V[1]·e^(−w/TLUM_T), pak teprve tlačí na šik
-const TLUM_PRED = 0.8, TLUM_V = [0.6, 1.6], TLUM_T = 1.2;   // s, m/s, s
+const TLUM_PRED = 1.4, TLUM_V = [2.2, 0.8], TLUM_T = 1.2;   // s, m/s, s
 const tlumi = (w) => TLUM_V[0] * w + TLUM_V[1] * TLUM_T * (1 - Math.exp(-w / TLUM_T));
 const dobaTlumu = (D) => { let a = 0, b = 60; for (let i = 0; i < 50; i++) { const m = (a + b) / 2; if (tlumi(m) < D) a = m; else b = m; } return b; };
 const poNarazu = (w, D, T) => (w <= 0 ? 0 : w < T ? tlumi(w) : D + pretlac(w - T));
@@ -1439,7 +1441,7 @@ const VRAVA_ZPOZD = [0, 2.5], V_VRAVA = [1.8, 3.2], VRAVA_CELO = 3, VRAVA_CIL = 
 // BOJ_ZA_BOK stranou) – za T_SKLESNE, krokem T_VKROK. Pravidlo zlomu platí i pro naše šiky (jen hlídá a hlásí)
 const BOJ_DT = 0.5, BOJ_DOTEK = 1.1, BOJ_PRED = (60 * Math.PI) / 180, BOJ_CELO = [30, 60], BOJ_BOK = [5, 10], BOJ_UTOCNIK = 0.2;   // s, m, rad, s, s, –
 const BOJ_ZA = 1.2, BOJ_ZA_BOK = 0.35;   // m
-const BOJ_ZAP = true, BOJ_DOSAH_T = 1.8, BOJ_CELO_T = [12, 28];   // –, m, s – ve variantě TLAK rychleji (Martin 2026-12-28: „pěšáci při boji mezi sebou příliš neumírají“)
+const BOJ_ZAP = true, BOJ_DOSAH_T = 1.8, BOJ_CELO_T = [12, 28], NARAZ_T = 8, NARAZ_K = 4;   // –, m, s, s, – (prvních NARAZ_T s po nárazu padají NARAZ_K× rychleji) – ve variantě TLAK rychleji (Martin 2026-12-28: „pěšáci při boji mezi sebou příliš neumírají“)
 // Martin 2026-12-25 („Když clona vystřelí první salvu, tak teď odjede pryč, ale pokud neblokuje děla, tak může přebít
 // a opakovat nájezd znovu.“): po salvě clona odjede do stran jako dosud, ale jen k předvoji – každý na své místo za rohem
 // předvoje na své straně (NAJ_CEKA – od týla dozadu, od boku ven; po NAJ_MISTO; místa jdou s předvojem), mimo dráhy děl; tam
@@ -8461,7 +8463,7 @@ let rovne, oblouk;
         const p = kde.get(k)[1], vN = vidi(p[2], X[i] - p[0], Z[i] - p[1]), vS = vidi(Math.PI, p[0] - X[i], p[1] - Z[i]);   // (Švýcar hledí k nám)
         const typ = vN === vS ? "celo" : vS ? "nasBok" : "svBok";
         const T = typ === "celo" ? -Math.log(1 - rBoj() * 0.999) * (CELO_[0] + (CELO_[1] - CELO_[0]) * rBoj()) : BOJ_BOK[0] + (BOJ_BOK[1] - BOJ_BOK[0]) * rBoj();
-        pary.set(k, { i, tR: t + T, typ });
+        pary.set(k, { i, tR: t + (TLAK && t < beh.U.tS + NARAZ_T ? T / NARAZ_K : T), typ });
         vPary.add(i);
         PL.boj.dvojic++; PL.boj[typ === "celo" ? "celem" : "doBoku"]++;
       }
@@ -8861,7 +8863,7 @@ let rovne, oblouk;
         const [ex, ez] = pr.tr.stav(tP), [cx, cz] = stred(pr), dx = Math.min(...osy.map((o) => o.C[0])) + HO_STRED[0] - cx - ex, dz = zK + HO_STRED[1] - cz - ez, T = Math.max(HO_OTOC, vzd(dx, dz) / HO_V), kf = pr.tr.k.filter((k) => k.t < tP - 1e-9);
         for (let u = 0; u <= T + 0.25; u += 0.5) { const e = plynule(Math.min(1, u / T)); kf.push({ t: tP + u, p: [ex + dx * e, ez + dz * e], smer: 0, drzSmer: true }); }
         pr.tr.k = kf; pr.tr.i = 0; pr.naB = tP + T; pr.vedle = kr;
-        pr.natoc = { cx, cz, k: [[tP, 0], [tP + HO_OTOC, -HO_UHEL]] };
+        pr.natoc = { cx, cz, k: [[tP, 0], [tP + HO_OTOC, -HO_UHEL], [PL.najezdE.tD + HO_BOK[0], -HO_UHEL], [PL.najezdE.tD + HO_BOK[1], -Math.PI / 2]] };
         for (const k of pr.T.kusy) k.stah = { natoc: pr.natoc, t0: tP, t1: Infinity };
         PL.houfO = { jm: pr.T.jm, tP, tK: tP + T };
       }
@@ -8869,14 +8871,11 @@ let rovne, oblouk;
         if (pr.naB) continue;
         const [ex, ez] = pr.tr.stav(1e9), xs = pr.T.kusy.map((k) => k.x), zs = pr.T.kusy.map((k) => k.z), cx = (Math.min(...xs) + Math.max(...xs)) / 2, cz = (Math.min(...zs) + Math.max(...zs)) / 2;
         if (Math.min(...zs.map((z) => Math.abs(z + ez - osaZ))) > PRETLAC_BOK + 14) continue;
-        const N = { cx, cz, k: [[UT.tS, 0]] };
-        let a = 0;
-        for (let t = UT.tS + 2; t < UT.tS + PRETLAC_DO; t += 1) {
-          const xA = q.x1 - s(t - t0) + NATOC_STRED, chci = smerPohybu(xA - cx - ex, osaZ - cz - ez), d = zabal(chci - a);
-          if (Math.abs(d) < NATOC_KROK) continue;
-          const T = Math.max(4, (1.5 * Math.abs(d)) / V_NATOC);   // (celý šik se pootočí naráz, pak stojí a střílí)
-          N.k.push([t, a], [t + T, a + d]); a += d; t += T;
-        }
+        // (otočí se jednou, jak voj projíždí kolem, bokem o 90° přímo k němu; přitom poodstoupí o NATOC_VEN od jeho boku)
+        const sg = Math.sign(cz + ez - osaZ), t1 = UT.tS + NATOC_ZA, t2 = t1 + NATOC_T, N = { cx, cz, k: [[UT.tS, 0], [t1, 0], [t2, (sg * Math.PI) / 2]] };
+        const kf = pr.tr.k.filter((k) => k.t < t1 - 1e-9);
+        for (let u = 0; u <= NATOC_T + 0.1; u += 0.5) kf.push({ t: t1 + u, p: [ex, ez + sg * NATOC_VEN * plynule(Math.min(1, (2 * u) / NATOC_T))], smer: 0, drzSmer: true });
+        pr.tr.k = kf; pr.tr.i = 0;
         pr.natoc = N;
         for (const k of pr.T.kusy) k.stah = { natoc: N, t0: UT.tS, t1: Infinity };
       }
@@ -10139,7 +10138,7 @@ let rovne, oblouk;
         });
       }
       if (!celo.length) return;
-      PL.najezdE.tS ??= t; bojP += (celo.length / BL_SOUBOJ) * DTF;
+      PL.najezdE.tS ??= t; bojP += (celo.length / BL_SOUBOJ) * DTF * (t < PL.najezdE.tS + NARAZ_T ? NARAZ_K : 1);
       for (; bojP >= 1; bojP--) {
         const m = celo[Math.floor(rB() * celo.length)]; if (m.k.padTs !== undefined) continue;
         let n_ = null, d_ = 2.4; for (const L of nasiP) for (const p of L) if (p.k.padTs === undefined) { const d = vzd(p.x - m.x, p.z - m.z); if (d < d_) { d_ = d; n_ = p; } }
