@@ -1192,7 +1192,10 @@ const BL_ZLOM = 48;   // s
 const HO_STRED = [-13.3, -27], HO_UHEL = 0.73, HO_PRED = 24, HO_V = 1.2, HO_OTOC = 14, HO_BOK = [3, 13];   // m, rad, s, m/s, s, s (od–do po srážce hlavního voje se otočí až o 90°)
 // (Martin 2026-12-28) tisíc se od zad hlavního voje odpoutává a znovu najíždí: EN_BOJ s se bije, odjede EN_ODJEZD m, srovná se (EN_POLE
 // zástupů po EN_ROZ), EN_STOJI s stojí a vyrazí; EN_V – cval pryč, trysk do zad; EN_NARAZ – jaký díl první řady padne při nárazu, za jednoho jeden
-const EN_POLE = [24, 20], KOLO_PRYC = 145, EN_BOJ = 7, EN_ODJEZD = 75, EN_ROZ = 2.2, EN_STOJI = 2.5, EN_NEJDEL = 21, EN_V = [8.5, 12], EN_NARAZ = 0.4;
+// (Martin 2026-12-29: severní půlka „útočí jen na zadní roh, místo aby se roztáhla na celý bok B“) EN_SEVER – [jak daleko od boku se srovná,
+// rychlost cestou, o kolik vyrazí později]; střed řady jde za středem boku, jak se voj posouvá, a řada je dlouhá jako bok
+const EN_SEVER = [50, 11, 2];   // m, m/s, s
+const EN_POLE = [24, 26], KOLO_PRYC = 145, EN_BOJ = 7, EN_ODJEZD = 75, EN_ROZ = 2.2, EN_STOJI = 2.5, EN_NEJDEL = 21, EN_V = [8.5, 12], EN_NARAZ = 0.4;
 const BL_V = 2.4, BL_VMAX = 3.2, BL_VZAD = 2.7, BL_TLAK = 1, BL_HROT = 3.9, BL_ZAD = 8, BL_SROV_RAD = 8, BL_UZSI = 9, BL_SROVNA = 1.9, BL_SOUBOJ = 20, BL_KRYTI = [110, 56], BL_IGEL = 2400, BL_KOLO = 245;   // m/s, m/s, m/s, m, m, řad, s, m, mužů, s
 const PRETLAC_UTEK = 7;                    // m – obsluha uteče, až je předvoj tak blízko děla
 const PRETLAC_NABIJI = 5, PRETLAC_SIPKY = 0.35;
@@ -10286,23 +10289,24 @@ let rovne, oblouk;
         }
         const rad = Math.max(...L.map((b) => b.n.r));
         srovB = t + 1;                                            // (hlavní voj se mezitím srovná)
-        Object.assign(EN, { f: "pryc", od: t, xR: tyl + EN_ODJEZD, zR: (z0 + z1) / 2, zS: zN + EN_ODJEZD, xS: (xS0 + xS1) / 2 });
+        Object.assign(EN, { f: "pryc", od: t, xR: tyl + EN_ODJEZD, zR: (z0 + z1) / 2, zS: zN + EN_SEVER[0], xS: (xS0 + xS1) / 2 });
         for (const b of L) { b.n.t = t + (rad - b.n.r) * 0.3 + 0.5 * rE(); b.v = 0; b.naMiste = false; b.E = true; const j = b.u.kusy.jezdec; if (j.sklop?.length) { const p = j.sklop[j.sklop.length - 1]; if (p[1] > b.n.t) p[1] = b.n.t; } }
       }
+      if (EN.f === "pryc") Object.assign(EN, { xS: (xS0 + xS1) / 2 - 3, dS: (xS1 - xS0) });
       if (EN.f === "pryc" && (t > EN.od + EN_NEJDEL || ziv.filter((b) => b.naMiste).length > 0.95 * ziv.length)) { EN.f = "stoji"; EN.od = t; }
       if (EN.f === "stoji" && t >= EN.od + EN_STOJI) {
         EN.f = "najezd"; EN.od = t; EN.kol++; (N.najezdy ??= []).push(+t.toFixed(1));
-        for (const b of ziv) { b.n.t = t + b.n.r * 0.25 + 0.4 * rE(); b.v = 0; b.x0 = b.x; b.z0 = b.z; (b.u.kusy.jezdec.sklop ??= []).push([b.n.t + 3.5, Infinity]); }
+        for (const b of ziv) { b.n.t = t + b.n.r * 0.25 + 0.4 * rE() + (b.n.g ? EN_SEVER[2] : 0); b.v = 0; b.x0 = b.x; b.z0 = b.z; (b.u.kusy.jezdec.sklop ??= []).push([b.n.t + 3.5, Infinity]); }
       }
       for (const b of ziv) {
         b.px_ = b.x; b.pz_ = b.z; b.vx_ = b.vz_ = 0;
         if (t < b.n.t) continue;
         if (EN.f === "pryc" || EN.f === "stoji") {
-          const g = b.n.g, l_ = (b.n.c - (b.n.nc - 1) / 2) * EN_ROZ, kx = g ? EN.xS + l_ : EN.xR + b.n.r * 3.4, kz = g ? EN.zS + b.n.r * 3.4 : EN.zR + l_;
+          const g = b.n.g, l_ = (b.n.c - (b.n.nc - 1) / 2) * (b.n.g ? Math.max(1.6, Math.min(EN_ROZ, EN.dS / b.n.nc)) : EN_ROZ), kx = g ? EN.xS + l_ : EN.xR + b.n.r * 3.4, kz = g ? EN.zS + b.n.r * 3.4 : EN.zR + l_;
           const roh = g && !b.naMiste && b.z < zN + 22 && b.x > tyl - 4, tx = roh ? Math.max(b.x, tyl + 14) : kx, tz = roh ? zN + 40 : kz, d = vzd(tx - b.x, tz - b.z);   // (severní objedou roh voje)
           if (d < 1.2) b.naMiste = true;
           if (b.naMiste) { b.v = 0; b.x += (tx - b.x) * 0.06; b.z += (tz - b.z) * 0.06; b.hs += Math.max(-2 * DTF, Math.min(2 * DTF, zabal((g ? Math.PI / 2 : Math.PI) - b.hs))); b.stoj = true; continue; }
-          b.stoj = false; b.v = Math.min(EN_V[0], b.v + 2.5 * DTF, Math.sqrt(2 * 2.5 * d) + 0.4); b.vx_ = ((tx - b.x) / d) * b.v; b.vz_ = ((tz - b.z) / d) * b.v;
+          b.stoj = false; b.v = Math.min(g ? EN_SEVER[1] : EN_V[0], b.v + 2.5 * DTF, Math.sqrt(2 * 2.5 * d) + 0.4); b.vx_ = ((tx - b.x) / d) * b.v; b.vz_ = ((tz - b.z) / d) * b.v;
         } else {
           b.stoj = false;
           const g = b.n.g, m = kohoB(b) || null, u_ = (b.n.c + 0.5) / b.n.nc, zc = g ? xS0 + (xS1 - xS0) * u_ : z0 + (z1 - z0) * u_, cx = (m ? (g ? m.z : m.x) : g ? zN : tyl) + 1.9 + b.n.r * 2.9, s_ = g ? b.z : b.x, l_ = g ? b.x : b.z, s0_ = g ? b.z0 : b.x0, l0 = g ? b.x0 : b.z0, d = s_ - cx, L = Math.max(1, s0_ - cx), e = Math.max(0, Math.min(1, 1 - (d - 12) / Math.max(1, L - 12)));
@@ -11279,7 +11283,7 @@ let rovne, oblouk;
     }
   }
   // (Martin 2026-12-23: sklesnutí v tlačenici, píky, obsluha děl – pro test)
-  if (TLAK && osy.length) plan.xDel = Math.max(...osy.map((o) => o.C[0]));
+  if (TLAK && osy.length) Object.assign(plan, { xDel: Math.max(...osy.map((o) => o.C[0])), zDel: [Math.min(...osy.map((o) => o.C[1])), Math.max(...osy.map((o) => o.C[1]))] });
   Object.assign(plan, { T_SKLESNE, T_VKROK, HROMADA_A, HROMADA_B, S_HROMADY, D_ZAPAD, C_HROMADY, PIKA, PIKA_VYPAD, SV_PESI, SKLOP_RAD, SKLOP_RAD_KOPI, KOPI_REAKCE, KOPI_OKNO, OBSLUHA_PALBA, OBSLUHA_POCHOD, OBSLUHA_TYP, STRED_HOUFNICE });
   const st = { kusy, jednotky, telesa, dela, poradi, padli, pesiPadli, vystrely, plan, prvky: pesi, ctverce, useky, agenti: sim.ag, sloty, dvojnici, chodiVPostoji: [PIKA_VYPAD], obsluha, hromady: hromadyP,
     koneberci: T_kone, dveste: T_200, honci: T_250, posilci: voj500, tisic: T_1000, korouhev: T_V, praporec: T_A, polohaSv, nominalSv, vzepeti, intenzita,
@@ -12035,7 +12039,8 @@ function rozestupKoni(st) {
       let a = null; for (const b of o.L) if (t >= b.t0 && !(t >= b.t1) && !(t >= b.pryc)) a = b;
       o.a = a; if (!a) { o.ox *= 0.8; o.oz *= 0.8; continue; }
       let [x, z, h] = a.stopa.stav(t); o.dx_ = 0;
-      if (st.plan.xDel !== undefined && t > st.plan.T_SRAZKA) { o.pred ??= x > st.plan.xDel + DEL_OD + DEL_PAS; if (o.pred) { const xn = xDel(x, st.plan.xDel); o.dx_ = xn - x; x = xn; } }
+      if (st.plan.xDel !== undefined && t > st.plan.T_SRAZKA) { o.pred ??= x > st.plan.xDel + DEL_OD + DEL_PAS; if (o.pred) { const vedle = Math.max(st.plan.zDel[0] - z, z - st.plan.zDel[1]), xn = x + (xDel(x, st.plan.xDel) - x) * (1 - plynule(Math.max(0, Math.min(1, (vedle - 4) / 14))));   // (za krajním dělem je volno)
+        o.dx_ = xn - x; x = xn; } }
       o.stojici = o.x0 !== undefined && vzd(x - o.x0, z - o.z0) < 0.02; o.x0 = x; o.z0 = z; [o.ux, o.uz] = dir(h);
       o.lov = t > a.lovOd; const q = o.lov ? 0.9 : o.stojici ? 1 : 0.985; o.ox *= q; o.oz *= q; o.px = o.ox; o.pz = o.oz; o.x = x + o.ox; o.z = z + o.oz; zivi.push(o);
       const c = kl(Math.floor(o.x / 3), Math.floor(o.z / 3)); if (!G.has(c)) G.set(c, []); G.get(c).push(o);
