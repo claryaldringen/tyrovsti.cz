@@ -152,12 +152,16 @@ module.exports = {
       })),
       ...(await presmerovaniScen()),
       // přejmenovaná varianta (Martin 2026-12-29)
-      {
-        source:
-          '/animace/vlckuv-rad/velke-vojsko-proti-svycarum-predvoj-tlaci',
-        destination: A.adresaSceny('tazenitlak', 'cs'),
+      ...Object.entries({
+        cs: 'velke-vojsko-proti-svycarum-predvoj-tlaci',
+        en: 'large-army-against-the-swiss-vanguard-pushes',
+        de: 'grosses-heer-gegen-die-schweizer-vorhut-draengt',
+        it: 'grande-esercito-contro-gli-svizzeri-avanguardia-spinge',
+      }).map(([jazyk, stara]) => ({
+        source: `${A.ZAKLADY[jazyk]}/${stara}`,
+        destination: A.adresaSceny('tazenitlak', jazyk),
         permanent: true,
-      },
+      })),
       {
         source: '/vaclav-vlcek-o-sikovani-vojska',
         destination:
