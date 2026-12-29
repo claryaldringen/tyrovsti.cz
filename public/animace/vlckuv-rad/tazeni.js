@@ -1050,6 +1050,7 @@ const ZAD_DIL = 0.45, ZAD_ZLOM = 17, BV_V = 3.6, BV_ROZ = 0.78, BV_BOJ = 3, BV_V
 // (Martin 2026-12-29: „B částečně utíká i mezi pavézníky – to nejde, rozplácli by se na pavézách a byli umláceni sudličníky za nimi“) kdo prchá,
 // našim šikům se vyhne (UT_KOLEM – o kolik m před natočeným houfem zahne na východ, jak se rozptýlí); koho dav na pavézy přece
 // natlačí (blíž než UT_PAVEZA m), dál se nedostane a sudličníci ho ubijí (UT_UBIJI za sekundu)
+const ODRAZ_PIKA = 3.4;   // m – tak blízko muži zadního voje už je kůň na píkách
 const UT_KOLEM = [17, 14], UT_PAVEZA = 1, UT_UBIJI = 1.2;   // m, m, –/s
 const UT_SAM = [0.2, 6], UT_HLOUCKU = 20, UT_HL_R = [1.8, 3.4], UT_HL_T = [2, 8.5], UT_SIRI = 2.4, UT_VSICHNI = 18;   // –, s; –; m; s; m/s; s
 // 2026-12-26 (9): jakmile zadní voj vidí, že se hlavní zlomil (KRYTI_REAKCE), běží přímo do prchajících (západní kraj na KRYTI_X od
@@ -10435,17 +10436,26 @@ let rovne, oblouk;
         const c = kl(Math.floor(l.x / 4), Math.floor(l.z / 4)); if (!GL.has(c)) GL.set(c, []); GL.get(c).push(l);
       }
       rozlozOkruh(jede.filter((l) => l.draha !== undefined), cI[0], cI[1]);
+      let CM_ = null;
       for (const l of jede) {
         if (l.x === undefined) continue;
         let vx = 0, vz = 0;
         const kx_ = Math.max(ram2.x1, Math.min(ram2.x0, l.x)), kz_ = Math.max(ram2.z0, Math.min(ram2.z1, l.z)), eC = vzd(l.x - kx_, l.z - kz_), C_jde = t < I.tK + 8;
+        // (Martin 2026-12-29: „prostě jedou a najednou padnou na bok“ – píky bodají jen tam, kde opravdu někdo stojí: vzdálenost se bere
+        // k nejbližšímu muži zadního voje, ne k okraji ježka, který se teprve staví; koho ubodají, ten k pikám napřed dojede)
+        let kC = null, rC = ODRAZ_D;
         if (C_jde && eC < ODRAZ_D && !(t < l.odraz)) {
-          l.odraz = t + ODRAZ_T[0] + (ODRAZ_T[1] - ODRAZ_T[0]) * rB(); l.klin = false; if (l.D) l.boj = true; PL.rubani.odrazeno = (PL.rubani.odrazeno || 0) + 1;
-          if (rB() < ODRAZ_PADNE) {
-            padni(l.u, t + DTF, [l.x, l.z, l.hs], 1); l.a.mrtvy = t + DTF; PL.rubani.ubodeno = (PL.rubani.ubodeno || 0) + 1;
-            let n_ = null, dn = 9; for (const k of ctverce[2].kusy) { if (k.padTs <= t || zasazeni.has(k)) continue; const [x, z] = pesiPoloha(k, t), d = vzd(x - l.x, z - l.z); if (d < dn) { dn = d; n_ = k; } } if (n_) srazE(n_, t + DTF, l.u);
-            continue;
-          }
+          CM_ ??= (() => { const M = new Map(); for (const k of ctverce[2].kusy) { if (k.padTs <= t || zasazeni.has(k)) continue; const [x, z] = pesiPoloha(k, t), c = kl(Math.floor(x / 4), Math.floor(z / 4)); if (!M.has(c)) M.set(c, []); M.get(c).push([x, z, k]); } return M; })();
+          const a = Math.floor(l.x / 4), b = Math.floor(l.z / 4), n = Math.ceil(ODRAZ_D / 4);
+          for (let i = a - n; i <= a + n; i++) for (let j = b - n; j <= b + n; j++) for (const o of CM_.get(kl(i, j)) || []) { const d = vzd(o[0] - l.x, o[1] - l.z); if (d < rC && !zasazeni.has(o[2])) { rC = d; kC = o[2]; } }
+          if (!kC) l.osudC = undefined; else l.osudC ??= rB() < ODRAZ_PADNE ? t + 3 : 0;
+        }
+        if (kC && t < l.osudC && rC < ODRAZ_PIKA) {
+          padni(l.u, t + DTF, [l.x, l.z, l.hs], 1); l.a.mrtvy = t + DTF; PL.rubani.ubodeno = (PL.rubani.ubodeno || 0) + 1; srazE(kC, t + DTF, l.u);
+          continue;
+        }
+        if (kC && !(t < l.osudC)) {
+          l.osudC = undefined; l.odraz = t + ODRAZ_T[0] + (ODRAZ_T[1] - ODRAZ_T[0]) * rB(); l.klin = false; if (l.D) l.boj = true; PL.rubani.odrazeno = (PL.rubani.odrazeno || 0) + 1;
         }
         if (!C_jde && vzd(l.x - cI[0], l.z - cI[1]) < I.R - 1.5 && rB() < 0.8 * DTF) {   // (kdo zůstal uvnitř ježka)
           padni(l.u, t + DTF, [l.x, l.z, l.hs], 1); l.a.mrtvy = t + DTF; PL.rubani.vJezku = (PL.rubani.vJezku || 0) + 1; continue;
