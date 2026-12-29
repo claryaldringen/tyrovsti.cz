@@ -1047,6 +1047,10 @@ const KL_OD = 8.5, KL_VJEZD = 14, KL_V = 8, KL_ROZ = 3.4, KL_PRUH = 2.9, KL_KRAJ
 const ZAD_DIL = 0.45, ZAD_ZLOM = 17, BV_V = 3.6, BV_ROZ = 0.78, BV_BOJ = 3, BV_VU = [5.7, 7], BV_HONBA = 7, BV_PADNE = 0.08;   // –, s, m/s, m, –/s, m/s, –/s, –
 // zlom voje: napřed odběhnou jednotlivci z krajů (UT_SAM – jaký díl kraje, do kdy), pak se odtrhnou hloučky (UT_HLOUCKU, poloměr,
 // od–do) a od nich se útěk šíří na sousedy (UT_SIRI m/s), nejpozději UT_VSICHNI po zlomu běží všichni
+// (Martin 2026-12-29: „B částečně utíká i mezi pavézníky – to nejde, rozplácli by se na pavézách a byli umláceni sudličníky za nimi“) kdo prchá,
+// našim šikům se vyhne (UT_KOLEM – o kolik m před natočeným houfem zahne na východ, jak se rozptýlí); koho dav na pavézy přece
+// natlačí (blíž než UT_PAVEZA m), dál se nedostane a sudličníci ho ubijí (UT_UBIJI za sekundu)
+const UT_KOLEM = [17, 14], UT_PAVEZA = 1, UT_UBIJI = 1.2;   // m, m, –/s
 const UT_SAM = [0.2, 6], UT_HLOUCKU = 20, UT_HL_R = [1.8, 3.4], UT_HL_T = [2, 8.5], UT_SIRI = 2.4, UT_VSICHNI = 18;   // –, s; –; m; s; m/s; s
 // 2026-12-26 (9): jakmile zadní voj vidí, že se hlavní zlomil (KRYTI_REAKCE), běží přímo do prchajících (západní kraj na KRYTI_X od
 // naší řady, střed na KRYTI_Z), pobodá jezdce kolem nich a oni se k němu přidají na severu. Všichni tři voje dohromady utvoří ježka – kruh
@@ -10153,6 +10157,33 @@ let rovne, oblouk;
       }
     };
     const zastavSik = (pr, t) => { const [ex, ez] = pr.tr.stav(t + 2); pr.tr.k = pr.tr.k.filter((k) => k.t < t + 2 - 1e-9); pr.tr.k.push({ t: t + 2, p: [ex, ez], smer: 0, drzSmer: true }); pr.tr.i = 0; };
+    // (UT_PAVEZA …) kde stojí muži našich šiků naproti hlavnímu voji (po chvíli už se nehnou)
+    let PV_ = null;
+    const pavezy = (t) => {
+      if (PV_ && (PV_.stoji || t < PV_.t + 0.4)) return PV_;
+      const M = new Map(), pr0 = (PL.siky47 || []).map((q) => q.pr).find((pr) => pr.strana > 0), O_ = sikyP.find((pr) => pr.naB);
+      PV_ = { t, M, stoji: t > tZ + 4, O: O_ ? { x1: -Infinity, z0: Infinity, z1: -Infinity } : null };
+      for (const pr of [pr0, ...PL.strSiky, ...(O_ ? [O_] : [])]) {
+        const [ex, ez] = pr.tr.stav(t);
+        for (const k of pr.T.kusy) {
+          if (!/^pechota_/.test(k.typ) || k.padTs <= t) continue;
+          const [ox, oz] = k.stah && t > k.stah.t0 ? stahPoloha(k, t) : [0, 0], x = k.x + ex + ox, z = k.z + ez + oz, c = Math.floor(x / 2) * 100003 + Math.floor(z / 2);
+          if (!M.has(c)) M.set(c, []); M.get(c).push([x, z]);
+          if (pr === O_) { const o = PV_.O; if (x > o.x1) o.x1 = x; if (z < o.z0) o.z0 = z; if (z > o.z1) o.z1 = z; }
+        }
+      }
+      return PV_;
+    };
+    const naPavezy = (m, t, PV, bije) => {
+      const a = Math.floor(m.x / 2), b = Math.floor(m.z / 2); let n = null, dn = UT_PAVEZA;
+      for (let i = a - 1; i <= a + 1; i++) for (let j = b - 1; j <= b + 1; j++) for (const o of PV.M.get(i * 100003 + j) || []) { const d = vzd(m.x - o[0], m.z - o[1]); if (d < dn) { dn = d; n = o; } }
+      if (!n) return;
+      if (dn > 1e-3) { const u = UT_PAVEZA / dn; m.x = n[0] + (m.x - n[0]) * u; m.z = n[1] + (m.z - n[1]) * u; }
+      if (bije && m.k.padTs === undefined && rB() < UT_UBIJI * DTF) {
+        zasazeni.add(m.k); m.k.padTs = t + DTF; N.naPavezach = (N.naPavezach || 0) + 1;
+        const rot = Math.PI + otoceni(m.k.otoc, t); pesiPadli.push({ k: m.k, ts: t + DTF, x: m.x, z: m.z, rot, klesne: true, boj: true, x0: m.x, z0: m.z, rot0: rot });
+      }
+    };
     const krokVoje = (t) => {
       if (TLAK && N.tPrah === undefined && t > N.tD) {           // (kdy šok od srážky překročí práh)
         const casy = ctverce[1].kusy.map((k) => k.padTs).filter((x) => x > N.tD && x <= t).sort((a, b) => a - b); if (zlomena(casy, ctverce[1].kusy.length, t)) N.tPrah = t;
@@ -10236,6 +10267,7 @@ let rovne, oblouk;
         const G = new Map(), kl = (i, j) => i * 100003 + j, zivi = muzi.filter((m) => !(m.k.padTs <= t));
         for (const m of zivi) { const c = kl(Math.floor(m.x), Math.floor(m.z)); if (!G.has(c)) G.set(c, []); G.get(c).push(m); }
         const GJ = new Map(); for (const l of [...D5, ...(KL || [])]) if (l.x !== undefined && l.a.mrtvy === undefined) { const c = kl(Math.floor(l.x / 8), Math.floor(l.z / 8)); if (!GJ.has(c)) GJ.set(c, []); GJ.get(c).push(l); }
+        const PV = pavezy(t);
         for (const m of zivi) {
           if (t < m.tU) continue;
           if (!m.ven && m.z < zJ + 4 * m.a) { m.ven = true; m.o1[1] = t + 1; m.V = Math.max(3.3, m.V); m.sx = 34 * rB(); m.o1[4] = Math.atan2(Math.sin(-0.4), -Math.cos(-0.4)); m.k.otoc.splice(m.k.otoc.indexOf(m.o1) + 1, 0, (m.o2 = [t + 0.99, Infinity, m.o1[4], m.o1[4]])); }
@@ -10243,6 +10275,7 @@ let rovne, oblouk;
           if (m.ven && m.x > I.c[0] - 40 + m.sx / 2) { volneMisto(m, t); if (m.g) { naSveMisto(m, t, m.V); continue; } }
           // (kdo se dostal mezi naše šiky, napřed uličkou zpátky ven)
           let f = !m.ven && m.x < xNasi + 2 && m.vpred ? 0.25 * m.a : m.ven ? Math.atan2(I.c[1] + 10 + 35 * (m.a + 0.3) - m.z, I.c[0] - 15 + m.sx - m.x) : Math.atan2(-1, Math.max(-0.5, Math.min(0.5, (BV_X - m.x) / 40)) + 0.3 * m.a);
+          if (PV.O && m.x < PV.O.x1 + UT_KOLEM[0] && m.z > PV.O.z0) f = Math.atan2(Math.min(0, PV.O.z1 + 12 - m.z), PV.O.x1 + UT_KOLEM[0] + 3 + UT_KOLEM[1] * (m.kol ??= rB()) - m.x);
           { let ux = 0, uz = 0; const di = Math.floor(m.x / 8), dk = Math.floor(m.z / 8);   // před jezdci uskakují do stran
             for (let i = di - 1; i <= di + 1; i++) for (let k = dk - 1; k <= dk + 1; k++) for (const l of GJ.get(kl(i, k)) || []) { const dx = m.x - l.x, dz = m.z - l.z, d = vzd(dx, dz); if (d < HR_UHNE && d > 1e-3) { const w = (1 - d / HR_UHNE) / d; ux += dx * w; uz += dz * w; } }
             const u = vzd(ux, uz); if (u > 0.05) { const w = Math.min(0.8, u * 1.2) / u; f = Math.atan2(Math.sin(f) + uz * w, Math.cos(f) + ux * w); } }
@@ -10252,10 +10285,12 @@ let rovne, oblouk;
           for (let i = ci - 1; i <= ci + 1; i++) for (let k = ck - 1; k <= ck + 1; k++) for (const o of G.get(kl(i, k)) || []) { if (o === m) continue; const dx = m.x - o.x, dz = m.z - o.z, d = vzd(dx, dz); if (d < 0.8 && d > 1e-6) { sx += (dx / d) * (0.8 - d) * 3; sz += (dz / d) * (0.8 - d) * 3; } }
           const sm = vzd(sx, sz); if (sm > 2) { sx *= 2 / sm; sz *= 2 / sm; }
           m.x += (Math.cos(m.f) * m.v + sx) * DTF; m.z += (Math.sin(m.f) * m.v + sz) * DTF;
+          naPavezy(m, t, PV, true);
         }
         for (let q_ = 0; q_ < 3; q_++) { const L = zivi.filter((m) => !m.stoji && !m.k.padTs), G2 = new Map();
           for (const m of L) { const c = kl(Math.floor(m.x), Math.floor(m.z)); if (!G2.has(c)) G2.set(c, []); G2.get(c).push(m); }
           for (const m of L) { const a = Math.floor(m.x), b = Math.floor(m.z); for (let i = a - 1; i <= a + 1; i++) for (let j = b - 1; j <= b + 1; j++) for (const o of G2.get(kl(i, j)) || []) { if (o === m) continue; let dx = m.x - o.x, dz = m.z - o.z, d = vzd(dx, dz); if (d >= 0.75) continue; if (d < 1e-4) { dx = rB() - 0.5; dz = rB() - 0.5; d = vzd(dx, dz) || 1; } const u = ((0.75 - Math.min(d, 0.75)) / d) * 0.8, a_ = t >= m.tU, b_ = t >= o.tU, k = a_ === b_ ? 0.5 : a_ ? 0.9 : 0.1; if (!a_ && !b_) continue; m.x += dx * u * k; m.z += dz * u * k; o.x -= dx * u * (1 - k); o.z -= dz * u * (1 - k); } } }
+        for (const m of zivi) if (t >= m.tU && !m.k.padTs) naPavezy(m, t, PV, false);
       }
       if (t >= I.tK) {
         if (!muziC) seradJezka(t);
