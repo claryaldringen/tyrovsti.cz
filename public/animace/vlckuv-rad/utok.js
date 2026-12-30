@@ -121,6 +121,11 @@ const ODDELENI = 150;                          // m – za esíčkem se půlky v
 // pád: kůň se vzepne (zadní kopyta), pak padne na bok; jezdec spadne vedle něj na záda
 const T_VZEP = 0.45, T_PAD = 0.8, VZEP = 0.4, PATA = -0.65, BOK_KONE = 0.32, ZADA = 0.17;
 
+// vykreslení (Martin 2026-12-30: koně nesmějí přeskakovat): místo v koloně se mění i skokem (rozvolnění po kroku, nový
+// ležící, sousedé), kůň na ně dojede se setrvačností – pružina .w (1/s), zrychlení nejvýš .a m/s², rychlost .v m/s, otočení
+// .otoc rad/s; po delším skoku v čase než .skok s (a při přetáčení zpět) rovnou na místo; .pad s – padlý doklouže na své místo
+const JIZDA = { w: 1.6, a: 7, v: V_MAX, otoc: 2.2, skok: 0.6, pad: 0.9 };
+
 const plynule = (u) => (u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u));
 
 // --- cesta: lomená čára se zaoblenými rohy; poz(s) → [x, z, tx, tz] (bod a jednotková tečna), mimo cestu rovně dál ---
@@ -740,6 +745,34 @@ export class Utok {
     }
     return [x, z];
   }
+  // vykreslená poloha jezdce q, jehož místo je v čase T v (x, z, rot): dojíždí na ně plynule (JIZDA), hledí po směru
+  // jízdy; dt = čas od minulého vykreslení (null = rovnou na místo). Simulaci neovlivní.
+  dojed(q, x, z, rot, dt) {
+    let k = q.jz;
+    if (dt === null || !k) return (q.jz = { x, z, rot, vx: 0, vz: 0, tx: x, tz: z, ux: 0, uz: 0, novy: true });
+    if (!(dt > 0)) return k;
+    let ux = (x - k.tx) / dt, uz = (z - k.tz) / dt;       // rychlost místa, vyhlazená (skoky místa ji nerozhodí)
+    const u = Math.hypot(ux, uz), J = JIZDA;
+    if (u > J.v) { ux *= J.v / u; uz *= J.v / u; }
+    if (k.novy) { k.ux = k.vx = ux; k.uz = k.vz = uz; k.novy = false; }
+    else { const e = 1 - Math.exp(-dt / 0.6); k.ux += (ux - k.ux) * e; k.uz += (uz - k.uz) * e; }
+    const n = Math.ceil(dt / 0.1), h = dt / n, x0 = k.tx, z0 = k.tz;
+    for (let i = 1; i <= n; i++) {
+      const cx = x0 + ((x - x0) * i) / n, cz = z0 + ((z - z0) * i) / n;
+      let ax = J.w * J.w * (cx - k.x) + 2 * J.w * (k.ux - k.vx), az = J.w * J.w * (cz - k.z) + 2 * J.w * (k.uz - k.vz);
+      const a = Math.hypot(ax, az);
+      if (a > J.a) { ax *= J.a / a; az *= J.a / a; }
+      k.vx += ax * h; k.vz += az * h;
+      const v = Math.hypot(k.vx, k.vz);
+      if (v > J.v) { k.vx *= J.v / v; k.vz *= J.v / v; }
+      k.x += k.vx * h; k.z += k.vz * h;
+    }
+    k.tx = x; k.tz = z;
+    const uhel = (a) => Math.atan2(Math.sin(a), Math.cos(a)), v = Math.hypot(k.vx, k.vz);
+    const cil = rot + uhel(Math.atan2(-k.vz, k.vx) - rot) * plynule((v - 1) / 2), d = uhel(cil - k.rot), m = J.otoc * dt;
+    k.rot += Math.max(-m, Math.min(m, d * (1 - Math.exp(-dt / 0.25))));
+    return k;
+  }
   // místo jezdce v čase t – agent mezi dvěma kroky rovnoměrně, jinak v koloně
   poloha(g, q, t) {
     const A = q.ag;
@@ -965,7 +998,8 @@ export class Utok {
   // obnoví se poslední snímek stavu do T a kroky se dopočítají
   update(t, vystrely) {
     const T = t - this.tA;
-    if (T < this.tKrok - 1e-9 || (T < 0 && this.tVyk > 0)) this.obnovDo(T);
+    let zpet = false;
+    if (T < this.tKrok - 1e-9 || (T < 0 && this.tVyk > 0)) { this.obnovDo(T); zpet = true; }
     if (T < 0) return;
     while (this.tKrok + KROK <= T + 1e-9) {
       this.tKrok += KROK;
@@ -980,12 +1014,12 @@ export class Utok {
       else if (u.obrance) { const k = u.obrance; this.padliObranci.push({ k, t: u.t, y: k.py }); k.padl = this.tA + u.t; k.stoji = true; }
       else { u.zasah.kun.padl = u.zasah.jezdec.padl = this.tA + u.t; u.zasah.kun.rana = u.zasah.jezdec.rana = u.zasah.pad.rana; }
     }
-    const vy = this.vyska;
+    const vy = this.vyska, dT = T - this.tVyk, dt = !zpet && this.tVyk > 0 && dT >= 0 && dT <= JIZDA.skok ? dT : null;   // (dojed)
     for (const p of this.padliObranci) { const e = plynule((T - p.t) / T_PAD); p.k.sklon = (Math.PI / 2) * e; p.k.py = p.y + ZADA * e; }
     for (const g of this.skupiny) for (const q of g.jezdci) {
       const kun = q.kun, jz = q.jezdec;
-      if (kun.padl !== undefined) { this.pad(q, T); continue; }
-      let [x, z, rot] = this.poloha(g, q, T), b = 0;
+      if (kun.padl !== undefined) { this.pad(q, T, dt === null); continue; }
+      let { x, z, rot } = this.dojed(q, ...this.poloha(g, q, T), dt), b = 0;
       const zs = q.zast;
       if (zs) {                                // zastavený po salvě se točí a vzpíná, ke konci stání to dozní
         const u = T - zs.t0, k = plynule(u / 0.4) * (1 - plynule((u - (zs.t1 - zs.t0) + 1.3) / 0.8));
@@ -1118,7 +1152,8 @@ export class Utok {
     this.pridejLeziciho(q);
   }
   // kůň se vzepne a padne na bok, jezdec spadne vedle na záda (v čase T od začátku útoku)
-  pad(q, T) {
+  // (vykreslený kůň může být od svého místa kousek vedle – cestou k zemi na ně doklouže; hned = rovnou na místo)
+  pad(q, T, hned) {
     const p = q.pad, u = T - p.ts, kun = q.kun, jz = q.jezdec, vy = this.vyska;
     const c = Math.cos(p.rot), s = Math.sin(p.rot);
     const svet = (lx, lz) => [p.x + lx * c + lz * s, p.z - lx * s + lz * c];
@@ -1135,6 +1170,11 @@ export class Utok {
     jz.prot = p.rot + p.otoc * e;
     jz.py = kun.py * (1 - e) + (zem + ZADA) * e - (u < T_VZEP ? 0 : BOK_KONE * e * (1 - e));
     jz.sklon = b + (Math.PI / 2 - b) * e; jz.naklon = 0; jz.stoji = true; jz.skryt = false;
+    const k = q.jz, o = k && !hned ? 1 - plynule(u / JIZDA.pad) : 0;
+    if (o > 0) {
+      const ox = (k.x - p.x) * o, oz = (k.z - p.z) * o, or = Math.atan2(Math.sin(k.rot - p.rot), Math.cos(k.rot - p.rot)) * o;
+      kun.px += ox; kun.pz += oz; kun.prot += or; jz.px += ox; jz.pz += oz; jz.prot += or;
+    }
     if (u >= T_VZEP + T_PAD) { kun.sklon = 0; jz.sklon = Math.PI / 2; kun.naklon = p.strana * (Math.PI / 2); jz.py = zem + ZADA; kun.py = zem + BOK_KONE; }
   }
 }

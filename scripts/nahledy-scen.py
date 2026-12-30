@@ -50,7 +50,7 @@ HRAJE = """const hraje = (b) => !!b.querySelector("rect");"""
 # panel a načítání skrýt jen při focení; třída „sbaleny“ = stránka rámuje scénu na celý obraz (jako se skrytým ovládáním)
 SKRYT_PANEL = """addEventListener("DOMContentLoaded", () => {
   const st = document.createElement("style");
-  st.textContent = "#panel, #nacitani, #predloha { display: none !important; }";
+  st.textContent = "#panel, #nacitani, #predloha, #cas_sceny { display: none !important; }";
   document.head.appendChild(st);
   document.getElementById("panel")?.classList.add("sbaleny");
 });"""
@@ -168,6 +168,11 @@ POHLEDY = {
     # Žižkovo tažení, 6. den: vjezd do lesa – děla, pěší a první padesátky z obou řad, zeď z pícních vozů pod vrškem
     "uhry6": {"cas": "st.T.P4 + 900", "rychlost": 64, "kusy": "!k.skryt && !k.nep && k.px > -460 && k.px < 30 && k.pz > -200 && k.pz < 60", "azimut": 110, "vyska": 30, "zaber": 1.2},
 }
+
+
+# druhé interpretace ve stejném záběru jako první
+POHLEDY["hradbaotevrena"] = POHLEDY["hradba"]
+POHLEDY["tazenitlak"] = POHLEDY["tazeni"]
 
 
 def klice_scen():
