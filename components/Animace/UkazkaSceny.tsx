@@ -22,6 +22,18 @@ const TEXTY: Record<JazykAdres, [string, string]> = {
   it: ['animazione', 'animazione (in lavorazione)'],
 }
 
+// scény se dvěma výklady téhož místa – v článku místo „ukázka“ stojí „interpretace 1, interpretace 2“
+const INTERPRETACE: Record<string, string[]> = {
+  tazeni: ['tazeni', 'tazenitlak'],
+  hradba: ['hradba', 'hradbaotevrena'],
+}
+const SLOVO_INTERPRETACE: Record<JazykAdres, string> = {
+  cs: 'interpretace',
+  en: 'interpretation',
+  de: 'Interpretation',
+  it: 'interpretazione',
+}
+
 // odkaz na 3D scénu (Vlčkův řád, Žižkovo tažení do Uher) na konci odstavce, který ukazuje – hezká adresa stránky
 // scény v jazyce článku (adresy.js sbírky), dokud jazyk stránky scén nemají (texty.js), anglická; návštěvníci vidí
 // jen schválené scény (schvalene.json sbírky), ve vývojovém režimu i rozpracované
@@ -40,17 +52,30 @@ export const UkazkaSceny = ({
       // bez úložiště (soukromé okno) – jen schválené
     }
   }, [])
-  const schvalena = SCHVALENE.includes(String(scena))
   const jazyky = jazykyStranek()
-  const adresa = adresaSceny(
-    scena,
+  const jazykAdresy =
     [jazyk, 'en', 'cs'].find((j) => jazyky.includes(j)) || 'cs'
-  )
-  if (!adresa || (!schvalena && !vyvoj)) return null
+  const odkazy = (INTERPRETACE[String(scena)] || [String(scena)])
+    .map((klic) => ({
+      adresa: adresaSceny(klic, jazykAdresy),
+      schvalena: SCHVALENE.includes(klic),
+    }))
+    .filter(({ adresa, schvalena }) => adresa && (schvalena || vyvoj))
   const [hotova, rozpracovana] = TEXTY[jazyk]
   return (
-    <Link href={adresa} target="_blank">
-      {schvalena ? hotova : rozpracovana}
-    </Link>
+    <>
+      {odkazy.map(({ adresa, schvalena }, i) => (
+        <React.Fragment key={adresa}>
+          {i > 0 && ', '}
+          <Link href={adresa as string} target="_blank">
+            {odkazy.length > 1
+              ? `${SLOVO_INTERPRETACE[jazyk]} ${i + 1}`
+              : schvalena
+                ? hotova
+                : rozpracovana}
+          </Link>
+        </React.Fragment>
+      ))}
+    </>
   )
 }
